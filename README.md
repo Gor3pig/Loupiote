@@ -142,7 +142,10 @@ background is, with an optional blur; a dimmed background, animations) and **Sea
 are searched, folders and file types to leave out, whether searches are remembered, with a button
 to forget them).
 
-<p align="center"><img src="docs/screenshots/dark.png" alt="Luciole in the dark style, with the filter of file types" width="560"></p>
+<p align="center">
+<img src="docs/screenshots/dark.png" alt="Luciole in the dark style, with the filter of file types" width="400">
+<img src="docs/screenshots/themes.png" alt="Luciole in the Gruvbox theme" width="400">
+</p>
 
 ## Privacy
 

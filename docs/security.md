@@ -16,7 +16,7 @@ source is handled. It also lists what is *not* covered yet.
 | Area | Behaviour |
 |---|---|
 | Network | None. Nothing is sent anywhere: no telemetry, no web search, no update check. |
-| Reads | The installed applications (through GIO), the file index of the desktop search service (read-only queries), its own settings (GSettings) and its own history files. |
+| Reads | The installed applications (through GIO), the file index of the desktop search service (read-only queries), its own settings (GSettings), GNOME's accent colour and light or dark style (to follow them in the GNOME theme) and its own history files. |
 | Writes | Its settings, and two history files in the user's data directory (`luciole/frecency.json` and `luciole/queries.json`), created readable by the user only. |
 | Runs | Applications the user chooses, through GIO, and the actions such an application declares itself in its desktop file. Files and folders the user chooses, through the default handler for their address. "Open With" hands the file to GNOME's own application chooser (the desktop portal, `org.freedesktop.portal.OpenURI`, asked to let the user choose): the user picks the application there, and Luciole never lists or starts it itself. A terminal of GNOME (Ptyxis, Console or GNOME Terminal) when the user chooses to open one in a folder. Nothing else is ever executed. |
 | Clipboard | Written to only when the user asks: Enter on a calculation (the answer), "Copy Path" or "Copy Name" (the path or name of a local file), Ctrl+C or "Copy File" / "Copy Folder" (the address of a local file or folder, in the form Files pastes). Never read. |

@@ -144,7 +144,10 @@ fond, avec un flou en option ; un fond assombri, les animations) et **Recherche*
 cherchées, les dossiers et types de fichiers à laisser de côté, la mémoire des recherches avec un
 bouton pour l'effacer).
 
-<p align="center"><img src="docs/screenshots/dark.fr.png" alt="Luciole en style sombre, avec le filtre des types de fichiers" width="560"></p>
+<p align="center">
+<img src="docs/screenshots/dark.fr.png" alt="Luciole en style sombre, avec le filtre des types de fichiers" width="400">
+<img src="docs/screenshots/themes.fr.png" alt="Luciole avec le thème Gruvbox" width="400">
+</p>
 
 ## Vie privée
 
