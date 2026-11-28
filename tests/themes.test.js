@@ -66,6 +66,20 @@ test('a GNOME accent is darkened only as far as white text on it needs', () => {
     assert(contrastRatio('#ffffff', mixHex(GNOME_ACCENTS.blue, '#000000', (step - 1) / 100)) < 4.5, 'one step less dark would have done');
 });
 
+test('the matching letters of the GNOME theme: a light accent on dark, the dark one on light', () => {
+    assertEquals(gnomeColors(true, 'blue').match, mixHex(GNOME_ACCENTS.blue, '#ffffff', 0.45));
+    assertEquals(gnomeColors(false, 'blue').match, gnomeColors(false, 'blue').accent);
+});
+
+test('on the dark GNOME style the chosen row is tinted with the lightened accent, to show', () => {
+    const dark = gnomeColors(true, 'blue');
+    assertEquals(dark.selection, mixHex(GNOME_ACCENTS.blue, '#ffffff', 0.45));
+    assertEquals(selectedColor(dark), mixHex(dark.background, dark.selection, SELECTION_TINT));
+    assertEquals(gnomeColors(false, 'blue').selection, gnomeColors(false, 'blue').accent, 'on light, the accent itself');
+    assert(contrastRatio(selectedColor(dark), dark.background) > contrastRatio(mixHex(dark.background, dark.accent, SELECTION_TINT), dark.background),
+        'the lightened tint stands out more than the dark accent would');
+});
+
 test('an unknown accent name gives GNOME\'s blue, inherited names included', () => {
     for (const name of ['', 'Blue', 'magenta', 'toString', '__proto__', 'constructor', undefined, null, 5])
         assertEquals(gnomeAccent(name), GNOME_ACCENTS.blue, String(name));

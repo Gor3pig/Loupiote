@@ -18,6 +18,7 @@
 # CAPTURE_LANG=en_US.UTF-8 shows the interface in another language (French by default).
 # CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper).
 # CAPTURE_MAX=<n> shows at most n results per source.
+# CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
 # CAPTURE_GNOME_APPS=1 lists only GNOME's own applications (see below).
 #
 # Safety: the shell runs on its own D-Bus session with its own settings file in

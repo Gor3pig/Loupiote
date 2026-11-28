@@ -77,6 +77,24 @@
     "sh",
     "tests/shell/degrade.sh"
    ]
+  },
+  {
+   "file": "src/shell/theme-stylesheet.js",
+   "label": "the theme does not follow a change of accent or style",
+   "old": "        compat.connectStyleChanged(disposables, () => this.#apply());\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "GNOME's accent is never read",
+   "old": "    return ACCENT_NAMES.get(St.Settings.get().accent_color) ?? 'blue';",
+   "new": "    return 'blue';"
+  },
+  {
+   "file": "src/shell/theme-stylesheet.js",
+   "label": "the theme's sheet is never loaded",
+   "old": "            compat.loadStylesheet(file);\n",
+   "new": ""
   }
  ]
 }

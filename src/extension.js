@@ -16,6 +16,7 @@ import {FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
 import {measure} from './shell/perf.js';
 import {Previewer} from './shell/previewer.js';
 import {GLibScheduler} from './shell/scheduler.js';
+import {ThemeStylesheet} from './shell/theme-stylesheet.js';
 import {Launcher} from './ui/launcher.js';
 
 const SHORTCUT_KEY = 'toggle-shortcut';
@@ -48,6 +49,12 @@ export default class LucioleExtension extends Extension {
 
             // Set once the history is loaded and the providers have started.
             const backend = {controller: null, queryHistory: null};
+
+            // The theme's colours, over the launcher's own stylesheet (GNOME's accent for now).
+            this._themeStylesheet = new ThemeStylesheet({dir: this.dir, log, disposables});
+            disposables.add(() => {
+                this._themeStylesheet = null;
+            });
 
             const previewer = new Previewer({log});
             disposables.add(() => previewer.destroy());

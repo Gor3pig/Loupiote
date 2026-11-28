@@ -109,6 +109,41 @@ export function connectMonitorsChanged(disposables, handler) {
     disposables.connect(Main.layoutManager, 'monitors-changed', handler);
 }
 
+// GNOME's accent colours (St.SystemAccentColor) by the names Luciole's themes use.
+const ACCENT_NAMES = new Map([
+    ['BLUE', 'blue'], ['TEAL', 'teal'], ['GREEN', 'green'], ['YELLOW', 'yellow'], ['ORANGE', 'orange'],
+    ['RED', 'red'], ['PINK', 'pink'], ['PURPLE', 'purple'], ['SLATE', 'slate'],
+].filter(([key]) => St.SystemAccentColor?.[key] !== undefined).map(([key, name]) => [St.SystemAccentColor[key], name]));
+
+/** GNOME's accent colour, by name ('blue', 'teal'...); blue when it cannot be told. */
+export function accentName() {
+    return ACCENT_NAMES.get(St.Settings.get().accent_color) ?? 'blue';
+}
+
+/** Whether the shell draws itself dark, as it decides which stylesheet of an extension to load. */
+export function styleIsDark() {
+    return Main.getStyleVariant() === 'dark';
+}
+
+/**
+ * Calls handler when GNOME's accent colour or its light or dark style changes. The shell reloads
+ * an extension's own stylesheet on the same signal, before this handler runs (it connected first).
+ */
+export function connectStyleChanged(disposables, handler) {
+    const settings = St.Settings.get();
+    disposables.connect(settings, 'notify::accent-color', handler);
+    disposables.connect(settings, 'notify::color-scheme', handler);
+}
+
+/** Loads a stylesheet over every other: the last one loaded wins over the ones before. */
+export function loadStylesheet(file) {
+    St.ThemeContext.get_for_stage(global.stage).get_theme().load_stylesheet(file);
+}
+
+export function unloadStylesheet(file) {
+    St.ThemeContext.get_for_stage(global.stage).get_theme().unload_stylesheet(file);
+}
+
 /** The actor that currently receives the keyboard, or null. */
 export function keyFocusActor() {
     return global.stage.get_key_focus();

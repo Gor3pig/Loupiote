@@ -236,8 +236,42 @@ if [ "$ENABLE" = 1 ]; then
     S1=$(style_now prefer-dark); case "$S1" in dark\ *) ;; *) fail "style: not dark in the dark style ($S1)" ;; esac
     S2=$(style_now prefer-light); case "$S2" in light\ *) ;; *) fail "style: not light after switching to the light style ($S2)" ;; esac
     S3=$(style_now prefer-dark); case "$S3" in dark\ *) ;; *) fail "style: still light after switching back to the dark style ($S3)" ;; esac
-    gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
     echo "style: follows dark, light and dark again while the session runs"
+
+    # The GNOME theme follows GNOME's accent colour, in both styles, while the session runs: the
+    # outline of the field (focused when the window opens) has exactly the colour of the generated
+    # sheet for that accent and style, which must win over the launcher's own stylesheet, reloaded
+    # by the shell when the style changes.
+    field_outline() {
+        shell_eval "(function find(a) { if ((a.style_class || '').split(' ').includes('luciole-entry') && a.mapped) { const s = a.get_theme_node().get_box_shadow(); if (!s) return 'none'; const c = s.color; return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    }
+    sheet_outline() { # sheet_outline <accent> <dark|light>: the outline colour the generated sheet sets
+        sed -n 's/^\.luciole-panel \.luciole-entry:focus { box-shadow: inset 0 0 0 2px \(#[0-9a-f]*\);.*/\1/p' "$(dirname "$0")/../../src/themes/gnome-$1-$2.css"
+    }
+    accent_now() { # accent_now <accent> <color-scheme>: the field's outline under them
+        gsettings set org.gnome.desktop.interface accent-color "$1" >/dev/null 2>&1
+        gsettings set org.gnome.desktop.interface color-scheme "$2" >/dev/null 2>&1
+        sleep 0.8
+        OPENED=$(count opened)
+        combo
+        wait_count 'opened' $((OPENED + 1)) || fail "accent: the launcher did not open"
+        sleep 0.3
+        CHIP=$(field_outline)
+        CLOSED=$(count closed)
+        escape
+        wait_count 'closed' $((CLOSED + 1)) || fail "accent: the launcher did not close"
+        echo "$CHIP"
+    }
+    for case in "purple prefer-dark dark" "yellow prefer-dark dark" "yellow prefer-light light" "teal prefer-light light" "blue prefer-dark dark"; do
+        set -- $case
+        WANT=$(sheet_outline "$1" "$3")
+        [ -n "$WANT" ] || fail "accent: no generated sheet for $1 $3"
+        GOT=$(accent_now "$1" "$2")
+        [ "$GOT" = "$WANT" ] || fail "accent: with $1 in the $3 style the field's outline is '$GOT', expected $WANT (src/themes/gnome-$1-$3.css; loaded: $(shell_eval "imports.gi.St.ThemeContext.get_for_stage(global.stage).get_theme().get_custom_stylesheets().map(f => f.get_basename()).join(' ') + ' accent=' + imports.gi.St.Settings.get().accent_color"))"
+    done
+    gsettings reset org.gnome.desktop.interface accent-color >/dev/null 2>&1
+    gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
+    echo "accent: the field's outline follows GNOME's accent colour, light and dark, while the session runs"
 
     # Screen lock: an open launcher closes, and the shortcut does nothing while locked.
     LOCK_HINT_BEFORE=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \

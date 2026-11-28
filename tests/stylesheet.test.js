@@ -125,3 +125,38 @@ test('in every theme, a row under the pointer does not look chosen', () => {
         assert(css.indexOf('.luciole-row:selected') > css.indexOf('.luciole-row:hover'), `${name}: the chosen one must come last, to win under the pointer`);
     }
 });
+
+// The themes: generated stylesheets loaded over the launcher's own (see `make themes`).
+
+function themesDir() {
+    return Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_child('src').get_child('themes');
+}
+
+test('the generated theme stylesheets are up to date (run `make themes` after changing a theme)', async () => {
+    const {generatedStylesheets} = await import('../src/core/themes.js');
+    const sheets = generatedStylesheets();
+    const onDisk = [];
+    const children = themesDir().enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+    for (let info = children.next_file(null); info; info = children.next_file(null))
+        onDisk.push(info.get_name());
+    assertEquals(onDisk.sort(), Object.keys(sheets).sort(), 'the same files');
+    for (const [name, css] of Object.entries(sheets)) {
+        const [, bytes] = themesDir().get_child(name).load_contents(null);
+        assertEquals(new TextDecoder().decode(bytes), css, name);
+    }
+});
+
+test('a theme stylesheet only restyles rules the launcher has, with properties it sets', async () => {
+    const {THEME_SCOPE, generatedStylesheets} = await import('../src/core/themes.js');
+    const own = parse(readSource('stylesheet.css'));
+    assert(THEME_SCOPE in own, 'the scope is the launcher\'s window, which stylesheet.css styles');
+    for (const [name, css] of Object.entries(generatedStylesheets())) {
+        for (const [scoped, props] of Object.entries(parse(css))) {
+            assert(scoped.startsWith(`${THEME_SCOPE} `), `${name}: ${scoped} is not scoped to the window, it would lose to the launcher's own rule`);
+            const selector = scoped.slice(THEME_SCOPE.length + 1);
+            assert(selector in own, `${name}: ${selector} is not in stylesheet.css`);
+            for (const prop of props)
+                assert(own[selector].includes(prop), `${name}: ${selector} sets ${prop}, which stylesheet.css does not`);
+        }
+    }
+});

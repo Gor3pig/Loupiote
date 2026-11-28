@@ -21,7 +21,7 @@ PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 POT     := $(SRC)/po/luciole.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
-.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files capture clean
+.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files capture clean
 
 help:
 	@echo "make check       lint + unit tests"
@@ -40,6 +40,7 @@ help:
 	@echo "make po          update every src/po/<language>.po from the template"
 	@echo "make locale      compile the translations for local runs (src/locale)"
 	@echo "make icon        copy the 128 px icon into src for local runs and for the package"
+	@echo "make themes      write the stylesheets of the themes into src/themes, from src/core/themes.js"
 	@echo "make assets      locale and icon: everything a local run needs"
 	@echo "make pack        build $(DIST)/$(UUID).shell-extension.zip"
 	@echo "make shell-test  enable/disable cycles in a headless shell (CYCLES=100)"
@@ -101,6 +102,9 @@ locale:
 
 icon:
 	cp data/icons/$(ICON) $(SRC)/$(ICON)
+
+themes:
+	gjs -m tests/tools/make-themes.js
 
 assets: locale icon
 
