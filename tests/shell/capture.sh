@@ -15,6 +15,8 @@
 # CAPTURE_CHORD=<keys> sends a key chord once the window is open and the query typed (Control_L+2).
 # CAPTURE_UP=<n> starts with made-up remembered searches and presses the Up arrow n times.
 # CAPTURE_LANG=en_US.UTF-8 shows the interface in another language (French by default).
+# CAPTURE_WALLPAPER=<file> sets that picture as the wallpaper.
+# CAPTURE_SCREEN=1 keeps the whole screen but the top bar.
 # CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper), of CAPTURE_PLAIN_COLOR
 # if given (#rrggbb), so a screenshot can blend into a picture of that colour.
 # CAPTURE_MAX=<n> shows at most n results per source.
@@ -70,7 +72,7 @@ if [ "${CAPTURE_GNOME_APPS:-0}" = 1 ]; then
     done
 fi
 
-XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LUCIOLE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
+XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LUCIOLE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] || [ "${CAPTURE_SCREEN:-0}" = 1 ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
     GSETTINGS_SCHEMA_DIR="$ROOT/src/schemas" G_MESSAGES_DEBUG=all XDG_SESSION_TYPE=wayland \
     dbus-run-session -- sh "$ROOT/tests/shell/capture-inner.sh" "$OUTPUT" "$SCHEME" "$WORK/shell.log" "${3:-open}" "${4:-}" \
     >"$WORK/out.txt" 2>&1 || true

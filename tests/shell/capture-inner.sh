@@ -28,6 +28,12 @@ if [ "${CAPTURE_PLAIN:-0}" = 1 ]; then
     gsettings set org.gnome.desktop.background primary-color "${CAPTURE_PLAIN_COLOR:-#3a5a8c}"
     gsettings set org.gnome.desktop.background color-shading-type solid
 fi
+if [ -n "${CAPTURE_WALLPAPER:-}" ]; then
+    [ -f "$CAPTURE_WALLPAPER" ] || fail "no wallpaper at $CAPTURE_WALLPAPER"
+    gsettings set org.gnome.desktop.background picture-uri "file://$CAPTURE_WALLPAPER" || fail "could not set the wallpaper"
+    gsettings set org.gnome.desktop.background picture-uri-dark "file://$CAPTURE_WALLPAPER"
+    gsettings set org.gnome.desktop.background picture-options zoom
+fi
 [ -z "${CAPTURE_BACKDROP:-}" ] || gsettings set org.gnome.shell.extensions.luciole backdrop "$CAPTURE_BACKDROP" || fail "could not set the backdrop"
 if [ "${CAPTURE_INDEX:-0}" = 1 ]; then
     start_index_service
@@ -114,9 +120,15 @@ if [ -n "${CAPTURE_DOWN:-}" ]; then
 fi
 sleep 1 # let animations finish
 
+# CAPTURE_SCREEN=1: the whole screen but the top bar.
+if [ "${CAPTURE_SCREEN:-0}" = 1 ]; then
+    BAR=$(shell_eval "(function f(a) { if (a.name === 'panel') return String(Math.round(a.get_transformed_position()[1] + a.height)); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
+    [ -n "$BAR" ] || fail "CAPTURE_SCREEN: the top bar was not found"
+    CROP="0 $BAR 0 0"
+fi
 # CAPTURE_CROP=1: only the window shown (Luciole's, or its preferences), with the same margin of
 # the desktop all around it, and never the top bar.
-CROP=""
+[ "${CAPTURE_SCREEN:-0}" = 1 ] || CROP=""
 if [ "${CAPTURE_CROP:-0}" = 1 ]; then
     if [ -n "$PAGE" ]; then
         set -- $(shell_eval "(function() { const w = global.get_window_actors().map(a => a.meta_window).find(m => (m.get_title() || '').includes('Luciole')); if (!w) return ''; const r = w.get_frame_rect(); return [r.x, r.y, r.width, r.height].join(' '); })()")
