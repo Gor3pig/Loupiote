@@ -2171,6 +2171,72 @@
    "label": "Open has no family",
    "old": "hint: _('Enter'), group: 'open'}",
    "new": "hint: _('Enter')}"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the chosen row is tinted as in the mockup (26 %)",
+   "old": "export const SELECTION_TINT = 0.18;",
+   "new": "export const SELECTION_TINT = 0.26;"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "text on the chosen row needs only 3:1",
+   "old": "    {fg: 'text', bg: 'selected', min: 4.5},",
+   "new": "    {fg: 'text', bg: 'selected', min: 3},"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the contrast checker finds nothing",
+   "old": "        .filter(result => !(result.ratio >= result.min));",
+   "new": "        .filter(() => false);"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "an inherited name is taken for an accent",
+   "old": "return Object.hasOwn(GNOME_ACCENTS, name) ? GNOME_ACCENTS[name] : GNOME_ACCENTS.blue;",
+   "new": "return GNOME_ACCENTS[name] ?? GNOME_ACCENTS.blue;"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "a GNOME accent is always darkened",
+   "old": "    for (let step = 0; step <= 100; step++) {",
+   "new": "    for (let step = 1; step <= 100; step++) {"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "Tokyo Night Day keeps its published text colour",
+   "old": "background: '#e1e2e7', surface: '#d0d5e3', text: '#3253a5',",
+   "new": "background: '#e1e2e7', surface: '#d0d5e3', text: '#3760bf',"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the text on the accent is always white",
+   "old": "return contrastRatio('#ffffff', accent) >= contrastRatio(ON_ACCENT_DARK, accent) ? '#ffffff' : ON_ACCENT_DARK;",
+   "new": "return '#ffffff';"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "luminance weighs blue as green",
+   "old": "return 0.2126 * r + 0.7152 * g + 0.0722 * b;",
+   "new": "return 0.2126 * r + 0.0722 * g + 0.7152 * b;"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "any text holding a colour is taken for one",
+   "old": "!/^#[0-9a-f]{6}$/i.test(hex)",
+   "new": "!/#[0-9a-f]{6}/i.test(hex)"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the matching letters of the dark GNOME theme are darkened",
+   "old": "const match = moveUntil(gnomeAccent(accentName), dark ? '#ffffff' : '#000000',",
+   "new": "const match = moveUntil(gnomeAccent(accentName), '#000000',"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the dark flag is wrong for light themes",
+   "old": "dark: luminance(colors.background) < 0.3,",
+   "new": "dark: luminance(colors.background) < 0.9,"
   }
  ]
 }

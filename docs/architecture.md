@@ -25,6 +25,7 @@ src/
    ├─ provider.js    the contract every source follows
    ├─ registry.js    knows the sources, starts the enabled ones
    ├─ session.js     the search controller
+   ├─ themes.js      colour themes, GNOME accents, contrast checks (WCAG)
    ├─ disposables.js ordered clean-up, used by every layer
    └─ log.js         logger and error barriers
 ```
