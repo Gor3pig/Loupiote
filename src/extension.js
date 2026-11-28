@@ -50,8 +50,9 @@ export default class LucioleExtension extends Extension {
             // Set once the history is loaded and the providers have started.
             const backend = {controller: null, queryHistory: null};
 
-            // The theme's colours, over the launcher's own stylesheet (GNOME's accent for now).
-            this._themeStylesheet = new ThemeStylesheet({dir: this.dir, log, disposables});
+            // The theme's colours, over the launcher's own stylesheet.
+            const themeStylesheet = new ThemeStylesheet({dir: this.dir, settings, log, disposables});
+            this._themeStylesheet = themeStylesheet;
             disposables.add(() => {
                 this._themeStylesheet = null;
             });
@@ -70,6 +71,7 @@ export default class LucioleExtension extends Extension {
                 getBackdrop: () => settings.get_string('backdrop'),
                 getAnimations: () => settings.get_boolean('animations'),
                 getOpenClick: () => settings.get_string('open-click'),
+                getMenuThemed: () => themeStylesheet.menuThemed,
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,

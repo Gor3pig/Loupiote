@@ -2243,6 +2243,24 @@
    "label": "the dark GNOME style tints and writes with the dark accent",
    "old": "    const selection = dark ? mixHex(gnomeAccent(accentName), '#ffffff', DARK_TEXT_LIGHTEN) : accent;",
    "new": "    const selection = accent;"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "a fixed theme leaves the paths in the launcher's own colour",
+   "old": "        inPanel('.luciole-row-subtitle', `color: ${colors.muted};`),\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the window of a fixed theme is not scoped",
+   "old": "        rule(`.luciole-overlay ${THEME_SCOPE}`,",
+   "new": "        rule(`${THEME_SCOPE}`,"
+  },
+  {
+   "file": "src/core/themes.js",
+   "label": "the fixed themes are not generated",
+   "old": "    for (const t of THEMES)\n        sheets[`${t.id}.css`] = themeStylesheet(t.colors);\n",
+   "new": ""
   }
  ]
 }

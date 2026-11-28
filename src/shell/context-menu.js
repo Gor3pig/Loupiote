@@ -9,6 +9,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {menuAnchor} from '../core/layout.js';
+import {MENU_HINT_CLASS, THEMED_MENU_CLASS} from '../core/themes.js';
 
 // Closed menus waiting for the stage to be updated before they are destroyed, with the handler that
 // will do it.
@@ -58,6 +59,7 @@ export class ContextMenu {
     // Where the menu was asked to open.
     #anchor = null;
     #closing = false;
+    #themed = false;
     #idleId = 0;
 
     /**
@@ -68,14 +70,18 @@ export class ContextMenu {
      * @param {Array<{index: number, label: string, hint?: string, separatorBefore?: boolean}>} options.entries -
      *   the actions, in order; `index` is the action's place in the launcher's list, and a separator
      *   goes before an entry that starts a new family of actions
+     * @param {boolean} [options.themed] - the menu takes the colours of the theme (see themes.js)
      * @param {(report: {chosen: number | null, outside: {x: number, y: number, button: number} | null,
      *   typed: string | null}) => void} options.onClosed
      */
-    constructor({owner, title, subtitle = '', entries, onClosed}) {
+    constructor({owner, title, subtitle = '', entries, onClosed, themed = false}) {
         this.#onClosed = onClosed;
         // Alignment 0 and a point as the source: the menu's left edge is at that point.
         const menu = new PopupMenu.PopupMenu(Main.layoutManager.dummyCursor, 0, St.Side.TOP);
         menu.actor.add_style_class_name('luciole-context-menu');
+        if (themed)
+            menu.actor.add_style_class_name(THEMED_MENU_CLASS);
+        this.#themed = themed;
 
         menu.addMenuItem(this.#heading(title, subtitle));
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
@@ -87,7 +93,7 @@ export class ContextMenu {
                 row.label.x_expand = true;
                 // The key, dimmed whatever the theme, with room before it so a long action never
                 // runs into it.
-                row.add_child(new St.Label({text: entry.hint, opacity: 150, style: 'padding-left: 24px;', y_align: Clutter.ActorAlign.CENTER}));
+                row.add_child(this.#muted(new St.Label({text: entry.hint, style: 'padding-left: 24px;', y_align: Clutter.ActorAlign.CENTER})));
             }
             row.connect('activate', () => {
                 this.#report.chosen = entry.index;
@@ -107,6 +113,16 @@ export class ContextMenu {
         this.#menu = menu;
     }
 
+    // Muted text (a key, the folder): the theme's muted colour in a themed menu; otherwise GNOME's
+    // text, dimmed whatever its style.
+    #muted(label) {
+        if (this.#themed)
+            label.add_style_class_name(MENU_HINT_CLASS);
+        else
+            label.opacity = 150;
+        return label;
+    }
+
     // The result the menu is about: its name, and under it where it is. Not a choice, yet not
     // greyed out like one that is unavailable.
     #heading(title, subtitle) {
@@ -116,7 +132,7 @@ export class ContextMenu {
         const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
         text.add_child(new St.Label({text: title, style: 'font-weight: bold;'}));
         if (subtitle)
-            text.add_child(new St.Label({text: subtitle, opacity: 150, style: 'font-size: smaller;'}));
+            text.add_child(this.#muted(new St.Label({text: subtitle, style: 'font-size: smaller;'})));
         heading.add_child(text);
         return heading;
     }

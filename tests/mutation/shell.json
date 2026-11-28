@@ -95,6 +95,12 @@
    "label": "the theme's sheet is never loaded",
    "old": "            compat.loadStylesheet(file);\n",
    "new": ""
+  },
+  {
+   "file": "src/shell/theme-stylesheet.js",
+   "label": "a new theme waits for the next change of accent or style",
+   "old": "        disposables.connect(settings, 'changed::theme', () => this.#apply());\n",
+   "new": ""
   }
  ]
 }

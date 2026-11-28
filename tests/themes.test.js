@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import Gio from 'gi://Gio';
+
 import {
     CONTRAST_RULES, DEFAULT_THEME, GNOME_ACCENTS, ON_ACCENT_DARK, SELECTION_TINT, THEMES,
     contrastFailures, contrastRatio, gnomeAccent, gnomeColors, luminance, mixHex, onAccentColor,
@@ -138,4 +140,14 @@ test('only "#rrggbb" is a colour', () => {
 test('the themes cannot be changed by whoever reads them', () => {
     assert(Object.isFrozen(THEMES) && Object.isFrozen(THEMES[0]) && Object.isFrozen(THEMES[0].colors), 'frozen');
     assert(Object.isFrozen(GNOME_ACCENTS) && Object.isFrozen(CONTRAST_RULES), 'frozen');
+});
+
+test('the theme setting offers exactly GNOME and the twelve themes, GNOME by default', () => {
+    const file = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent()
+        .get_child('src').get_child('schemas').get_child('org.gnome.shell.extensions.luciole.gschema.xml');
+    const xml = new TextDecoder().decode(file.load_contents(null)[1]);
+    const key = xml.match(/<key name="theme" type="s">([\s\S]*?)<\/key>/);
+    assert(key, 'no theme key in the schema');
+    assertEquals([...key[1].matchAll(/<choice value="([^"]+)"\/>/g)].map(m => m[1]), [DEFAULT_THEME, ...THEMES.map(t => t.id)]);
+    assertEquals(key[1].match(/<default>"([^"]+)"<\/default>/)[1], DEFAULT_THEME);
 });

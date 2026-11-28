@@ -789,6 +789,32 @@ case "$(menu_title)" in "rapport-test.txt | "*/docs) ;; *) fail "menu: the headi
 case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Ouvrir un terminal dans son dossier;Copier le fichier;Copier le chemin;Copier le nom") ;;
     *) fail "menu: the actions are not in the order open, place, copy ('$(menu_state)')" ;; esac
 echo "ok: Ctrl+K opens GNOME's menu with the 8 actions of a file in three families, over the results, the file and its folder at the top"
+# A fixed theme gives the menu its colours (its background, its muted keys), unless the option is
+# off: then the menu keeps GNOME's look.
+menu_colour() { # menu_colour <style class> <bg|fg>: that part of the open menu, as #rrggbb
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('$1')) { part = a; return; } a.get_children().forEach(g); })(bp); if (!part) return 'none'; const n = part.get_theme_node(); const c = '$2' === 'bg' ? n.get_background_color() : n.get_foreground_color(); return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); })()"
+}
+menu_again() {
+    escape
+    sleep 0.3
+    chord Control_L+k
+    wait_menu || fail "menu: Ctrl+K did not open the menu again"
+    sleep 0.2
+}
+GNOME_MENU=$(menu_colour popup-menu-content bg)
+gsettings set org.gnome.shell.extensions.luciole theme gruvbox-dark
+menu_again
+[ "$(menu_colour popup-menu-content bg)" = "#32302f" ] || fail "menu: with Gruvbox the menu is '$(menu_colour popup-menu-content bg)', expected the theme's #32302f"
+[ "$(menu_colour luciole-context-hint fg)" = "#a89984" ] || fail "menu: with Gruvbox the keys are '$(menu_colour luciole-context-hint fg)', expected the theme's muted #a89984"
+gsettings set org.gnome.shell.extensions.luciole style-action-menu false
+menu_again
+[ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: with the option off the menu is '$(menu_colour popup-menu-content bg)', expected GNOME's $GNOME_MENU"
+[ "$(menu_colour luciole-context-hint fg)" = none ] || fail "menu: with the option off the keys still take the theme's colour"
+gsettings reset org.gnome.shell.extensions.luciole style-action-menu
+gsettings reset org.gnome.shell.extensions.luciole theme
+menu_again
+[ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: back to the GNOME theme the menu is '$(menu_colour popup-menu-content bg)', expected $GNOME_MENU"
+echo "ok: a fixed theme colours the menu of actions, unless the option is off; GNOME's theme leaves it as GNOME draws it"
 # From the keyboard the menu opens under the start of the row's name, like the menu key in Files:
 # below the row, never over the field.
 # When it does not fit below the row (a short screen), it opens as low as it can, still under the

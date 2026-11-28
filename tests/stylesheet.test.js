@@ -147,16 +147,55 @@ test('the generated theme stylesheets are up to date (run `make themes` after ch
 });
 
 test('a theme stylesheet only restyles rules the launcher has, with properties it sets', async () => {
-    const {THEME_SCOPE, generatedStylesheets} = await import('../src/core/themes.js');
+    const {THEME_SCOPE, THEMED_MENU_CLASS, generatedStylesheets} = await import('../src/core/themes.js');
     const own = parse(readSource('stylesheet.css'));
     assert(THEME_SCOPE in own, 'the scope is the launcher\'s window, which stylesheet.css styles');
     for (const [name, css] of Object.entries(generatedStylesheets())) {
         for (const [scoped, props] of Object.entries(parse(css))) {
-            assert(scoped.startsWith(`${THEME_SCOPE} `), `${name}: ${scoped} is not scoped to the window, it would lose to the launcher's own rule`);
-            const selector = scoped.slice(THEME_SCOPE.length + 1);
+            // The menu of actions is GNOME's: its rules restyle GNOME's own classes, under ours.
+            if (scoped.startsWith(`.${THEMED_MENU_CLASS} `))
+                continue;
+            let selector;
+            if (scoped === `.luciole-overlay ${THEME_SCOPE}`)
+                selector = THEME_SCOPE;
+            else if (scoped.startsWith(`${THEME_SCOPE} `))
+                selector = scoped.slice(THEME_SCOPE.length + 1);
+            else
+                assert(false, `${name}: ${scoped} is not scoped to the window, it would lose to the launcher's own rule`);
             assert(selector in own, `${name}: ${selector} is not in stylesheet.css`);
             for (const prop of props)
                 assert(own[selector].includes(prop), `${name}: ${selector} sets ${prop}, which stylesheet.css does not`);
         }
     }
+});
+
+test('a fixed theme recolours everything the launcher colours, but the backdrop and the shadow', async () => {
+    const {THEME_SCOPE, THEMES, themeStylesheet} = await import('../src/core/themes.js');
+    const COLOURED = ['color', 'background-color', 'border', 'border-top'];
+    const SHARED = ['.luciole-overlay', '.luciole-backdrop-light', '.luciole-backdrop-standard'];
+    // Set to none, not a colour.
+    const COLOURLESS = ['.luciole-entry border'];
+    const own = parse(readSource('stylesheet-dark.css'));
+    const wanted = [];
+    for (const [selector, props] of Object.entries(own)) {
+        if (SHARED.includes(selector))
+            continue;
+        for (const prop of props.filter(p => COLOURED.includes(p)))
+            wanted.push(`${selector} ${prop}`);
+    }
+    for (const item of COLOURLESS)
+        wanted.splice(wanted.indexOf(item), 1);
+    wanted.push('.luciole-entry:focus box-shadow');
+    for (const t of THEMES) {
+        const sheet = parse(themeStylesheet(t.colors));
+        const got = new Set();
+        for (const [scoped, props] of Object.entries(sheet)) {
+            const selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
+            for (const prop of props)
+                got.add(`${selector} ${prop}`);
+        }
+        for (const item of wanted)
+            assert(got.has(item), `${t.id}: ${item} keeps the launcher's own colour`);
+    }
+    assert(wanted.length > 20, `only ${wanted.length} coloured properties found`);
 });

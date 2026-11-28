@@ -25,6 +25,33 @@
       <description>none: the desktop stays fully visible; light: slightly dimmed; standard: clearly dimmed.</description>
     </key>
 
+    <key name="theme" type="s">
+      <choices>
+        <choice value="gnome"/>
+        <choice value="gruvbox-dark"/>
+        <choice value="gruvbox-light"/>
+        <choice value="dracula"/>
+        <choice value="nord-dark"/>
+        <choice value="nord-light"/>
+        <choice value="catppuccin-mocha"/>
+        <choice value="catppuccin-latte"/>
+        <choice value="tokyonight-night"/>
+        <choice value="tokyonight-day"/>
+        <choice value="solarized-dark"/>
+        <choice value="solarized-light"/>
+        <choice value="onedark"/>
+      </choices>
+      <default>"gnome"</default>
+      <summary>Colours of the launcher</summary>
+      <description>gnome: the launcher's own light or dark style, with GNOME's accent colour. The others are fixed palettes.</description>
+    </key>
+
+    <key name="style-action-menu" type="b">
+      <default>true</default>
+      <summary>Give the menu of actions the colours of the theme</summary>
+      <description>When off, the menu of actions keeps GNOME's look whatever the theme.</description>
+    </key>
+
     <key name="open-click" type="s">
       <choices>
         <choice value="single"/>

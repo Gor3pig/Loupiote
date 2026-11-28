@@ -273,6 +273,29 @@ if [ "$ENABLE" = 1 ]; then
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
     echo "accent: the field's outline follows GNOME's accent colour, light and dark, while the session runs"
 
+    # A fixed theme replaces the window's colours at once, and the GNOME theme comes back as it was.
+    theme_now() { # theme_now <theme>: the window's background under it
+        gsettings set org.gnome.shell.extensions.luciole theme "$1" >/dev/null 2>&1
+        sleep 0.5
+        OPENED=$(count opened)
+        combo
+        wait_count 'opened' $((OPENED + 1)) || fail "theme: the launcher did not open"
+        sleep 0.3
+        BG=$(panel_bg)
+        CLOSED=$(count closed)
+        escape
+        wait_count 'closed' $((CLOSED + 1)) || fail "theme: the launcher did not close"
+        echo "$BG"
+    }
+    gsettings set org.gnome.desktop.interface color-scheme prefer-dark >/dev/null 2>&1
+    GNOME_BG=$(theme_now gnome)
+    T1=$(theme_now gruvbox-dark); [ "$T1" = "dark 40,40,40,255" ] || fail "theme: Gruvbox dark gave '$T1', expected the background #282828"
+    T2=$(theme_now catppuccin-latte); [ "$T2" = "light 239,241,245,255" ] || fail "theme: Catppuccin Latte gave '$T2', expected the background #eff1f5 (even in GNOME's dark style)"
+    T3=$(theme_now gnome); [ "$T3" = "$GNOME_BG" ] || fail "theme: back to GNOME gave '$T3', expected '$GNOME_BG' as before"
+    gsettings reset org.gnome.shell.extensions.luciole theme >/dev/null 2>&1
+    gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
+    echo "theme: a fixed theme recolours the window while the session runs, and GNOME's comes back as it was"
+
     # Screen lock: an open launcher closes, and the shortcut does nothing while locked.
     LOCK_HINT_BEFORE=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \
         org.freedesktop.login1.Session LockedHint 2>&1)

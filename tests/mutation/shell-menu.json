@@ -1044,6 +1044,42 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/shell/theme-stylesheet.js",
+   "label": "the menu is themed even with the option off",
+   "old": "            this.#fixedTheme() !== null && this.#settings.get_boolean('style-action-menu'), false);",
+   "new": "            this.#fixedTheme() !== null, false);",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the menu never takes the theme's colours",
+   "old": "            menu.actor.add_style_class_name(THEMED_MENU_CLASS);\n",
+   "new": "            ;\n",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the keys of a themed menu stay GNOME's dimmed text",
+   "old": "        if (this.#themed)\n            label.add_style_class_name(MENU_HINT_CLASS);\n        else\n            label.opacity = 150;",
+   "new": "        label.opacity = 150;",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

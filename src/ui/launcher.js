@@ -58,6 +58,7 @@ export class Launcher {
     #getBackdrop;
     #getAnimations;
     #getOpenClick;
+    #getMenuThemed;
     // The last left click on a row, {key, time}: with the double click, what the next click pairs with.
     #lastClick = null;
     #getQueries;
@@ -126,10 +127,11 @@ export class Launcher {
      * @param {(item: object, action: object) => Promise<{ok: boolean, confirmation: string | null}>} options.onRunAction - runs an action
      * @param {{available: boolean, show: Function, cancel: Function}} [options.previewer] - GNOME's file previewer
      * @param {(item: object) => Promise<string | null>} [options.getPreviewUri] - the file to preview for a result, checked
+     * @param {() => boolean} [options.getMenuThemed] - whether the menu of actions takes the theme's colours
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
-        previewer = null, getPreviewUri = async () => null}) {
+        previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false}) {
         this.#log = log;
         this.#gettext = gettext;
         this.#onQuery = onQuery;
@@ -138,6 +140,7 @@ export class Launcher {
         this.#getBackdrop = getBackdrop;
         this.#getAnimations = getAnimations;
         this.#getOpenClick = getOpenClick;
+        this.#getMenuThemed = getMenuThemed;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -673,6 +676,7 @@ export class Launcher {
         this.#menu.open(item.result.title, usable);
         const popup = new ContextMenu({
             owner: this.#overlay,
+            themed: this.#log.guard('reading the theme of the menu', () => this.#getMenuThemed(), false),
             title: item.result.title,
             subtitle: item.result.subtitle ?? '',
             entries: menuEntries(usable),
