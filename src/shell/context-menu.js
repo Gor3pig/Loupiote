@@ -108,6 +108,11 @@ export class ContextMenu {
         menu.actor.hide();
         setBackgroundOpacity(menu.box, look.opacity);
         setBackgroundBlur(menu.box, look.blur);
+        // GNOME draws its menus through an offscreen buffer, where a background blur only sees the
+        // empty buffer: with the blur, the menu is drawn on the screen itself (a buffer is still
+        // used while it fades).
+        if (look.blur)
+            menu.actor.set_offscreen_redirect(Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY);
         this.#manager = new PopupMenu.PopupMenuManager(owner);
         this.#manager.addMenu(menu);
         menu.connect('open-state-changed', (_menu, open) => {

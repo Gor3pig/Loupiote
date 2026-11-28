@@ -836,6 +836,16 @@ menu_reopened() {
 gsettings set org.gnome.shell.extensions.luciole panel-opacity 75
 menu_reopened
 case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
+# With the blur, the menu is drawn on the screen (GNOME draws its menus through a buffer, where a
+# background blur would see nothing); without it, as GNOME draws it.
+menu_redirect() {
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
+}
+[ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.ALWAYS)')" ] || fail "menu: without the blur the menu should be drawn as GNOME draws it ($(menu_redirect))"
+gsettings set org.gnome.shell.extensions.luciole background-blur true
+menu_reopened
+[ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
+gsettings reset org.gnome.shell.extensions.luciole background-blur
 gsettings set org.gnome.shell.extensions.luciole style-action-menu false
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque (alpha $(menu_alpha))"
