@@ -6,8 +6,6 @@ import Shell from 'gi://Shell';
 import {backgroundWithAlpha} from '../core/appearance.js';
 
 const BLUR_NAME = 'luciole-blur';
-// As strong as the blur of the lock screen behind its dialog, so text behind does not show.
-const BLUR_RADIUS = 30;
 
 /**
  * Draws an actor's background (the one its stylesheet gives it) at an opacity, in percent. At 100
@@ -22,16 +20,21 @@ export function setBackgroundOpacity(actor, opacity) {
         actor.set_style(`background-color: ${css};`);
 }
 
-/** Blurs what is behind an actor (the shell's own blur, as on the lock screen), or stops. */
-export function setBackgroundBlur(actor, on) {
+/**
+ * Blurs what is behind an actor (the shell's own blur, as on the lock screen) by a radius in
+ * pixels, or stops with 0.
+ */
+export function setBackgroundBlur(actor, radius) {
     const effect = actor.get_effect(BLUR_NAME);
-    if (on && !effect) {
+    if (radius > 0 && !effect) {
         actor.add_effect_with_name(BLUR_NAME, new Shell.BlurEffect({
             mode: Shell.BlurMode.BACKGROUND,
-            radius: BLUR_RADIUS,
+            radius,
             brightness: 1,
         }));
-    } else if (!on && effect) {
+    } else if (radius > 0) {
+        effect.radius = radius;
+    } else if (effect) {
         actor.remove_effect(effect);
     }
 }

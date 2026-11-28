@@ -19,6 +19,7 @@ gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "cou
 gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could not set the colour scheme"
 [ -z "${CAPTURE_OPACITY:-}" ] || gsettings set org.gnome.shell.extensions.luciole panel-opacity "$CAPTURE_OPACITY" || fail "could not set the opacity"
 [ "${CAPTURE_BLUR:-0}" != 1 ] || gsettings set org.gnome.shell.extensions.luciole background-blur true || fail "could not set the blur"
+[ -z "${CAPTURE_STRENGTH:-}" ] || gsettings set org.gnome.shell.extensions.luciole blur-strength "$CAPTURE_STRENGTH" || fail "could not set the strength of the blur"
 [ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.luciole theme "$CAPTURE_THEME" || fail "could not set the theme"
 [ -z "${CAPTURE_ACCENT:-}" ] || gsettings set org.gnome.desktop.interface accent-color "$CAPTURE_ACCENT" || fail "could not set the accent colour"
 [ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.luciole max-results "$CAPTURE_MAX" || fail "could not set the number of results"
@@ -113,21 +114,33 @@ if [ -n "${CAPTURE_DOWN:-}" ]; then
 fi
 sleep 1 # let animations finish
 
-# CAPTURE_CROP=1: only the window of Luciole, with a margin of the desktop around it (no top bar).
+# CAPTURE_CROP=1: only the window shown (Luciole's, or its preferences), with the same margin of
+# the desktop all around it, and never the top bar.
 CROP=""
 if [ "${CAPTURE_CROP:-0}" = 1 ]; then
-    set -- $(actor_geometry luciole-panel)
-    [ "$#" = 4 ] || fail "CAPTURE_CROP: the window of Luciole was not found"
-    # The menu of actions (GNOME's, over the window) may reach past it: the frame takes both.
-    MENU_BOX=$(actor_geometry luciole-context-menu)
-    if [ -n "$MENU_BOX" ]; then
-        # shellcheck disable=SC2086
-        set -- $(echo "$1 $2 $3 $4 $MENU_BOX" | awk '{ l = ($1 < $5 ? $1 : $5); t = ($2 < $6 ? $2 : $6);
-            r = ($1 + $3 > $5 + $7 ? $1 + $3 : $5 + $7); b = ($2 + $4 > $6 + $8 ? $2 + $4 : $6 + $8); print l, t, r - l, b - t }')
+    if [ -n "$PAGE" ]; then
+        set -- $(shell_eval "(function() { const w = global.get_window_actors().map(a => a.meta_window).find(m => (m.get_title() || '').includes('Luciole')); if (!w) return ''; const r = w.get_frame_rect(); return [r.x, r.y, r.width, r.height].join(' '); })()")
+        [ "$#" = 4 ] || fail "CAPTURE_CROP: the preferences window was not found"
+    else
+        set -- $(actor_geometry luciole-panel)
+        [ "$#" = 4 ] || fail "CAPTURE_CROP: the window of Luciole was not found"
+        # The menu of actions (GNOME's, over the window) may reach past it: the frame takes both.
+        MENU_BOX=$(actor_geometry luciole-context-menu)
+        if [ -n "$MENU_BOX" ]; then
+            # shellcheck disable=SC2086
+            set -- $(echo "$1 $2 $3 $4 $MENU_BOX" | awk '{ l = ($1 < $5 ? $1 : $5); t = ($2 < $6 ? $2 : $6);
+                r = ($1 + $3 > $5 + $7 ? $1 + $3 : $5 + $7); b = ($2 + $4 > $6 + $8 ? $2 + $4 : $6 + $8); print l, t, r - l, b - t }')
+        fi
     fi
-    # 40 px of desktop around the window; the frame is the 1280x720 virtual monitor.
-    CROP=$(awk -v x="$1" -v y="$2" -v w="$3" -v h="$4" 'BEGIN { m = 40; l = x - m; t = y - m; r = 1280 - (x + w) - m; b = 720 - (y + h) - m;
-        printf "%d %d %d %d", (l > 0 ? l : 0), (t > 0 ? t : 0), (r > 0 ? r : 0), (b > 0 ? b : 0) }')
+    # The screen's size, and the bottom of the top bar, which a capture never shows.
+    SCREEN=$(shell_eval "global.stage.width + ' ' + global.stage.height")
+    BAR=$(shell_eval "(function f(a) { if (a.name === 'panel') return String(Math.round(a.get_transformed_position()[1] + a.height)); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
+    # 40 px of desktop around the window, as much on each side.
+    # shellcheck disable=SC2086
+    CROP=$(echo "$1 $2 $3 $4 $SCREEN ${BAR:-0}" | awk '{ m = 40; l = $1 - m; t = $2 - m; r = $5 - ($1 + $3) - m; b = $6 - ($2 + $4) - m;
+        if (l < 0 || r < 0 || b < 0 || t < $7) { print "too-small"; exit }
+        printf "%d %d %d %d", l, t, r, b }')
+    [ "$CROP" != too-small ] || fail "CAPTURE_CROP: no room for an even margin without the top bar ($1 $2 $3 $4 on $SCREEN, bar to ${BAR:-0}): use a larger TEST_MONITOR"
 fi
 # shellcheck disable=SC2086
 gjs -m "$(dirname "$0")/capture.js" "$OUTPUT" Meta-0 $CROP 2>"$LOG.capture" || fail "the capture failed: $(tail -n 3 "$LOG.capture")"

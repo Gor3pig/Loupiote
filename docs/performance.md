@@ -60,16 +60,20 @@ results). `gnome-shell --profile=<file>` gives a trace for anything suspicious.
 
 The opacity of the background costs nothing measurable: the same window is drawn
 with its background let through. The blur is the shell's own (the one of the lock
-screen); it is off by default, and only used while the window is open and not
+screen), in three strengths (light, medium, strong: a radius of 15, 30 and 40
+pixels); it is off by default, and only used while the window is open and not
 fully opaque. Measured in a headless shell with software rendering (llvmpipe, a
 virtual machine with 6 cores), the whole screen redrawn continuously, the window
-open at 75 %:
+open at 75 %, time to draw one frame:
 
-| Screen | Without blur | With blur |
-|---|---|---|
-| 1920 × 1080 | 4.8 ms per frame, 60 frames/s | 12.5 ms per frame, 60 frames/s |
-| 2560 × 1440 | 11.6 ms per frame, 60 frames/s | 15.8 ms per frame, 59 frames/s |
+| Screen | No blur | Light | Medium | Strong |
+|---|---|---|---|---|
+| 1920 × 1080 | 8.2 ms | 10.9 ms | 12.3 ms | 13.2 ms |
+| 2560 × 1440 | 11.3 ms | 14.2 ms | 15.4 to 17.2 ms | 16.6 ms |
 
-The launcher only redraws when something changes (typing, the list growing), so
-these are upper bounds; still, on a computer without a graphics card and a large
-screen the blur reaches the time of a frame. The preferences say so next to it.
+The measures vary by a millisecond or two from one run to the next. The strong
+blur was first set to 50 pixels: 17.8 ms on the larger screen, past the 16.7 ms of
+a frame at 60 Hz, hence 40. The launcher only redraws when something changes
+(typing, the list growing), so these are upper bounds; still, on a computer
+without a graphics card and a large screen any blur reaches the time of a frame.
+The preferences say so next to it.

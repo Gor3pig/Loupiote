@@ -22,7 +22,7 @@ export class ThemeStylesheet {
     /**
      * @param {object} options
      * @param {Gio.File} options.dir - the extension's directory
-     * @param {Gio.Settings} options.settings - the extension's settings ('theme', 'style-action-menu')
+     * @param {Gio.Settings} options.settings - the extension's settings ('theme')
      * @param {object} options.log
      * @param {import('../core/disposables.js').Disposables} options.disposables - signals and the
      *   unloading are registered there
@@ -42,10 +42,9 @@ export class ThemeStylesheet {
         return this.#loaded;
     }
 
-    /** Whether the menu of actions takes the theme's colours: a fixed theme, and the option on. */
+    /** Whether the menu of actions takes the theme's colours: whenever a fixed theme is chosen. */
     get menuThemed() {
-        return this.#log.guard('reading the theme of the menu', () =>
-            this.#fixedTheme() !== null && this.#settings.get_boolean('style-action-menu'), false);
+        return this.#log.guard('reading the theme of the menu', () => this.#fixedTheme() !== null, false);
     }
 
     // The fixed theme chosen, or null for GNOME's (also for an unknown name).

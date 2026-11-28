@@ -1046,18 +1046,6 @@
    ]
   },
   {
-   "file": "src/shell/theme-stylesheet.js",
-   "label": "the menu is themed even with the option off",
-   "old": "            this.#fixedTheme() !== null && this.#settings.get_boolean('style-action-menu'), false);",
-   "new": "            this.#fixedTheme() !== null, false);",
-   "command": [
-    "env",
-    "FILES_PARTS=menu",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
    "file": "src/shell/context-menu.js",
    "label": "the menu never takes the theme's colours",
    "old": "            menu.actor.add_style_class_name(THEMED_MENU_CLASS);\n",

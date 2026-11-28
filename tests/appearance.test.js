@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, normalizeOpacity} from '../src/core/appearance.js';
+import {
+    BLUR_RADII, DEFAULT_BLUR_STRENGTH, OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, blurRadius, normalizeOpacity,
+} from '../src/core/appearance.js';
 import {assertEquals, test} from './harness.js';
 
 const DARK = {red: 42, green: 42, blue: 45, alpha: 255};
@@ -42,4 +44,17 @@ test('the blur only applies when something shows through', () => {
     assertEquals(blurApplies(false, 80), false);
     assertEquals(blurApplies('yes', 80), false);
     assertEquals(blurApplies(true, 'x'), false);
+});
+
+test('the blur has three strengths, medium by default (the lock screen\'s)', () => {
+    assertEquals(BLUR_RADII, {light: 15, medium: 30, strong: 40});
+    assertEquals(DEFAULT_BLUR_STRENGTH, 'medium');
+    assertEquals(blurRadius('light'), 15);
+    assertEquals(blurRadius('medium'), 30);
+    assertEquals(blurRadius('strong'), 40);
+});
+
+test('an unknown strength gives the medium blur, inherited names included', () => {
+    for (const odd of ['', 'Strong', 'max', 'toString', '__proto__', 'constructor', undefined, null, 5])
+        assertEquals(blurRadius(odd), 30, String(odd));
 });

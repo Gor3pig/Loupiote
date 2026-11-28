@@ -72,12 +72,12 @@ export class ContextMenu {
      *   the actions, in order; `index` is the action's place in the launcher's list, and a separator
      *   goes before an entry that starts a new family of actions
      * @param {boolean} [options.themed] - the menu takes the colours of the theme (see themes.js)
-     * @param {{opacity: number, blur: boolean}} [options.look] - the background's opacity, in percent,
-     *   and whether what shows through is blurred, as the launcher's window
+     * @param {{opacity: number, blur: number}} [options.look] - the background's opacity, in percent,
+     *   and the radius of the blur behind it (0 for none), as the launcher's window
      * @param {(report: {chosen: number | null, outside: {x: number, y: number, button: number} | null,
      *   typed: string | null}) => void} options.onClosed
      */
-    constructor({owner, title, subtitle = '', entries, onClosed, themed = false, look = {opacity: 100, blur: false}}) {
+    constructor({owner, title, subtitle = '', entries, onClosed, themed = false, look = {opacity: 100, blur: 0}}) {
         this.#onClosed = onClosed;
         // Alignment 0 and a point as the source: the menu's left edge is at that point.
         const menu = new PopupMenu.PopupMenu(Main.layoutManager.dummyCursor, 0, St.Side.TOP);
@@ -111,7 +111,7 @@ export class ContextMenu {
         // GNOME draws its menus through an offscreen buffer, where a background blur only sees the
         // empty buffer: with the blur, the menu is drawn on the screen itself (a buffer is still
         // used while it fades).
-        if (look.blur)
+        if (look.blur > 0)
             menu.actor.set_offscreen_redirect(Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY);
         this.#manager = new PopupMenu.PopupMenuManager(owner);
         this.#manager.addMenu(menu);

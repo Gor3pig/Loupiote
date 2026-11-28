@@ -2279,6 +2279,12 @@
    "label": "the blur is used behind an opaque window",
    "old": "    return blur === true && normalizeOpacity(opacity) < OPACITY_MAX;",
    "new": "    return blur === true;"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "an inherited name is taken for a blur strength",
+   "old": "    return Object.hasOwn(BLUR_RADII, strength) ? BLUR_RADII[strength] : BLUR_RADII[DEFAULT_BLUR_STRENGTH];",
+   "new": "    return BLUR_RADII[strength] ?? BLUR_RADII[DEFAULT_BLUR_STRENGTH];"
   }
  ]
 }

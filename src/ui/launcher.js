@@ -7,7 +7,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
-import {OPACITY_MAX, blurApplies, normalizeOpacity} from '../core/appearance.js';
+import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, normalizeOpacity} from '../core/appearance.js';
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
@@ -63,9 +63,11 @@ export class Launcher {
     #getMenuThemed;
     #getOpacity;
     #getBlur;
+    #getBlurStrength;
     #getMenuTransparent;
     // The opacity and blur of this opening, for the menu of actions too.
-    #look = {opacity: OPACITY_MAX, blur: false};
+    // blur: the radius of the blur behind, 0 for none.
+    #look = {opacity: OPACITY_MAX, blur: 0};
     // The last left click on a row, {key, time}: with the double click, what the next click pairs with.
     #lastClick = null;
     #getQueries;
@@ -137,12 +139,14 @@ export class Launcher {
      * @param {() => boolean} [options.getMenuThemed] - whether the menu of actions takes the theme's colours
      * @param {() => number} [options.getOpacity] - the background's opacity, in percent (60 to 100)
      * @param {() => boolean} [options.getBlur] - whether what shows through is blurred
+     * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
-        getOpacity = () => OPACITY_MAX, getBlur = () => false, getMenuTransparent = () => false}) {
+        getOpacity = () => OPACITY_MAX, getBlur = () => false,
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false}) {
         this.#log = log;
         this.#gettext = gettext;
         this.#onQuery = onQuery;
@@ -154,6 +158,7 @@ export class Launcher {
         this.#getMenuThemed = getMenuThemed;
         this.#getOpacity = getOpacity;
         this.#getBlur = getBlur;
+        this.#getBlurStrength = getBlurStrength;
         this.#getMenuTransparent = getMenuTransparent;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
@@ -255,7 +260,9 @@ export class Launcher {
     // The background's opacity and blur, read at each opening (the preferences may have changed).
     #applyLook() {
         const opacity = normalizeOpacity(this.#log.guard('reading the opacity', () => this.#getOpacity(), OPACITY_MAX));
-        const blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity);
+        const blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity)
+            ? blurRadius(this.#log.guard('reading the strength of the blur', () => this.#getBlurStrength(), DEFAULT_BLUR_STRENGTH))
+            : 0;
         this.#look = {opacity, blur};
         this.#log.guard('drawing the background', () => {
             setBackgroundOpacity(this.#panel, opacity);
@@ -279,7 +286,7 @@ export class Launcher {
         // The blur costs while it is drawn: it goes with the window.
         const hide = () => {
             overlay.hide();
-            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, false));
+            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, 0));
         };
         if (this.#motion()) {
             overlay.ease({
@@ -710,7 +717,7 @@ export class Launcher {
             owner: this.#overlay,
             themed: this.#log.guard('reading the theme of the menu', () => this.#getMenuThemed(), false),
             look: this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false)
-                ? this.#look : {opacity: OPACITY_MAX, blur: false},
+                ? this.#look : {opacity: OPACITY_MAX, blur: 0},
             title: item.result.title,
             subtitle: item.result.subtitle ?? '',
             entries: menuEntries(usable),

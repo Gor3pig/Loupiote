@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 14:45+0100\n"
+"POT-Creation-Date: 2026-11-28 15:34+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -149,6 +149,18 @@ msgid "Standard"
 msgstr "Standard"
 
 #: src/prefs.js
+msgid "Blur Strength"
+msgstr "Blur Strength"
+
+#: src/prefs.js
+msgid "Medium"
+msgstr "Medium"
+
+#: src/prefs.js
+msgid "Strong"
+msgstr "Strong"
+
+#: src/prefs.js
 msgid "Open a Result"
 msgstr "Open a Result"
 
@@ -218,21 +230,9 @@ msgstr "Theme"
 
 #: src/prefs.js
 msgid ""
-"The colors of the window. “GNOME” follows the light or dark style of GNOME "
-"and its accent color."
-msgstr ""
-"The colors of the window. “GNOME” follows the light or dark style of GNOME "
-"and its accent color."
-
-#: src/prefs.js
-msgid "Menu of Actions in the Theme Colors"
-msgstr "Menu of Actions in the Theme Colors"
-
-#: src/prefs.js
-msgid ""
-"And as see-through as the window. Otherwise the menu keeps the look of GNOME"
-msgstr ""
-"And as see-through as the window. Otherwise the menu keeps the look of GNOME"
+"The colors of the window and of its menu of actions. “GNOME” follows the "
+"light or dark style of GNOME and its accent color."
+msgstr "The colors of the window and of its menu of actions. “GNOME” follows the light or dark style of GNOME and its accent color."
 
 #: src/prefs.js
 msgid "Transparency"
@@ -249,6 +249,15 @@ msgid ""
 msgstr ""
 "Makes the text easier to read through the window. May slow down a modest "
 "computer"
+
+#: src/prefs.js
+msgid "Transparent Menu of Actions"
+msgstr "Transparent Menu of Actions"
+
+#: src/prefs.js
+msgid ""
+"As the window: its transparency and its blur. Otherwise the menu is opaque"
+msgstr "As the window: its transparency and its blur. Otherwise the menu is opaque"
 
 #: src/prefs.js
 msgid "Window"

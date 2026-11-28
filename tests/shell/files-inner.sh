@@ -789,8 +789,8 @@ case "$(menu_title)" in "rapport-test.txt | "*/docs) ;; *) fail "menu: the headi
 case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Ouvrir un terminal dans son dossier;Copier le fichier;Copier le chemin;Copier le nom") ;;
     *) fail "menu: the actions are not in the order open, place, copy ('$(menu_state)')" ;; esac
 echo "ok: Ctrl+K opens GNOME's menu with the 8 actions of a file in three families, over the results, the file and its folder at the top"
-# A fixed theme gives the menu its colours (its background, its muted keys), unless the option is
-# off: then the menu keeps GNOME's look.
+# A fixed theme gives the menu its colours (its background, its muted keys), whatever its
+# transparency.
 menu_colour() { # menu_colour <style class> <bg|fg>: that part of the open menu, as #rrggbb
     shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('$1')) { part = a; return; } a.get_children().forEach(g); })(bp); if (!part) return 'none'; const n = part.get_theme_node(); const c = '$2' === 'bg' ? n.get_background_color() : n.get_foreground_color(); return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); })()"
 }
@@ -806,15 +806,15 @@ gsettings set org.gnome.shell.extensions.luciole theme gruvbox-dark
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "#32302f" ] || fail "menu: with Gruvbox the menu is '$(menu_colour popup-menu-content bg)', expected the theme's #32302f"
 [ "$(menu_colour luciole-context-hint fg)" = "#a89984" ] || fail "menu: with Gruvbox the keys are '$(menu_colour luciole-context-hint fg)', expected the theme's muted #a89984"
-gsettings set org.gnome.shell.extensions.luciole style-action-menu false
+gsettings set org.gnome.shell.extensions.luciole menu-transparency false
 menu_again
-[ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: with the option off the menu is '$(menu_colour popup-menu-content bg)', expected GNOME's $GNOME_MENU"
-[ "$(menu_colour luciole-context-hint fg)" = none ] || fail "menu: with the option off the keys still take the theme's colour"
-gsettings reset org.gnome.shell.extensions.luciole style-action-menu
+[ "$(menu_colour popup-menu-content bg)" = "#32302f" ] || fail "menu: with an opaque menu the menu is '$(menu_colour popup-menu-content bg)', still expected the theme's #32302f"
+[ "$(menu_colour luciole-context-hint fg)" = "#a89984" ] || fail "menu: with an opaque menu the keys are '$(menu_colour luciole-context-hint fg)', still expected the theme's #a89984"
+gsettings reset org.gnome.shell.extensions.luciole menu-transparency
 gsettings reset org.gnome.shell.extensions.luciole theme
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: back to the GNOME theme the menu is '$(menu_colour popup-menu-content bg)', expected $GNOME_MENU"
-echo "ok: a fixed theme colours the menu of actions, unless the option is off; GNOME's theme leaves it as GNOME draws it"
+echo "ok: a fixed theme colours the menu of actions, transparent or not; GNOME's theme leaves it as GNOME draws it"
 menu_alpha() {
     shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('popup-menu-content')) { part = a; return; } a.get_children().forEach(g); })(bp); return part ? String(part.get_theme_node().get_background_color().alpha) : 'none'; })()"
 }
@@ -846,10 +846,10 @@ gsettings set org.gnome.shell.extensions.luciole background-blur true
 menu_reopened
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
 gsettings reset org.gnome.shell.extensions.luciole background-blur
-gsettings set org.gnome.shell.extensions.luciole style-action-menu false
+gsettings set org.gnome.shell.extensions.luciole menu-transparency false
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque (alpha $(menu_alpha))"
-gsettings reset org.gnome.shell.extensions.luciole style-action-menu
+gsettings reset org.gnome.shell.extensions.luciole menu-transparency
 gsettings reset org.gnome.shell.extensions.luciole panel-opacity
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: back to 100 % the menu is not opaque (alpha $(menu_alpha))"

@@ -299,7 +299,7 @@ if [ "$ENABLE" = 1 ]; then
     # Transparency: only the background is let through; the blur is there while the window is open,
     # and only when something shows through.
     panel_blur() {
-        shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-panel')) return a.get_effect('luciole-blur') ? 'blur' : 'none'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-panel')) { const e = a.get_effect('luciole-blur'); return e ? 'blur' + Math.round(e.radius) : 'none'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
     }
     look_now() { # look_now <opacity> <blur>: "<background> <blur>" while open, then the blur once closed
         gsettings set org.gnome.shell.extensions.luciole panel-opacity "$1" >/dev/null 2>&1
@@ -318,12 +318,17 @@ if [ "$ENABLE" = 1 ]; then
     }
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark >/dev/null 2>&1
     L1=$(look_now 75 false); case "$L1" in "dark 42,42,45,19"[12]" none none") ;; *) false ;; esac || fail "transparency: at 75 % without blur got '$L1'"
-    L2=$(look_now 75 true); case "$L2" in "dark 42,42,45,19"[12]" blur none") ;; *) false ;; esac || fail "transparency: at 75 % with the blur got '$L2' (the blur must go when the window closes)"
+    L2=$(look_now 75 true); case "$L2" in "dark 42,42,45,19"[12]" blur30 none") ;; *) false ;; esac || fail "transparency: at 75 % with the blur got '$L2' (medium blur, 30, expected; it must go when the window closes)"
+    gsettings set org.gnome.shell.extensions.luciole blur-strength strong
+    L4=$(look_now 75 true); case "$L4" in *" blur40 none") ;; *) false ;; esac || fail "transparency: the strong blur gave '$L4', expected a radius of 40"
+    gsettings set org.gnome.shell.extensions.luciole blur-strength light
+    L5=$(look_now 75 true); case "$L5" in *" blur15 none") ;; *) false ;; esac || fail "transparency: the light blur gave '$L5', expected a radius of 15"
+    gsettings reset org.gnome.shell.extensions.luciole blur-strength
     L3=$(look_now 100 true); [ "$L3" = "dark 42,42,45,255 none none" ] || fail "transparency: fully opaque, the blur must not be used (got '$L3')"
     gsettings reset org.gnome.shell.extensions.luciole panel-opacity
     gsettings reset org.gnome.shell.extensions.luciole background-blur
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
-    echo "transparency: the background is let through, the blur only while open and only when something shows"
+    echo "transparency: the background is let through, the blur at the strength chosen, only while open and only when something shows"
 
     # Screen lock: an open launcher closes, and the shortcut does nothing while locked.
     LOCK_HINT_BEFORE=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \

@@ -46,10 +46,10 @@
       <description>gnome: the launcher's own light or dark style, with GNOME's accent colour. The others are fixed palettes.</description>
     </key>
 
-    <key name="style-action-menu" type="b">
+    <key name="menu-transparency" type="b">
       <default>true</default>
-      <summary>Give the menu of actions the colours of the theme</summary>
-      <description>When off, the menu of actions keeps GNOME's look whatever the theme.</description>
+      <summary>The menu of actions is as see-through as the launcher</summary>
+      <description>Its opacity and its blur follow the launcher's. When off, the menu is opaque. Its colours always follow the theme.</description>
     </key>
 
     <key name="panel-opacity" type="i">
@@ -63,6 +63,17 @@
       <default>false</default>
       <summary>Blur what shows through the launcher</summary>
       <description>Only when the background is not fully opaque. It uses the shell's own blur, which costs more on a computer without a graphics card.</description>
+    </key>
+
+    <key name="blur-strength" type="s">
+      <choices>
+        <choice value="light"/>
+        <choice value="medium"/>
+        <choice value="strong"/>
+      </choices>
+      <default>"medium"</default>
+      <summary>How strongly what shows through is blurred</summary>
+      <description>light: what is behind can still be made out; medium: as the lock screen; strong: only colours remain.</description>
     </key>
 
     <key name="open-click" type="s">

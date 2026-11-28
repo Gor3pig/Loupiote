@@ -1,5 +1,5 @@
 {
- "description": "Mutants for the launcher behaviour that only a real GNOME Shell can show (keyboard, focus, shortcut).",
+ "description": "Mutants for the launcher behaviour that only a real GNOME Shell can show (keyboard, focus, shortcut). Not listed because it cannot be provoked reliably: changing the radius of a blur already there (the blur is removed when the window closes, so each opening adds it anew; only a reopening during the closing fade finds it still there).",
  "slow": true,
  "timeout": 400,
  "command": [
@@ -105,7 +105,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the blur stays after the window closes",
-   "old": "            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, false));\n",
+   "old": "            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, 0));\n",
    "new": ""
   },
   {
@@ -119,6 +119,12 @@
    "label": "the window stays opaque",
    "old": "            setBackgroundOpacity(this.#panel, opacity);\n",
    "new": ""
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the blur strength chosen is ignored",
+   "old": "            ? blurRadius(this.#log.guard('reading the strength of the blur', () => this.#getBlurStrength(), DEFAULT_BLUR_STRENGTH))",
+   "new": "            ? blurRadius(DEFAULT_BLUR_STRENGTH)"
   }
  ]
 }

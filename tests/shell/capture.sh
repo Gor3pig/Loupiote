@@ -14,13 +14,15 @@
 # INDEX_DEMO=en|fr uses made-up everyday files instead (README screenshots). INDEX_EXTRA=<n> adds n files; CAPTURE_DOWN=<n> presses the Down arrow n times.
 # CAPTURE_CHORD=<keys> sends a key chord once the window is open and the query typed (Control_L+2).
 # CAPTURE_UP=<n> starts with made-up remembered searches and presses the Up arrow n times.
-# CAPTURE_CROP=1 keeps only the window of Luciole and a margin around it.
 # CAPTURE_LANG=en_US.UTF-8 shows the interface in another language (French by default).
 # CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper).
 # CAPTURE_MAX=<n> shows at most n results per source.
+# CAPTURE_CROP=1 keeps only the window shown (Luciole's or its preferences) with an even margin; the
+# preferences need a taller screen for it (TEST_MONITOR=1280x900).
 # CAPTURE_TABS=<n> presses Tab n times in the preferences, to scroll down the page; with
 # CAPTURE_PREFS_ENTER=1 it then presses Enter and prints the theme set.
-# CAPTURE_OPACITY=<60..100> lets the background through; CAPTURE_BLUR=1 blurs what shows through.
+# CAPTURE_OPACITY=<60..100> lets the background through; CAPTURE_BLUR=1 blurs what shows through,
+# as much as CAPTURE_STRENGTH says (light, medium, strong).
 # CAPTURE_THEME=<id> sets Luciole's theme (gnome, gruvbox-dark... see src/core/themes.js).
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
 # CAPTURE_GNOME_APPS=1 lists only GNOME's own applications (see below).

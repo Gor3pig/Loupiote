@@ -204,6 +204,25 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
+    _blurStrengthRow(settings) {
+        const strengths = ['light', 'medium', 'strong'];
+        const row = new Adw.ComboRow({
+            title: _('Blur Strength'),
+            model: Gtk.StringList.new([_('Light'), _('Medium'), _('Strong')]),
+        });
+        const sync = () => {
+            row.selected = Math.max(0, strengths.indexOf(settings.get_string('blur-strength')));
+        };
+        row.connect('notify::selected', () => {
+            const value = strengths[row.selected] ?? 'medium';
+            if (value !== settings.get_string('blur-strength'))
+                settings.set_string('blur-strength', value);
+        });
+        settings.connect('changed::blur-strength', sync);
+        sync();
+        return row;
+    }
+
     _openClickRow(settings) {
         const modes = ['single', 'double'];
         const row = new Adw.ComboRow({
@@ -265,19 +284,10 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
 
         const themeGroup = new Adw.PreferencesGroup({
             title: _('Theme'),
-            description: _('The colors of the window. “GNOME” follows the light or dark style of GNOME and its accent color.'),
+            description: _('The colors of the window and of its menu of actions. “GNOME” follows the light or dark style of GNOME and its accent color.'),
         });
         themeGroup.add(this._themeGrid(settings));
         page.add(themeGroup);
-        // Under the grid: a group of its own, since a group puts its rows before anything else.
-        const menuGroup = new Adw.PreferencesGroup();
-        const menu = new Adw.SwitchRow({
-            title: _('Menu of Actions in the Theme Colors'),
-            subtitle: _('And as see-through as the window. Otherwise the menu keeps the look of GNOME'),
-        });
-        settings.bind('style-action-menu', menu, 'active', Gio.SettingsBindFlags.DEFAULT);
-        menuGroup.add(menu);
-        page.add(menuGroup);
 
         const lookGroup = new Adw.PreferencesGroup({title: _('Transparency')});
         lookGroup.add(this._opacityRow(settings));
@@ -286,13 +296,24 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             subtitle: _('Makes the text easier to read through the window. May slow down a modest computer'),
         });
         settings.bind('background-blur', blur, 'active', Gio.SettingsBindFlags.DEFAULT);
-        // Nothing shows through a fully opaque window: there is nothing to blur.
+        const strength = this._blurStrengthRow(settings);
+        // Nothing shows through a fully opaque window: there is nothing to blur. The strength only
+        // matters once the blur is on.
         const syncBlur = () => {
             blur.sensitive = settings.get_int('panel-opacity') < OPACITY_MAX;
+            strength.sensitive = blur.sensitive && settings.get_boolean('background-blur');
         };
         settings.connect('changed::panel-opacity', syncBlur);
+        settings.connect('changed::background-blur', syncBlur);
         syncBlur();
         lookGroup.add(blur);
+        lookGroup.add(strength);
+        const menu = new Adw.SwitchRow({
+            title: _('Transparent Menu of Actions'),
+            subtitle: _('As the window: its transparency and its blur. Otherwise the menu is opaque'),
+        });
+        settings.bind('menu-transparency', menu, 'active', Gio.SettingsBindFlags.DEFAULT);
+        lookGroup.add(menu);
         page.add(lookGroup);
 
         const windowGroup = new Adw.PreferencesGroup({title: _('Window')});

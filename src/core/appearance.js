@@ -27,6 +27,15 @@ export function backgroundWithAlpha(color, opacity) {
     return `rgba(${color.red}, ${color.green}, ${color.blue}, ${alpha})`;
 }
 
+// How far the blur spreads, in pixels, for each strength (medium is the lock screen's).
+export const BLUR_RADII = Object.freeze({light: 15, medium: 30, strong: 40});
+export const DEFAULT_BLUR_STRENGTH = 'medium';
+
+/** The radius of the blur for a strength ('light', 'medium', 'strong'); anything else is medium. */
+export function blurRadius(strength) {
+    return Object.hasOwn(BLUR_RADII, strength) ? BLUR_RADII[strength] : BLUR_RADII[DEFAULT_BLUR_STRENGTH];
+}
+
 /** Whether the background behind is blurred: asked for, and something of it shows through. */
 export function blurApplies(blur, opacity) {
     return blur === true && normalizeOpacity(opacity) < OPACITY_MAX;
