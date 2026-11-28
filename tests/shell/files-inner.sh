@@ -815,6 +815,37 @@ gsettings reset org.gnome.shell.extensions.luciole theme
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: back to the GNOME theme the menu is '$(menu_colour popup-menu-content bg)', expected $GNOME_MENU"
 echo "ok: a fixed theme colours the menu of actions, unless the option is off; GNOME's theme leaves it as GNOME draws it"
+menu_alpha() {
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('popup-menu-content')) { part = a; return; } a.get_children().forEach(g); })(bp); return part ? String(part.get_theme_node().get_background_color().alpha) : 'none'; })()"
+}
+# The look is read when the window opens (the preferences are changed while it is closed).
+menu_reopened() {
+    escape
+    sleep 0.3
+    CLOSED_LOOK=$(launcher_closed_count)
+    combo
+    wait_log "[Luciole] closed" $((CLOSED_LOOK + 1)) || fail "menu: the window did not close"
+    sleep 0.4
+    reopen_launcher
+    typed rapport
+    wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
+    chord Control_L+k
+    wait_menu || fail "menu: Ctrl+K did not open the menu after reopening"
+    sleep 0.2
+}
+gsettings set org.gnome.shell.extensions.luciole panel-opacity 75
+menu_reopened
+case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
+gsettings set org.gnome.shell.extensions.luciole style-action-menu false
+menu_reopened
+[ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque (alpha $(menu_alpha))"
+gsettings reset org.gnome.shell.extensions.luciole style-action-menu
+gsettings reset org.gnome.shell.extensions.luciole panel-opacity
+menu_reopened
+[ "$(menu_alpha)" = 255 ] || fail "menu: back to 100 % the menu is not opaque (alpha $(menu_alpha))"
+echo "ok: the menu of actions is as see-through as the window, unless the option is off"
+# The window was closed and reopened above: what follows counts its closings from here.
+CLOSED_BEFORE=$(launcher_closed_count)
 # From the keyboard the menu opens under the start of the row's name, like the menu key in Files:
 # below the row, never over the field.
 # When it does not fit below the row (a short screen), it opens as low as it can, still under the

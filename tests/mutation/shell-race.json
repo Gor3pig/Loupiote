@@ -22,7 +22,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "a faded-out window is never hidden",
-   "old": "                    if (!this.#isOpen && this.#overlay === overlay)\n                        overlay.hide();",
+   "old": "                    if (!this.#isOpen && this.#overlay === overlay)\n                        hide();",
    "new": "                    if (!this.#isOpen && this.#overlay === overlay)\n                        overlay.opacity = 0;"
   },
   {

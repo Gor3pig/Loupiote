@@ -1080,6 +1080,18 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the menu of actions stays opaque",
+   "old": "        setBackgroundOpacity(menu.box, look.opacity);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

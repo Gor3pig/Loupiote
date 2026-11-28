@@ -17,6 +17,8 @@ wait_for_extension
 
 gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
 gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could not set the colour scheme"
+[ -z "${CAPTURE_OPACITY:-}" ] || gsettings set org.gnome.shell.extensions.luciole panel-opacity "$CAPTURE_OPACITY" || fail "could not set the opacity"
+[ "${CAPTURE_BLUR:-0}" != 1 ] || gsettings set org.gnome.shell.extensions.luciole background-blur true || fail "could not set the blur"
 [ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.luciole theme "$CAPTURE_THEME" || fail "could not set the theme"
 [ -z "${CAPTURE_ACCENT:-}" ] || gsettings set org.gnome.desktop.interface accent-color "$CAPTURE_ACCENT" || fail "could not set the accent colour"
 [ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.luciole max-results "$CAPTURE_MAX" || fail "could not set the number of results"

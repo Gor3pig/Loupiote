@@ -55,3 +55,21 @@ The automated checks are `make shell-test` (enable/disable cycles),
 `make shell-test-ui` (open/close cycles and opening time),
 `make shell-test-search` and `make shell-test-files` (time from keystroke to
 results). `gnome-shell --profile=<file>` gives a trace for anything suspicious.
+
+## Transparency and blur
+
+The opacity of the background costs nothing measurable: the same window is drawn
+with its background let through. The blur is the shell's own (the one of the lock
+screen); it is off by default, and only used while the window is open and not
+fully opaque. Measured in a headless shell with software rendering (llvmpipe, a
+virtual machine with 6 cores), the whole screen redrawn continuously, the window
+open at 75 %:
+
+| Screen | Without blur | With blur |
+|---|---|---|
+| 1920 × 1080 | 4.8 ms per frame, 60 frames/s | 12.5 ms per frame, 60 frames/s |
+| 2560 × 1440 | 11.6 ms per frame, 60 frames/s | 15.8 ms per frame, 59 frames/s |
+
+The launcher only redraws when something changes (typing, the list growing), so
+these are upper bounds; still, on a computer without a graphics card and a large
+screen the blur reaches the time of a frame. The preferences say so next to it.

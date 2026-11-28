@@ -2261,6 +2261,24 @@
    "label": "the fixed themes are not generated",
    "old": "    for (const t of THEMES)\n        sheets[`${t.id}.css`] = themeStylesheet(t.colors);\n",
    "new": ""
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "the opacity has no floor",
+   "old": "    return Math.max(OPACITY_MIN, value);",
+   "new": "    return value;"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "a see-through stylesheet colour is made more opaque",
+   "old": "    const alpha = Math.round((color.alpha / 255) * percent) / 100;",
+   "new": "    const alpha = percent / 100;"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "the blur is used behind an opaque window",
+   "old": "    return blur === true && normalizeOpacity(opacity) < OPACITY_MAX;",
+   "new": "    return blur === true;"
   }
  ]
 }

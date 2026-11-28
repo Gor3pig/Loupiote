@@ -7,6 +7,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
+import {OPACITY_MAX, blurApplies, normalizeOpacity} from '../core/appearance.js';
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
@@ -15,6 +16,7 @@ import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import * as compat from '../shell/compat.js';
+import {setBackgroundBlur, setBackgroundOpacity} from '../shell/appearance.js';
 import {ContextMenu, destroyClosedMenus} from '../shell/context-menu.js';
 import {describeWindow} from './a11y.js';
 import {ResultsView} from './results-view.js';
@@ -59,6 +61,11 @@ export class Launcher {
     #getAnimations;
     #getOpenClick;
     #getMenuThemed;
+    #getOpacity;
+    #getBlur;
+    #getMenuTransparent;
+    // The opacity and blur of this opening, for the menu of actions too.
+    #look = {opacity: OPACITY_MAX, blur: false};
     // The last left click on a row, {key, time}: with the double click, what the next click pairs with.
     #lastClick = null;
     #getQueries;
@@ -128,10 +135,14 @@ export class Launcher {
      * @param {{available: boolean, show: Function, cancel: Function}} [options.previewer] - GNOME's file previewer
      * @param {(item: object) => Promise<string | null>} [options.getPreviewUri] - the file to preview for a result, checked
      * @param {() => boolean} [options.getMenuThemed] - whether the menu of actions takes the theme's colours
+     * @param {() => number} [options.getOpacity] - the background's opacity, in percent (60 to 100)
+     * @param {() => boolean} [options.getBlur] - whether what shows through is blurred
+     * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
-        previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false}) {
+        previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
+        getOpacity = () => OPACITY_MAX, getBlur = () => false, getMenuTransparent = () => false}) {
         this.#log = log;
         this.#gettext = gettext;
         this.#onQuery = onQuery;
@@ -141,6 +152,9 @@ export class Launcher {
         this.#getAnimations = getAnimations;
         this.#getOpenClick = getOpenClick;
         this.#getMenuThemed = getMenuThemed;
+        this.#getOpacity = getOpacity;
+        this.#getBlur = getBlur;
+        this.#getMenuTransparent = getMenuTransparent;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -176,6 +190,7 @@ export class Launcher {
         this.#ensureBuilt();
         this.#place();
         this.#applyBackdrop();
+        this.#applyLook();
         this.#items = [];
         this.#merged = null;
         this.#selectedKey = null;
@@ -237,6 +252,17 @@ export class Launcher {
         }
     }
 
+    // The background's opacity and blur, read at each opening (the preferences may have changed).
+    #applyLook() {
+        const opacity = normalizeOpacity(this.#log.guard('reading the opacity', () => this.#getOpacity(), OPACITY_MAX));
+        const blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity);
+        this.#look = {opacity, blur};
+        this.#log.guard('drawing the background', () => {
+            setBackgroundOpacity(this.#panel, opacity);
+            setBackgroundBlur(this.#panel, blur);
+        });
+    }
+
     close() {
         if (!this.#isOpen)
             return;
@@ -249,6 +275,12 @@ export class Launcher {
         this.#log.debug('closed');
 
         const overlay = this.#overlay;
+        const panel = this.#panel;
+        // The blur costs while it is drawn: it goes with the window.
+        const hide = () => {
+            overlay.hide();
+            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, false));
+        };
         if (this.#motion()) {
             overlay.ease({
                 opacity: 0,
@@ -256,11 +288,11 @@ export class Launcher {
                 mode: Clutter.AnimationMode.EASE_IN_QUAD,
                 onComplete: () => {
                     if (!this.#isOpen && this.#overlay === overlay)
-                        overlay.hide();
+                        hide();
                 },
             });
         } else {
-            overlay.hide();
+            hide();
         }
     }
 
@@ -677,6 +709,8 @@ export class Launcher {
         const popup = new ContextMenu({
             owner: this.#overlay,
             themed: this.#log.guard('reading the theme of the menu', () => this.#getMenuThemed(), false),
+            look: this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false)
+                ? this.#look : {opacity: OPACITY_MAX, blur: false},
             title: item.result.title,
             subtitle: item.result.subtitle ?? '',
             entries: menuEntries(usable),

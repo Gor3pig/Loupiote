@@ -1,0 +1,45 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import {OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, normalizeOpacity} from '../src/core/appearance.js';
+import {assertEquals, test} from './harness.js';
+
+const DARK = {red: 42, green: 42, blue: 45, alpha: 255};
+
+test('the opacity goes from 60 to 100 percent', () => {
+    assertEquals([OPACITY_MIN, OPACITY_MAX], [60, 100]);
+    assertEquals(normalizeOpacity(75), 75);
+    assertEquals(normalizeOpacity(60), 60);
+    assertEquals(normalizeOpacity(100), 100);
+    assertEquals(normalizeOpacity(20), 60, 'never fainter than 60 percent: the text would not read');
+    assertEquals(normalizeOpacity(0), 60);
+    assertEquals(normalizeOpacity(150), 100);
+});
+
+test('an opacity that is not a whole number leaves the background opaque', () => {
+    for (const odd of [undefined, null, '75', 75.5, NaN, Infinity, -Infinity, {}])
+        assertEquals(normalizeOpacity(odd), 100, String(odd));
+});
+
+test('at 100 percent the background is the stylesheet\'s own', () => {
+    assertEquals(backgroundWithAlpha(DARK, 100), null);
+    assertEquals(backgroundWithAlpha(DARK, 'nonsense'), null);
+});
+
+test('below, the same colour is let through by that much', () => {
+    assertEquals(backgroundWithAlpha(DARK, 75), 'rgba(42, 42, 45, 0.75)');
+    assertEquals(backgroundWithAlpha(DARK, 60), 'rgba(42, 42, 45, 0.6)');
+    assertEquals(backgroundWithAlpha(DARK, 10), 'rgba(42, 42, 45, 0.6)', 'clamped');
+});
+
+test('a background already see-through in the stylesheet keeps its share', () => {
+    assertEquals(backgroundWithAlpha({red: 255, green: 255, blue: 255, alpha: 51}, 50), 'rgba(255, 255, 255, 0.12)');
+});
+
+test('the blur only applies when something shows through', () => {
+    assertEquals(blurApplies(true, 80), true);
+    assertEquals(blurApplies(true, 100), false, 'nothing to blur behind an opaque window');
+    assertEquals(blurApplies(false, 80), false);
+    assertEquals(blurApplies('yes', 80), false);
+    assertEquals(blurApplies(true, 'x'), false);
+});

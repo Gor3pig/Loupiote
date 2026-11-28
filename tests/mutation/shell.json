@@ -101,6 +101,24 @@
    "label": "a new theme waits for the next change of accent or style",
    "old": "        disposables.connect(settings, 'changed::theme', () => this.#apply());\n",
    "new": ""
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the blur stays after the window closes",
+   "old": "            this.#log.guard('removing the blur', () => setBackgroundBlur(panel, false));\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the opacity of the last opening is compounded",
+   "old": "    actor.set_style(null);\n",
+   "new": ""
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the window stays opaque",
+   "old": "            setBackgroundOpacity(this.#panel, opacity);\n",
+   "new": ""
   }
  ]
 }
