@@ -18,6 +18,8 @@
 # CAPTURE_LANG=en_US.UTF-8 shows the interface in another language (French by default).
 # CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper).
 # CAPTURE_MAX=<n> shows at most n results per source.
+# CAPTURE_TABS=<n> presses Tab n times in the preferences, to scroll down the page; with
+# CAPTURE_PREFS_ENTER=1 it then presses Enter and prints the theme set.
 # CAPTURE_OPACITY=<60..100> lets the background through; CAPTURE_BLUR=1 blurs what shows through.
 # CAPTURE_THEME=<id> sets Luciole's theme (gnome, gruvbox-dark... see src/core/themes.js).
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).

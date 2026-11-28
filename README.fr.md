@@ -138,7 +138,9 @@ Puis ferme et rouvre ta session, et active-la comme ci-dessus.
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, ou Extensions › Luciole, en trois pages :
 **Général** (le raccourci, l'ouverture d'un résultat d'un simple ou d'un double clic, le nombre de
-résultats par source), **Apparence** (un fond assombri, les animations) et **Recherche** (les sources
+résultats par source), **Apparence** (le thème, parmi « GNOME », qui suit la couleur d'accent de
+GNOME, Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized et One Dark ; la transparence du
+fond, avec un flou en option ; un fond assombri, les animations) et **Recherche** (les sources
 cherchées, les dossiers et types de fichiers à laisser de côté, la mémoire des recherches avec un
 bouton pour l'effacer).
 

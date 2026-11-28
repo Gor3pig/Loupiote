@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 20:49+0100\n"
+"POT-Creation-Date: 2026-11-28 14:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -212,7 +212,70 @@ msgid "Appearance"
 msgstr ""
 
 #: src/prefs.js
+msgid "Theme"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"The colors of the window. “GNOME” follows the light or dark style of GNOME "
+"and its accent color."
+msgstr ""
+
+#: src/prefs.js
+msgid "Menu of Actions in the Theme Colors"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"And as see-through as the window. Otherwise the menu keeps the look of GNOME"
+msgstr ""
+
+#: src/prefs.js
+msgid "Transparency"
+msgstr ""
+
+#: src/prefs.js
+msgid "Blur the Background"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"Makes the text easier to read through the window. May slow down a modest "
+"computer"
+msgstr ""
+
+#: src/prefs.js
 msgid "Window"
+msgstr ""
+
+#: src/prefs.js
+msgid "GNOME"
+msgstr ""
+
+#. Translators: %s is the name of a colour theme, such as Gruvbox
+#: src/prefs.js
+#, javascript-format
+msgid "%s Dark"
+msgstr ""
+
+#. Translators: %s is the name of a colour theme, such as Gruvbox
+#: src/prefs.js
+#, javascript-format
+msgid "%s Light"
+msgstr ""
+
+#: src/prefs.js
+msgid "Opacity"
+msgstr ""
+
+#: src/prefs.js
+msgid "The background only: the text and the icons stay sharp"
+msgstr ""
+
+#. Translators: an opacity in percent, such as "75 %"
+#: src/prefs.js
+#, javascript-format
+msgid "%d %%"
 msgstr ""
 
 #: src/prefs.js

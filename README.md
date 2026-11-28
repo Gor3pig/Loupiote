@@ -136,7 +136,9 @@ Then log out and back in, and enable it as above.
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, or Extensions › Luciole, in three pages:
 **General** (the shortcut, whether a result opens with a single or a double click, how many results
-each source shows), **Appearance** (a dimmed background, animations) and **Search** (which sources
+each source shows), **Appearance** (the theme, among "GNOME", which follows GNOME's accent colour,
+Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized and One Dark; how see-through the
+background is, with an optional blur; a dimmed background, animations) and **Search** (which sources
 are searched, folders and file types to leave out, whether searches are remembered, with a button
 to forget them).
 

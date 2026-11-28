@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 20:49+0100\n"
+"POT-Creation-Date: 2026-11-28 14:45+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -213,8 +213,76 @@ msgid "Appearance"
 msgstr "Appearance"
 
 #: src/prefs.js
+msgid "Theme"
+msgstr "Theme"
+
+#: src/prefs.js
+msgid ""
+"The colors of the window. “GNOME” follows the light or dark style of GNOME "
+"and its accent color."
+msgstr ""
+"The colors of the window. “GNOME” follows the light or dark style of GNOME "
+"and its accent color."
+
+#: src/prefs.js
+msgid "Menu of Actions in the Theme Colors"
+msgstr "Menu of Actions in the Theme Colors"
+
+#: src/prefs.js
+msgid ""
+"And as see-through as the window. Otherwise the menu keeps the look of GNOME"
+msgstr ""
+"And as see-through as the window. Otherwise the menu keeps the look of GNOME"
+
+#: src/prefs.js
+msgid "Transparency"
+msgstr "Transparency"
+
+#: src/prefs.js
+msgid "Blur the Background"
+msgstr "Blur the Background"
+
+#: src/prefs.js
+msgid ""
+"Makes the text easier to read through the window. May slow down a modest "
+"computer"
+msgstr ""
+"Makes the text easier to read through the window. May slow down a modest "
+"computer"
+
+#: src/prefs.js
 msgid "Window"
 msgstr "Window"
+
+#: src/prefs.js
+msgid "GNOME"
+msgstr "GNOME"
+
+#. Translators: %s is the name of a colour theme, such as Gruvbox
+#: src/prefs.js
+#, javascript-format
+msgid "%s Dark"
+msgstr "%s Dark"
+
+#. Translators: %s is the name of a colour theme, such as Gruvbox
+#: src/prefs.js
+#, javascript-format
+msgid "%s Light"
+msgstr "%s Light"
+
+#: src/prefs.js
+msgid "Opacity"
+msgstr "Opacity"
+
+#: src/prefs.js
+msgid "The background only: the text and the icons stay sharp"
+msgstr "The background only: the text and the icons stay sharp"
+
+#. Translators: an opacity in percent, such as "75 %"
+#: src/prefs.js
+#, javascript-format
+msgid "%d %%"
+msgstr "%d %%"
 
 #: src/prefs.js
 msgid "History"

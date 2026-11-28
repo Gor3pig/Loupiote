@@ -6,8 +6,12 @@ import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
+import Pango from 'gi://Pango';
 
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
+import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedColor, themeById} from './core/themes.js';
 
 // The icon shipped next to the code (see `make icon`).
 const ICON_FILE = 'luciole-128x128.png';
@@ -50,6 +54,101 @@ function findShortcutConflict(accelerator) {
         }
     }
     return null;
+}
+
+function setColor(cr, hex) {
+    const [r, g, b] = parseHex(hex);
+    cr.setSourceRGB(r / 255, g / 255, b / 255);
+}
+
+function roundedRect(cr, x, y, w, h, r) {
+    cr.newSubPath();
+    cr.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    cr.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+    cr.arc(x + r, y + r, r, Math.PI, 1.5 * Math.PI);
+    cr.closePath();
+}
+
+// A small picture of the launcher in a theme's colours: the field with its outline, a chip, the
+// chosen row, another row, and their text, drawn as bars.
+function drawPreview(cr, width, height, colors) {
+    const pad = width * 0.06;
+    const inner = width - 2 * pad;
+    setColor(cr, colors.border);
+    roundedRect(cr, 0, 0, width, height, 9);
+    cr.fill();
+    setColor(cr, colors.background);
+    roundedRect(cr, 1, 1, width - 2, height - 2, 8);
+    cr.fill();
+    const row = height * 0.17;
+    // The field, outlined with the accent.
+    setColor(cr, colors.match);
+    roundedRect(cr, pad, pad, inner, row, 4);
+    cr.fill();
+    setColor(cr, colors.surface);
+    roundedRect(cr, pad + 1.5, pad + 1.5, inner - 3, row - 3, 3);
+    cr.fill();
+    // The chosen chip, and a muted section title.
+    const chipsY = pad + row + height * 0.06;
+    setColor(cr, colors.accent);
+    roundedRect(cr, pad, chipsY, inner * 0.22, row * 0.7, row * 0.35);
+    cr.fill();
+    setColor(cr, onAccentColor(colors.accent));
+    cr.rectangle(pad + inner * 0.06, chipsY + row * 0.3, inner * 0.1, row * 0.12);
+    cr.fill();
+    setColor(cr, colors.surface);
+    roundedRect(cr, pad + inner * 0.26, chipsY, inner * 0.22, row * 0.7, row * 0.35);
+    cr.fill();
+    // The chosen row with its name (the matching letters first), then another row.
+    const rowY = chipsY + row * 0.7 + height * 0.07;
+    setColor(cr, selectedColor(colors));
+    roundedRect(cr, pad, rowY, inner, row * 1.25, 4);
+    cr.fill();
+    setColor(cr, colors.match);
+    cr.rectangle(pad + inner * 0.05, rowY + row * 0.3, inner * 0.18, row * 0.22);
+    cr.fill();
+    setColor(cr, colors.text);
+    cr.rectangle(pad + inner * 0.24, rowY + row * 0.3, inner * 0.3, row * 0.22);
+    cr.fill();
+    setColor(cr, colors.muted);
+    cr.rectangle(pad + inner * 0.05, rowY + row * 0.75, inner * 0.36, row * 0.16);
+    cr.fill();
+    const otherY = rowY + row * 1.25 + height * 0.04;
+    setColor(cr, colors.text);
+    cr.rectangle(pad + inner * 0.05, otherY + row * 0.3, inner * 0.42, row * 0.22);
+    cr.fill();
+    setColor(cr, colors.muted);
+    cr.rectangle(pad + inner * 0.05, otherY + row * 0.75, inner * 0.3, row * 0.16);
+    cr.fill();
+}
+
+// A theme's preview, ringed and ticked with `ring` (a Gdk.RGBA) when it is the one chosen.
+const RING = 3;
+function drawChoice(cr, width, height, colors, ring) {
+    const inset = RING + 2;
+    cr.save();
+    cr.translate(inset, inset);
+    drawPreview(cr, width - 2 * inset, height - 2 * inset, colors);
+    cr.restore();
+    if (!ring)
+        return;
+    cr.setSourceRGBA(ring.red, ring.green, ring.blue, 1);
+    cr.setLineWidth(RING);
+    roundedRect(cr, RING / 2, RING / 2, width - RING, height - RING, 12);
+    cr.stroke();
+    // The tick, in a disc of the same colour, at the top right corner.
+    const r = 10;
+    const cx = width - r - 1;
+    const cy = r + 1;
+    cr.arc(cx, cy, r, 0, 2 * Math.PI);
+    cr.fill();
+    cr.setSourceRGB(1, 1, 1);
+    cr.setLineWidth(2);
+    cr.moveTo(cx - 4.5, cy + 0.5);
+    cr.lineTo(cx - 1.5, cy + 3.5);
+    cr.lineTo(cx + 4.5, cy - 3);
+    cr.stroke();
 }
 
 /** A shortcut must include a modifier (or be a function key), or it would break typing. */
@@ -160,14 +259,157 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return page;
     }
 
-    // How the window looks.
+    // How the window looks: its colours, how see-through it is, the dimming around it.
     _appearancePage(settings) {
         const page = new Adw.PreferencesPage({title: _('Appearance'), icon_name: 'preferences-desktop-appearance-symbolic'});
+
+        const themeGroup = new Adw.PreferencesGroup({
+            title: _('Theme'),
+            description: _('The colors of the window. “GNOME” follows the light or dark style of GNOME and its accent color.'),
+        });
+        themeGroup.add(this._themeGrid(settings));
+        page.add(themeGroup);
+        // Under the grid: a group of its own, since a group puts its rows before anything else.
+        const menuGroup = new Adw.PreferencesGroup();
+        const menu = new Adw.SwitchRow({
+            title: _('Menu of Actions in the Theme Colors'),
+            subtitle: _('And as see-through as the window. Otherwise the menu keeps the look of GNOME'),
+        });
+        settings.bind('style-action-menu', menu, 'active', Gio.SettingsBindFlags.DEFAULT);
+        menuGroup.add(menu);
+        page.add(menuGroup);
+
+        const lookGroup = new Adw.PreferencesGroup({title: _('Transparency')});
+        lookGroup.add(this._opacityRow(settings));
+        const blur = new Adw.SwitchRow({
+            title: _('Blur the Background'),
+            subtitle: _('Makes the text easier to read through the window. May slow down a modest computer'),
+        });
+        settings.bind('background-blur', blur, 'active', Gio.SettingsBindFlags.DEFAULT);
+        // Nothing shows through a fully opaque window: there is nothing to blur.
+        const syncBlur = () => {
+            blur.sensitive = settings.get_int('panel-opacity') < OPACITY_MAX;
+        };
+        settings.connect('changed::panel-opacity', syncBlur);
+        syncBlur();
+        lookGroup.add(blur);
+        page.add(lookGroup);
+
         const windowGroup = new Adw.PreferencesGroup({title: _('Window')});
         windowGroup.add(this._backdropRow(settings));
         windowGroup.add(this._animationsRow(settings));
         page.add(windowGroup);
         return page;
+    }
+
+    // The name of a theme as the grid shows it ("Gruvbox Dark"); null is GNOME's.
+    _themeTitle(theme) {
+        if (!theme)
+            return _('GNOME');
+        if (theme.variant === 'dark') {
+            // Translators: %s is the name of a colour theme, such as Gruvbox
+            return _('%s Dark').format(theme.name);
+        }
+        if (theme.variant === 'light') {
+            // Translators: %s is the name of a colour theme, such as Gruvbox
+            return _('%s Light').format(theme.name);
+        }
+        return theme.name;
+    }
+
+    // One preview per theme, drawn from the colours of src/core/themes.js. A theme is chosen by a
+    // click, Enter or Space; moving the keyboard across the grid chooses nothing. The one chosen is
+    // ringed with the accent colour and ticked. GNOME's preview follows GNOME's style and accent
+    // colour, as the theme does.
+    _themeGrid(settings) {
+        const grid = new Gtk.FlowBox({
+            selection_mode: Gtk.SelectionMode.NONE,
+            activate_on_single_click: true,
+            homogeneous: true,
+            min_children_per_line: 2,
+            max_children_per_line: 3,
+            column_spacing: 6,
+            row_spacing: 6,
+            margin_top: 6,
+        });
+        grid.update_property([Gtk.AccessibleProperty.LABEL], [_('Theme')]);
+        const style = Adw.StyleManager.get_default();
+        const desktop = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
+        // Kept alive as long as the grid.
+        grid._desktopSettings = desktop;
+        const gnomeColorsNow = () => gnomeColors(style.dark, desktop.get_string('accent-color'));
+        const chosen = () => {
+            const id = settings.get_string('theme');
+            return id === DEFAULT_THEME || themeById(id) ? id : DEFAULT_THEME;
+        };
+
+        const entries = [];
+        for (const theme of [null, ...THEMES]) {
+            const id = theme?.id ?? DEFAULT_THEME;
+            const preview = new Gtk.DrawingArea({content_width: 156, content_height: 98});
+            preview.set_draw_func((_area, cr, width, height) => {
+                drawChoice(cr, width, height, theme ? theme.colors : gnomeColorsNow(),
+                    id === chosen() ? style.get_accent_color_rgba() : null);
+                cr.$dispose();
+            });
+            const title = this._themeTitle(theme);
+            const box = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 4, margin_top: 4, margin_bottom: 4, margin_start: 4, margin_end: 4});
+            box.append(preview);
+            box.append(new Gtk.Label({label: title, ellipsize: Pango.EllipsizeMode.END, css_classes: ['caption']}));
+            const child = new Gtk.FlowBoxChild({child: box});
+            child.update_property([Gtk.AccessibleProperty.LABEL], [title]);
+            grid.append(child);
+            entries.push({id, child, preview});
+        }
+
+        const sync = () => {
+            for (const {id, child, preview} of entries) {
+                child.update_state([Gtk.AccessibleState.SELECTED], [id === chosen()]);
+                preview.queue_draw();
+            }
+        };
+        grid.connect('child-activated', (_grid, child) => {
+            const entry = entries.find(e => e.child === child);
+            if (entry && entry.id !== settings.get_string('theme'))
+                settings.set_string('theme', entry.id);
+        });
+        settings.connect('changed::theme', sync);
+        style.connect('notify::dark', sync);
+        style.connect('notify::accent-color', sync);
+        desktop.connect('changed::accent-color', sync);
+        sync();
+        return grid;
+    }
+
+    // Opacity in steps of 5, from 60 to 100 percent.
+    _opacityRow(settings) {
+        const row = new Adw.ActionRow({
+            title: _('Opacity'),
+            subtitle: _('The background only: the text and the icons stay sharp'),
+        });
+        const adjustment = new Gtk.Adjustment({lower: OPACITY_MIN, upper: OPACITY_MAX, step_increment: 5, page_increment: 10});
+        const scale = new Gtk.Scale({adjustment, draw_value: false, hexpand: true, width_request: 160, valign: Gtk.Align.CENTER});
+        scale.update_property([Gtk.AccessibleProperty.LABEL], [_('Opacity')]);
+        const value = new Gtk.Label({width_chars: 5, xalign: 1, css_classes: ['dim-label', 'numeric']});
+        const show = () => {
+            const percent = settings.get_int('panel-opacity');
+            if (Math.round(adjustment.value) !== percent)
+                adjustment.value = percent;
+            // Translators: an opacity in percent, such as "75 %"
+            value.label = _('%d %%').format(percent);
+        };
+        adjustment.connect('value-changed', () => {
+            const percent = Math.round(adjustment.value / 5) * 5;
+            if (percent !== settings.get_int('panel-opacity'))
+                settings.set_int('panel-opacity', percent);
+            else if (adjustment.value !== percent)
+                adjustment.value = percent;
+        });
+        settings.connect('changed::panel-opacity', show);
+        show();
+        row.add_suffix(scale);
+        row.add_suffix(value);
+        return row;
     }
 
     _historyGroup(settings) {

@@ -62,6 +62,15 @@ if [ -n "$PAGE" ]; then
         press Return
         sleep 2
     fi
+    # CAPTURE_TABS=<n> moves the keyboard n places down the page, which scrolls it.
+    n=0; while [ "$n" -lt "${CAPTURE_TABS:-0}" ]; do chord Tab; n=$((n + 1)); done
+    [ "${CAPTURE_TABS:-0}" = 0 ] || sleep 1
+    # CAPTURE_PREFS_ENTER=1 then presses Enter there, and says which theme is set.
+    if [ "${CAPTURE_PREFS_ENTER:-0}" = 1 ]; then
+        press Return
+        sleep 1
+        echo "captured theme: $(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.luciole theme 2>/dev/null)"
+    fi
 fi
 
 if [ "$STATE" = open ]; then
