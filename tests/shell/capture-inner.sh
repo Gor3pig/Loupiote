@@ -25,7 +25,7 @@ gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could 
 [ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.luciole max-results "$CAPTURE_MAX" || fail "could not set the number of results"
 if [ "${CAPTURE_PLAIN:-0}" = 1 ]; then
     gsettings set org.gnome.desktop.background picture-options none || fail "could not remove the wallpaper"
-    gsettings set org.gnome.desktop.background primary-color '#3a5a8c'
+    gsettings set org.gnome.desktop.background primary-color "${CAPTURE_PLAIN_COLOR:-#3a5a8c}"
     gsettings set org.gnome.desktop.background color-shading-type solid
 fi
 [ -z "${CAPTURE_BACKDROP:-}" ] || gsettings set org.gnome.shell.extensions.luciole backdrop "$CAPTURE_BACKDROP" || fail "could not set the backdrop"

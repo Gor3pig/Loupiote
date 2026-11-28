@@ -15,7 +15,8 @@
 # CAPTURE_CHORD=<keys> sends a key chord once the window is open and the query typed (Control_L+2).
 # CAPTURE_UP=<n> starts with made-up remembered searches and presses the Up arrow n times.
 # CAPTURE_LANG=en_US.UTF-8 shows the interface in another language (French by default).
-# CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper).
+# CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper), of CAPTURE_PLAIN_COLOR
+# if given (#rrggbb), so a screenshot can blend into a picture of that colour.
 # CAPTURE_MAX=<n> shows at most n results per source.
 # CAPTURE_CROP=1 keeps only the window shown (Luciole's or its preferences) with an even margin; the
 # preferences need a taller screen for it (TEST_MONITOR=1280x900).
