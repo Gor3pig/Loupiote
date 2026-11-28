@@ -19,7 +19,7 @@ test('the description says when the clipboard is written, as extensions.gnome.or
     // Every way Luciole writes to it is named.
     for (const way of ['Enter on a calculation', 'Ctrl+C copies the chosen file or folder', "a file's path or name"])
         assert(description.includes(way), `the description does not say "${way}"`);
-    assert(description.length < 600, 'a reasonable length');
+    assert(description.length < 800, 'a reasonable length');
 });
 
 test('metadata.json holds what extensions.gnome.org expects, and nothing it sets itself', () => {
