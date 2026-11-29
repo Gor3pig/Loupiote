@@ -10,6 +10,7 @@ import Tracker from 'gi://Tracker';
 
 import {KNOWN_TERMINALS, chooseTerminal, usableTerminals} from '../src/core/terminal.js';
 import {FilesProvider, keepType} from '../src/providers/files.js';
+import {InstalledTerminals} from '../src/providers/terminals.js';
 import {recordingLog} from './fakes/provider.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -62,15 +63,38 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     const copied = [];
     const spawned = [];
     const asked = [];
+    // How often the terminals were listed, and a stand-in for GNOME's watch on the applications.
+    const listing = {count: 0};
+    const monitor = {
+        handlers: new Map(),
+        next: 1,
+        connect(signal, handler) {
+            this.handlers.set(this.next, handler);
+            return this.next++;
+        },
+        disconnect(id) {
+            this.handlers.delete(id);
+        },
+        emit() {
+            [...this.handlers.values()].forEach(handler => handler());
+        },
+    };
     const provider = new FilesProvider({
         kind,
         copyFile: uri => copied.push(uri),
         spawn: argv => spawned.push(argv),
-        findTerminal: async choice => {
+        findTerminal: async (choice, _cancellable, installed) => {
             asked.push(choice);
-            return chooseTerminal(usableTerminals(KNOWN_TERMINALS.map(t => ({id: t.id, name: t.program, exec: [t.program]})),
-                program => (terminals.includes(program) ? `/usr/bin/${program}` : null)), choice);
+            return chooseTerminal(installed(), choice);
         },
+        installedTerminals: new InstalledTerminals({
+            list: () => {
+                listing.count++;
+                return usableTerminals(KNOWN_TERMINALS.map(t => ({id: t.id, name: t.program, exec: [t.program]})),
+                    program => (terminals.includes(program) ? `/usr/bin/${program}` : null));
+            },
+            monitor: () => monitor,
+        }),
         openConnection: openConnection ?? (async () => {
             opened.push(true);
             return database;
@@ -97,7 +121,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     };
     const ready = provider.init({settings, log, gettext: text => text});
     const search = query => provider.search(query, {cancellable: new Gio.Cancellable(), limit: 6, emit() {}});
-    return {provider, log, opened, launched, chosen, shown, copied, spawned, asked, ready, search, database};
+    return {provider, log, opened, launched, chosen, shown, copied, spawned, asked, ready, search, database, listing, monitor};
 }
 
 const titles = results => results.map(r => r.title);
@@ -547,6 +571,22 @@ test('the terminal chosen in the preferences is the one named and opened', async
     assertEquals(t.spawned, [['/usr/bin/kgx', '--working-directory=/home/me/Documents']]);
     assert(t.asked.every(choice => choice === 'org.gnome.Console.desktop'), `asked for ${t.asked}`);
     t.provider.destroy();
+});
+
+test('the terminals are listed once, again only when applications change, and the watch ends with the source', async () => {
+    const t = setupProvider({terminals: ['ptyxis']});
+    await t.ready;
+    const folder = {data: {url: 'file:///home/me/Documents', folder: true}};
+    await t.provider.actions(FILE);
+    await t.provider.actions(folder);
+    await t.provider.activateAction(folder, {id: 'terminal'});
+    assertEquals(t.listing.count, 1, 'listed once for two menus and an opening');
+    t.monitor.emit();
+    await t.provider.actions(FILE);
+    assertEquals(t.listing.count, 2, 'listed again once applications changed');
+    assertEquals(t.monitor.handlers.size, 1, 'one watch only');
+    t.provider.destroy();
+    assertEquals(t.monitor.handlers.size, 0, 'the watch ends with the source');
 });
 
 test('no terminal opens in a folder that is gone', async () => {

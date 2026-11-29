@@ -575,6 +575,36 @@
    "label": "passage keeps the next-line character",
    "old": "\\u007f\\u0085\\u200b",
    "new": "\\u007f\\u200b"
+  },
+  {
+   "file": "src/providers/terminals.js",
+   "label": "terminals listed at every use",
+   "old": "        if (this.#terminals === null) {\n            this.#terminals = this.#list();",
+   "new": "        {\n            this.#terminals = this.#list();"
+  },
+  {
+   "file": "src/providers/terminals.js",
+   "label": "terminals not listed again when applications change",
+   "old": "                this.#changedId = this.#monitor.connect('changed', () => {\n                    this.#terminals = null;\n                });",
+   "new": "                this.#changedId = this.#monitor.connect('changed', () => {});"
+  },
+  {
+   "file": "src/providers/terminals.js",
+   "label": "a new watch at each listing",
+   "old": "            if (!this.#monitor) {\n                this.#monitor = this.#getMonitor();",
+   "new": "            {\n                this.#monitor = this.#getMonitor();"
+  },
+  {
+   "file": "src/providers/terminals.js",
+   "label": "the watch on applications never ends",
+   "old": "        if (this.#monitor)\n            this.#monitor.disconnect(this.#changedId);",
+   "new": "        void this.#changedId;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the source does not end the watch on applications",
+   "old": "        this.#installedTerminals.destroy();\n",
+   "new": ""
   }
  ]
 }

@@ -96,9 +96,56 @@ export function preferredTerminalsNow() {
 }
 
 /**
+ * The terminals that can open in a folder, listed once (listing them reads every application and
+ * searches the PATH, on the shell's main thread) and again only when applications are installed
+ * or removed.
+ */
+export class InstalledTerminals {
+    #list;
+    #getMonitor;
+    #terminals = null;
+    #monitor = null;
+    #changedId = 0;
+
+    /**
+     * @param {object} [options] - for tests
+     * @param {() => object[]} [options.list] - lists the usable terminals
+     * @param {() => {connect: Function, disconnect: Function}} [options.monitor] - tells when applications change
+     */
+    constructor({list = usableInstalledTerminals, monitor = () => Gio.AppInfoMonitor.get()} = {}) {
+        this.#list = list;
+        this.#getMonitor = monitor;
+    }
+
+    get() {
+        if (this.#terminals === null) {
+            this.#terminals = this.#list();
+            if (!this.#monitor) {
+                this.#monitor = this.#getMonitor();
+                this.#changedId = this.#monitor.connect('changed', () => {
+                    this.#terminals = null;
+                });
+            }
+        }
+        return this.#terminals;
+    }
+
+    destroy() {
+        if (this.#monitor)
+            this.#monitor.disconnect(this.#changedId);
+        this.#monitor = null;
+        this.#terminals = null;
+    }
+}
+
+/**
  * The terminal to open a folder in, as chosen in the preferences ("" for automatic): {id, name,
  * argvFor}, or null when no terminal is installed.
+ *
+ * @param {string} choice
+ * @param {Gio.Cancellable | null} [cancellable]
+ * @param {() => object[]} [installed] - the usable terminals (see InstalledTerminals)
  */
-export async function currentTerminal(choice, cancellable = null) {
-    return chooseTerminal(usableInstalledTerminals(), choice, await preferredTerminals(cancellable));
+export async function currentTerminal(choice, cancellable = null, installed = usableInstalledTerminals) {
+    return chooseTerminal(installed(), choice, await preferredTerminals(cancellable));
 }

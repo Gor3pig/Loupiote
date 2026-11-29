@@ -8,7 +8,7 @@ import Tracker from 'gi://Tracker';
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
 import {buildFtsTerms, fileActionList, isLocalFileUri, pathOfUrl, rowsToResults} from './files-query.js';
-import {currentTerminal} from './terminals.js';
+import {InstalledTerminals, currentTerminal} from './terminals.js';
 
 const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
 
@@ -276,6 +276,7 @@ export class FilesProvider extends Provider {
     #copyFile;
     #spawn;
     #findTerminal;
+    #installedTerminals;
     #connection = null;
     #connecting = null;
     #destroyed = false;
@@ -300,11 +301,12 @@ export class FilesProvider extends Provider {
      * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<void>} [options.showItem] - for tests
      * @param {(uri: string) => void} [options.copyFile] - puts a file on the clipboard, for Files to paste
      * @param {(argv: string[]) => void} [options.spawn] - starts a program from its arguments, no shell
-     * @param {(choice: string, cancellable: Gio.Cancellable) => Promise<{name: string, argvFor: (dir: string) => string[]} | null>} [options.findTerminal] -
+     * @param {(choice: string, cancellable: Gio.Cancellable, installed: () => object[]) => Promise<{name: string, argvFor: (dir: string) => string[]} | null>} [options.findTerminal] -
      *   the terminal chosen in the preferences ("" for automatic), or null when none is installed
+     * @param {InstalledTerminals} [options.installedTerminals] - the usable terminals, kept between uses
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder,
-        copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal} = {}) {
+        copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals()} = {}) {
         super();
         this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
@@ -315,6 +317,7 @@ export class FilesProvider extends Provider {
         this.#copyFile = copyFile;
         this.#spawn = spawn;
         this.#findTerminal = findTerminal;
+        this.#installedTerminals = installedTerminals;
     }
 
     get id() {
@@ -385,12 +388,13 @@ export class FilesProvider extends Provider {
         } catch {
             // Settings from before the terminal could be chosen: automatic.
         }
-        return this.#findTerminal(choice, this.#lifetime);
+        return this.#findTerminal(choice, this.#lifetime, () => this.#installedTerminals.get());
     }
 
     destroy() {
         this.#destroyed = true;
         this.#lifetime.cancel();
+        this.#installedTerminals.destroy();
         const connection = this.#connection;
         this.#connection = null;
         if (!connection)
