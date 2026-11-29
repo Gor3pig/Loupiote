@@ -397,7 +397,7 @@ export class SearchController {
                 : scoreResult(result, matcher, this.#frecency, now);
             if (scored) {
                 const weight = provider.scoreWeight ?? 1;
-                store.set(result.id, {result, final: scored.final * weight, ranges: scored.ranges});
+                store.set(result.id, {result, final: scored.final * weight, ranges: result.highlight === false ? [] : scored.ranges});
             }
         }
         this.#schedulePublish();

@@ -327,7 +327,8 @@ function convertTime([hour, minute], [sourceZone, sourceName], [targetZone, targ
     const {now, locale, _} = ctx;
     const ms = momentAt(sourceZone, dayIn(sourceZone, now), hour, minute);
     const time = formatTime(ms, targetZone, locale);
-    const sameDay = dayIn(targetZone, ms).join() === dayIn(sourceZone, ms).join();
+    // The day is said when it is not today where the answer is ("07:00 here" tomorrow morning).
+    const sameDay = dayIn(targetZone, ms).join() === dayIn(targetZone, now).join();
     const day = sameDay ? '' : `, ${formatDay(ms, targetZone, locale)}`;
     const result = fill(toHere ? _('{time} here ({city})') : _('{time} in {city}'), {time, city: targetName}) + day;
     const diff = (offsetMinutes(targetZone, ms) ?? 0) - (offsetMinutes(sourceZone, ms) ?? 0);

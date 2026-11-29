@@ -75,6 +75,11 @@ export function formatIpv6(value) {
     return `${hex.slice(0, best.start).join(':')}::${hex.slice(best.start + best.length).join(':')}`;
 }
 
+// A number in superscript digits ("80" -> "⁸⁰"), for a power of two.
+function superscript(number) {
+    return String(number).replace(/\d/g, digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[digit]);
+}
+
 // Fills "{name}" in a text with values.
 function fill(text, values) {
     return text.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));
@@ -135,7 +140,7 @@ export function evaluateNetwork(text, {locale = 'en-US', gettext = t => t} = {})
         const last = network + (1n << hostBits) - 1n;
         const addresses = 1n << hostBits;
         // Up to 2^64 the number is written out; beyond, as a power of two.
-        const many = hostBits <= 64n ? count(addresses) : `2^${hostBits}`;
+        const many = hostBits <= 64n ? count(addresses) : `2${superscript(hostBits)}`;
         return {
             text: query,
             rows: [

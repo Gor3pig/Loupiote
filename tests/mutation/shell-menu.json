@@ -1392,6 +1392,18 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content is chosen before a quick setting",
+   "old": "        return {files: 20, folders: 22, content: 40}[this.#kind];",
+   "new": "        return {files: 20, folders: 22, content: 21}[this.#kind];",
+   "command": [
+    "env",
+    "FILES_PARTS=quick",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

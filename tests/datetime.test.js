@@ -52,6 +52,13 @@ test('on the day the clocks change, a time is read with the offset of that momen
     assertEquals(outcome.result, '00:00 à Londres');
 });
 
+test('a time that falls on another day here says which', () => {
+    // Sunday 19:32 in Paris: it is already Monday in Tokyo, whose 15:00 is Monday 7:00 here.
+    const evening = Date.UTC(2026, 10, 29, 18, 32);
+    const outcome = evaluateDateQuery('15h Tokyo', {now: evening, zone: 'Europe/Paris', locale: 'fr-FR', zones: ZONES, gettext: text => FR[text] ?? text});
+    assertEquals(outcome.result, '07:00 ici (Paris), lundi 30 novembre');
+});
+
 test('a time from one city to another, the day said when it changes', () => {
     assertEquals(said(fr('9h Tokyo en New York')), '19:00 à New York, samedi 28 novembre | 09:00 à Tokyo, dimanche 29 novembre · 14 h d’écart');
     assertEquals(en('3pm New York to London').result, '8:00 PM in London');

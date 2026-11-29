@@ -328,9 +328,10 @@ export class FilesProvider extends Provider {
         return this.#kind === 'folders' ? _('Folders') : _('Files');
     }
 
-    // Folders come right after files; what was found in the content, between them.
+    // Folders come right after files; what was found in the content, after everything else: it is
+    // the least likely to be what is looked for, and never chosen first.
     get priority() {
-        return {files: 20, content: 21, folders: 22}[this.#kind];
+        return {files: 20, folders: 22, content: 40}[this.#kind];
     }
 
     // A file that matches as well as an application is less likely to be what

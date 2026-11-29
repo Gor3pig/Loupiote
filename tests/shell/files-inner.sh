@@ -182,7 +182,12 @@ fresh_start() {
 
 wait_log "search ready: apps, files" || fail "both providers did not start"
 combo
-wait_log "[Luciole] opened" || fail "the launcher did not open"
+# The first keys of a session may be lost while the key helper settles in on a loaded machine: the
+# shortcut is pressed again once, then the window must open.
+if ! wait_log "[Luciole] opened"; then
+    combo
+    wait_log "[Luciole] opened" 1 10 || fail "the launcher did not open"
+fi
 
 if part basics; then
 fresh_start
@@ -1398,6 +1403,8 @@ wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the 
 # (The slowest source, the content, answers within 150 + 400 ms.)
 sleep 0.8
 [ "$(badge_of 'Style sombre')" = "Désactivé off" ] || fail "quick: the row should say the dark style is off ('$(badge_of 'Style sombre')')"
+# A document holds the word too: it comes after, in its own section, and is not the one chosen.
+grep -F "[Luciole] results:" "$LOG" | tail -n 1 | grep -qF "first=Style sombre" || fail "quick: the dark style should be the first result, before the content ($(last_results))"
 SHOWN=$(grep -cF "confirmation shown" "$LOG")
 CLOSED_Q=$(launcher_closed_count)
 press Return

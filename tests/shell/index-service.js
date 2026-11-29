@@ -20,6 +20,8 @@ const FILES = [
     ['/home/tester/Documents', 'Quokka annuel.odt', 'Le bilan annuel des quokkas du jardin.'],
     // Found by its content only.
     ['/home/tester/Documents', 'Notes diverses.txt', 'Penser au devis de la zibeline avant mars, sinon le chantier glisse.'],
+    // A word of a quick setting in a document: the quick setting still comes first.
+    ['/home/tester/Documents', 'Lecture du soir.txt', 'Le mode sombre repose les yeux.'],
     ['/home/tester/Documents', 'Quokka trimestriel.odt'],
     ['/home/tester/Documents', 'Facture mars.pdf'],
     ['/home/tester/Images', 'quokka-photo.png'],

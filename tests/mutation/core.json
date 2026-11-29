@@ -3177,7 +3177,7 @@
   {
    "file": "src/core/ipcalc.js",
    "label": "a large number of addresses is written out",
-   "old": "        const many = hostBits <= 64n ? count(addresses) : `2^${hostBits}`;",
+   "old": "        const many = hostBits <= 64n ? count(addresses) : `2${superscript(hostBits)}`;",
    "new": "        const many = count(addresses);"
   },
   {
@@ -3263,6 +3263,30 @@
    "label": "a row of a network does not say it was copied",
    "old": "                activationConfirmation: _('Result copied'),",
    "new": "                activationConfirmation: undefined,"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "a file found by its content has no actions said",
+   "old": "const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'paths', 'content', 'calc', 'web']);",
+   "new": "const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'paths', 'calc', 'web']);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a time tomorrow here does not say so",
+   "old": "    const sameDay = dayIn(targetZone, ms).join() === dayIn(targetZone, now).join();",
+   "new": "    const sameDay = dayIn(targetZone, ms).join() === dayIn(sourceZone, ms).join();"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a large number of addresses is written with ^",
+   "old": "`2${superscript(hostBits)}`",
+   "new": "`2^${hostBits}`"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a result that asks not to be marked is marked",
+   "old": "ranges: result.highlight === false ? [] : scored.ranges",
+   "new": "ranges: scored.ranges"
   }
  ]
 }

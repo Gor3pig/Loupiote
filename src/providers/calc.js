@@ -108,6 +108,8 @@ export class CalcProvider extends Provider {
                 title: row.value,
                 subtitle: row.label,
                 icon: 'network-wired-symbolic',
+                // The value is the answer, not the text typed found again: not marked.
+                highlight: false,
                 matchFields: [network.text],
                 // In the order they are listed.
                 providerScore: 1 - index / 100,

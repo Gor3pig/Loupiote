@@ -23,7 +23,7 @@ test('a /31 links two routers, a /32 is one host: no broadcast address', () => {
 });
 
 test('an IPv6 network: prefix, first and last addresses, how many', () => {
-    assertEquals(rows('2001:db8::/48'), ['Prefix: 2001:db8::/48', 'First address: 2001:db8::', 'Last address: 2001:db8:0:ffff:ffff:ffff:ffff:ffff', 'Number of addresses: 2^80']);
+    assertEquals(rows('2001:db8::/48'), ['Prefix: 2001:db8::/48', 'First address: 2001:db8::', 'Last address: 2001:db8:0:ffff:ffff:ffff:ffff:ffff', 'Number of addresses: 2⁸⁰']);
     assertEquals(rows('2001:DB8:0:0:1:0:0:1/64')[0], 'Prefix: 2001:db8::/64', 'the address placed in its network');
     assertEquals(rows('2001:DB8:0:0:1:0:0:1/64')[3], 'Number of addresses: 18\u202f446\u202f744\u202f073\u202f709\u202f551\u202f616', 'written out up to 2^64');
     assertEquals(rows('fe80::1/128'), ['Prefix: fe80::1/128', 'First address: fe80::1', 'Last address: fe80::1', 'Number of addresses: 1']);

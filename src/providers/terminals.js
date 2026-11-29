@@ -17,7 +17,8 @@ const MAX_LIST_BYTES = 64 * 1024;
 export function installedTerminalEntries() {
     const entries = [];
     for (const info of Gio.AppInfo.get_all()) {
-        if (!(info instanceof Gio.DesktopAppInfo) || !info.should_show())
+        // A desktop entry (GioUnix.DesktopAppInfo, Gio.DesktopAppInfo before GLib 2.86): it reads its keys.
+        if (typeof info.get_string !== 'function' || !info.should_show())
             continue;
         const categories = (info.get_categories() ?? '').split(';');
         if (!categories.includes('TerminalEmulator'))

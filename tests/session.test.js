@@ -908,3 +908,18 @@ test('a source that does not want a text is not run for it at all', async () => 
     await scheduler.advance(200);
     assertEquals(picky.searches, ['devis']);
 });
+
+test('a result that asks not to be marked shows no matching letters', async () => {
+    const scheduler = new FakeScheduler();
+    const marked = [];
+    const calc = fakeProvider(scheduler, {id: 'calc', results: [{...result('1', '10.0.0.0'), matchFields: ['10.0.0.0'], highlight: false}, result('2', '10.0.0.0x')]});
+    const c = new SearchController({
+        getProviders: () => [calc], frecency: new Frecency(), scheduler, log: recordingLog(),
+        onUpdate: merged => marked.push(merged.items.map(i => [i.result.id, i.ranges.length])),
+    });
+    c.search('10.0.0.0');
+    await scheduler.advance(50);
+    const last = marked[marked.length - 1];
+    assertEquals(last.find(([id]) => id === '1')[1], 0, 'not marked');
+    assert(last.find(([id]) => id === '2')[1] > 0, 'the others as usual');
+});

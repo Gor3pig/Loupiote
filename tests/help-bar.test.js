@@ -58,3 +58,7 @@ test('a quick setting: Enter toggles it', () => {
 test('an emoji: Enter copies it, the arrows go through the grid', () => {
     assertEquals(said({providerId: 'emoji', result: {glyph: '❤️', data: {copy: '❤️'}}}), ['Copy Enter', 'Choose ← → ↑ ↓']);
 });
+
+test('a file found by its content has the actions of a file', () => {
+    assertEquals(said({providerId: 'content', result: {data: {folder: false}}}, true), ['Open Enter', 'Preview Space', 'Actions Ctrl+K']);
+});

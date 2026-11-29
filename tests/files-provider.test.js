@@ -640,7 +640,8 @@ test('the content is a section after the files, with no chip, weighed less than 
     const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
     await t.ready;
     assertEquals([t.provider.id, t.provider.name, t.provider.priority, t.provider.isCategory, t.provider.topHitEligible, t.provider.maxResults],
-        ['content', 'In Contents', 21, false, false, 5]);
+        ['content', 'In Contents', 40, false, false, 5]);
+    assert(t.provider.priority > 25, 'after every other section (System is 25): never chosen first');
     assert(t.provider.scoreWeight < 0.9 && t.provider.debounceMs > 50, 'after the files, and less');
     t.provider.destroy();
 });

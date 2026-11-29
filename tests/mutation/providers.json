@@ -381,8 +381,8 @@
   {
    "file": "src/providers/files.js",
    "label": "folders come before files",
-   "old": "        return {files: 20, content: 21, folders: 22}[this.#kind];",
-   "new": "        return {files: 20, content: 21, folders: 18}[this.#kind];"
+   "old": "        return {files: 20, folders: 22, content: 40}[this.#kind];",
+   "new": "        return {files: 20, folders: 18, content: 40}[this.#kind];"
   },
   {
    "file": "src/providers/files-query.js",
@@ -551,6 +551,12 @@
    "label": "a source runs for a text it does not want",
    "old": "        if (!matcher.isEmpty && typeof provider.wants === 'function' && !provider.wants(query))\n            return;\n",
    "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content comes before the other sections",
+   "old": "        return {files: 20, folders: 22, content: 40}[this.#kind];",
+   "new": "        return {files: 20, folders: 22, content: 21}[this.#kind];"
   }
  ]
 }
