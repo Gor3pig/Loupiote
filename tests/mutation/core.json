@@ -111,8 +111,8 @@
   {
    "file": "src/stylesheet-dark.css",
    "label": "dark stylesheet loses a property",
-   "old": "    font-size: 17px;\n",
-   "new": ""
+   "old": "    color: #f4f4f6;\n    font-size: 17px;\n",
+   "new": "    color: #f4f4f6;\n"
   },
   {
    "file": "src/stylesheet.css",
@@ -933,8 +933,8 @@
   {
    "file": "src/core/categories.js",
    "label": "a source listed twice gives two categories",
-   "old": "if (typeof provider?.id !== 'string' || provider.id === '' || seen.has(provider.id))",
-   "new": "if (typeof provider?.id !== 'string' || provider.id === '')"
+   "old": " || seen.has(provider.id) || provider.isCategory === false)",
+   "new": " || provider.isCategory === false)"
   },
   {
    "file": "src/core/categories.js",
@@ -2423,6 +2423,162 @@
    "label": "the terminal's name is read as a replacement pattern",
    "old": "label: _('Open in %s').replace('%s', () => terminal)",
    "new": "label: _('Open in %s').replace('%s', terminal)"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "\"/pdf\" is taken for a path",
+   "old": "    else if (typed.startsWith('/') && typed.indexOf('/', 1) > 0)",
+   "new": "    else if (typed.startsWith('/'))"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "\"~\" alone is not the home folder",
+   "old": "    if (typed === '~' || typed.startsWith('~/'))",
+   "new": "    if (typed.startsWith('~/'))"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "a text with a line break is taken for a path",
+   "old": "    if (typed.length > MAX_PATH || /[\\0\\n]/.test(typed))",
+   "new": "    if (typed.length > MAX_PATH)"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "doubled \"/\" are kept in the folder",
+   "old": "    return {dir: full.slice(0, cut).replace(/\\/{2,}/g, '/'), prefix: full.slice(cut), typedDir};",
+   "new": "    return {dir: full.slice(0, cut), prefix: full.slice(cut), typedDir};"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "hidden entries are always shown",
+   "old": "        (showHidden || !(entry.hidden || entry.name.startsWith('.'))) &&",
+   "new": ""
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "a dot-name not marked hidden is shown",
+   "old": "        (showHidden || !(entry.hidden || entry.name.startsWith('.'))) &&",
+   "new": "        (showHidden || !entry.hidden) &&"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "the beginning of the name must match its case",
+   "old": "        entry.name.toLowerCase().startsWith(wanted));",
+   "new": "        entry.name.startsWith(prefix));"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "the exact case is not put first",
+   "old": "    const rank = entry => [entry.name.startsWith(prefix) ? 0 : 1, entry.folder ? 0 : 1];",
+   "new": "    const rank = entry => [0, entry.folder ? 0 : 1];"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "folders are not put before files",
+   "old": "    const rank = entry => [entry.name.startsWith(prefix) ? 0 : 1, entry.folder ? 0 : 1];",
+   "new": "    const rank = entry => [entry.name.startsWith(prefix) ? 0 : 1, 0];"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "the limit is not kept",
+   "old": "    return matching.slice(0, Math.max(0, limit));",
+   "new": "    return matching;"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "a folder is completed without its \"/\"",
+   "old": "    return `${typedDir}${entry.name}${entry.folder ? '/' : ''}`;",
+   "new": "    return `${typedDir}${entry.name}`;"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "the grey rest must match the case typed",
+   "old": "    return completion.slice(0, text.length).toLowerCase() === text.toLowerCase() ? completion.slice(text.length) : '';",
+   "new": "    return completion.startsWith(text) ? completion.slice(text.length) : '';"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "a completion that does not continue the text still shows",
+   "old": "    return completion.slice(0, text.length).toLowerCase() === text.toLowerCase() ? completion.slice(text.length) : '';",
+   "new": "    return completion.slice(text.length);"
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "the paths start without the files",
+   "old": "        if (followers.has(id) || ids.includes(id))",
+   "new": "        if (ids.includes(id))"
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "the paths do not come with the files",
+   "old": "        if (Object.hasOwn(FOLLOWERS, id))\n            ids.push(FOLLOWERS[id]);",
+   "new": ""
+  },
+  {
+   "file": "src/core/categories.js",
+   "label": "the paths get a chip of their own",
+   "old": " || seen.has(provider.id) || provider.isCategory === false)",
+   "new": " || seen.has(provider.id))"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "Tab is not said to complete a path",
+   "old": "    if (typeof item.result.tabCompletesTo === 'string')\n        list.unshift({label: _('Complete'), key: _('Tab')});",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a path typed goes to every source",
+   "old": "        if (this.#typedPath)\n            return providers.filter(provider => provider.id === 'paths');",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "without a source of paths, a path finds nothing",
+   "old": " && isTypedPath(rawQuery) && this.#getProviders().some(provider => provider.id === 'paths');",
+   "new": " && isTypedPath(rawQuery);"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "a folder not there is an error",
+   "old": "            if (error instanceof GLib.Error && !error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))\n                return [];",
+   "new": ""
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "a cancelled reading is taken for an empty folder",
+   "old": "            if (error instanceof GLib.Error && !error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))",
+   "new": "            if (error instanceof GLib.Error)"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "Tab completes nothing",
+   "old": "                tabCompletesTo: completionOf(typed.typedDir, entry),\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "a folder is previewed",
+   "old": "                previewable: !entry.folder,",
+   "new": "                previewable: true,"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "a folder has a file's icon",
+   "old": "                icon: entry.folder ? FOLDER_ICON : entry.icon ?? undefined,",
+   "new": "                icon: entry.icon ?? undefined,"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "the paths have a chip",
+   "old": "    get isCategory() {\n        return false;",
+   "new": "    get isCategory() {\n        return true;"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "the paths are a top hit, not a section",
+   "old": "    get topHitEligible() {\n        return false;",
+   "new": "    get topHitEligible() {\n        return true;"
   }
  ]
 }

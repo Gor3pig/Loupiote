@@ -18,7 +18,7 @@ export function categoriesOf(providers) {
     const seen = new Set();
     const list = [];
     for (const provider of providers) {
-        if (typeof provider?.id !== 'string' || provider.id === '' || seen.has(provider.id))
+        if (typeof provider?.id !== 'string' || provider.id === '' || seen.has(provider.id) || provider.isCategory === false)
             continue;
         seen.add(provider.id);
         list.push({id: provider.id, name: typeof provider.name === 'string' && provider.name !== '' ? provider.name : provider.id});

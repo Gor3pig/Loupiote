@@ -5,10 +5,10 @@
 // previews, and Ctrl+K when the result has a menu of actions. Pure; the window draws it.
 
 // The sources whose results have more to offer than Enter (their menu of actions).
-const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'calc']);
+const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'paths', 'calc']);
 
 /**
- * @param {{providerId: string, result: {completesTo?: string, data?: {folder?: boolean}}} | null} item
+ * @param {{providerId: string, result: {completesTo?: string, tabCompletesTo?: string, data?: {folder?: boolean}}} | null} item
  * @param {object} options
  * @param {boolean} options.canPreview - this result can be previewed
  * @param {boolean} [options.spacePreviews] - Space previews it (once it was chosen with the arrows;
@@ -29,6 +29,9 @@ export function helpItems(item, {canPreview, spacePreviews = true, gettext}) {
     else if (item.result.data?.folder === true)
         open = _('Open in Files');
     const list = [{label: open, key: _('Enter')}];
+    // A path typed: Tab completes the field with it ("~/Doc" -> "~/Documents/").
+    if (typeof item.result.tabCompletesTo === 'string')
+        list.unshift({label: _('Complete'), key: _('Tab')});
     if (canPreview)
         list.push({label: _('Preview'), key: spacePreviews ? _('Space') : _('Ctrl+Y')});
     if (WITH_ACTIONS.has(item.providerId))

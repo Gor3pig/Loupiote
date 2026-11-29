@@ -48,6 +48,12 @@
     color: #5e5c64;
 }
 
+/* The rest of a path typed, after the text: as large as the text, as grey as the hint. */
+.luciole-entry-ghost {
+    font-size: 17px;
+    color: #5e5c64;
+}
+
 .luciole-entry-icon {
     icon-size: 20px;
     color: #5e5c64;

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {Provider, validateProvider} from '../src/core/provider.js';
-import {ProviderRegistry} from '../src/core/registry.js';
+import {ProviderRegistry, withFollowers} from '../src/core/registry.js';
 import {recordingLog} from './fakes/provider.js';
 import {assert, assertEquals, assertThrows, test} from './harness.js';
 
@@ -164,4 +164,11 @@ test('a provider missing search() or activate() is rejected even if the rest is 
     const noActivate = new Simple('b');
     Object.defineProperty(noActivate, 'activate', {value: undefined});
     assertThrows(() => validateProvider(noActivate));
+});
+
+test('the paths typed start with the files, right after them, and never on their own', () => {
+    assertEquals(withFollowers(['apps', 'files', 'folders']), ['apps', 'files', 'paths', 'folders']);
+    assertEquals(withFollowers(['apps', 'paths']), ['apps'], 'not without the files');
+    assertEquals(withFollowers(['files', 'files', 'paths']), ['files', 'paths']);
+    assertEquals(withFollowers(null), []);
 });

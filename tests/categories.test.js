@@ -75,3 +75,8 @@ test('with many sources, digits still only go from 0 to 9', () => {
     assertEquals(categoryForDigit(10, many), undefined);
     assertEquals(categoryForDigit(11, many), undefined);
 });
+
+test('a source that follows another one has no category of its own', () => {
+    const list = categoriesOf([{id: 'apps', name: 'Applications'}, {id: 'files', name: 'Files'}, {id: 'paths', name: 'Path', isCategory: false}]);
+    assertEquals(list.map(c => c.id), ['apps', 'files']);
+});

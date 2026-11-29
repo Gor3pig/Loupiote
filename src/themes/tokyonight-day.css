@@ -3,6 +3,7 @@
 .luciole-panel .luciole-entry { background-color: #d0d5e3; color: #3253a5; }
 .luciole-panel .luciole-entry:focus { box-shadow: inset 0 0 0 2px #8f4de3; }
 .luciole-panel .luciole-entry StLabel.hint-text { color: #4a5b8b; }
+.luciole-panel .luciole-entry-ghost { color: #4a5b8b; }
 .luciole-panel .luciole-entry-icon { color: #4a5b8b; }
 .luciole-panel .luciole-history-hint { color: #4a5b8b; }
 .luciole-panel .luciole-chip { background-color: #d0d5e3; color: #3253a5; }

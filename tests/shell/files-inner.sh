@@ -1056,25 +1056,62 @@ sleep 0.4
 reopen_launcher
 clear_entry 8
 
+# A path typed: the entries of its folder that begin so, the rest of the name in grey after the
+# text, and Tab completing it (a folder gets its "/", and its own entries follow).
+ghost_text() {
+    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-entry-ghost')) return a.visible ? a.text : '(hidden)'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+}
+entry_text() {
+    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-entry')) return a.get_text(); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+}
+typed "$WORK/do"
+wait_last 'results: 1 first=docs ' || fail "path: the folder typed was not listed (last: $(last_results))"
+[ "$(ghost_text)" = "cs/" ] || fail "path: the rest of the name should show in grey after the text (got '$(ghost_text)')"
+# Where it is: on the line of the text, just past the cursor (not under it, not far from it).
+GAP=$(shell_eval "(function() { let g = null, e = null; (function f(a) { const c = (a.style_class || '').split(' '); if (c.includes('luciole-entry-ghost')) g = a; if (c.includes('luciole-entry')) e = a; a.get_children().forEach(f); })(global.stage); const t = e.clutter_text; const [, x, y] = t.position_to_coords(-1); const [tx, ty] = t.get_transformed_position(); const [gx, gy] = g.get_transformed_position(); return Math.round(gx - tx - x) + ' ' + Math.round(gy - ty - y); })()")
+case "$GAP" in "2 0"|"3 0"|"4 0") ;; *) fail "path: the grey rest is not just past the cursor, on the line (gap, rise: '$GAP')" ;; esac
+press Tab
+i=0; while [ "$(entry_text)" != "$WORK/docs/" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
+[ "$(entry_text)" = "$WORK/docs/" ] || fail "path: Tab did not complete the folder (field: '$(entry_text)')"
+wait_last 'results: 1 first=rapport-test.txt ' || fail "path: the completed folder's entries did not follow (last: $(last_results))"
+[ "$(ghost_text)" = "rapport-test.txt" ] || fail "path: the only entry should show in grey (got '$(ghost_text)')"
+# The field emptied key by key, as everywhere here; then the empty field's list is back.
+clear_entry $(( ${#WORK} + 24 ))
+wait_last 'results: [0-9]+ first=.* query=$' || fail "path: the field was not emptied (last: $(last_results))"
+echo "ok: a path typed lists its folder's entries, shows the rest in grey, and Tab completes it"
+
 # Under the pointer a row takes a light tint, unlike the chosen one; the chosen one under the pointer
 # keeps its own. row_tint <index>: "<red>,<green>,<blue>,<alpha>" of that row's background.
 row_tint() {
     shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); const r = rows[$1]; if (!r) return ''; const c = r.get_theme_node().get_background_color(); return [c.red, c.green, c.blue, c.alpha].join(','); })()"
 }
-clear_entry 12
-typed quok
-wait_last 'results: 3 first=.*query=quok' || fail "results did not come back (last: $(last_results))"
-CHOSEN=$(row_tint 0)
-set -- $(result_row_center 2)
-pointer "$1" "$2"
-i=0; while [ "$i" -lt 30 ]; do HOVERED=$(row_tint 2); case "$HOVERED" in *,0|"") ;; *) break ;; esac; sleep 0.1; i=$((i + 1)); done
-[ -n "$HOVERED" ] && [ "$HOVERED" != "$CHOSEN" ] || fail "hover: the row under the pointer looks chosen ($HOVERED, chosen $CHOSEN)"
-case "$HOVERED" in *,0) fail "hover: the row under the pointer shows nothing ($HOVERED)" ;; esac
-set -- $(result_row_center 0)
-pointer "$1" "$2"
-i=0; while [ "$i" -lt 30 ] && [ "$(row_tint 2)" = "$HOVERED" ]; do sleep 0.1; i=$((i + 1)); done
-[ "$(row_tint 0)" = "$CHOSEN" ] || fail "hover: the chosen row under the pointer lost its tint ($(row_tint 0), was $CHOSEN)"
-echo "ok: the row under the pointer has a light tint of its own; the chosen one keeps its tint"
+hover_check() { # hover_check <style>: the tints of the rows under the pointer, in that style
+    STYLE=$1
+    clear_entry 12
+    typed quok
+    wait_last 'results: 3 first=.*query=quok' || fail "results did not come back (last: $(last_results))"
+    CHOSEN=$(row_tint 0)
+    # (The list may still be growing into place for a moment after the results are logged.)
+    i=0; while [ "$i" -lt 20 ]; do set -- $(result_row_center 2); [ "$#" = 2 ] && break; sleep 0.1; i=$((i + 1)); done
+    [ "$#" = 2 ] || fail "hover ($STYLE): the third row was not found"
+    pointer "$1" "$2"
+    i=0; while [ "$i" -lt 30 ]; do HOVERED=$(row_tint 2); case "$HOVERED" in *,0|"") ;; *) break ;; esac; sleep 0.1; i=$((i + 1)); done
+    [ -n "$HOVERED" ] && [ "$HOVERED" != "$CHOSEN" ] || fail "hover ($STYLE): the row under the pointer looks chosen ($HOVERED, chosen $CHOSEN)"
+    case "$HOVERED" in *,0) fail "hover ($STYLE): the row under the pointer shows nothing ($HOVERED)" ;; esac
+    set -- $(result_row_center 0)
+    [ "$#" = 2 ] || fail "hover ($STYLE): the first row was not found"
+    pointer "$1" "$2"
+    i=0; while [ "$i" -lt 30 ] && [ "$(row_tint 2)" = "$HOVERED" ]; do sleep 0.1; i=$((i + 1)); done
+    [ "$(row_tint 0)" = "$CHOSEN" ] || fail "hover ($STYLE): the chosen row under the pointer lost its tint ($(row_tint 0), was $CHOSEN)"
+}
+hover_check light
+# The dark style has tints of its own: the same there.
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+sleep 0.5
+hover_check dark
+gsettings reset org.gnome.desktop.interface color-scheme
+sleep 0.5
+echo "ok: the row under the pointer has a light tint of its own, in the light and the dark style; the chosen one keeps its tint"
 
 # A right click on a row shows the actions of that result (not of the one selected before).
 clear_entry 12

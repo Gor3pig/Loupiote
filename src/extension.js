@@ -5,11 +5,12 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {Disposables} from './core/disposables.js';
 import {createLogger} from './core/log.js';
-import {ProviderRegistry} from './core/registry.js';
+import {ProviderRegistry, withFollowers} from './core/registry.js';
 import {SearchController} from './core/session.js';
 import {AppsProvider} from './providers/apps.js';
 import {CalcProvider} from './providers/calc.js';
 import {FilesProvider} from './providers/files.js';
+import {PathsProvider} from './providers/paths.js';
 import {SystemProvider} from './providers/system.js';
 import * as compat from './shell/compat.js';
 import {FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
@@ -168,6 +169,7 @@ export default class LucioleExtension extends Extension {
         const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv)};
         registry.register('files', () => new FilesProvider(fileOptions));
         registry.register('folders', () => new FilesProvider({kind: 'folders', ...fileOptions}));
+        registry.register('paths', () => new PathsProvider(fileOptions));
         registry.register('system', () => new SystemProvider());
         registry.register('calc', () => new CalcProvider({copyText: text => compat.copyText(text)}));
         disposables.add(() => registry.stop());
@@ -190,7 +192,7 @@ export default class LucioleExtension extends Extension {
 
         await registry.start(
             {settings, frecency, log, scheduler, gettext: this.gettext.bind(this)},
-            settings.get_strv('providers-enabled'));
+            withFollowers(settings.get_strv('providers-enabled')));
         if (disposables.disposed) {
             registry.stop();
             return;

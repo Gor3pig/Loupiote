@@ -296,6 +296,25 @@ test('destroying the provider while a search is running never crashes and never 
     }
 });
 
+test('the index is closed only once the search still running is over', async () => {
+    // The same, said in order rather than by a crash, which may or may not happen.
+    const t = setupProvider({files: Array.from({length: 50}, (_, i) => ['/home/me/Documents', `rapport ${i}.txt`])});
+    await t.ready;
+    await t.search('rapport');
+    const events = [];
+    const close = t.database.close_async.bind(t.database);
+    t.database.close_async = (cancellable, callback) => {
+        events.push('index closed');
+        close(cancellable, callback);
+    };
+    const pending = t.search('rapport').then(() => events.push('search over'), () => events.push('search over'));
+    t.provider.destroy();
+    await pending;
+    for (let turns = 0; turns < 5; turns++)
+        await nextIdle();
+    assertEquals(events, ['search over', 'index closed']);
+});
+
 async function failureOf(promise) {
     try {
         await promise;

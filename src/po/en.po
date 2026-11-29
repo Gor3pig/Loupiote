@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:39+0100\n"
+"POT-Creation-Date: 2026-11-29 13:41+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -36,6 +36,14 @@ msgstr "Copy Result"
 #: src/core/help-bar.js
 msgid "Open in Files"
 msgstr "Open in Files"
+
+#: src/core/help-bar.js
+msgid "Complete"
+msgstr "Complete"
+
+#: src/core/help-bar.js
+msgid "Tab"
+msgstr "Tab"
 
 #: src/core/help-bar.js src/providers/files-query.js
 msgid "Preview"
@@ -542,6 +550,10 @@ msgstr "Copy File"
 #: src/providers/files-query.js
 msgid "File copied"
 msgstr "File copied"
+
+#: src/providers/paths.js
+msgid "Path"
+msgstr "Path"
 
 #: src/shell/indicator.js
 msgid "Preferences"

@@ -35,6 +35,13 @@ export class Provider {
         return this.id;
     }
 
+    /**
+     * Whether the source is offered as a category to restrict the search to (its chip). A source
+     * that only follows another one (the paths typed, with the files) says no.
+     */
+    get isCategory() {
+        return true;
+    }
     /** Lower comes first when sections are ordered. */
     get priority() {
         return 100;

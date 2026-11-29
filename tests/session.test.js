@@ -862,3 +862,20 @@ test('the search remembered is the whole of it, type included', async () => {
     await c.activate({key: 'files:f', providerId: 'files', result: result('f', 'Facture.pdf')});
     assertEquals(queryHistory.entries, ['/pdf facture']);
 });
+
+test('a path typed goes to the paths alone; without them, to every source as usual', async () => {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', results: [result('1', 'Documents')]});
+    const paths = fakeProvider(scheduler, {id: 'paths', results: [{...result('2', 'Documents'), providerScore: 1}]});
+    const s = setup([apps, paths]);
+    await s.controller.search('~/Doc');
+    assertEquals([apps.searches, paths.searches], [[], ['~/Doc']]);
+    await s.controller.search('docu');
+    assertEquals([apps.searches, paths.searches], [['docu'], ['~/Doc', 'docu']]);
+    await s.controller.search('/pdf facture');
+    assertEquals(paths.searches.length, 2, 'a type of file is not a path');
+    const alone = fakeProvider(scheduler, {id: 'apps', results: []});
+    const t = setup([alone]);
+    await t.controller.search('~/Doc');
+    assertEquals(alone.searches, ['~/Doc'], 'no source of paths: searched as any text');
+});

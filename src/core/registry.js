@@ -79,3 +79,27 @@ export class ProviderRegistry {
         }
     }
 }
+
+// The sources that come with another one, never chosen on their own: the paths typed, with the files.
+const FOLLOWERS = Object.freeze({files: 'paths'});
+
+/**
+ * The sources to start: those enabled, each followed by the one that comes with it.
+ *
+ * @param {string[]} enabledIds
+ * @returns {string[]}
+ */
+export function withFollowers(enabledIds) {
+    if (!Array.isArray(enabledIds))
+        return [];
+    const followers = new Set(Object.values(FOLLOWERS));
+    const ids = [];
+    for (const id of enabledIds) {
+        if (followers.has(id) || ids.includes(id))
+            continue;
+        ids.push(id);
+        if (Object.hasOwn(FOLLOWERS, id))
+            ids.push(FOLLOWERS[id]);
+    }
+    return ids;
+}

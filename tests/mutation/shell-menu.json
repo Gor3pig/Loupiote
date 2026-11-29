@@ -442,8 +442,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "Tab on a type jumps instead of completing",
-   "old": "                if (this.#selectedItem()?.result?.completesTo)\n                    this.#activate(this.#selectedItem());\n                else\n                    this.#jumpSection(1);",
-   "new": "                this.#jumpSection(1);",
+   "old": "                if (this.#selectedItem()?.result?.completesTo)\n                    this.#activate(this.#selectedItem());\n                else if",
+   "new": "                if (false)\n                    this.#activate(this.#selectedItem());\n                else if",
    "command": [
     "env",
     "FILES_PARTS=types",
@@ -567,9 +567,9 @@
   },
   {
    "file": "src/stylesheet-dark.css",
-   "label": "the row under the pointer looks chosen",
+   "label": "the row under the pointer shows nothing in the dark style",
    "old": ".luciole-row:hover {\n    background-color: rgba(255, 255, 255, 0.08);",
-   "new": ".luciole-row:hover {\n    background-color: rgba(120, 174, 237, 0.24);",
+   "new": ".luciole-row:hover {\n    background-color: rgba(255, 255, 255, 0);",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -1012,7 +1012,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "a click with the double click does not choose the row",
-   "old": "        this.#navigated = true;\n        this.#choose(item.key);\n    }\n\n    #activate(item) {",
+   "old": "        this.#navigated = true;\n        this.#choose(item.key);\n    }\n\n    // Puts a completion in the field",
    "new": "    }\n\n    #activate(item) {",
    "command": [
     "env",
@@ -1122,6 +1122,54 @@
    "label": "the outline of the menu's blur takes the corners of the window",
    "old": "(theme?.get_border_radius(corner) ?? 0) * scale",
    "new": "16 * scale",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "Tab does not complete a path",
+   "old": "                else if (this.#selectedItem()?.result?.tabCompletesTo)\n                    this.#completeWith(this.#selectedItem().result.tabCompletesTo);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the rest of a path is never shown in grey",
+   "old": "        ghost.visible = room > 8;",
+   "new": "        ghost.visible = false;",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the grey rest is put under the cursor",
+   "old": "        const after = x + (text.cursor_size > 0 ? text.cursor_size : 2) + 1;",
+   "new": "        const after = x;",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the paths are never started",
+   "old": "            withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "            settings.get_strv('providers-enabled'));",
    "command": [
     "env",
     "FILES_PARTS=menu",

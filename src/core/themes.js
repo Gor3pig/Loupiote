@@ -223,6 +223,7 @@ export function themeStylesheet(colors) {
         inPanel('.luciole-entry', `background-color: ${colors.surface}; color: ${colors.text};`),
         inPanel('.luciole-entry:focus', `box-shadow: inset 0 0 0 2px ${colors.match};`),
         inPanel('.luciole-entry StLabel.hint-text', `color: ${colors.muted};`),
+        inPanel('.luciole-entry-ghost', `color: ${colors.muted};`),
         inPanel('.luciole-entry-icon', `color: ${colors.muted};`),
         inPanel('.luciole-history-hint', `color: ${colors.muted};`),
         inPanel('.luciole-chip', `background-color: ${colors.surface}; color: ${colors.text};`),

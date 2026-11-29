@@ -46,3 +46,7 @@ test('the words are translated', () => {
     const items = helpItems({providerId: 'apps', result: {}}, {canPreview: false, gettext: text => `[${text}]`});
     assertEquals(items, [{label: '[Open]', key: '[Enter]'}, {label: '[Actions]', key: '[Ctrl+K]'}]);
 });
+
+test('a path typed: Tab completes it, Enter opens it, and it has the actions of a file', () => {
+    assertEquals(said({providerId: 'paths', result: {tabCompletesTo: '~/Documents/', data: {folder: true}}}), ['Complete Tab', 'Open in Files Enter', 'Actions Ctrl+K']);
+});

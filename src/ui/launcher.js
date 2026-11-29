@@ -4,6 +4,7 @@
 import Atk from 'gi://Atk';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
@@ -15,6 +16,7 @@ import {backdropClass, motionEnabled, verticalLayout} from '../core/layout.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
+import {ghostSuffix} from '../core/typed-path.js';
 import * as compat from '../shell/compat.js';
 import {setBackgroundBlur, setBackgroundOpacity} from '../shell/appearance.js';
 import {ContextMenu, destroyClosedMenus} from '../shell/context-menu.js';
@@ -107,6 +109,8 @@ export class Launcher {
     #overlay = null;
     #panel = null;
     #entry = null;
+    // The rest of a path typed, in grey after the text: what Tab would add (see #updateGhost).
+    #ghost = null;
     #view = null;
     #grab = null;
     #stopFocusWatch = null;
@@ -350,6 +354,7 @@ export class Launcher {
         this.#overlay = null;
         this.#panel = null;
         this.#entry = null;
+        this.#ghost = null;
         this.#view = null;
         this.#items = [];
     }
@@ -412,6 +417,12 @@ export class Launcher {
             return;
         this.#navigated = true;
         this.#choose(item.key);
+    }
+
+    // Puts a completion in the field, the cursor at its end: the search follows the new text.
+    #completeWith(text) {
+        this.#entry.set_text(text);
+        this.#entry.clutter_text.set_cursor_position(-1);
     }
 
     #activate(item) {
@@ -951,6 +962,35 @@ export class Launcher {
             bar.add_child(pair);
         }
         bar.visible = items.length > 0;
+        this.#updateGhost();
+    }
+
+    // In grey after the text, the rest of the chosen path ("~/Doc" + "uments/"), where the text ends.
+    // Nothing when the cursor is not at the end, or the field scrolled (the text is too long).
+    #updateGhost() {
+        const ghost = this.#ghost;
+        if (!ghost)
+            return;
+        const text = this.#entry.clutter_text;
+        const value = text.get_text();
+        const rest = ghostSuffix(value, this.#selectedItem()?.result?.tabCompletesTo);
+        const atEnd = text.get_cursor_position() === -1 || text.get_cursor_position() === value.length;
+        const [found, x, y] = rest !== '' && atEnd ? text.position_to_coords(-1) : [false, 0, 0];
+        if (!found) {
+            ghost.hide();
+            return;
+        }
+        // Just past the cursor (2 pixels wide unless the theme says otherwise), not under it.
+        const after = x + (text.cursor_size > 0 ? text.cursor_size : 2) + 1;
+        const [textX, textY] = text.get_transformed_position();
+        const [layerX, layerY] = ghost.get_parent().get_transformed_position();
+        const room = text.get_transformed_size()[0] - after;
+        ghost.set_text(rest);
+        ghost.set_position(Math.round(textX - layerX + after), Math.round(textY - layerY + y));
+        // Only what fits in the field is shown.
+        ghost.set_width(Math.max(0, Math.floor(room)));
+        ghost.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        ghost.visible = room > 8;
     }
 
     #checkFocus() {
@@ -1043,7 +1083,18 @@ export class Launcher {
         });
         const chipBox = new St.BoxLayout({style_class: 'luciole-chips', visible: false});
         const emptyHint = new St.Label({style_class: 'luciole-empty-hint', visible: false});
-        panel.add_child(entry);
+        // The field, with the rest of a path typed shown in grey over it, after the text.
+        const entryBox = new St.Widget({layout_manager: new Clutter.BinLayout(), x_expand: true});
+        entryBox.add_child(entry);
+        // Over the field, a layer of its size where the grey text is put where the text ends.
+        // (Bound to the field itself: laid out by its own content, it would move when that changes.)
+        const ghostLayer = new Clutter.Actor();
+        ghostLayer.add_constraint(new Clutter.BindConstraint({source: entry, coordinate: Clutter.BindCoordinate.ALL}));
+        const ghost = new St.Label({style_class: 'luciole-entry-ghost', visible: false});
+        ghostLayer.add_child(ghost);
+        entryBox.add_child(ghostLayer);
+        this.#ghost = ghost;
+        panel.add_child(entryBox);
         panel.add_child(chipBox);
         panel.add_child(emptyHint);
         panel.add_child(view.actor);
@@ -1192,9 +1243,12 @@ export class Launcher {
                     this.#moveSelection(-1);
                 return Clutter.EVENT_STOP;
             case Clutter.KEY_Tab:
-                // On a type of file, Tab completes the field, like Enter.
+                // On a type of file, Tab completes the field, like Enter; on a path typed, it
+                // completes the path ("~/Doc" -> "~/Documents/") and Enter opens it.
                 if (this.#selectedItem()?.result?.completesTo)
                     this.#activate(this.#selectedItem());
+                else if (this.#selectedItem()?.result?.tabCompletesTo)
+                    this.#completeWith(this.#selectedItem().result.tabCompletesTo);
                 else
                     this.#jumpSection(1);
                 return Clutter.EVENT_STOP;

@@ -5,6 +5,7 @@ import Gio from 'gi://Gio';
 
 import {cleanActions} from './action-menu.js';
 import {categoriesOf, effectiveFilter} from './categories.js';
+import {isTypedPath} from './typed-path.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
 import {mergeResults} from './merge.js';
@@ -95,6 +96,8 @@ export class SearchController {
     #filter = null;
     // The type of file the current search is restricted to ("/pdf ..."), or null.
     #typeFilter = null;
+    // The query is a path typed ("~/Doc"): only the source of the paths answers it.
+    #typedPath = false;
 
     /**
      * @param {object} options
@@ -143,6 +146,8 @@ export class SearchController {
     // they are a source of their own), else the chosen one, or all of them.
     #searched() {
         const providers = this.#getProviders();
+        if (this.#typedPath)
+            return providers.filter(provider => provider.id === 'paths');
         if (this.#typeFilter !== null) {
             const folders = this.#typeFilter === 'folders' && providers.some(provider => provider.id === 'folders');
             return providers.filter(provider => provider.id === (folders ? 'folders' : 'files'));
@@ -174,6 +179,7 @@ export class SearchController {
         }
         // "/pdf facture": "facture" among the PDF files only.
         this.#typeFilter = typed?.type ?? null;
+        this.#typedPath = this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders().some(provider => provider.id === 'paths');
         const query = typed ? typed.text : this.#query;
         const matcher = createMatcher(query);
         this.#emptyQuery = matcher.isEmpty;
