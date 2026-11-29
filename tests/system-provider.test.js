@@ -30,7 +30,25 @@ function panel(id, name, keywords = []) {
     return {id, name, keywords, icon: null, launched, launch: () => launched.push(id)};
 }
 
-async function setup({actions = fakeActions(), panels = [panel('gnome-wifi-panel.desktop', 'Wi-Fi', ['Réseau']), panel('gnome-sound-panel.desktop', 'Son', ['Volume'])], failActions = false} = {}) {
+// A stand-in for the quick settings: what the computer has, as it is now, and what was turned.
+function fakeQuick(states = {dark: true, dnd: false, 'night-light': false}) {
+    const turned = [];
+    const asked = [];
+    return {
+        turned,
+        asked,
+        async states(wanted) {
+            asked.push(wanted);
+            return wanted.filter(id => id in states).map(id => ({id, on: states[id]}));
+        },
+        async turn(id, on) {
+            turned.push([id, on]);
+        },
+        destroy() {},
+    };
+}
+
+async function setup({actions = fakeActions(), panels = [panel('gnome-wifi-panel.desktop', 'Wi-Fi', ['Réseau']), panel('gnome-sound-panel.desktop', 'Son', ['Volume'])], failActions = false, quick = fakeQuick()} = {}) {
     const log = recordingLog();
     const provider = new SystemProvider({
         systemActions: async () => {
@@ -39,10 +57,11 @@ async function setup({actions = fakeActions(), panels = [panel('gnome-wifi-panel
             return actions;
         },
         panels: () => panels,
+        quickSettings: quick,
     });
     await provider.init({gettext: text => text, log});
     const search = query => provider.search(query, {cancellable: new Gio.Cancellable(), limit: 4, emit() {}});
-    return {provider, actions, panels, log, search};
+    return {provider, actions, panels, quick, log, search};
 }
 
 const ids = results => results.map(result => result.id);
@@ -170,4 +189,39 @@ test('the destroyed provider forgets everything', async () => {
     const t = await setup();
     t.provider.destroy();
     assertEquals(await t.search('wifi'), []);
+});
+
+test('a quick setting is read only when the text may be about it, and shows its state', async () => {
+    const t = await setup();
+    await t.search('son');
+    assertEquals(t.quick.asked, [], 'a search about something else reads no setting');
+    const results = await t.search('sombre');
+    assertEquals(t.quick.asked, [['dark']]);
+    const dark = results.find(result => result.id === 'quick:dark');
+    assertEquals([dark.title, dark.badge, dark.subtitle], ['Dark Style', {text: 'On', on: true}, 'Quick setting · Enter switches to the light style']);
+    assertEquals((await t.search('wifi')).filter(result => result.id.startsWith('quick:')), [], 'a computer without Wi-Fi offers none');
+});
+
+test('Enter turns a quick setting the other way from what its row showed', async () => {
+    const t = await setup();
+    const [dark] = (await t.search('sombre')).filter(result => result.id === 'quick:dark');
+    await t.provider.activate(dark);
+    const [night] = (await t.search('veilleuse')).filter(result => result.id === 'quick:night-light');
+    await t.provider.activate(night);
+    assertEquals(t.quick.turned, [['dark', false], ['night-light', true]]);
+    let refused = null;
+    try {
+        await t.provider.activate({id: 'quick:wifi', data: {kind: 'quick', setting: 'dark', on: true}});
+    } catch (error) {
+        refused = error.message;
+    }
+    assertEquals(refused, 'unknown system item', 'a row that does not say what it is does nothing');
+    assertEquals(t.quick.turned.length, 2);
+});
+
+test('the shell\'s actions and the panels are handed over before the quick settings are read', async () => {
+    const t = await setup();
+    const early = [];
+    await t.provider.search('wifi', {cancellable: new Gio.Cancellable(), limit: 4, emit: batch => early.push(ids(batch))});
+    assertEquals(early, [['panel:gnome-wifi-panel.desktop', 'panel:gnome-sound-panel.desktop']]);
 });

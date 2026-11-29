@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:23+0100\n"
+"POT-Creation-Date: 2026-11-29 15:37+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -70,6 +70,10 @@ msgid "Open in Files"
 msgstr "Ouvrir dans Fichiers"
 
 #: src/core/help-bar.js
+msgid "Toggle"
+msgstr "Basculer"
+
+#: src/core/help-bar.js
 msgid "Complete"
 msgstr "Compléter"
 
@@ -96,6 +100,66 @@ msgstr "Actions"
 #: src/core/help-bar.js
 msgid "Ctrl+K"
 msgstr "Ctrl+K"
+
+#: src/core/quick-settings.js
+msgid "Dark Style"
+msgstr "Style sombre"
+
+#: src/core/quick-settings.js
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#: src/core/quick-settings.js
+msgid "Night Light"
+msgstr "Veilleuse"
+
+#: src/core/quick-settings.js
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: src/core/quick-settings.js
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: src/core/quick-settings.js
+msgid "Airplane Mode"
+msgstr "Mode avion"
+
+#: src/core/quick-settings.js
+msgid "Enter switches to the light style"
+msgstr "Entrée passe au style clair"
+
+#: src/core/quick-settings.js
+msgid "Enter switches to the dark style"
+msgstr "Entrée passe au style sombre"
+
+#: src/core/quick-settings.js
+msgid "Enter turns it off"
+msgstr "Entrée le désactive"
+
+#: src/core/quick-settings.js
+msgid "Enter turns it on"
+msgstr "Entrée l’active"
+
+#: src/core/quick-settings.js
+msgid "Quick setting"
+msgstr "Réglage rapide"
+
+#: src/core/quick-settings.js
+msgid "On"
+msgstr "Activé"
+
+#: src/core/quick-settings.js
+msgid "Off"
+msgstr "Désactivé"
+
+#: src/core/quick-settings.js
+msgid "Turned off"
+msgstr "Désactivé"
+
+#: src/core/quick-settings.js
+msgid "Turned on"
+msgstr "Activé"
 
 #: src/core/session.js
 msgid "File Types"
@@ -157,9 +221,17 @@ msgstr "Fichiers"
 msgid "Calculator"
 msgstr "Calculatrice"
 
+#: src/prefs.js
+msgid "Calculations, conversions, dates and time zones"
+msgstr "Calculs, conversions, dates et fuseaux horaires"
+
 #: src/prefs.js src/providers/system.js
 msgid "System"
 msgstr "Système"
+
+#: src/prefs.js
+msgid "Actions, Settings panels and quick settings"
+msgstr "Actions, panneaux de Paramètres et réglages rapides"
 
 #: src/prefs.js
 msgid "Luciole icon: a firefly glowing in a jar"

@@ -20,6 +20,8 @@
 .luciole-panel .luciole-row-text { color: #c0caf5; }
 .luciole-panel .luciole-row-match { color: #bb9af7; }
 .luciole-panel .luciole-row-subtitle { color: #a9b1d6; }
+.luciole-panel .luciole-row-badge { background-color: rgba(192, 202, 245, 0.12); }
+.luciole-panel .luciole-row-badge-on { background-color: rgba(122, 162, 247, 0.3); }
 .luciole-panel .luciole-type-chip { background-color: #7aa2f7; color: #1a1a1a; }
 .luciole-context-menu-themed .popup-menu-content { background-color: #16161e; border: 1px solid #3b4261; }
 .luciole-context-menu-themed .popup-menu-item { color: #c0caf5; }

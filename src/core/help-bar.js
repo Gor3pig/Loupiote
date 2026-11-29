@@ -28,6 +28,9 @@ export function helpItems(item, {canPreview, spacePreviews = true, gettext}) {
         open = _('Copy Result');
     else if (item.result.data?.folder === true)
         open = _('Open in Files');
+    // A quick setting: Enter turns it the other way.
+    else if (item.result.data?.kind === 'quick')
+        open = _('Toggle');
     const list = [{label: open, key: _('Enter')}];
     // A path typed: Tab completes the field with it ("~/Doc" -> "~/Documents/").
     if (typeof item.result.tabCompletesTo === 'string')

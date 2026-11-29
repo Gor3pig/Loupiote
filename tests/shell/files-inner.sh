@@ -1374,6 +1374,33 @@ echo "ok: back to the single click, one click opens the result"
 sleep 0.4
 fi
 
+# A quick setting: its row says its state; Enter turns it, says so, and the window closes.
+if part quick; then
+fresh_start
+G="gsettings"
+SCHEME=$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)
+G_MESSAGES_DEBUG= $G set org.gnome.desktop.interface color-scheme default
+badge_of() { # badge_of <title>: the state shown on the right of that row, or "none"
+    shell_eval "(function() { let found = 'none'; (function walk(a) { if (a.style_class === 'luciole-row') { const labels = []; (function all(b) { if (b instanceof imports.gi.St.Label) labels.push(b); b.get_children().forEach(all); })(a); if (labels.map(l => l.text).join('').startsWith('$1')) { const badge = labels.find(l => (l.style_class || '').includes('luciole-row-badge')); found = badge ? badge.text + (badge.style_class.includes('luciole-row-badge-on') ? ' on' : ' off') : 'no badge'; } } a.get_children().forEach(walk); })(global.stage); return found; })()"
+}
+typed sombre
+wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the dark style was not found (last: $(last_results))"
+[ "$(badge_of 'Style sombre')" = "Désactivé off" ] || fail "quick: the row should say the dark style is off ('$(badge_of 'Style sombre')')"
+SHOWN=$(grep -cF "confirmation shown" "$LOG")
+CLOSED_Q=$(launcher_closed_count)
+press Return
+wait_log "confirmation shown" $((SHOWN + 1)) || fail "quick: no confirmation once turned"
+i=0; while [ "$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)" != "'prefer-dark'" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
+[ "$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)" = "'prefer-dark'" ] || fail "quick: Enter did not turn the dark style on"
+wait_log "[Luciole] closed" $((CLOSED_Q + 1)) || fail "quick: the window did not close after the confirmation"
+reopen_launcher
+typed sombre
+wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the dark style was not found again (last: $(last_results))"
+[ "$(badge_of 'Style sombre')" = "Activé on" ] || fail "quick: the row should now say the dark style is on ('$(badge_of 'Style sombre')')"
+G_MESSAGES_DEBUG= $G set org.gnome.desktop.interface color-scheme "$SCHEME"
+echo "ok: a quick setting shows its state, Enter turns it, says so and closes the window"
+fi
+
 # A source switched off or on in the preferences takes effect at once, the window open: its results
 # and its chip go, then come back.
 if part sources; then

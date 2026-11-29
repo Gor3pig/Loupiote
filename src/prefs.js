@@ -30,8 +30,8 @@ const PROVIDERS = [
     {id: 'apps', title: () => _('Applications')},
     {id: 'files', title: () => _('Files')},
     {id: 'folders', title: () => _('Folders')},
-    {id: 'calc', title: () => _('Calculator')},
-    {id: 'system', title: () => _('System')},
+    {id: 'calc', title: () => _('Calculator'), subtitle: () => _('Calculations, conversions, dates and time zones')},
+    {id: 'system', title: () => _('System'), subtitle: () => _('Actions, Settings panels and quick settings')},
 ];
 
 /** Which GNOME shortcut already uses this accelerator, if any ("schema key"). */
@@ -551,7 +551,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             description: _('What Luciole searches.'),
         });
         for (const provider of PROVIDERS) {
-            const row = new Adw.SwitchRow({title: provider.title()});
+            const row = new Adw.SwitchRow({title: provider.title(), ...provider.subtitle ? {subtitle: provider.subtitle()} : {}});
             const sync = () => {
                 row.active = settings.get_strv('providers-enabled').includes(provider.id);
             };

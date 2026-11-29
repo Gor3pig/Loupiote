@@ -190,6 +190,14 @@ export class ResultsView {
                 : {icon_name: typeof result.icon === 'string' ? result.icon : FALLBACK_ICON}),
         }));
         content.add_child(text);
+        // A state shown on the right (a quick setting: on or off).
+        if (typeof result.badge?.text === 'string' && result.badge.text !== '') {
+            content.add_child(new St.Label({
+                text: result.badge.text,
+                style_class: result.badge.on ? 'luciole-row-badge luciole-row-badge-on' : 'luciole-row-badge',
+                y_align: Clutter.ActorAlign.CENTER,
+            }));
+        }
 
         const row = new St.Button({
             style_class: 'luciole-row',
@@ -199,7 +207,8 @@ export class ResultsView {
             // The left button opens the result (or chooses it, see the launcher), the right one shows its actions.
             button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,
         });
-        describeResult(row, result.title, result.subtitle);
+        // (The state, when there is one, is read out with the rest.)
+        describeResult(row, result.title, [result.subtitle, result.badge?.text].filter(part => typeof part === 'string' && part !== '').join(' · '));
         row.connect('clicked', (_row, button) => {
             if (button === Clutter.BUTTON_SECONDARY)
                 this.#onContextMenu(item);

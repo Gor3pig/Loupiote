@@ -50,3 +50,7 @@ test('the words are translated', () => {
 test('a path typed: Tab completes it, Enter opens it, and it has the actions of a file', () => {
     assertEquals(said({providerId: 'paths', result: {tabCompletesTo: '~/Documents/', data: {folder: true}}}), ['Complete Tab', 'Open in Files Enter', 'Actions Ctrl+K']);
 });
+
+test('a quick setting: Enter toggles it', () => {
+    assertEquals(said({providerId: 'system', result: {data: {kind: 'quick', setting: 'dark', on: true}}}), ['Toggle Enter']);
+});

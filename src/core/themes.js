@@ -240,6 +240,9 @@ export function themeStylesheet(colors) {
         inPanel('.luciole-row-text', `color: ${colors.text};`),
         inPanel('.luciole-row-match', `color: ${colors.match};`),
         inPanel('.luciole-row-subtitle', `color: ${colors.muted};`),
+        // The state of a quick setting: the accent when on, a faint tint of the text when off.
+        inPanel('.luciole-row-badge', `background-color: ${rgba(colors.text, 0.12)};`),
+        inPanel('.luciole-row-badge-on', `background-color: ${rgba(colors.accent, 0.3)};`),
         inPanel('.luciole-type-chip', `background-color: ${colors.accent}; color: ${onAccent};`),
         inMenu('.popup-menu-content', `background-color: ${colors.menu}; border: 1px solid ${colors.border};`),
         inMenu('.popup-menu-item', `color: ${colors.text};`),

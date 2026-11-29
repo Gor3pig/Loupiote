@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:23+0100\n"
+"POT-Creation-Date: 2026-11-29 15:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,6 +71,10 @@ msgid "Open in Files"
 msgstr ""
 
 #: src/core/help-bar.js
+msgid "Toggle"
+msgstr ""
+
+#: src/core/help-bar.js
 msgid "Complete"
 msgstr ""
 
@@ -96,6 +100,66 @@ msgstr ""
 
 #: src/core/help-bar.js
 msgid "Ctrl+K"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Dark Style"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Do Not Disturb"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Night Light"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Wi-Fi"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Bluetooth"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Airplane Mode"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Enter switches to the light style"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Enter switches to the dark style"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Enter turns it off"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Enter turns it on"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Quick setting"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "On"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Off"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Turned off"
+msgstr ""
+
+#: src/core/quick-settings.js
+msgid "Turned on"
 msgstr ""
 
 #: src/core/session.js
@@ -158,8 +222,16 @@ msgstr ""
 msgid "Calculator"
 msgstr ""
 
+#: src/prefs.js
+msgid "Calculations, conversions, dates and time zones"
+msgstr ""
+
 #: src/prefs.js src/providers/system.js
 msgid "System"
+msgstr ""
+
+#: src/prefs.js
+msgid "Actions, Settings panels and quick settings"
 msgstr ""
 
 #: src/prefs.js

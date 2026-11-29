@@ -1224,6 +1224,30 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the state of a quick setting is not shown",
+   "old": "        if (typeof result.badge?.text === 'string' && result.badge.text !== '') {",
+   "new": "        if (false) {",
+   "command": [
+    "env",
+    "FILES_PARTS=quick",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a quick setting on looks off",
+   "old": "                style_class: result.badge.on ? 'luciole-row-badge luciole-row-badge-on' : 'luciole-row-badge',",
+   "new": "                style_class: 'luciole-row-badge',",
+   "command": [
+    "env",
+    "FILES_PARTS=quick",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

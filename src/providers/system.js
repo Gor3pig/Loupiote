@@ -5,7 +5,9 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import {Provider} from '../core/provider.js';
+import {QUICK_PREFIX, quickSettingResults, quickSettingsFor} from '../core/quick-settings.js';
 import {ACTION_PREFIX, actionResults, KNOWN_ACTIONS, PANEL_PREFIX, panelResults} from '../core/system-items.js';
+import {QuickSettingsBackend} from './quick-settings-backend.js';
 
 // The panels of the Settings application are desktop files that are not listed as applications.
 const PANEL_FILE = /^gnome-[a-z0-9-]+-panel\.desktop$/;
@@ -36,8 +38,9 @@ function installedPanels() {
 
 /**
  * What the system itself offers: its actions (lock the screen, power off, suspend...), asked of
- * the shell, which knows which exist here and confirms the drastic ones with its own dialog, and
- * the panels of Settings. Luciole reads no setting: it only asks for an action or opens a panel.
+ * the shell, which knows which exist here and confirms the drastic ones with its own dialog; the
+ * panels of Settings; and the quick settings (dark style, Wi-Fi...), read only when a search is
+ * about them, and turned only by Enter on their row.
  */
 export class SystemProvider extends Provider {
     #gettext = null;
@@ -46,16 +49,19 @@ export class SystemProvider extends Provider {
     #panelsOf;
     #actions = null;
     #panels = [];
+    #quick;
 
     /**
      * @param {object} [options] - for tests
      * @param {() => Promise<object>} [options.systemActions] - the shell's action list
      * @param {() => Array<object>} [options.panels] - the installed Settings panels
+     * @param {object} [options.quickSettings] - reads and turns the quick settings (QuickSettingsBackend)
      */
-    constructor({systemActions = shellSystemActions, panels = installedPanels} = {}) {
+    constructor({systemActions = shellSystemActions, panels = installedPanels, quickSettings = new QuickSettingsBackend()} = {}) {
         super();
         this.#actionsOf = systemActions;
         this.#panelsOf = panels;
+        this.#quick = quickSettings;
     }
 
     get id() {
@@ -80,8 +86,10 @@ export class SystemProvider extends Provider {
         return 4;
     }
 
+    // The quick settings may ask a service (Wi-Fi, Bluetooth), which may take a moment: what the
+    // shell and Settings give is handed over first, at once.
     get timeoutMs() {
-        return 100;
+        return 400;
     }
 
     async init({gettext, log}) {
@@ -99,9 +107,10 @@ export class SystemProvider extends Provider {
     destroy() {
         this.#actions = null;
         this.#panels = [];
+        this.#quick?.destroy?.();
     }
 
-    async search(query) {
+    async search(query, {cancellable = null, emit = () => {}} = {}) {
         const _ = this.#gettext;
         const results = panelResults(this.#panels, _);
         if (this.#actions) {
@@ -113,7 +122,12 @@ export class SystemProvider extends Provider {
                 iconName: this.#actions.getIconName(id),
             })), _));
         }
-        return results;
+        // The quick settings the text may be about, and only those, as they are now.
+        const quick = quickSettingsFor(query, _);
+        if (quick.length === 0)
+            return results;
+        emit(results);
+        return [...results, ...quickSettingResults(await this.#quick.states(quick, cancellable), _)];
     }
 
     async activate(result) {
@@ -123,6 +137,9 @@ export class SystemProvider extends Provider {
             if (!this.#actions)
                 throw new Error('the system actions are not available');
             this.#actions.activateAction(action);
+        } else if (kind === 'quick' && result.id === `${QUICK_PREFIX}${result.data.setting}` && typeof result.data.on === 'boolean') {
+            // Turned the other way from what the row showed, as the user saw it.
+            await this.#quick.turn(result.data.setting, !result.data.on);
         } else if (kind === 'panel' && typeof panel === 'string' && result.id === `${PANEL_PREFIX}${panel}`) {
             const known = this.#panels.find(candidate => candidate.id === panel);
             if (!known)

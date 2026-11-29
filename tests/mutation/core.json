@@ -2801,6 +2801,150 @@
    "label": "UTC itself has no offset",
    "old": "    if (match[1] === undefined)\n        return 0;\n",
    "new": ""
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "the words of a quick setting do not find it",
+   "old": "        .filter(setting => [names[setting.id], ...setting.words].some(text => matcher.matchFolded(fold(text)) !== null))",
+   "new": "        .filter(setting => [names[setting.id]].some(text => matcher.matchFolded(fold(text)) !== null))"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "an unknown quick setting is shown",
+   "old": "        if (!IDS.has(state?.id) || typeof state.on !== 'boolean' || results.some(result => result.data.setting === state.id))",
+   "new": "        if (typeof state?.on !== 'boolean' || results.some(result => result.data.setting === state.id))"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "a quick setting is shown twice",
+   "old": "        if (!IDS.has(state?.id) || typeof state.on !== 'boolean' || results.some(result => result.data.setting === state.id))",
+   "new": "        if (!IDS.has(state?.id) || typeof state.on !== 'boolean')"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "the state shown is always on",
+   "old": "            badge: {text: state.on ? _('On') : _('Off'), on: state.on},",
+   "new": "            badge: {text: _('On'), on: true},"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "Enter is said to turn the dark style on when it is",
+   "old": "            enter = state.on ? _('Enter switches to the light style') : _('Enter switches to the dark style');",
+   "new": "            enter = _('Enter switches to the dark style');"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "the row forgets what it showed",
+   "old": "            data: {kind: 'quick', setting: state.id, on: state.on},",
+   "new": "            data: {kind: 'quick', setting: state.id, on: false},"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "the dark style is read from any scheme",
+   "old": "            return settings.get_string(key) === 'prefer-dark';",
+   "new": "            return settings.get_string(key) !== 'default';"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Do Not Disturb is read the wrong way round",
+   "old": "            return !settings.get_boolean(key);",
+   "new": "            return settings.get_boolean(key);"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Do Not Disturb is turned the wrong way round",
+   "old": "                settings.set_boolean(key, id === 'dnd' ? !on : on);",
+   "new": "                settings.set_boolean(key, on);"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "the light style is set to light rather than to the default",
+   "old": "                settings.set_string(key, on ? 'prefer-dark' : 'default');",
+   "new": "                settings.set_string(key, on ? 'prefer-dark' : 'prefer-light');"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "a setting not installed is read",
+   "old": "        return settings && settings.settings_schema.has_key(key) ? {settings, key} : null;",
+   "new": "        return {settings, key};"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "airplane mode is offered where GNOME does not show it",
+   "old": "            if (rfkill?.ShouldShowAirplaneMode === true && wanted.has('airplane'))",
+   "new": "            if (rfkill && wanted.has('airplane'))"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Bluetooth is offered without Bluetooth",
+   "old": "            if (rfkill?.BluetoothHasAirplaneMode === true && rfkill.BluetoothHardwareAirplaneMode !== true && wanted.has('bluetooth'))",
+   "new": "            if (rfkill && rfkill.BluetoothHardwareAirplaneMode !== true && wanted.has('bluetooth'))"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Bluetooth switched off by hardware is offered",
+   "old": "            if (rfkill?.BluetoothHasAirplaneMode === true && rfkill.BluetoothHardwareAirplaneMode !== true && wanted.has('bluetooth'))",
+   "new": "            if (rfkill?.BluetoothHasAirplaneMode === true && wanted.has('bluetooth'))"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Bluetooth is read the wrong way round",
+   "old": "                states.set('bluetooth', rfkill.BluetoothAirplaneMode !== true);",
+   "new": "                states.set('bluetooth', rfkill.BluetoothAirplaneMode === true);"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Bluetooth is turned the wrong way round",
+   "old": "            await this.#setProperty(RFKILL, 'BluetoothAirplaneMode', !on);",
+   "new": "            await this.#setProperty(RFKILL, 'BluetoothAirplaneMode', on);"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Wi-Fi is offered without a Wi-Fi device",
+   "old": "                if (await this.#getProperty(NM, device, NM_DEVICE, 'DeviceType', cancellable) === NM_DEVICE_TYPE_WIFI)",
+   "new": "                if (true)"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "Wi-Fi switched off by hardware is offered",
+   "old": "            if (manager.WirelessHardwareEnabled !== true)\n                return null;\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "only the settings asked for are not kept to",
+   "old": "        return ids.filter(id => states.has(id)).map(id => ({id, on: states.get(id)}));",
+   "new": "        return [...states].map(([id, on]) => ({id, on}));"
+  },
+  {
+   "file": "src/providers/quick-settings-backend.js",
+   "label": "a quick setting is turned with something else than on or off",
+   "old": "        if (typeof on !== 'boolean')\n            throw new Error('a quick setting is turned on or off');\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/system.js",
+   "label": "the quick settings are never offered",
+   "old": "        const quick = quickSettingsFor(query, _);",
+   "new": "        const quick = [];"
+  },
+  {
+   "file": "src/providers/system.js",
+   "label": "a quick setting is turned to what it already was",
+   "old": "            await this.#quick.turn(result.data.setting, !result.data.on);",
+   "new": "            await this.#quick.turn(result.data.setting, result.data.on);"
+  },
+  {
+   "file": "src/providers/system.js",
+   "label": "the panels wait for the quick settings",
+   "old": "        emit(results);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "a quick setting is said to open",
+   "old": "    else if (item.result.data?.kind === 'quick')\n        open = _('Toggle');\n",
+   "new": ""
   }
  ]
 }
