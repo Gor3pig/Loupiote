@@ -105,6 +105,16 @@ comme dans un terminal. `github.com` s'ouvre dans ton navigateur.
 <img src="docs/screenshots/calculator.fr.png" alt="Un calcul résolu dans le champ" width="400">
 </p>
 
+<p align="center">
+<img src="docs/screenshots/quick.fr.png" alt="Le style sombre, un réglage rapide, avec son état" width="400">
+<img src="docs/screenshots/emoji.fr.png" alt="La grille des émojis pour « :coeur »" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/content.fr.png" alt="Des documents trouvés par un mot de leur contenu" width="400">
+<img src="docs/screenshots/network.fr.png" alt="Le calcul d'un réseau : plage, masque, adresses" width="400">
+</p>
+
 ## Principes
 
 **Tout en local, aucun réseau** · **Rien de ce que tu tapes n'est envoyé** · **Pensée pour GNOME** · **Testée dans un vrai shell**

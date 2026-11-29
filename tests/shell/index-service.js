@@ -37,7 +37,8 @@ const FILES = [
 // INDEX_DEMO=en or fr: made-up everyday files instead, for the screenshots of the README.
 const DEMO = {
     en: [
-        ['/home/tester/Documents', 'Project plan.odt'], ['/home/tester/Documents', 'Budget 2026.ods'],
+        ['/home/tester/Documents', 'Project plan.odt'], ['/home/tester/Documents', 'House budget.ods', 'Roof (quote from Martin) 12,400, paid in two parts.'],
+        ['/home/tester/Documents/House', 'roof-quote-2026.pdf'], ['/home/tester/Documents', 'Spring works.odt', 'Ask again for the roof quote before March, or the works will slip.'],
         ['/home/tester/Documents', 'Invoice March.pdf'], ['/home/tester/Documents', 'Invoice February.pdf'],
         ['/home/tester/Documents', 'Meeting notes.md'], ['/home/tester/Pictures', 'Holiday by the sea.jpg'],
         ['/home/tester/Pictures', 'Profile picture.png'], ['/home/tester/Music', 'Morning playlist.ogg'],

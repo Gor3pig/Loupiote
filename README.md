@@ -103,6 +103,16 @@ name, as in a terminal. `github.com` opens in your browser.
 <img src="docs/screenshots/calculator.png" alt="A calculation answered in the field" width="400">
 </p>
 
+<p align="center">
+<img src="docs/screenshots/quick.png" alt="The dark style, a quick setting, with its state" width="400">
+<img src="docs/screenshots/emoji.png" alt="The grid of emoji for “:heart”" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/content.png" alt="Documents found by a word of their content" width="400">
+<img src="docs/screenshots/network.png" alt="A network worked out: range, mask, addresses" width="400">
+</p>
+
 ## Principles
 
 **Local only, no network** · **Nothing typed is ever sent anywhere** · **Made for GNOME** · **Tested in a real shell**
