@@ -136,6 +136,8 @@ if [ "${CAPTURE_CROP:-0}" = 1 ]; then
     else
         set -- $(actor_geometry luciole-panel)
         [ "$#" = 4 ] || fail "CAPTURE_CROP: the window of Luciole was not found"
+        # Where things are on the screen, for whoever measures the picture.
+        echo "captured geometry: panel $*; menu box $(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('popup-menu-content') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return [x, y, w, h].map(Math.round).join(' '); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")"
         # The menu of actions (GNOME's, over the window) may reach past it: the frame takes both.
         MENU_BOX=$(actor_geometry luciole-context-menu)
         if [ -n "$MENU_BOX" ]; then
