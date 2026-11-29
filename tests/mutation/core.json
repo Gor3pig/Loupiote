@@ -2762,12 +2762,6 @@
   },
   {
    "file": "src/core/datetime.js",
-   "label": "a past date without its year is not the next one",
-   "old": "    if (date[0] === null && target < today)\n        target = Date.UTC(year + 1, date[1] - 1, date[2]);\n",
-   "new": ""
-  },
-  {
-   "file": "src/core/datetime.js",
    "label": "a date in the past gives days",
    "old": "    if (days < 0 || days > MAX_DAYS)",
    "new": "    if (days > MAX_DAYS)"
@@ -3299,6 +3293,24 @@
    "label": "a favourite that answers from afar comes first",
    "old": "score: score + (score >= FAVOURITE_MIN && FAVOURITES.includes(entry.char)",
    "new": "score: score + (FAVOURITES.includes(entry.char)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "29 February rolls over to 1 March",
+   "old": "        if (target >= today && new Date(target).getUTCDate() === date[2])",
+   "new": "        if (target >= today)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date without a year may be in the past",
+   "old": "        if (target >= today && new Date(target).getUTCDate() === date[2])",
+   "new": "        if (new Date(target).getUTCDate() === date[2])"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date without a year always this year",
+   "old": "    for (let next = year; date[0] === null && next <= year + 8; next++) {",
+   "new": "    for (let next = year; date[0] === null && next <= year; next++) {"
   }
  ]
 }

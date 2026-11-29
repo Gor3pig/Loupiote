@@ -95,6 +95,10 @@ test('how many days until a date, this year or the next', () => {
     assertEquals(fr('jours jusqu\'au 15 janvier').result, '47\u00a0jours', 'past this year: the next one');
     assertEquals(fr('jours jusqu\'au 2027-01-13').result, '45\u00a0jours');
     assertEquals(fr('jours jusqu\'au 29/11').result, '0\u00a0jour');
+    // 29 February without a year: the next one that exists, in 2028, not 1 March 2027.
+    assertEquals(said(fr('jours jusqu\'au 29/02')), '457\u00a0jours | jusqu’au mardi 29 février 2028');
+    assertEquals(en('days until feb 29').result, '457 days');
+    assertEquals(en('days until feb 28').result, '91 days', 'other days stay in the next year');
     assertEquals(fr('jours jusqu\'au 1/1/2020'), null, 'in the past');
     assertEquals(fr('jours jusqu\'au 31/02'), null, 'no such day');
 });

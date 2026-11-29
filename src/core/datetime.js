@@ -393,10 +393,14 @@ function daysUntil(query, ctx) {
         return null;
     const [year, month, day] = dayIn(zone, now);
     const today = Date.UTC(year, month - 1, day);
+    // A date without its year is the next one to come that exists: 29 February is in the next
+    // leap year (Date.UTC would roll it over to 1 March in another).
     let target = Date.UTC(date[0] ?? year, date[1] - 1, date[2]);
-    // A date without its year is the next one to come.
-    if (date[0] === null && target < today)
-        target = Date.UTC(year + 1, date[1] - 1, date[2]);
+    for (let next = year; date[0] === null && next <= year + 8; next++) {
+        target = Date.UTC(next, date[1] - 1, date[2]);
+        if (target >= today && new Date(target).getUTCDate() === date[2])
+            break;
+    }
     const days = Math.round((target - today) / DAY_MS);
     if (days < 0 || days > MAX_DAYS)
         return null;
