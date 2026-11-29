@@ -8,12 +8,14 @@
 
 const MAX_INPUT = 2048;
 
-// Common endings of web sites that are not common endings of files.
+// Common endings of web sites that are not common endings of files. Left out although they are
+// endings of web sites too: ".me" (README.me), ".info" (GNU info files) and ".page" (Mallard help
+// pages); "www." or "https://" still makes them addresses.
 const SITE_ENDINGS = new Set([
-    'com', 'org', 'net', 'fr', 'io', 'dev', 'app', 'eu', 'de', 'uk', 'be', 'ch', 'ca', 'us', 'info',
-    'gov', 'edu', 'co', 'me', 'tv', 'xyz', 'it', 'es', 'nl', 'se', 'no', 'fi', 'dk', 'at', 'jp', 'cn',
+    'com', 'org', 'net', 'fr', 'io', 'dev', 'app', 'eu', 'de', 'uk', 'be', 'ch', 'ca', 'us',
+    'gov', 'edu', 'co', 'tv', 'xyz', 'it', 'es', 'nl', 'se', 'no', 'fi', 'dk', 'at', 'jp', 'cn',
     'ru', 'br', 'au', 'nz', 'ie', 'lu', 're', 'quebec', 'paris', 'bzh', 'online', 'site', 'blog', 'tech',
-    'cloud', 'page', 'wiki', 'gouv',
+    'cloud', 'wiki', 'gouv',
 ]);
 
 const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;

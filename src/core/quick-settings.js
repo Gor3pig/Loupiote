@@ -4,8 +4,7 @@
 // light, and, when the computer has them, Wi-Fi, Bluetooth and airplane mode. Each one shows
 // whether it is on; Enter turns it the other way. Pure: the states are read and set by the source.
 
-import {createMatcher} from './matching.js';
-import {fold} from './text.js';
+import {fold, wordStarts} from './text.js';
 
 export const QUICK_PREFIX = 'quick:';
 
@@ -46,12 +45,17 @@ export function quickSettingNames(gettext) {
 export function quickSettingsFor(query, gettext) {
     if (typeof query !== 'string')
         return [];
-    const matcher = createMatcher(query);
-    if (matcher.isEmpty)
+    // At the start of a word only: "a" is not after Wi-Fi because "sans fil" has an "a" in it.
+    const typed = fold(query).trim().replace(/\s+/g, ' ');
+    if (typed === '')
         return [];
+    const begins = text => {
+        const folded = fold(text);
+        return wordStarts(folded).some(start => folded.startsWith(typed, start));
+    };
     const names = quickSettingNames(gettext);
     return QUICK_SETTINGS
-        .filter(setting => [names[setting.id], ...setting.words].some(text => matcher.matchFolded(fold(text)) !== null))
+        .filter(setting => [names[setting.id], ...setting.words].some(begins))
         .map(setting => setting.id);
 }
 

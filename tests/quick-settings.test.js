@@ -20,6 +20,18 @@ test('the quick settings a text may be about: by their name or their words, in F
     assertEquals(quickSettingsFor(null, echo), []);
 });
 
+test('a quick setting is only offered when one of its words begins as typed', () => {
+    // "a" begins "airplane" and "avion" only: Wi-Fi ("sans fil"), the dark style ("clair") and the
+    // others have an "a" inside a word, which is not enough to ask the system for their state.
+    assertEquals(quickSettingsFor('a', echo), ['airplane']);
+    assertEquals(quickSettingsFor('fir', echo), [], '"fir" for Firefox begins none of their words');
+    assertEquals(quickSettingsFor('fil', echo), ['wifi'], 'the start of the second word of "sans fil"');
+    assertEquals(quickSettingsFor('  Mode   Sombre ', echo), ['dark'], 'case, accents and spaces aside');
+    assertEquals(quickSettingsFor('nuit', echo), [], 'not a word of any of them');
+    assertEquals(quickSettingsFor('ombre', echo), [], 'inside a word');
+    assertEquals(quickSettingsFor('éclairage', echo), ['night-light']);
+});
+
 test('a quick setting shows its state, and what Enter will do', () => {
     const [dark, dnd] = quickSettingResults([{id: 'dark', on: false}, {id: 'dnd', on: true}], echo);
     assertEquals([dark.id, dark.title, dark.badge, dark.subtitle, dark.activationConfirmation],

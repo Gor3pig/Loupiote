@@ -2798,12 +2798,6 @@
   },
   {
    "file": "src/core/quick-settings.js",
-   "label": "the words of a quick setting do not find it",
-   "old": "        .filter(setting => [names[setting.id], ...setting.words].some(text => matcher.matchFolded(fold(text)) !== null))",
-   "new": "        .filter(setting => [names[setting.id]].some(text => matcher.matchFolded(fold(text)) !== null))"
-  },
-  {
-   "file": "src/core/quick-settings.js",
    "label": "an unknown quick setting is shown",
    "old": "        if (!IDS.has(state?.id) || typeof state.on !== 'boolean' || results.some(result => result.data.setting === state.id))",
    "new": "        if (typeof state?.on !== 'boolean' || results.some(result => result.data.setting === state.id))"
@@ -3311,6 +3305,36 @@
    "label": "a date without a year always this year",
    "old": "    for (let next = year; date[0] === null && next <= year + 8; next++) {",
    "new": "    for (let next = year; date[0] === null && next <= year; next++) {"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "quick settings matched anywhere in a word",
+   "old": "        return wordStarts(folded).some(start => folded.startsWith(typed, start));",
+   "new": "        return folded.includes(typed);"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "quick settings typed text not folded",
+   "old": "    const typed = fold(query).trim().replace(/\\s+/g, ' ');",
+   "new": "    const typed = query.trim().replace(/\\s+/g, ' ');"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "quick settings spaces not made one",
+   "old": "    const typed = fold(query).trim().replace(/\\s+/g, ' ');",
+   "new": "    const typed = fold(query).trim();"
+  },
+  {
+   "file": "src/core/quick-settings.js",
+   "label": "quick settings only the name",
+   "old": "        .filter(setting => [names[setting.id], ...setting.words].some(begins))",
+   "new": "        .filter(setting => [names[setting.id]].some(begins))"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "file endings that are site endings too taken as addresses",
+   "old": "'ca', 'us',\n",
+   "new": "'ca', 'us', 'me', 'info', 'page',\n"
   }
  ]
 }

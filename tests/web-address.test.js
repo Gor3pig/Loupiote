@@ -19,6 +19,11 @@ test('a file name, a word, another scheme are not web addresses', () => {
     for (const odd of ['com', 'github.com/a b', 'notes.md', 'setup.py', 'rapport.pdf', 'firefox', 'a b.com', 'localhost:8080', 'javascript:alert(1)', 'ftp://x.com',
         'x..com', '-x.com', '10.0.0.1', 'x.com:99999', 'x.com:80:80', '', `${'a'.repeat(2050)}.com`, null])
         assertEquals(webAddress(odd), null, String(odd));
+    // Endings of files that are endings of web sites too: a file, unless "www." or a scheme says otherwise.
+    for (const name of ['README.me', 'notes.info', 'index.page'])
+        assertEquals(webAddress(name), null, name);
+    assertEquals(webAddress('www.about.me')?.url, 'https://www.about.me');
+    assertEquals(webAddress('https://example.info')?.url, 'https://example.info');
 });
 
 test('only an http or https address with a host is handed to the browser', () => {
