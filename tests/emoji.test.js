@@ -128,6 +128,9 @@ test('the table that comes with Luciole is read, and is sound', async () => {
     assertEquals(chars(findEmoji(table, 'coeur rouge', 1)), ['❤️']);
     assertEquals(chars(findEmoji(table, 'france', 1)), ['🇫🇷']);
     assertEquals(chars(findEmoji(table, 'red heart', 1)), ['❤️']);
+    assertEquals(chars(findEmoji(table, 'heart', 1)), ['❤️'], 'the red heart before the heart suit');
+    const hearts = chars(findEmoji(table, 'heart', 12));
+    assert(!hearts.includes('😉'), `the winking face ("heartbreaker") is not among the twelve shown: ${hearts.join(' ')}`);
     const licence = new TextDecoder().decode(Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_child('src').get_child('data').get_child('emoji-LICENSE.txt').load_contents(null)[1]);
     assert(licence.includes('Unicode') && licence.includes('PERMISSION'), 'the licence comes with the table');
 });

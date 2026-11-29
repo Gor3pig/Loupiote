@@ -2996,8 +2996,8 @@
   },
   {
    "file": "src/core/emoji.js",
-   "label": "the commonest are not put first among equals",
-   "old": "score: score + (FAVOURITES.includes(entry.char) ? 0.01 : 0)",
+   "label": "the commonest are not put first",
+   "old": "score: score + (score >= FAVOURITE_MIN && FAVOURITES.includes(entry.char) ? FAVOURITE_BONUS : 0)",
    "new": "score"
   },
   {
@@ -3287,6 +3287,18 @@
    "label": "a result that asks not to be marked is marked",
    "old": "ranges: result.highlight === false ? [] : scored.ranges",
    "new": "ranges: scored.ranges"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the commonest barely count more",
+   "old": "const FAVOURITE_BONUS = 0.15;",
+   "new": "const FAVOURITE_BONUS = 0.01;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a favourite that answers from afar comes first",
+   "old": "score: score + (score >= FAVOURITE_MIN && FAVOURITES.includes(entry.char)",
+   "new": "score: score + (FAVOURITES.includes(entry.char)"
   }
  ]
 }

@@ -13,6 +13,11 @@ const MAX_TERM = 40;
 export const GRID_COLUMNS = 6;
 
 // What ":" alone shows: the emoji most often reached for, until the user's own come first.
+// How much nearer a favourite counts: enough to pass a name that only begins as typed.
+const FAVOURITE_BONUS = 0.15;
+// ... and only one that answers well already (a word of it is the one typed), not from afar
+// ("heart" in the winking face's "heartbreaker").
+const FAVOURITE_MIN = 0.8;
 const FAVOURITES = Object.freeze(['😀', '😂', '😊', '😉', '😍', '🤔', '👍', '👏', '🙏', '🎉', '❤️', '🔥', '✅', '⭐', '😢', '😅', '🙂', '👀']);
 
 /**
@@ -95,9 +100,10 @@ export function findEmoji(table, term, limit) {
         const score = Math.max(
             ...entry.folded.names.map(name => closeness(name, wanted)),
             ...entry.folded.words.map(word => closeness(word, wanted) * 0.8));
-        // Among equals, the ones most often reached for come first (the red heart before the blue).
+        // The ones most often reached for come first among close ones: the red heart before the
+        // blue one, and before the heart suit whose English name begins with "heart".
         if (score > 0)
-            found.push({entry, score: score + (FAVOURITES.includes(entry.char) ? 0.01 : 0)});
+            found.push({entry, score: score + (score >= FAVOURITE_MIN && FAVOURITES.includes(entry.char) ? FAVOURITE_BONUS : 0)});
     }
     // Array.prototype.sort is stable: equals keep the table's order.
     found.sort((a, b) => b.score - a.score);
