@@ -202,7 +202,7 @@ export class ResultsView {
             can_focus: false,
             x_expand: true,
             child,
-            button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,
+            button_mask: compat.leftAndRightButtons(),
         });
         button.connect('clicked', (_button, which) => {
             if (which === Clutter.BUTTON_SECONDARY)

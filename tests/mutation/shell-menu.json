@@ -542,10 +542,10 @@
    ]
   },
   {
-   "file": "src/ui/results-view.js",
+   "file": "src/shell/compat.js",
    "label": "a right click does nothing",
-   "old": "            button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,",
-   "new": "            button_mask: St.ButtonMask.ONE,",
+   "old": "    return (mask.PRIMARY ?? mask.ONE) | (mask.SECONDARY ?? mask.THREE);",
+   "new": "    return mask.PRIMARY ?? mask.ONE;",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -1401,6 +1401,18 @@
    "command": [
     "env",
     "FILES_PARTS=quick",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the deprecated names of the mouse buttons are used",
+   "old": "    return (mask.PRIMARY ?? mask.ONE) | (mask.SECONDARY ?? mask.THREE);",
+   "new": "    return mask.ONE | mask.THREE;",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
     "sh",
     "tests/shell/files.sh"
    ]

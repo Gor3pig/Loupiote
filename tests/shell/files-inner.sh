@@ -1510,6 +1510,9 @@ WORST=$(sort -n "$LOG.q" | tail -n 1)
 echo "keystroke to complete results, files included, 50 ms debounce included (this VM): worst ${WORST} ms, budget ${FILES_BUDGET_MS} ms"
 awk -v w="$WORST" -v b="$FILES_BUDGET_MS" 'BEGIN { exit !(w + 0 <= b + 0) }' || fail "results took longer than ${FILES_BUDGET_MS} ms"
 
+# GNOME 51 warns at each use of a deprecated name: Luciole uses none.
+DEPRECATED=$(grep -cE "St\.ButtonMask\.(ONE|THREE) is deprecated" "$LOG")
+[ "$DEPRECATED" = 0 ] || fail "deprecated names of the mouse buttons are used ($DEPRECATED warnings)"
 # (The failure of Show in Folder provoked on purpose in the menu test is the one error expected.)
 ERRORS=$(grep -iE "$EXTENSION_ERROR_PATTERN" "$LOG" | grep -vF 'the file is no longer there' | wc -l)
 echo "log lines mentioning an error about the extension: $ERRORS"

@@ -64,6 +64,16 @@ export function addToUiGroup(actor) {
 }
 
 /**
+ * The mask of a button that answers the left and the right mouse buttons. GNOME 51 names them
+ * PRIMARY and SECONDARY (ONE and THREE are deprecated there, and warn at each use); GNOME 50 may
+ * only know ONE and THREE.
+ */
+export function leftAndRightButtons() {
+    const mask = St.ButtonMask;
+    return (mask.PRIMARY ?? mask.ONE) | (mask.SECONDARY ?? mask.THREE);
+}
+
+/**
  * Puts an actor of the shell's interface among the windows, right under one of them (the preview
  * window): it shows over the other windows and under that one. False when the window is not among
  * the windows of the shell.
