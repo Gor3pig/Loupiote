@@ -842,9 +842,14 @@ menu_redirect() {
     shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
 }
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.ALWAYS)')" ] || fail "menu: without the blur the menu should be drawn as GNOME draws it ($(menu_redirect))"
+# What the screen shows at the menu's corner, over a test card: sharp without blur.
+MENU_SHARP=$(corner_look popup-menu-content)
+corner_sharp "$MENU_SHARP" || fail "menu: without blur the test card behind the menu's corner should show sharp (dot, bar, beside, plain: '$MENU_SHARP')"
 gsettings set org.gnome.shell.extensions.luciole background-blur true
 menu_reopened
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
+MENU_CORNER=$(corner_look popup-menu-content)
+corner_blurred "$MENU_CORNER" "$MENU_SHARP" || fail "menu: with the blur, the screen at the menu's corner shows '$MENU_CORNER' (dot, bar, beside, plain; '$MENU_SHARP' without blur): the bar should be smoothed away inside the menu, the dot outside its rounded corner as sharp as without blur, and the plain place unchanged"
 gsettings reset org.gnome.shell.extensions.luciole background-blur
 gsettings set org.gnome.shell.extensions.luciole menu-transparency false
 menu_reopened

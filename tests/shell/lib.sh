@@ -174,6 +174,54 @@ actor_geometry() {
     shell_eval "(function find(a) { if ((a.style_class || '').includes('$1')) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return Math.round(x) + ' ' + Math.round(y) + ' ' + Math.round(w) + ' ' + Math.round(h); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 
+# corner_look <style class>: what the screen really shows at the top left corner of the first mapped
+# actor of that style class, over a test card slipped behind it: white, with a black dot right in
+# the corner (as large as fits outside the rounded outline the theme gives the actor) and a black
+# bar further in. Prints four reds (0-255): the dot (its pixel nearest to the outline), the bar,
+# beside the bar, and a plain place far from both (the middle one of three, should the pointer be
+# on one). A blur behind the actor smooths
+# the bar away (bar and beside alike) and leaves the plain place as it is; the dot must stay as
+# sharp as without blur, the blur ending at the rounded outline. The pixels are read from the
+# frame drawn on the monitor. Needs the shell started with --unsafe-mode.
+corner_look() {
+    # The actor may still be sliding into place: wait until it stays where it is.
+    _was=""
+    _tries=0
+    while [ "$_tries" -lt 20 ]; do
+        _is=$(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('$1') && a.mapped) return a.get_transformed_position().join(' '); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
+        [ -n "$_is" ] && [ "$_is" = "$_was" ] && break
+        _was=$_is
+        _tries=$((_tries + 1))
+        sleep 0.15
+    done
+    shell_eval "(function() { let t = null; (function f(a) { if (t) return; if ((a.style_class || '').split(' ').includes('$1') && a.mapped) { t = a; return; } a.get_children().forEach(f); })(global.stage); if (!t) return 'none'; const {Clutter, Cogl} = imports.gi; const [x, y] = t.get_transformed_position().map(Math.round); const plain = Math.round(t.width / 2); const radius = t.get_theme_node().get_border_radius(imports.gi.St.Corner.TOPLEFT); const dot = Math.max(0, Math.floor(radius - 0.5 - (radius + 1) / Math.SQRT2)); let top = t; while (top.get_parent().get_parent() !== global.stage) top = top.get_parent(); const mk = (c, bx, by, w, h) => new Clutter.Actor({background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255}), x: bx, y: by, width: w, height: h}); const card = mk(255, x - 40, y - 40, plain + 110, 80); card.add_child(mk(0, 40, 40, dot + 1, dot + 1)); card.add_child(mk(0, 70, 40, 4, 40)); top.get_parent().insert_child_below(card, top); globalThis.lucioleCorner = {card, x, y, plain, dot, seen: ''}; return 'placed'; })()" >/dev/null
+    # The card is laid out and drawn with the next frame.
+    sleep 0.3
+    shell_eval "(function() { const {Cogl, Gio, GdkPixbuf, Shell} = imports.gi; const probe = globalThis.lucioleCorner; const {card, x, y, plain, dot} = probe; const id = global.stage.connect('after-paint', (_stage, view) => { global.stage.disconnect(id); try { const from = view.get_framebuffer(); const [w, h] = card.get_size(); const texture = Cogl.Texture2D.new_with_size(from.get_context(), w, h); from.blit(Cogl.Offscreen.new_with_texture(texture), x - 40, y - 40, 0, 0, w, h); const stream = Gio.MemoryOutputStream.new_resizable(); Shell.Screenshot.composite_to_stream(texture, 0, 0, w, h, 1, null, 0, 0, 1, stream, (_source, result) => { try { Shell.Screenshot.composite_to_stream_finish(result); stream.close(null); const picture = GdkPixbuf.Pixbuf.new_from_stream(Gio.MemoryInputStream.new_from_bytes(stream.steal_as_bytes()), null); const pixels = picture.get_pixels(); const red = (dx, dy) => pixels[(40 + dy) * picture.get_rowstride() + (40 + dx) * picture.get_n_channels()]; probe.seen = [red(dot, dot), red(31, 5), red(25, 5), [red(plain - 40, 3), red(plain, 3), red(plain + 40, 3)].sort((a, b) => a - b)[1]].join(' '); } catch (e) { probe.seen = 'error: ' + e.message; } }); } catch (e) { probe.seen = 'error: ' + e.message; } card.destroy(); }); global.stage.queue_redraw(); return 'asked'; })()" >/dev/null
+    sleep 0.6
+    shell_eval "globalThis.lucioleCorner.seen"
+}
+
+# corner_sharp <"dot bar beside plain">: whether the test card shows as it is, the bar clearly darker than beside it.
+corner_sharp() {
+    # shellcheck disable=SC2086
+    set -- $1
+    [ "$#" = 4 ] || return 1
+    case "$1$2$3$4" in *[!0-9]*) return 1 ;; esac
+    [ $(($3 - $2)) -gt 30 ]
+}
+
+# corner_blurred <"dot bar beside plain"> <the same without blur>: whether the bar is smoothed away, the dot
+# as sharp as without blur, and the plain place as without blur (the actor is drawn once over the blur).
+corner_blurred() {
+    # shellcheck disable=SC2086
+    set -- $1 $2
+    [ "$#" = 8 ] || return 1
+    case "$1$2$3$4$5$6$7$8" in *[!0-9]*) return 1 ;; esac
+    [ $(($2 - $3)) -lt 12 ] && [ $(($3 - $2)) -lt 12 ] && [ $(($1 - $5)) -lt 4 ] && [ $(($5 - $1)) -lt 4 ] &&
+        [ $(($4 - $8)) -lt 8 ] && [ $(($8 - $4)) -lt 8 ]
+}
+
 # overlay_alpha: the alpha (0-255) of the background the theme gives the launcher window.
 overlay_alpha() {
     shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-overlay')) return String(a.get_theme_node().get_background_color().alpha); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"

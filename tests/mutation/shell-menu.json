@@ -1092,6 +1092,42 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the menu is not blurred",
+   "old": "        setBackgroundBlur(menu.box, look.blur);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the blur of the menu covers its whole rectangle, past its rounded corners",
+   "old": "        const blur = new RoundedBlur({",
+   "new": "        const blur = new Shell.BlurEffect({",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the outline of the menu's blur takes the corners of the window",
+   "old": "(theme?.get_border_radius(corner) ?? 0) * scale",
+   "new": "16 * scale",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

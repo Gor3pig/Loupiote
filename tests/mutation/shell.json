@@ -1,5 +1,5 @@
 {
- "description": "Mutants for the launcher behaviour that only a real GNOME Shell can show (keyboard, focus, shortcut). Not listed because it cannot be provoked reliably: changing the radius of a blur already there (the blur is removed when the window closes, so each opening adds it anew; only a reopening during the closing fade finds it still there).",
+ "description": "Mutants for the launcher behaviour that only a real GNOME Shell can show (keyboard, focus, shortcut). Not listed because it cannot be provoked reliably: changing the radius of a blur already there (the blur is removed when the window closes, so each opening adds it anew; only a reopening during the closing fade finds it still there). Not listed because nothing on the screen tells them apart in a test: keeping the picture of the blur at its first size when the window grows (the blur is stretched, hardly), making the picture anew at every frame, and the order of the corners in the outline (the themes give the four corners the same radius).",
  "slow": true,
  "timeout": 400,
  "command": [
@@ -125,6 +125,60 @@
    "label": "the blur strength chosen is ignored",
    "old": "            ? blurRadius(this.#log.guard('reading the strength of the blur', () => this.#getBlurStrength(), DEFAULT_BLUR_STRENGTH))",
    "new": "            ? blurRadius(DEFAULT_BLUR_STRENGTH)"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the blur covers the whole rectangle of the window, past its rounded corners",
+   "old": "        const blur = new RoundedBlur({",
+   "new": "        const blur = new Shell.BlurEffect({"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the blur goes straight to the screen, not through its outlined picture",
+   "old": "        super.vfunc_paint_node(layer, paintContext, flags);",
+   "new": "        super.vfunc_paint_node(node, paintContext, flags);"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the outlined blur is not drawn on the screen",
+   "old": "        node.add_child(layer);\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the window is not drawn over its blur",
+   "old": "        node.add_child(layer);\n        node.add_child(Clutter.ActorNode.new(actor, -1));",
+   "new": "        node.add_child(layer);"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the window is drawn into the picture of its blur too",
+   "old": "        if (paintContext.get_framebuffer() !== this._blur.picture)",
+   "new": "        if (paintContext !== this._blur.picture)"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the outline of the blur has square corners",
+   "old": "(theme?.get_border_radius(corner) ?? 0) * scale",
+   "new": "0 * scale"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "the outline of the blur has corners four times the window's",
+   "old": "(theme?.get_border_radius(corner) ?? 0) * scale",
+   "new": "(theme?.get_border_radius(corner) ?? 0) * 4 * scale"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "everything counts as inside the outline of the blur",
+   "old": "    return clamp(0.5 - distance, 0.0, 1.0);",
+   "new": "    return 1.0;"
+  },
+  {
+   "file": "src/shell/appearance.js",
+   "label": "what ends the blur stays on the window after it closes",
+   "old": "        actor.remove_effect_by_name(BLUR_END_NAME);\n",
+   "new": ""
   }
  ]
 }

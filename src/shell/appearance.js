@@ -1,11 +1,140 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
+import GObject from 'gi://GObject';
+import Graphene from 'gi://Graphene';
 import Shell from 'gi://Shell';
+import St from 'gi://St';
 
 import {backgroundWithAlpha} from '../core/appearance.js';
 
 const BLUR_NAME = 'luciole-blur';
+const BLUR_END_NAME = 'luciole-blur-end';
+
+// How much of a pixel is inside the actor's rounded outline (its size and the radii of its corners,
+// in pixels): 1 inside, 0 outside, in between on the pixels the outline crosses.
+const OUTLINE_DECLARATIONS = `
+uniform vec2 luciole_size;
+uniform vec4 luciole_radii;
+
+float luciole_inside(vec2 point) {
+    vec2 middle = luciole_size * 0.5;
+    vec2 from_middle = point - middle;
+    vec2 pair = from_middle.y < 0.0 ? luciole_radii.xy : luciole_radii.wz;
+    float radius = from_middle.x < 0.0 ? pair.x : pair.y;
+    vec2 past = abs(from_middle) - middle + radius;
+    float distance = length(max(past, 0.0)) + min(max(past.x, past.y), 0.0) - radius;
+    return clamp(0.5 - distance, 0.0, 1.0);
+}`;
+const OUTLINE_CODE = 'cogl_color_out *= luciole_inside(cogl_tex_coord0_in.xy * luciole_size);';
+// St.Corner in the order of luciole_radii.
+const CORNERS = [St.Corner.TOPLEFT, St.Corner.TOPRIGHT, St.Corner.BOTTOMRIGHT, St.Corner.BOTTOMLEFT];
+
+/**
+ * The shell's blur of what is behind an actor, kept to the actor's rounded outline. The shell
+ * blurs the whole rectangle of the actor, which shows around rounded corners: here its blur is
+ * drawn into a picture of the actor's size first, and only what is inside the outline goes from
+ * there to the screen. The blur itself is the shell's, untouched.
+ */
+const RoundedBlur = GObject.registerClass(class LucioleRoundedBlur extends Shell.BlurEffect {
+    // The picture the blur is drawn into, the pipeline that draws it on the screen, and what they
+    // were made for.
+    _picture = null;
+    _pipeline = null;
+    _made = '';
+    _failed = false;
+
+    /** The picture the blur is drawn into before the screen; null before the first one. */
+    get picture() {
+        return this._picture;
+    }
+
+    vfunc_paint_node(node, paintContext, flags) {
+        const actor = this.get_actor();
+        const [width, height] = actor.get_size();
+        if (!this._outlined(actor, width, height, paintContext)) {
+            // Without a picture to draw into: the shell's blur as it is, on the whole rectangle.
+            super.vfunc_paint_node(node, paintContext, flags);
+            return;
+        }
+        const layer = Clutter.LayerNode.new_to_framebuffer(this._picture, this._pipeline);
+        layer.add_rectangle(new Clutter.ActorBox({x1: 0, y1: 0, x2: width, y2: height}));
+        // The shell adds the blur, then the actor: the blur goes into the picture, and the actor
+        // is stopped there (see BlurEnd) to be drawn on the screen, over the outlined blur.
+        super.vfunc_paint_node(layer, paintContext, flags);
+        node.add_child(layer);
+        node.add_child(Clutter.ActorNode.new(actor, -1));
+    }
+
+    // Whether the picture and the pipeline are ready for the actor as it is now. This runs while
+    // the screen is drawn: a failure is reported once, and the blur stays the shell's.
+    _outlined(actor, width, height, paintContext) {
+        if (this._failed)
+            return false;
+        try {
+            return this._prepare(actor, width, height, paintContext);
+        } catch (error) {
+            this._failed = true;
+            console.error(`[Luciole] outlining the blur failed: ${error.message}`);
+            return false;
+        }
+    }
+
+    // Makes the picture and the pipeline for the actor as it is now; false when it cannot be done.
+    _prepare(actor, width, height, paintContext) {
+        const scale = actor.get_resource_scale();
+        const [pixelWidth, pixelHeight] = [Math.ceil(width * scale), Math.ceil(height * scale)];
+        if (this.radius <= 0 || pixelWidth < 1 || pixelHeight < 1)
+            return false;
+        const theme = actor instanceof St.Widget ? actor.get_theme_node() : null;
+        const radii = CORNERS.map(corner => (theme?.get_border_radius(corner) ?? 0) * scale);
+        const made = [width, height, pixelWidth, pixelHeight, ...radii].join(' ');
+        if (made === this._made)
+            return true;
+
+        const context = paintContext.get_framebuffer().get_context();
+        if (this._pipeline === null) {
+            this._pipeline = Cogl.Pipeline.new(context);
+            this._pipeline.set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+            this._pipeline.set_layer_wrap_mode(0, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+            this._pipeline.add_snippet(Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, OUTLINE_DECLARATIONS, OUTLINE_CODE));
+        }
+        if (this._picture?.get_width() !== pixelWidth || this._picture.get_height() !== pixelHeight) {
+            const texture = Cogl.Texture2D.new_with_size(context, pixelWidth, pixelHeight);
+            this._picture = Cogl.Offscreen.new_with_texture(texture);
+            this._pipeline.set_layer_texture(0, texture);
+        }
+        // The actor's own coordinates, from its top left corner, fill the picture.
+        const projection = new Graphene.Matrix();
+        projection.init_translate(new Graphene.Point3D({x: -width / 2, y: -height / 2, z: 0}));
+        projection.scale(2 / width, -2 / height, 1);
+        this._picture.set_projection_matrix(projection);
+        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('luciole_size'), 2, 1, [pixelWidth, pixelHeight]);
+        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('luciole_radii'), 4, 1, radii);
+        this._made = made;
+        return true;
+    }
+});
+
+/**
+ * Goes after a RoundedBlur on the same actor: the actor is not drawn into the blur's picture, only
+ * on the screen.
+ */
+const BlurEnd = GObject.registerClass(class LucioleBlurEnd extends Clutter.Effect {
+    _blur;
+
+    constructor(blur) {
+        super();
+        this._blur = blur;
+    }
+
+    vfunc_paint_node(node, paintContext, _flags) {
+        if (paintContext.get_framebuffer() !== this._blur.picture)
+            node.add_child(Clutter.ActorNode.new(this.get_actor(), -1));
+    }
+});
 
 /**
  * Draws an actor's background (the one its stylesheet gives it) at an opacity, in percent. At 100
@@ -21,20 +150,23 @@ export function setBackgroundOpacity(actor, opacity) {
 }
 
 /**
- * Blurs what is behind an actor (the shell's own blur, as on the lock screen) by a radius in
- * pixels, or stops with 0.
+ * Blurs what is behind an actor (the shell's own blur, as on the lock screen), inside its rounded
+ * outline, by a radius in pixels, or stops with 0.
  */
 export function setBackgroundBlur(actor, radius) {
     const effect = actor.get_effect(BLUR_NAME);
     if (radius > 0 && !effect) {
-        actor.add_effect_with_name(BLUR_NAME, new Shell.BlurEffect({
+        const blur = new RoundedBlur({
             mode: Shell.BlurMode.BACKGROUND,
             radius,
             brightness: 1,
-        }));
+        });
+        actor.add_effect_with_name(BLUR_NAME, blur);
+        actor.add_effect_with_name(BLUR_END_NAME, new BlurEnd(blur));
     } else if (radius > 0) {
         effect.radius = radius;
     } else if (effect) {
+        actor.remove_effect_by_name(BLUR_END_NAME);
         actor.remove_effect(effect);
     }
 }
