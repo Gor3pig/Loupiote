@@ -532,7 +532,7 @@
   {
    "file": "src/ui/results-view.js",
    "label": "a right click opens the result",
-   "old": "            if (button === Clutter.BUTTON_SECONDARY)\n                this.#onContextMenu(item);\n            else\n                this.#onClick(item, compat.currentEventTime());",
+   "old": "            if (which === Clutter.BUTTON_SECONDARY)\n                this.#onContextMenu(item);\n            else\n                this.#onClick(item, compat.currentEventTime());",
    "new": "            this.#onClick(item, compat.currentEventTime());",
    "command": [
     "env",
@@ -1245,6 +1245,66 @@
    "command": [
     "env",
     "FILES_PARTS=quick",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the emoji are shown as rows",
+   "old": "            if (section.items.length > 0 && section.items.every(item => typeof item.result.glyph === 'string')) {",
+   "new": "            if (false) {",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "down goes through the list, not by rows",
+   "old": "                else if (!this.#moveInGrid('down'))",
+   "new": "                else if (true)",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "up goes through the list, not by rows",
+   "old": "                if (!this.#history.active && this.#moveInGrid('up'))",
+   "new": "                if (false)",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "left and right move the cursor in a grid",
+   "old": "                !this.#confirmTimer && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))",
+   "new": "                false)",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the emoji are never started",
+   "old": "        registry.register('emoji', () => new EmojiProvider({copyText: text => compat.copyText(text)}));",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
     "sh",
     "tests/shell/files.sh"
    ]

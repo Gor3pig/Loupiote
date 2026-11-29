@@ -17,6 +17,7 @@ import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import {ghostSuffix} from '../core/typed-path.js';
+import {gridMove} from '../core/emoji.js';
 import * as compat from '../shell/compat.js';
 import {setBackgroundBlur, setBackgroundOpacity} from '../shell/appearance.js';
 import {ContextMenu, destroyClosedMenus} from '../shell/context-menu.js';
@@ -383,6 +384,17 @@ export class Launcher {
         // Noted first: what the help bar says of Space (it previews once an arrow chose) depends on it.
         this.#navigated = true;
         this.#choose(this.#items[next].key);
+    }
+
+    // In a grid (the emoji), the arrows move along it and by rows; false when the chosen result is
+    // not in one.
+    #moveInGrid(direction) {
+        const key = gridMove(this.#items, this.#selectedKey, direction);
+        if (key === null)
+            return false;
+        this.#navigated = true;
+        this.#choose(key);
+        return true;
     }
 
     #choose(key) {
@@ -1240,12 +1252,14 @@ export class Launcher {
             switch (symbol) {
             case Clutter.KEY_Down:
                 // While going through the remembered searches, the arrows keep going through them.
-                if (!this.#history.active)
-                    this.#moveSelection(1);
-                else
+                if (this.#history.active)
                     this.#recall(this.#history.newer(this.#queries()));
+                else if (!this.#moveInGrid('down'))
+                    this.#moveSelection(1);
                 return Clutter.EVENT_STOP;
             case Clutter.KEY_Up:
+                if (!this.#history.active && this.#moveInGrid('up'))
+                    return Clutter.EVENT_STOP;
                 // In an empty field the up arrow brings a search back, unless the user went down the
                 // list of recent items: then it goes back up it first.
                 if (this.#history.active || (entry.get_text() === '' && this.#selectedIndex() <= 0))
@@ -1280,6 +1294,10 @@ export class Launcher {
             // At the end of the field, the right arrow opens the chosen result's actions (as in
             // Alfred); anywhere else it moves the cursor, as usual. Like Backspace, it goes to the
             // input method before the field sees it.
+            // In a grid (the emoji), left and right move along it, not the cursor.
+            if ((event.get_key_symbol() === Clutter.KEY_Left || event.get_key_symbol() === Clutter.KEY_Right) &&
+                !this.#confirmTimer && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))
+                return Clutter.EVENT_STOP;
             if (event.get_key_symbol() === Clutter.KEY_Right) {
                 const atEnd = text.get_cursor_position() === -1 || text.get_cursor_position() === entry.get_text().length;
                 if (!atEnd || text.get_selection() || !this.#selectedItem() || this.#confirmTimer)

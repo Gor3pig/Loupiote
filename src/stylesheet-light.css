@@ -172,6 +172,24 @@
     color: #5e5c64;
 }
 
+/* The emoji, in a grid of tiles: the character big, its name small and grey under it. */
+.luciole-grid-line {
+    spacing: 4px;
+}
+
+.luciole-tile {
+    padding: 8px 4px 6px;
+}
+
+.luciole-tile-glyph {
+    font-size: 28px;
+}
+
+.luciole-tile-name {
+    font-size: 11px;
+    color: #5e5c64;
+}
+
 /* The state of a quick setting, on the right of its row: green when on, grey when off. */
 .luciole-row-badge {
     margin-left: 12px;

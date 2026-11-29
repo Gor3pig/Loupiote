@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:37+0100\n"
+"POT-Creation-Date: 2026-11-29 15:52+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -48,6 +48,10 @@ msgstr "{hours} apart"
 msgid "until {date}"
 msgstr "until {date}"
 
+#: src/core/emoji.js
+msgid "Copied"
+msgstr "Copied"
+
 #: src/core/help-bar.js
 msgid "Choose"
 msgstr "Choose"
@@ -56,6 +60,10 @@ msgstr "Choose"
 #: src/providers/calc.js
 msgid "Enter"
 msgstr "Enter"
+
+#: src/core/help-bar.js
+msgid "Copy"
+msgstr "Copy"
 
 #: src/core/help-bar.js src/core/session.js
 msgid "Open"
@@ -232,6 +240,14 @@ msgstr "System"
 #: src/prefs.js
 msgid "Actions, Settings panels and quick settings"
 msgstr "Actions, Settings panels and quick settings"
+
+#: src/prefs.js
+msgid "Emoji and Symbols"
+msgstr "Emoji and Symbols"
+
+#: src/prefs.js
+msgid "After “:”, for example “:heart”"
+msgstr "After “:”, for example “:heart”"
 
 #: src/prefs.js
 msgid "Luciole icon: a firefly glowing in a jar"
@@ -592,6 +608,10 @@ msgstr "Copy Full Calculation"
 #: src/providers/calc.js
 msgid "Calculation copied"
 msgstr "Calculation copied"
+
+#: src/providers/emoji.js
+msgid "Emoji"
+msgstr "Emoji"
 
 #: src/providers/files.js src/providers/files-query.js
 msgid "Show in Folder"

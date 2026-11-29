@@ -879,3 +879,19 @@ test('a path typed goes to the paths alone; without them, to every source as usu
     await t.controller.search('~/Doc');
     assertEquals(alone.searches, ['~/Doc'], 'no source of paths: searched as any text');
 });
+
+test('":" goes to the emoji alone; with their chip chosen, the source is told so', async () => {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', results: []});
+    const options = [];
+    const emoji = {...fakeProvider(scheduler, {id: 'emoji', results: []}), async search(query, given) {
+        options.push([query, given.chosen === true]);
+        return [];
+    }};
+    const s = setup([apps, emoji]);
+    await s.controller.search(':coeur');
+    assertEquals([apps.searches, options], [[], [[':coeur', false]]]);
+    s.controller.setFilter('emoji');
+    await s.controller.search('coeur');
+    assertEquals(options[options.length - 1], ['coeur', true]);
+});

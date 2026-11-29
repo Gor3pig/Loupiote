@@ -20,6 +20,7 @@
 .luciole-panel .luciole-row-text { color: #ebdbb2; }
 .luciole-panel .luciole-row-match { color: #fabd2f; }
 .luciole-panel .luciole-row-subtitle { color: #a89984; }
+.luciole-panel .luciole-tile-name { color: #a89984; }
 .luciole-panel .luciole-row-badge { background-color: rgba(235, 219, 178, 0.12); }
 .luciole-panel .luciole-row-badge-on { background-color: rgba(215, 153, 33, 0.3); }
 .luciole-panel .luciole-type-chip { background-color: #d79921; color: #1a1a1a; }

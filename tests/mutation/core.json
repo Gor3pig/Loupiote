@@ -2945,6 +2945,144 @@
    "label": "a quick setting is said to open",
    "old": "    else if (item.result.data?.kind === 'quick')\n        open = _('Toggle');\n",
    "new": ""
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a text without \":\" asks for emoji",
+   "old": "    return chosen ? text.slice(0, MAX_TERM) : null;",
+   "new": "    return text.slice(0, MAX_TERM);"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the chip chosen does not make any text a name",
+   "old": "    return chosen ? text.slice(0, MAX_TERM) : null;",
+   "new": "    return null;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a long name after \":\" is kept whole",
+   "old": "        return text.slice(1).trim().slice(0, MAX_TERM);",
+   "new": "        return text.slice(1).trim();"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a line of the table with an empty name is kept",
+   "old": "row[0] === '' || row[1] === '' || row[2] === ''",
+   "new": "row[0] === ''"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the whole name counts no more than its beginning",
+   "old": "    if (text === term)\n        return 1;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a word inside a name is not found",
+   "old": "    return text.split(/[\\s:,’'-]+/).some(word => word.startsWith(term)) ? 0.75 : 0;",
+   "new": "    return 0;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "a word counts as much as a name",
+   "old": "            ...entry.folded.words.map(word => closeness(word, wanted) * 0.8));",
+   "new": "            ...entry.folded.words.map(word => closeness(word, wanted)));"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the English words are not searched",
+   "old": "words: [...frWords.split('|'), ...enWords.split('|')]",
+   "new": "words: [...frWords.split('|')]"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the commonest are not put first among equals",
+   "old": "score: score + (FAVOURITES.includes(entry.char) ? 0.01 : 0)",
+   "new": "score"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the limit is not kept",
+   "old": "    return found.slice(0, Math.max(0, limit));",
+   "new": "    return found;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "\":\" alone shows nothing",
+   "old": "        const favourites = FAVOURITES.map(char => table.find(entry => entry.char === char)).filter(Boolean);\n        return favourites.slice(0, limit).map(entry => ({entry, score: 0.5}));",
+   "new": "        return [];"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "the name is always the English one",
+   "old": "        title: language === 'fr' ? entry.names.fr : entry.names.en,",
+   "new": "        title: entry.names.en,"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "left goes out of the grid",
+   "old": "        return items[Math.max(start, index - 1)].key;",
+   "new": "        return items[Math.max(0, index - 1)].key;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "right goes out of the grid",
+   "old": "        return items[Math.min(end, index + 1)].key;",
+   "new": "        return items[Math.min(items.length - 1, index + 1)].key;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "up from the first row stays in the grid",
+   "old": "        return items[start > 0 ? start - 1 : index].key;",
+   "new": "        return items[index].key;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "down moves by one, not by a row",
+   "old": "        if (index + columns <= end)\n            return items[index + columns].key;",
+   "new": "        if (index + 1 <= end)\n            return items[index + 1].key;"
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "down from a row above an incomplete one stays put",
+   "old": "        if (Math.floor(position / columns) < lastRow)\n            return items[end].key;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/emoji.js",
+   "label": "another section's emoji count in the grid",
+   "old": "    const inGrid = (item, of) => typeof item?.result?.glyph === 'string' && item.providerId === of.providerId;",
+   "new": "    const inGrid = item => typeof item?.result?.glyph === 'string';"
+  },
+  {
+   "file": "src/providers/emoji.js",
+   "label": "the table is read for every search",
+   "old": "        const table = this.#table ?? await this.#tableOf();",
+   "new": "        this.#loading = null;\n        const table = await this.#tableOf();"
+  },
+  {
+   "file": "src/providers/emoji.js",
+   "label": "Enter copies nothing",
+   "old": "        this.#copyText(result.data.copy);",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "\":\" goes to every source",
+   "old": "        if (this.#emojiQuery)\n            return providers.filter(provider => provider.id === 'emoji');\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the source is never told its chip was chosen",
+   "old": "effectiveFilter(this.#filter, this.#getProviders()) === provider.id ? {chosen: true} : {}",
+   "new": "false ? {chosen: true} : {}"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "an emoji is said to open",
+   "old": "    if (typeof item.result.glyph === 'string')\n        return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '← → ↑ ↓'}];\n",
+   "new": ""
   }
  ]
 }

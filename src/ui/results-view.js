@@ -3,8 +3,10 @@
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
 
+import {GRID_COLUMNS} from '../core/emoji.js';
 import {needsHeightEase} from '../core/layout.js';
 import {splitByRanges} from '../core/text.js';
 import * as compat from '../shell/compat.js';
@@ -73,6 +75,11 @@ export class ResultsView {
         }
         for (const section of merged.sections) {
             this.#addHeading(section.title);
+            // Characters (the emoji) are shown big, in a grid; everything else as rows.
+            if (section.items.length > 0 && section.items.every(item => typeof item.result.glyph === 'string')) {
+                this.#addGrid(section.items);
+                continue;
+            }
             for (const item of section.items)
                 this.#addRow(item);
         }
@@ -157,6 +164,55 @@ export class ResultsView {
         this.#box.add_child(new St.Label({style_class: 'luciole-section-title', text}));
     }
 
+    // Rows of GRID_COLUMNS tiles of the same width: the character big, its name under it. A tile
+    // is chosen, clicked and read out as a row is.
+    #addGrid(items) {
+        for (let first = 0; first < items.length; first += GRID_COLUMNS) {
+            const line = new St.BoxLayout({style_class: 'luciole-grid-line', x_expand: true});
+            line.layout_manager.homogeneous = true;
+            const slice = items.slice(first, first + GRID_COLUMNS);
+            for (const item of slice)
+                line.add_child(this.#tile(item));
+            // The last line keeps the width of the others.
+            for (let empty = slice.length; empty < GRID_COLUMNS; empty++)
+                line.add_child(new St.Widget({x_expand: true}));
+            this.#box.add_child(line);
+        }
+    }
+
+    #tile(item) {
+        const {result} = item;
+        const content = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
+        content.add_child(new St.Label({text: result.glyph, style_class: 'luciole-tile-glyph', x_align: Clutter.ActorAlign.CENTER}));
+        const name = new St.Label({text: result.title, style_class: 'luciole-tile-name', x_align: Clutter.ActorAlign.CENTER});
+        name.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        content.add_child(name);
+        const tile = this.#button('luciole-row luciole-tile', content, item);
+        describeResult(tile, result.title, result.glyph);
+        this.#rows.set(item.key, tile);
+        this.#itemsByKey.set(item.key, item);
+        return tile;
+    }
+
+    // A row or a tile: the left button opens its result (or chooses it, see the launcher), the
+    // right one shows its actions.
+    #button(styleClass, child, item) {
+        const button = new St.Button({
+            style_class: styleClass,
+            can_focus: false,
+            x_expand: true,
+            child,
+            button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,
+        });
+        button.connect('clicked', (_button, which) => {
+            if (which === Clutter.BUTTON_SECONDARY)
+                this.#onContextMenu(item);
+            else
+                this.#onClick(item, compat.currentEventTime());
+        });
+        return button;
+    }
+
     #addRow(item) {
         const {result} = item;
 
@@ -199,22 +255,9 @@ export class ResultsView {
             }));
         }
 
-        const row = new St.Button({
-            style_class: 'luciole-row',
-            can_focus: false,
-            x_expand: true,
-            child: content,
-            // The left button opens the result (or chooses it, see the launcher), the right one shows its actions.
-            button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE,
-        });
+        const row = this.#button('luciole-row', content, item);
         // (The state, when there is one, is read out with the rest.)
         describeResult(row, result.title, [result.subtitle, result.badge?.text].filter(part => typeof part === 'string' && part !== '').join(' · '));
-        row.connect('clicked', (_row, button) => {
-            if (button === Clutter.BUTTON_SECONDARY)
-                this.#onContextMenu(item);
-            else
-                this.#onClick(item, compat.currentEventTime());
-        });
 
         this.#rows.set(item.key, row);
         this.#itemsByKey.set(item.key, item);

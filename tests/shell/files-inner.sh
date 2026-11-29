@@ -222,21 +222,21 @@ fresh_start
 typed factu
 wait_last 'results: 2 first=Facture Express query=factu' || fail "categories: the application and the file were not found (last: $(last_results))"
 
-[ "$(chip_info)" = "6 0" ] || fail "categories: expected 6 chips with the first checked, got '$(chip_info)'"
+[ "$(chip_info)" = "7 0" ] || fail "categories: expected 7 chips with the first checked, got '$(chip_info)'"
 echo "ok: the chips are there (All, Applications, Files, Calculator, System), All is chosen"
 chord Control_L+2
 wait_last 'results: 1 first=Facture m.* query=factu' || fail "Ctrl+2 did not restrict to files (last: $(last_results))"
-[ "$(chip_info)" = "6 2" ] || fail "Ctrl+2 did not check the Files chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 2" ] || fail "Ctrl+2 did not check the Files chip ('$(chip_info)')"
 chord Control_L+1
 wait_last 'results: 1 first=Facture Express query=factu' || fail "Ctrl+1 did not restrict to applications (last: $(last_results))"
-[ "$(chip_info)" = "6 1" ] || fail "Ctrl+1 did not check the Applications chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 1" ] || fail "Ctrl+1 did not check the Applications chip ('$(chip_info)')"
 chord Control_L+0
 wait_last 'results: 2 first=Facture Express query=factu' || fail "Ctrl+0 did not bring everything back (last: $(last_results))"
-[ "$(chip_info)" = "6 0" ] || fail "Ctrl+0 did not check the All chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 0" ] || fail "Ctrl+0 did not check the All chip ('$(chip_info)')"
 echo "ok: Ctrl+2 files only, Ctrl+1 applications only, Ctrl+0 everything"
-chord Control_L+6
+chord Control_L+7
 sleep 0.4
-[ "$(chip_info)" = "6 0" ] || fail "Ctrl+6 changed the category although there is no sixth source ('$(chip_info)')"
+[ "$(chip_info)" = "7 0" ] || fail "Ctrl+7 changed the category although there is no seventh source ('$(chip_info)')"
 [ "$(wc -l <"$WORK/closed-count" 2>/dev/null || echo 0)" = 0 ] || true
 echo "ok: a digit with no source behind it does nothing"
 
@@ -246,7 +246,7 @@ pointer "$1" "$2"
 sleep 0.3
 click
 wait_last 'results: 1 first=Facture m.* query=factu' || fail "a click on the Files chip did not restrict to files (last: $(last_results))"
-[ "$(chip_info)" = "6 2" ] || fail "the click did not check the Files chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 2" ] || fail "the click did not check the Files chip ('$(chip_info)')"
 [ "$(grep -cF "[Luciole] closed" "$LOG")" = "$CLOSED_BEFORE" ] || fail "a click on a chip closed the launcher"
 typed ab
 sleep 0.3
@@ -275,7 +275,7 @@ sleep 0.4
 combo
 wait_log "[Luciole] opened" 2 || fail "the launcher did not reopen"
 sleep 0.4
-[ "$(chip_info)" = "6 0" ] || fail "reopening did not start on All ('$(chip_info)')"
+[ "$(chip_info)" = "7 0" ] || fail "reopening did not start on All ('$(chip_info)')"
 [ "$(empty_hint_shown)" = false ] || fail "the hint shows on a fresh opening"
 echo "ok: reopening starts on All"
 typed quok
@@ -303,10 +303,10 @@ chord Control_L+0
 sleep 0.3
 send "code Control_L+3"
 sleep 0.5
-[ "$(chip_info)" = "6 2" ] || fail "Ctrl and the key in the position of 2 did not choose Files on a French keyboard ('$(chip_info)')"
+[ "$(chip_info)" = "7 2" ] || fail "Ctrl and the key in the position of 2 did not choose Files on a French keyboard ('$(chip_info)')"
 send "code Control_L+2"
 sleep 0.5
-[ "$(chip_info)" = "6 1" ] || fail "Ctrl and the key in the position of 1 did not choose Applications on a French keyboard ('$(chip_info)')"
+[ "$(chip_info)" = "7 1" ] || fail "Ctrl and the key in the position of 1 did not choose Applications on a French keyboard ('$(chip_info)')"
 echo "ok: on a French keyboard the shortcuts are the digit-row keys, whatever they type"
 gsettings reset org.gnome.desktop.input-sources sources
 chord Control_L+0
@@ -355,7 +355,7 @@ typed "wifi"
 wait_last 'results: 1 first=Wi-Fi query=wifi' || fail "the Wi-Fi panel was not found (last: $(last_results))"
 chord Control_L+5
 sleep 0.5
-[ "$(chip_info)" = "6 5" ] || fail "Ctrl+5 did not check the System chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 5" ] || fail "Ctrl+5 did not check the System chip ('$(chip_info)')"
 wait_last 'results: 1 first=Wi-Fi query=wifi' || fail "the System category lost the panel (last: $(last_results))"
 chord Control_L+0
 clear_entry 4
@@ -511,7 +511,7 @@ press Return
 sleep 0.6
 [ "$(type_label)" = PDF ] || fail "type filter: choosing PDF did not put the label in the field ('$(type_label)')"
 [ "$(entry_text_length)" = 0 ] || fail "type filter: the field should hold only the words ($(entry_text_length) characters)"
-[ "$(chip_info)" = "6 2" ] || fail "type filter: the Files category was not chosen with the type ('$(chip_info)')"
+[ "$(chip_info)" = "7 2" ] || fail "type filter: the Files category was not chosen with the type ('$(chip_info)')"
 typed quok
 wait_last 'results: 0 first=- query=/pdf quok' || fail "type filter: /pdf quok should find nothing: the quokka files are images and documents (last: $(last_results))"
 clear_entry 4
@@ -523,7 +523,7 @@ sleep 0.3
 press BackSpace
 sleep 0.5
 [ "$(type_label)" = hidden ] || fail "type filter: Backspace at the start did not take the type away ('$(type_label)')"
-[ "$(chip_info)" = "6 0" ] || fail "type filter: the category did not come back to All ('$(chip_info)')"
+[ "$(chip_info)" = "7 0" ] || fail "type filter: the category did not come back to All ('$(chip_info)')"
 typed "/images quok"
 wait_last 'results: 1 first=quokka-photo.png query=/images quok' || fail "type filter: typing /images quok did not find only the image (last: $(last_results))"
 [ "$(type_label)" = Images ] || fail "type filter: typing '/images ' did not make the label ('$(type_label)')"
@@ -560,7 +560,7 @@ wait_last 'results: 1 first=Facture mars.pdf query=/pdf facture' || fail "type f
 chord Control_L+1
 sleep 0.6
 [ "$(type_label)" = hidden ] || fail "type filter: choosing Applications kept the PDF label"
-[ "$(chip_info)" = "6 1" ] || fail "type filter: the Applications chip is not the chosen one ('$(chip_info)')"
+[ "$(chip_info)" = "7 1" ] || fail "type filter: the Applications chip is not the chosen one ('$(chip_info)')"
 wait_last 'results: 1 first=Facture Express query=facture$' || fail "type filter: Applications should search 'facture' among applications (last: $(last_results))"
 chord Control_L+0
 sleep 0.4
@@ -656,7 +656,7 @@ wait_last 'results: 1 first=4 query=2\+2' || fail "no answer for 2+2 (last: $(la
 chord Control_L+4
 sleep 0.5
 wait_last 'results: 1 first=4 query=2\+2' || fail "the Calculator category lost the answer"
-[ "$(chip_info)" = "6 4" ] || fail "Ctrl+4 did not check the Calculator chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 4" ] || fail "Ctrl+4 did not check the Calculator chip ('$(chip_info)')"
 chord Control_L+1
 sleep 0.3
 wait_last 'results: 0 first=- query=2\+2' || fail "applications only should not answer a calculation (last: $(last_results))"
@@ -688,7 +688,7 @@ grep -F '[Luciole] results:' "$LOG" | tail -n 1 | grep -q 'pinsonnet-cache' && f
 echo "ok: folders have a section of their own ($(section_titles)) and the folder icon"
 chord Control_L+3
 wait_last 'results: 2 first=Pinsonnet.* query=pinson' || fail "folders: Ctrl+3 did not keep the folders only (last: $(last_results))"
-[ "$(chip_info)" = "6 3" ] || fail "folders: Ctrl+3 did not check the Folders chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 3" ] || fail "folders: Ctrl+3 did not check the Folders chip ('$(chip_info)')"
 echo "ok: Ctrl+3 searches folders only"
 chord Control_L+k
 wait_menu || fail "folders: Ctrl+K did not open the menu of a folder"
@@ -710,7 +710,7 @@ echo "ok: a folder has its own menu, and Space on it types a space"
 clear_entry 8
 typed "/dossiers pinson"
 wait_last 'results: 2 first=Pinsonnet.* query=/dossiers pinson' || fail "folders: '/dossiers' did not find the folders (last: $(last_results))"
-[ "$(chip_info)" = "6 3" ] || fail "folders: '/dossiers' did not choose the Folders chip ('$(chip_info)')"
+[ "$(chip_info)" = "7 3" ] || fail "folders: '/dossiers' did not choose the Folders chip ('$(chip_info)')"
 case ";$(section_titles);" in *";Dossiers;"*) ;; *) fail "folders: '/dossiers' did not list them as folders ('$(section_titles)')" ;; esac
 echo "ok: '/dossiers' chooses the Folders chip and finds the folders"
 clear_entry 20
@@ -1399,6 +1399,42 @@ wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the 
 [ "$(badge_of 'Style sombre')" = "Activé on" ] || fail "quick: the row should now say the dark style is on ('$(badge_of 'Style sombre')')"
 G_MESSAGES_DEBUG= $G set org.gnome.desktop.interface color-scheme "$SCHEME"
 echo "ok: a quick setting shows its state, Enter turns it, says so and closes the window"
+fi
+
+# Emoji after ":": a grid of tiles; the four arrows go through it by rows; Enter copies the character.
+if part emoji; then
+fresh_start
+tiles() { # the number of tiles shown, and the characters of the first row
+    shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').split(' ').includes('luciole-tile')) t.push(a); a.get_children().forEach(walk); })(global.stage); return t.length + ' ' + t.slice(0, 6).map(x => x.get_child().get_first_child().text).join(''); })()"
+}
+last_selected() { grep -F '[Luciole] selected:' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
+typed :coeur
+wait_last 'results: 12 first=' || fail "emoji: ':coeur' did not fill the grid (last: $(last_results))"
+TILES=$(tiles)
+case "$TILES" in "12 ❤️"*) ;; *) fail "emoji: twelve tiles, the red heart first, expected ('$TILES')" ;; esac
+# selected_after <key> <was>: presses the key and waits for the choice to move from <was>.
+selected_after() {
+    press "$1"
+    i=0; while [ "$(last_selected)" = "$2" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
+    last_selected
+}
+FIRST=$(last_selected)
+SECOND=$(selected_after Right "$FIRST")
+case "$SECOND" in emoji:emoji:*) ;; *) fail "emoji: the right arrow did not move along the grid ('$SECOND')" ;; esac
+[ "$SECOND" != "$FIRST" ] || fail "emoji: the right arrow did not move along the grid"
+BELOW=$(selected_after Down "$SECOND")
+[ "$BELOW" != "$SECOND" ] || fail "emoji: the down arrow did not go to the next row"
+[ "$(selected_after Up "$BELOW")" = "$SECOND" ] || fail "emoji: the up arrow did not come back to the row above ('$(last_selected)', was '$SECOND')"
+[ "$(selected_after Left "$SECOND")" != "$SECOND" ] || fail "emoji: the left arrow did not move back along the grid"
+SHOWN=$(grep -cF "confirmation shown" "$LOG")
+CLOSED_E=$(launcher_closed_count)
+press Return
+wait_log "confirmation shown" $((SHOWN + 1)) || fail "emoji: no confirmation once copied"
+[ "$(clipboard_text)" = "❤️" ] || fail "emoji: Enter did not copy the red heart (clipboard: '$(clipboard_text)')"
+wait_log "[Luciole] closed" $((CLOSED_E + 1)) || fail "emoji: the window did not close after the copy"
+sleep 0.4
+reopen_launcher
+echo "ok: ':' shows a grid of emoji, the arrows go through it by rows, Enter copies the character"
 fi
 
 # A source switched off or on in the preferences takes effect at once, the window open: its results

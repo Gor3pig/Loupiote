@@ -16,7 +16,7 @@
     </key>
 
     <key name="providers-enabled" type="as">
-      <default>["apps", "files", "folders", "calc", "system"]</default>
+      <default>["apps", "files", "folders", "calc", "system", "emoji"]</default>
       <summary>Enabled result providers</summary>
     </key>
 

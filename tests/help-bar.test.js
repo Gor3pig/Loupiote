@@ -54,3 +54,7 @@ test('a path typed: Tab completes it, Enter opens it, and it has the actions of 
 test('a quick setting: Enter toggles it', () => {
     assertEquals(said({providerId: 'system', result: {data: {kind: 'quick', setting: 'dark', on: true}}}), ['Toggle Enter']);
 });
+
+test('an emoji: Enter copies it, the arrows go through the grid', () => {
+    assertEquals(said({providerId: 'emoji', result: {glyph: '❤️', data: {copy: '❤️'}}}), ['Copy Enter', 'Choose ← → ↑ ↓']);
+});

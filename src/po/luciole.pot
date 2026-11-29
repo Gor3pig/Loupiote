@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:37+0100\n"
+"POT-Creation-Date: 2026-11-29 15:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -49,6 +49,10 @@ msgstr ""
 msgid "until {date}"
 msgstr ""
 
+#: src/core/emoji.js
+msgid "Copied"
+msgstr ""
+
 #: src/core/help-bar.js
 msgid "Choose"
 msgstr ""
@@ -56,6 +60,10 @@ msgstr ""
 #: src/core/help-bar.js src/core/session.js src/core/shortcut-label.js
 #: src/providers/calc.js
 msgid "Enter"
+msgstr ""
+
+#: src/core/help-bar.js
+msgid "Copy"
 msgstr ""
 
 #: src/core/help-bar.js src/core/session.js
@@ -232,6 +240,14 @@ msgstr ""
 
 #: src/prefs.js
 msgid "Actions, Settings panels and quick settings"
+msgstr ""
+
+#: src/prefs.js
+msgid "Emoji and Symbols"
+msgstr ""
+
+#: src/prefs.js
+msgid "After “:”, for example “:heart”"
 msgstr ""
 
 #: src/prefs.js
@@ -578,6 +594,10 @@ msgstr ""
 
 #: src/providers/calc.js
 msgid "Calculation copied"
+msgstr ""
+
+#: src/providers/emoji.js
+msgid "Emoji"
 msgstr ""
 
 #: src/providers/files.js src/providers/files-query.js

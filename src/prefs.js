@@ -32,6 +32,7 @@ const PROVIDERS = [
     {id: 'folders', title: () => _('Folders')},
     {id: 'calc', title: () => _('Calculator'), subtitle: () => _('Calculations, conversions, dates and time zones')},
     {id: 'system', title: () => _('System'), subtitle: () => _('Actions, Settings panels and quick settings')},
+    {id: 'emoji', title: () => _('Emoji and Symbols'), subtitle: () => _('After “:”, for example “:heart”')},
 ];
 
 /** Which GNOME shortcut already uses this accelerator, if any ("schema key"). */

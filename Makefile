@@ -21,7 +21,7 @@ PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 POT     := $(SRC)/po/luciole.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
-.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files capture clean
+.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files capture clean
 
 help:
 	@echo "make check       lint + unit tests"
@@ -105,6 +105,9 @@ icon:
 
 themes:
 	gjs -m tests/tools/make-themes.js
+
+emoji:
+	gjs -m tests/tools/make-emoji.js
 
 assets: locale icon
 

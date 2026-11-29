@@ -5,6 +5,7 @@ import Gio from 'gi://Gio';
 
 import {cleanActions} from './action-menu.js';
 import {categoriesOf, effectiveFilter} from './categories.js';
+import {isEmojiQuery} from './emoji.js';
 import {isTypedPath} from './typed-path.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
@@ -98,6 +99,8 @@ export class SearchController {
     #typeFilter = null;
     // The query is a path typed ("~/Doc"): only the source of the paths answers it.
     #typedPath = false;
+    // The query asks for emoji (":coeur"): only their source answers it.
+    #emojiQuery = false;
 
     /**
      * @param {object} options
@@ -148,6 +151,9 @@ export class SearchController {
         const providers = this.#getProviders();
         if (this.#typedPath)
             return providers.filter(provider => provider.id === 'paths');
+        // ":coeur": the emoji alone.
+        if (this.#emojiQuery)
+            return providers.filter(provider => provider.id === 'emoji');
         if (this.#typeFilter !== null) {
             const folders = this.#typeFilter === 'folders' && providers.some(provider => provider.id === 'folders');
             return providers.filter(provider => provider.id === (folders ? 'folders' : 'files'));
@@ -180,6 +186,7 @@ export class SearchController {
         // "/pdf facture": "facture" among the PDF files only.
         this.#typeFilter = typed?.type ?? null;
         this.#typedPath = this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders().some(provider => provider.id === 'paths');
+        this.#emojiQuery = this.#typeFilter === null && isEmojiQuery(rawQuery) && this.#getProviders().some(provider => provider.id === 'emoji');
         const query = typed ? typed.text : this.#query;
         const matcher = createMatcher(query);
         this.#emptyQuery = matcher.isEmpty;
@@ -332,6 +339,8 @@ export class SearchController {
                 cancellable: own,
                 limit: provider.maxResults,
                 ...(this.#typeFilter !== null ? {typeFilter: this.#typeFilter} : {}),
+                // The user restricted the search to this source (its chip).
+                ...(effectiveFilter(this.#filter, this.#getProviders()) === provider.id ? {chosen: true} : {}),
                 emit: batch => {
                     if (alive())
                         this.#accept(provider, batch, matcher);

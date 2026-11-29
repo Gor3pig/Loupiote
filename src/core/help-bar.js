@@ -23,6 +23,9 @@ export function helpItems(item, {canPreview, spacePreviews = true, gettext}) {
     // A type of file to choose ("/pdf "): Enter (or Tab) puts it in the field.
     if (typeof item.result.completesTo === 'string')
         return [{label: _('Choose'), key: _('Enter')}];
+    // An emoji, in its grid: Enter copies it, the four arrows go through the grid.
+    if (typeof item.result.glyph === 'string')
+        return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '← → ↑ ↓'}];
     let open = _('Open');
     if (item.providerId === 'calc')
         open = _('Copy Result');
