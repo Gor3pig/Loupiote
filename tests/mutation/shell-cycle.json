@@ -13,12 +13,6 @@
    "label": "a leak of about 16 kB per enable",
    "old": "        this._disposables = disposables;\n",
    "new": "        this._disposables = disposables;\n        (globalThis.luciolePile ??= []).push(new Array(2000).fill('x'));\n"
-  },
-  {
-   "file": "src/shell/compat.js",
-   "label": "a magnifier taken away stays in memory (the top bar's link to its menu)",
-   "old": "    button.menu?.disconnectObject?.(Main.panel);\n",
-   "new": ""
   }
  ]
 }

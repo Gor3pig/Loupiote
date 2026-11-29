@@ -215,6 +215,12 @@
    "label": "Open Luciole in the menu does nothing",
    "old": "        this._openItem.connect('activate', () => onOpen());\n",
    "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "a magnifier taken away stays in memory (the top bar's link to its menu)",
+   "old": "    button.menu?.disconnectObject?.(Main.panel);\n",
+   "new": ""
   }
  ]
 }

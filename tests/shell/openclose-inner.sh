@@ -380,6 +380,21 @@ if [ "$ENABLE" = 1 ]; then
     [ "$(top_bar_button)" != none ] || fail "top bar: the magnifier did not come back with the setting on"
     gsettings reset org.gnome.shell.extensions.luciole show-indicator
     echo "top bar: a click opens Luciole, a right click its menu, which opens it too; the setting shows and hides it at once"
+    # Taken away and put back five times, the magnifier leaves nothing behind: the shell keeps a
+    # link to the menu of each button in the top bar (its signal tracker), undone for ours.
+    n=0
+    while [ "$n" -lt 5 ]; do
+        gsettings set org.gnome.shell.extensions.luciole show-indicator false
+        sleep 0.2
+        gsettings set org.gnome.shell.extensions.luciole show-indicator true
+        sleep 0.2
+        n=$((n + 1))
+    done
+    shell_eval "import('resource:///org/gnome/shell/misc/signalTracker.js').then(m => { globalThis.lucioleTrackers = [...m.debugGetSignalTrackers().keys()].filter(owner => (owner?.sourceActor?.style_class ?? '').includes('luciole-top-bar-button')).length; }); 'asked'" >/dev/null
+    sleep 0.5
+    TRACKED=$(shell_eval "String(globalThis.lucioleTrackers)")
+    [ "$TRACKED" = 1 ] || fail "top bar: the shell still holds the menus of magnifiers taken away ($TRACKED links, 1 expected)"
+    echo "top bar: a magnifier taken away and put back five times leaves nothing behind"
 
     # Screen lock: an open launcher closes, and the shortcut does nothing while locked.
     LOCK_HINT_BEFORE=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \

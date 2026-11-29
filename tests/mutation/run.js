@@ -100,7 +100,12 @@ function runCommand(argv, cwd, timeoutSeconds, logPath = null) {
         if (logPath) {
             // GLib writes over the file without emptying it first: what a longer, earlier run left
             // would show past the end of this one.
-            Gio.File.new_for_path(logPath).replace_contents(new Uint8Array(), null, false, Gio.FileCreateFlags.NONE, null);
+            // (Emptied by removing it: GLib refuses to write empty contents, and would leave it as it was.)
+            try {
+                Gio.File.new_for_path(logPath).delete(null);
+            } catch {
+                // Not there yet.
+            }
             launcher.set_stdout_file_path(logPath);
         }
         launcher.set_cwd(cwd);
