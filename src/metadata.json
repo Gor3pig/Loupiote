@@ -1,13 +1,13 @@
 {
   "uuid": "luciole@gor3pig.github.io",
   "name": "Luciole",
-  "description": "A Spotlight-style launcher for GNOME: one shortcut (Ctrl+Alt+Space) to find applications, files, folders, Settings panels, and answers to calculations and unit conversions. Files and folders come from GNOME's search index.\n\nTwelve colour themes (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark) or GNOME's own look with its accent colour, and an optionally see-through, blurred window.\n\nLocal and private: no network access. Luciole writes to the clipboard only when you ask it to: Enter on a calculation copies the answer, Ctrl+C copies the chosen file or folder for Files to paste, and the menu of actions can copy a file's path or name.",
+  "description": "A Spotlight-style launcher for GNOME: one shortcut (Ctrl+Alt+Space) or the magnifier in the top bar to find applications, files and folders (by name or by content), Settings panels, quick settings (dark style, Wi-Fi…), emoji, and answers to calculations, unit conversions, dates and time zones. Files come from GNOME's search index.\n\nTwelve colour themes (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark) or GNOME's own look with its accent colour, and an optionally see-through, blurred window.\n\nLocal and private: no network access. Luciole writes to the clipboard only when you ask it to: Enter on a calculation, a date or an emoji copies it, Ctrl+C copies the chosen file or folder for Files to paste, and the menu of actions can copy a file's path or name.",
   "shell-version": [
     "50",
     "51"
   ],
   "gettext-domain": "luciole",
   "settings-schema": "org.gnome.shell.extensions.luciole",
-  "version-name": "1.2.1",
+  "version-name": "1.3.0",
   "url": "https://github.com/Gor3pig/Luciole"
 }

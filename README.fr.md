@@ -44,13 +44,15 @@ majuscules ; les initiales et les lettres dans l'ordre suffisent.
 <td width="33%" valign="top">
 
 **Fichiers et dossiers**<br>Depuis l'index que GNOME tient déjà, les dossiers dans leur propre
-section ; <kbd>/pdf</kbd>, <kbd>/images</kbd>… limitent une recherche à un type de fichier.
+section, et un document retrouvé par un mot de son contenu ; <kbd>/pdf</kbd>, <kbd>/images</kbd>…
+limitent une recherche à un type de fichier.
 
 </td>
 <td width="33%" valign="top">
 
-**Calculer**<br>`2+2*3`, `15 % de 80`, `5 km en m`, `20 °C en °F` : la réponse vient en premier,
-et <kbd>Entrée</kbd> la copie.
+**Calculer**<br>`2+2*3`, `15 % de 80`, `5 km en m`, `20 °C en °F`, et les dates et fuseaux :
+`15h Tokyo`, `dans 45 jours`, `jours jusqu'au 25/12`. La réponse vient en premier, et
+<kbd>Entrée</kbd> la copie.
 
 </td>
 </tr>
@@ -64,14 +66,34 @@ d'écran, redémarrer… Rien de ce qui ferme ta session n'est choisi à ta plac
 <td width="33%" valign="top">
 
 **Aperçu et actions**<br><kbd>Espace</kbd> affiche un aperçu du fichier ; <kbd>Ctrl</kbd>+<kbd>K</kbd> ou un
-clic droit ouvre son menu, comme dans Fichiers : ouvrir avec…, afficher dans le dossier, ouvrir un
-terminal à cet endroit, le copier.
+clic droit ouvre son menu, comme dans Fichiers : ouvrir avec…, afficher dans le dossier, l'ouvrir
+dans ton terminal, le copier.
 
 </td>
 <td width="33%" valign="top">
 
 **Se souvenir**<br><kbd>↑</kbd> rappelle tes recherches précédentes, et ce que tu ouvres souvent
 passe en premier.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Réglages rapides**<br>`sombre`, `ne pas déranger`, `veilleuse`, `wifi`, `bluetooth`,
+`mode avion` : l'état est affiché, <kbd>Entrée</kbd> le bascule.
+
+</td>
+<td width="33%" valign="top">
+
+**Émojis et caractères**<br>`:coeur`, `:flèche`, `:euro` : une grille où choisir, et
+<kbd>Entrée</kbd> copie le caractère.
+
+</td>
+<td width="33%" valign="top">
+
+**Chemins**<br>`~/Doc` ou `/etc/ho` liste le dossier ; <kbd>Tab</kbd> complète le nom, comme dans un
+terminal, et <kbd>Entrée</kbd> ouvre.
 
 </td>
 </tr>
@@ -129,19 +151,21 @@ Puis ferme et rouvre ta session, et active-la comme ci-dessus.
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> en fin de champ, ou clic droit | le menu du résultat choisi (ou de celui cliqué) |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | copier le fichier ou le dossier choisi, pour le coller dans Fichiers |
 | <kbd>Espace</kbd> ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> | aperçu du fichier choisi |
-| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>5</kbd> | tout, applications, fichiers, dossiers, calculatrice, système |
+| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | tout, applications, fichiers, dossiers, calculatrice, système, émojis |
 | <kbd>↑</kbd> dans le champ vide | une recherche précédente |
 | <kbd>/</kbd> | un type de fichier : `/pdf`, `/images`, `/documents`, `/dossiers`… |
+| <kbd>:</kbd> | des émojis et caractères (`:coeur`), parcourus avec les quatre flèches |
+| <kbd>~/</kbd> ou un chemin, puis <kbd>Tab</kbd> | compléter un chemin |
 | <kbd>Échap</kbd> | vider le champ, puis fermer |
 
 ## Réglages
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, ou Extensions › Luciole, en trois pages :
 **Général** (le raccourci, la loupe dans la barre du haut, l'ouverture d'un résultat d'un simple ou d'un double clic, le nombre de
-résultats par source), **Apparence** (le thème, parmi « GNOME », qui suit la couleur d'accent de
+résultats par source, le terminal à ouvrir), **Apparence** (le thème, parmi « GNOME », qui suit la couleur d'accent de
 GNOME, Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized et One Dark ; la transparence du
 fond, avec un flou en option ; un fond assombri, les animations) et **Recherche** (les sources
-cherchées, les dossiers et types de fichiers à laisser de côté, la mémoire des recherches avec un
+cherchées, dont le texte des fichiers et les émojis, les dossiers et types de fichiers à laisser de côté, la mémoire des recherches avec un
 bouton pour l'effacer).
 
 <p align="center">
@@ -154,6 +178,8 @@ bouton pour l'effacer).
 - Rien ne sort de ton ordinateur : aucun accès réseau, aucune télémétrie, aucun compte.
 - Ce que tu tapes est réduit à de simples mots, transmis à l'index des fichiers comme une valeur,
   jamais comme un morceau de requête.
+- Un réglage rapide n'est lu que si ta recherche porte sur lui, et changé seulement quand tu
+  appuies sur <kbd>Entrée</kbd> sur sa ligne.
 - Ce dont Luciole se souvient (les résultats que tu ouvres, pour les classer, et tes dernières
   recherches) reste dans `~/.local/share/luciole/`, lisible par toi seul, et s'efface depuis les
   réglages.

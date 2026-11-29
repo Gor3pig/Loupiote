@@ -43,14 +43,16 @@ letters in order understood.
 </td>
 <td width="33%" valign="top">
 
-**Files and folders**<br>From the index GNOME already keeps, folders in a section of their own;
-<kbd>/pdf</kbd>, <kbd>/images</kbd>… restrict a search to one type of file.
+**Files and folders**<br>From the index GNOME already keeps, folders in a section of their own,
+and a document found by a word of its content; <kbd>/pdf</kbd>, <kbd>/images</kbd>… restrict a
+search to one type of file.
 
 </td>
 <td width="33%" valign="top">
 
-**Calculate**<br>`2+2*3`, `15% of 80`, `5 km in m`, `20 °C to °F`: the answer comes first, and
-<kbd>Enter</kbd> copies it.
+**Calculate**<br>`2+2*3`, `15% of 80`, `5 km in m`, `20 °C to °F`, and dates and time zones:
+`3pm Tokyo`, `in 45 days`, `days until Dec 25`. The answer comes first, and <kbd>Enter</kbd> copies
+it.
 
 </td>
 </tr>
@@ -64,13 +66,33 @@ that ends your session is ever chosen for you.
 <td width="33%" valign="top">
 
 **Preview and act**<br><kbd>Space</kbd> previews a file; <kbd>Ctrl</kbd>+<kbd>K</kbd> or a right click
-opens its menu, as in Files: open with…, show in folder, open a terminal there, copy it.
+opens its menu, as in Files: open with…, show in folder, open it in your terminal, copy it.
 
 </td>
 <td width="33%" valign="top">
 
 **Remember**<br><kbd>↑</kbd> brings back your previous searches, and what you open often comes
 first.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Quick settings**<br>`dark`, `do not disturb`, `night light`, `wifi`, `bluetooth`,
+`airplane`: the state is shown, <kbd>Enter</kbd> turns it.
+
+</td>
+<td width="33%" valign="top">
+
+**Emoji and symbols**<br>`:heart`, `:arrow`, `:euro`: a grid to choose from, and
+<kbd>Enter</kbd> copies the character.
+
+</td>
+<td width="33%" valign="top">
+
+**Paths**<br>`~/Doc` or `/etc/ho` lists the folder; <kbd>Tab</kbd> completes the name, as in a
+terminal, and <kbd>Enter</kbd> opens.
 
 </td>
 </tr>
@@ -127,19 +149,21 @@ Then log out and back in, and enable it as above.
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> at the end of the field, or a right click | the menu of the selected result (or of the one clicked) |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | copy the selected file or folder, to paste it in Files |
 | <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the selected file |
-| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>5</kbd> | everything, applications, files, folders, calculator, system |
+| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | everything, applications, files, folders, calculator, system, emoji |
 | <kbd>↑</kbd> in the empty field | a previous search |
 | <kbd>/</kbd> | a type of file: `/pdf`, `/images`, `/documents`, `/folders`… |
+| <kbd>:</kbd> | emoji and symbols (`:heart`), gone through with the four arrows |
+| <kbd>~/</kbd> or a path, then <kbd>Tab</kbd> | complete a path |
 | <kbd>Esc</kbd> | clear the field, then close |
 
 ## Settings
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, or Extensions › Luciole, in three pages:
 **General** (the shortcut, the magnifier in the top bar, whether a result opens with a single or a double click, how many results
-each source shows), **Appearance** (the theme, among "GNOME", which follows GNOME's accent colour,
+each source shows, the terminal to open), **Appearance** (the theme, among "GNOME", which follows GNOME's accent colour,
 Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized and One Dark; how see-through the
 background is, with an optional blur; a dimmed background, animations) and **Search** (which sources
-are searched, folders and file types to leave out, whether searches are remembered, with a button
+are searched, the text of files and emoji among them, folders and file types to leave out, whether searches are remembered, with a button
 to forget them).
 
 <p align="center">
@@ -152,6 +176,8 @@ to forget them).
 - Nothing leaves your computer: no network access, no telemetry, no account.
 - What you type is reduced to plain words and given to the file index as a value, never as part
   of a query.
+- A quick setting is read only when your search is about it, and turned only when you press
+  <kbd>Enter</kbd> on its row.
 - What Luciole remembers (the results you open, to rank them, and your last searches) stays in
   `~/.local/share/luciole/`, readable by you only, and can be erased from the settings.
 
