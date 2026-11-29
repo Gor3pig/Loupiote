@@ -5,7 +5,7 @@
 // previews, and Ctrl+K when the result has a menu of actions. Pure; the window draws it.
 
 // The sources whose results have more to offer than Enter (their menu of actions).
-const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'paths', 'calc']);
+const WITH_ACTIONS = new Set(['apps', 'files', 'folders', 'paths', 'calc', 'web']);
 
 /**
  * @param {{providerId: string, result: {completesTo?: string, tabCompletesTo?: string, data?: {folder?: boolean}}} | null} item

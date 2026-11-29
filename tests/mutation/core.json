@@ -1461,8 +1461,8 @@
   {
    "file": "src/providers/calc.js",
    "label": "the answer does not say it was copied",
-   "old": "            activationConfirmation: _('Result copied'),",
-   "new": "            activationConfirmation: undefined,"
+   "old": "            // Enter copies, so the window says so for a moment instead of closing at once.\n            activationConfirmation: _('Result copied'),",
+   "new": "            // Enter copies, so the window says so for a moment instead of closing at once.\n            activationConfirmation: undefined,"
   },
   {
    "file": "src/providers/calc.js",
@@ -3083,6 +3083,186 @@
    "label": "an emoji is said to open",
    "old": "    if (typeof item.result.glyph === 'string')\n        return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '← → ↑ ↓'}];\n",
    "new": ""
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "an octet above 255 is read",
+   "old": "Number(part) <= 255 && !/^0\\d/.test(part)",
+   "new": "!/^0\\d/.test(part)"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "an octet with a leading zero is read",
+   "old": "Number(part) <= 255 && !/^0\\d/.test(part)",
+   "new": "Number(part) <= 255"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a mask with holes is read",
+   "old": "    for (let length = 0; length <= 32; length++) {\n        if (maskOf(length) === value)\n            return length;\n    }\n    return null;",
+   "new": "    return 24;"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a /33 is a network",
+   "old": "        if (address === null || length === null || length > 32)",
+   "new": "        if (address === null || length === null)"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "the address is taken for its network",
+   "old": "        const network = address - (address % size);",
+   "new": "        const network = address;"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a /31 loses its two addresses",
+   "old": "        const [first, last, hosts] = length >= 31 ? [network, broadcast, size] : [network + 1, broadcast - 1, size - 2];",
+   "new": "        const [first, last, hosts] = [network + 1, broadcast - 1, size - 2];"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a /31 has a broadcast address",
+   "old": "        if (length < 31)\n            rows.push",
+   "new": "        rows.push"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "one host is said in the plural",
+   "old": "hosts === 1 ? _('Usable address · 1 host') : _('Usable range · {count} hosts')",
+   "new": "_('Usable range · {count} hosts')"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a single address is shown as a range",
+   "old": "value: first === last ? formatIpv4(first) : `${formatIpv4(first)} – ${formatIpv4(last)}`",
+   "new": "value: `${formatIpv4(first)} – ${formatIpv4(last)}`"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "\"::\" may be written twice",
+   "old": "!/^[0-9a-fA-F:]+$/.test(text) || text.split('::').length > 2)",
+   "new": "!/^[0-9a-fA-F:]+$/.test(text))"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a group of five digits is read",
+   "old": "all.every(group => /^[0-9a-fA-F]{1,4}$/.test(group))",
+   "new": "all.every(group => /^[0-9a-fA-F]{1,5}$/.test(group))"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a single zero group is shortened",
+   "old": "    if (best.length < 2)\n        return hex.join(':');",
+   "new": "    if (best.length < 1)\n        return hex.join(':');"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "the last run of zeros is shortened rather than the first",
+   "old": "        if (j - i > best.length)",
+   "new": "        if (j - i >= best.length)"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a /129 is a network",
+   "old": "        if (address === null || length > 128)",
+   "new": "        if (address === null)"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "the IPv6 address is taken for its network",
+   "old": "        const network = (address >> hostBits) << hostBits;",
+   "new": "        const network = address;"
+  },
+  {
+   "file": "src/core/ipcalc.js",
+   "label": "a large number of addresses is written out",
+   "old": "        const many = hostBits <= 64n ? count(addresses) : `2^${hostBits}`;",
+   "new": "        const many = count(addresses);"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "a file name is taken for a web address",
+   "old": "    if (!scheme && labels[0] !== 'www' && !SITE_ENDINGS.has(ending))",
+   "new": "    if (!scheme && labels[0] !== 'www' && false)"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "a text with a space is a web address",
+   "old": "text.length > MAX_INPUT || /\\s/.test(text)",
+   "new": "text.length > MAX_INPUT"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "another scheme is read as a web address",
+   "old": "    const scheme = /^(https?):\\/\\//i.exec(text);",
+   "new": "    const scheme = /^([a-z]+):\\/\\//i.exec(text);"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "a port too large is accepted",
+   "old": "/^\\d{1,5}$/.test(port) && Number(port) <= 65535",
+   "new": "/^\\d{1,5}$/.test(port)"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "a name of a single word is a web address",
+   "old": "    if ((labels.length < 2 && !scheme) || !labels.every(label => LABEL.test(label)))",
+   "new": "    if (!labels.every(label => LABEL.test(label)))"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "\"www.\" does not make an address",
+   "old": "labels[0] !== 'www' && !SITE_ENDINGS.has(ending)",
+   "new": "!SITE_ENDINGS.has(ending)"
+  },
+  {
+   "file": "src/core/web-address.js",
+   "label": "the path loses its case",
+   "old": "    const url = `${scheme ? scheme[1].toLowerCase() : 'https'}://${hostPort.toLowerCase()}${tail}`;",
+   "new": "    const url = `${scheme ? scheme[1].toLowerCase() : 'https'}://${hostPort.toLowerCase()}${tail.toLowerCase()}`;"
+  },
+  {
+   "file": "src/providers/web.js",
+   "label": "any address is handed to the browser",
+   "old": "        if (!isWebUrl(url))\n            throw new Error('refusing an address that is not a web address');\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/web.js",
+   "label": "an address without a host is a web address",
+   "old": "        return ['http', 'https'].includes(uri.get_scheme()) && Boolean(uri.get_host());",
+   "new": "        return ['http', 'https'].includes(uri.get_scheme());"
+  },
+  {
+   "file": "src/providers/web.js",
+   "label": "a file address is a web address",
+   "old": "        return ['http', 'https'].includes(uri.get_scheme()) && Boolean(uri.get_host());",
+   "new": "        return Boolean(uri.get_scheme());"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "a network is read as a calculation",
+   "old": "        if (network) {",
+   "new": "        if (false) {"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "the rows of a network come in any order",
+   "old": "                providerScore: 1 - index / 100,",
+   "new": "                providerScore: 1,"
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "the web address is never started",
+   "old": "    return [...ids, ...ALWAYS.filter(id => !ids.includes(id))];",
+   "new": "    return ids;"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "a row of a network does not say it was copied",
+   "old": "                activationConfirmation: _('Result copied'),",
+   "new": "                activationConfirmation: undefined,"
   }
  ]
 }

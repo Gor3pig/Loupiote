@@ -51,7 +51,8 @@ limitent une recherche à un type de fichier.
 <td width="33%" valign="top">
 
 **Calculer**<br>`2+2*3`, `15 % de 80`, `5 km en m`, `20 °C en °F`, et les dates et fuseaux :
-`15h Tokyo`, `dans 45 jours`, `jours jusqu'au 25/12`. La réponse vient en premier, et
+`15h Tokyo`, `dans 45 jours`, `jours jusqu'au 25/12`, et les réseaux : `192.168.1.0/24`,
+`2001:db8::/48`. La réponse vient en premier, et
 <kbd>Entrée</kbd> la copie.
 
 </td>
@@ -92,8 +93,8 @@ passe en premier.
 </td>
 <td width="33%" valign="top">
 
-**Chemins**<br>`~/Doc` ou `/etc/ho` liste le dossier ; <kbd>Tab</kbd> complète le nom, comme dans un
-terminal, et <kbd>Entrée</kbd> ouvre.
+**Chemins et adresses**<br>`~/Doc` ou `/etc/ho` liste le dossier ; <kbd>Tab</kbd> complète le nom,
+comme dans un terminal. `github.com` s'ouvre dans ton navigateur.
 
 </td>
 </tr>

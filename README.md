@@ -51,8 +51,8 @@ search to one type of file.
 <td width="33%" valign="top">
 
 **Calculate**<br>`2+2*3`, `15% of 80`, `5 km in m`, `20 °C to °F`, and dates and time zones:
-`3pm Tokyo`, `in 45 days`, `days until Dec 25`. The answer comes first, and <kbd>Enter</kbd> copies
-it.
+`3pm Tokyo`, `in 45 days`, `days until Dec 25`, and networks: `192.168.1.0/24`, `2001:db8::/48`.
+The answer comes first, and <kbd>Enter</kbd> copies it.
 
 </td>
 </tr>
@@ -91,8 +91,8 @@ first.
 </td>
 <td width="33%" valign="top">
 
-**Paths**<br>`~/Doc` or `/etc/ho` lists the folder; <kbd>Tab</kbd> completes the name, as in a
-terminal, and <kbd>Enter</kbd> opens.
+**Paths and addresses**<br>`~/Doc` or `/etc/ho` lists the folder; <kbd>Tab</kbd> completes the
+name, as in a terminal. `github.com` opens in your browser.
 
 </td>
 </tr>

@@ -82,6 +82,8 @@ export class ProviderRegistry {
 
 // The sources that come with another one, never chosen on their own: the paths typed, with the files.
 const FOLLOWERS = Object.freeze({files: 'paths'});
+// The sources always started, which no setting switches off: a web address typed.
+const ALWAYS = Object.freeze(['web']);
 
 /**
  * The sources to start: those enabled, each followed by the one that comes with it.
@@ -92,7 +94,7 @@ const FOLLOWERS = Object.freeze({files: 'paths'});
 export function withFollowers(enabledIds) {
     if (!Array.isArray(enabledIds))
         return [];
-    const followers = new Set(Object.values(FOLLOWERS));
+    const followers = new Set([...Object.values(FOLLOWERS), ...ALWAYS]);
     const ids = [];
     for (const id of enabledIds) {
         if (followers.has(id) || ids.includes(id))
@@ -101,5 +103,5 @@ export function withFollowers(enabledIds) {
         if (Object.hasOwn(FOLLOWERS, id))
             ids.push(FOLLOWERS[id]);
     }
-    return ids;
+    return [...ids, ...ALWAYS.filter(id => !ids.includes(id))];
 }

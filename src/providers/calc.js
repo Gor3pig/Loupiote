@@ -3,6 +3,7 @@
 
 import {evaluateQuery} from '../core/calc.js';
 import {evaluateDateQuery, systemZones} from '../core/datetime.js';
+import {evaluateNetwork} from '../core/ipcalc.js';
 import {Provider} from '../core/provider.js';
 
 /** The decimal mark of the session's language, "." when it cannot be told. */
@@ -74,8 +75,9 @@ export class CalcProvider extends Provider {
         return false;
     }
 
+    // One answer; a network has a few (its range, mask, network and broadcast addresses).
     get maxResults() {
-        return 1;
+        return 4;
     }
 
     get timeoutMs() {
@@ -99,6 +101,20 @@ export class CalcProvider extends Provider {
 
     async search(query) {
         const _ = this.#gettext;
+        const network = evaluateNetwork(query, {locale: this.#clock().locale, gettext: this.#gettext ?? (text => text)});
+        if (network) {
+            return network.rows.map((row, index) => ({
+                id: `network:${row.id}`,
+                title: row.value,
+                subtitle: row.label,
+                icon: 'network-wired-symbolic',
+                matchFields: [network.text],
+                // In the order they are listed.
+                providerScore: 1 - index / 100,
+                data: {copy: row.value, full: `${network.text} · ${row.label} : ${row.value}`},
+                activationConfirmation: _('Result copied'),
+            }));
+        }
         const outcome = evaluateQuery(query, {decimal: this.#decimal, symbol: shownAs => this.#symbols()[shownAs] ?? shownAs}) ??
             this.#dateOrTime(query);
         if (!outcome)

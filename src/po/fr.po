@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:26+0100\n"
+"POT-Creation-Date: 2026-11-29 17:52+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -108,6 +108,42 @@ msgstr "Actions"
 #: src/core/help-bar.js
 msgid "Ctrl+K"
 msgstr "Ctrl+K"
+
+#: src/core/ipcalc.js
+msgid "Usable address · 1 host"
+msgstr "Adresse utilisable · 1 hôte"
+
+#: src/core/ipcalc.js
+msgid "Usable range · {count} hosts"
+msgstr "Plage utilisable · {count} hôtes"
+
+#: src/core/ipcalc.js
+msgid "Mask (/{length})"
+msgstr "Masque (/{length})"
+
+#: src/core/ipcalc.js
+msgid "Network address"
+msgstr "Adresse du réseau"
+
+#: src/core/ipcalc.js
+msgid "Broadcast address"
+msgstr "Diffusion (broadcast)"
+
+#: src/core/ipcalc.js
+msgid "Prefix"
+msgstr "Préfixe"
+
+#: src/core/ipcalc.js
+msgid "First address"
+msgstr "Première adresse"
+
+#: src/core/ipcalc.js
+msgid "Last address"
+msgstr "Dernière adresse"
+
+#: src/core/ipcalc.js
+msgid "Number of addresses"
+msgstr "Nombre d’adresses"
 
 #: src/core/quick-settings.js
 msgid "Dark Style"
@@ -694,6 +730,26 @@ msgstr "Fichier copié"
 #: src/providers/paths.js
 msgid "Path"
 msgstr "Chemin"
+
+#: src/providers/web.js
+msgid "Web Address"
+msgstr "Adresse web"
+
+#: src/providers/web.js
+msgid "Open {address}"
+msgstr "Ouvrir {address}"
+
+#: src/providers/web.js
+msgid "In the browser"
+msgstr "Dans le navigateur"
+
+#: src/providers/web.js
+msgid "Copy Address"
+msgstr "Copier l’adresse"
+
+#: src/providers/web.js
+msgid "Address copied"
+msgstr "Adresse copiée"
 
 #: src/shell/indicator.js
 msgid "Preferences"

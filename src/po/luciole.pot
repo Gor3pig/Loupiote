@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:26+0100\n"
+"POT-Creation-Date: 2026-11-29 17:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -108,6 +108,42 @@ msgstr ""
 
 #: src/core/help-bar.js
 msgid "Ctrl+K"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Usable address · 1 host"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Usable range · {count} hosts"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Mask (/{length})"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Network address"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Broadcast address"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Prefix"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "First address"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Last address"
+msgstr ""
+
+#: src/core/ipcalc.js
+msgid "Number of addresses"
 msgstr ""
 
 #: src/core/quick-settings.js
@@ -676,6 +712,26 @@ msgstr ""
 
 #: src/providers/paths.js
 msgid "Path"
+msgstr ""
+
+#: src/providers/web.js
+msgid "Web Address"
+msgstr ""
+
+#: src/providers/web.js
+msgid "Open {address}"
+msgstr ""
+
+#: src/providers/web.js
+msgid "In the browser"
+msgstr ""
+
+#: src/providers/web.js
+msgid "Copy Address"
+msgstr ""
+
+#: src/providers/web.js
+msgid "Address copied"
 msgstr ""
 
 #: src/shell/indicator.js

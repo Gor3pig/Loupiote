@@ -12,6 +12,7 @@ import {CalcProvider} from './providers/calc.js';
 import {FilesProvider} from './providers/files.js';
 import {EmojiProvider} from './providers/emoji.js';
 import {PathsProvider} from './providers/paths.js';
+import {WebProvider} from './providers/web.js';
 import {SystemProvider} from './providers/system.js';
 import * as compat from './shell/compat.js';
 import {FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
@@ -175,6 +176,7 @@ export default class LucioleExtension extends Extension {
         registry.register('system', () => new SystemProvider());
         registry.register('calc', () => new CalcProvider({copyText: text => compat.copyText(text)}));
         registry.register('emoji', () => new EmojiProvider({copyText: text => compat.copyText(text)}));
+        registry.register('web', () => new WebProvider());
         disposables.add(() => registry.stop());
 
         const controller = new SearchController({

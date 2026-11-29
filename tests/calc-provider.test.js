@@ -29,7 +29,7 @@ test('the provider honours the contract and keeps to itself', async () => {
     assertEquals(provider.name, '[Calculator]');
     assert(provider.priority < 10, 'before the applications');
     assertEquals(provider.topHitEligible, false);
-    assertEquals(provider.maxResults, 1);
+    assertEquals(provider.maxResults, 4, 'one answer, or the rows of a network');
 });
 
 test('a calculation gives one result: the answer as title, the calculation as subtitle', async () => {
@@ -155,4 +155,20 @@ test('a date or a time zone question is answered here too, in the language of th
     assertEquals([sum.title, sum.subtitle, sum.icon], ['4', '2 + 2', 'accessories-calculator-symbolic'], 'a calculation is still one');
     // It is found by the text typed, as a calculation is: it scores as a full match.
     assert(scoreResult(time, createMatcher('15h Tokyo'), new Frecency(), 0) !== null, 'the result is kept by the ranking');
+});
+
+test('a network gives its rows, in order, each copied on its own', async () => {
+    const copied = [];
+    const provider = new CalcProvider({copyText: text => copied.push(text), clock: () => ({zone: 'Europe/Paris', locale: 'fr-FR'})});
+    await provider.init({gettext: text => text});
+    const results = await provider.search('192.168.1.0/24', {cancellable: new Gio.Cancellable(), limit: 4, emit() {}});
+    assertEquals(results.map(r => [r.title, r.subtitle]), [
+        ['192.168.1.1 – 192.168.1.254', 'Usable range · 254 hosts'], ['255.255.255.0', 'Mask (/24)'],
+        ['192.168.1.0', 'Network address'], ['192.168.1.255', 'Broadcast address'],
+    ]);
+    assert(results[0].providerScore > results[1].providerScore && results[2].providerScore > results[3].providerScore, 'in their order');
+    assertEquals([results[0].icon, results[0].matchFields], ['network-wired-symbolic', ['192.168.1.0/24']]);
+    await provider.activate(results[1]);
+    assertEquals(copied, ['255.255.255.0']);
+    assertEquals(results[1].activationConfirmation, 'Result copied');
 });
