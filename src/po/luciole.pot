@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 13:41+0100\n"
+"POT-Creation-Date: 2026-11-29 15:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,38 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: src/core/datetime.js
+msgid "same time as here"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "{hours} ahead of here"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "{hours} behind here"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "{time} in {city}"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "{time} here ({city})"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "same time"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "{hours} apart"
+msgstr ""
+
+#: src/core/datetime.js
+msgid "until {date}"
+msgstr ""
 
 #: src/core/help-bar.js
 msgid "Choose"

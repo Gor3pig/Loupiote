@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {evaluateQuery} from '../core/calc.js';
+import {evaluateDateQuery, systemZones} from '../core/datetime.js';
 import {Provider} from '../core/provider.js';
 
 /** The decimal mark of the session's language, "." when it cannot be told. */
@@ -13,25 +14,46 @@ export function sessionDecimalMark() {
     }
 }
 
+const ICONS = Object.freeze({
+    calc: 'accessories-calculator-symbolic',
+    convert: 'accessories-calculator-symbolic',
+    time: 'preferences-system-time-symbolic',
+    date: 'x-office-calendar-symbolic',
+});
+
+/** The time zone and the language of the session, as Intl knows them. */
+function sessionClock() {
+    const options = new Intl.DateTimeFormat().resolvedOptions();
+    return {zone: options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US'};
+}
+
 /**
- * Calculations and unit conversions typed in the search field, worked out here, offline. The
- * result is shown first; Enter copies it. Nothing is evaluated: see core/calc.js.
+ * Calculations, unit conversions, dates and time zones typed in the search field, worked out here,
+ * offline. The result is shown first; Enter copies it. Nothing is evaluated: see core/calc.js and
+ * core/datetime.js.
  */
 export class CalcProvider extends Provider {
     #copyText;
     #decimal;
     #gettext = null;
     #log = null;
+    #now;
+    #clock;
+    #zones = null;
 
     /**
      * @param {object} options
      * @param {(text: string) => void} options.copyText - puts a text on the clipboard
      * @param {string} [options.decimal] - the decimal mark to show results with (default: the session's)
+     * @param {() => number} [options.now] - the time now, for tests
+     * @param {() => {zone: string, locale: string}} [options.clock] - the time zone and language, for tests
      */
-    constructor({copyText, decimal = sessionDecimalMark()}) {
+    constructor({copyText, decimal = sessionDecimalMark(), now = () => Date.now(), clock = sessionClock}) {
         super();
         this.#copyText = copyText;
         this.#decimal = decimal === ',' ? ',' : '.';
+        this.#now = now;
+        this.#clock = clock;
     }
 
     get id() {
@@ -76,16 +98,17 @@ export class CalcProvider extends Provider {
     }
 
     async search(query) {
-        const outcome = evaluateQuery(query, {decimal: this.#decimal, symbol: shownAs => this.#symbols()[shownAs] ?? shownAs});
+        const _ = this.#gettext;
+        const outcome = evaluateQuery(query, {decimal: this.#decimal, symbol: shownAs => this.#symbols()[shownAs] ?? shownAs}) ??
+            this.#dateOrTime(query);
         if (!outcome)
             return [];
-        const _ = this.#gettext;
         return [{
             id: outcome.text,
             title: outcome.result,
-            // What Enter does is said in the bar under the results.
-            subtitle: outcome.text,
-            icon: 'accessories-calculator-symbolic',
+            // What Enter does is said in the bar under the results; a date says what was asked.
+            subtitle: outcome.detail ?? outcome.text,
+            icon: ICONS[outcome.kind] ?? ICONS.calc,
             // The typed text matches itself: the result always scores as a full match.
             matchFields: [outcome.text],
             providerScore: 1,
@@ -93,6 +116,14 @@ export class CalcProvider extends Provider {
             // Enter copies, so the window says so for a moment instead of closing at once.
             activationConfirmation: _('Result copied'),
         }];
+    }
+
+    // A date or a time zone question, in the language and the time zone of the session.
+    #dateOrTime(query) {
+        // The time zones known, read once: the list does not change while the session runs.
+        this.#zones ??= systemZones();
+        const {zone, locale} = this.#clock();
+        return evaluateDateQuery(query, {now: this.#now(), zone, locale, zones: this.#zones, gettext: this.#gettext ?? (text => text)});
     }
 
     async activate(result) {

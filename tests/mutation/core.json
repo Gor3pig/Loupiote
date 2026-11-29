@@ -2579,6 +2579,228 @@
    "label": "the paths are a top hit, not a section",
    "old": "    get topHitEligible() {\n        return false;",
    "new": "    get topHitEligible() {\n        return true;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a French city name is not known",
+   "old": "    if (Object.hasOwn(CITY_ALIASES, name))\n        return [...CITY_ALIASES[name]];\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "an inherited name is taken for a city",
+   "old": "    if (Object.hasOwn(CITY_ALIASES, name))",
+   "new": "    if (name in CITY_ALIASES)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the underscores of a time zone's city are kept",
+   "old": "const city = zone.slice(zone.lastIndexOf('/') + 1).replaceAll('_', ' ');",
+   "new": "const city = zone.slice(zone.lastIndexOf('/') + 1);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "an offset behind UTC counts ahead",
+   "old": "return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));",
+   "new": "return (Number(match[2]) * 60 + Number(match[3]));"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the minutes of an offset are left out",
+   "old": "return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));",
+   "new": "return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a change of the clocks that day is not read again",
+   "old": "    ms = wall - (offsetMinutes(zone, ms) ?? 0) * 60000;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "15h60 is a time",
+   "old": "        return hour <= 23 && minute <= 59 ? [hour, minute] : null;",
+   "new": "        return hour <= 23 ? [hour, minute] : null;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "24h is a time",
+   "old": "        return hour <= 23 && minute <= 59 ? [hour, minute] : null;",
+   "new": "        return hour <= 24 && minute <= 59 ? [hour, minute] : null;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "12am is noon",
+   "old": "        return [(hour % 12) + (match[3] === 'pm' ? 12 : 0), minute];",
+   "new": "        return [hour + (match[3] === 'pm' ? 12 : 0), minute];"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the time of the afternoon is not moved",
+   "old": "        return [(hour % 12) + (match[3] === 'pm' ? 12 : 0), minute];",
+   "new": "        return [(hour % 12), minute];"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "13pm is a time",
+   "old": "        if (hour < 1 || hour > 12 || minute > 59)",
+   "new": "        if (hour < 1 || minute > 59)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the day comes first even in American English",
+   "old": "        return validDate(year, monthFirst ? a : b, monthFirst ? b : a) ?? validDate(year, monthFirst ? b : a, monthFirst ? a : b);",
+   "new": "        return validDate(year, b, a);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date in the other order is not tried",
+   "old": "        return validDate(year, monthFirst ? a : b, monthFirst ? b : a) ?? validDate(year, monthFirst ? b : a, monthFirst ? a : b);",
+   "new": "        return validDate(year, monthFirst ? a : b, monthFirst ? b : a);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "29 February is not a date without a year",
+   "old": "    const days = new Date(Date.UTC(year ?? 2024, month, 0)).getUTCDate();",
+   "new": "    const days = new Date(Date.UTC(year ?? 2023, month, 0)).getUTCDate();"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "31 February is a date",
+   "old": "    return day <= days ? [year, month, day] : null;",
+   "new": "    return [year, month, day];"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date with a word more is read",
+   "old": "    if (!day || !month || words.length !== (year ? 3 : 2))",
+   "new": "    if (!day || !month)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a time behind is said ahead",
+   "old": "    return fill(minutes > 0 ? _('{hours} ahead of here') : _('{hours} behind here'), {hours: hours(minutes, locale)});",
+   "new": "    return fill(_('{hours} ahead of here'), {hours: hours(minutes, locale)});"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the same time is said 0 h ahead",
+   "old": "    if (minutes === 0)\n        return _('same time as here');\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the other day is not said for the time there",
+   "old": "${differentDay ? ` · ${formatDay(now, zone, locale)}` : ''}",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "\"time in\" needs its word",
+   "old": "        city = words.slice(PLACE_WORDS.has(words[1]) ? 2 : 1);",
+   "new": "        city = words.slice(1);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "\"Tokyo time\" is not understood",
+   "old": "    else if (TIME_IN.has(words[words.length - 1]))\n        city = words.slice(0, -1);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "\"15h à Tokyo\" is not understood",
+   "old": "        if (PLACE_WORDS.has(rest[0]) && rest.length > 1)\n            rest = rest.slice(1);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a time is never taken to another city",
+   "old": "            if (TARGET_WORDS.has(word) && i > 0 && i < rest.length - 1)",
+   "new": "            if (false)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the day is not said when it changes",
+   "old": "    const day = sameDay ? '' : `, ${formatDay(ms, targetZone, locale)}`;",
+   "new": "    const day = '';"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the time is shown here's way even in the city asked",
+   "old": "    const result = fill(toHere ? _('{time} here ({city})') : _('{time} in {city}'), {time, city: targetName}) + day;",
+   "new": "    const result = fill(_('{time} here ({city})'), {time, city: targetName}) + day;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "\"ago\" goes forward",
+   "old": "        sign = -1;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "weeks count as days",
+   "old": "        target = start + sign * count * (unit === 'week' ? 7 : 1) * DAY_MS;",
+   "new": "        target = start + sign * count * DAY_MS;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a year is a month",
+   "old": "        const months = sign * count * (unit === 'year' ? 12 : 1);",
+   "new": "        const months = sign * count;"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a month later may overflow into the next one",
+   "old": "        target = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, last));",
+   "new": "        target = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), day);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date however far is worked out",
+   "old": "    if (Math.abs(target - start) > MAX_DAYS * DAY_MS)\n        return null;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a past date without its year is not the next one",
+   "old": "    if (date[0] === null && target < today)\n        target = Date.UTC(year + 1, date[1] - 1, date[2]);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "a date in the past gives days",
+   "old": "    if (days < 0 || days > MAX_DAYS)",
+   "new": "    if (days > MAX_DAYS)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "the typographic apostrophe is not read",
+   "old": "replaceAll('\\u2019', '\\'')",
+   "new": "replaceAll('\\u2019', '\\u2019')"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "dates and time zones are never answered",
+   "old": " ??\n            this.#dateOrTime(query);",
+   "new": ";"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "a date shows what was typed instead of what it is",
+   "old": "            subtitle: outcome.detail ?? outcome.text,",
+   "new": "            subtitle: outcome.text,"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "a date has the calculator's icon",
+   "old": "            icon: ICONS[outcome.kind] ?? ICONS.calc,",
+   "new": "            icon: ICONS.calc,"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "UTC itself has no offset",
+   "old": "    if (match[1] === undefined)\n        return 0;\n",
+   "new": ""
   }
  ]
 }

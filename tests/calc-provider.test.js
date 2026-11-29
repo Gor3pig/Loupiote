@@ -133,3 +133,26 @@ test('the symbols of computing units follow the language of the session', async 
     const [result] = await provider.search('1 GB en MB', {cancellable: new Gio.Cancellable(), limit: 1, emit() {}});
     assertEquals(result.title, '1000 Mo');
 });
+
+test('a date or a time zone question is answered here too, in the language of the session', async () => {
+    const copied = [];
+    const provider = new CalcProvider({
+        copyText: text => copied.push(text),
+        now: () => Date.UTC(2026, 10, 29, 11, 46),
+        clock: () => ({zone: 'Europe/Paris', locale: 'fr-FR'}),
+    });
+    await provider.init({gettext: text => text});
+    const search = query => provider.search(query, {cancellable: new Gio.Cancellable(), limit: 1, emit() {}});
+    const [time] = await search('15h Tokyo');
+    assertEquals([time.title, time.icon], ['07:00 here (Paris)', 'preferences-system-time-symbolic']);
+    assertEquals(time.subtitle, '15:00 in Tokyo, dimanche 29 novembre · 8 h apart', 'what was asked, worked out');
+    assertEquals(time.data.copy, '07:00 here (Paris)');
+    const [date] = await search('dans 45 jours');
+    assertEquals([date.title, date.subtitle, date.icon], ['mercredi 13 janvier 2027', 'dans 45 jours', 'x-office-calendar-symbolic']);
+    await provider.activate(date);
+    assertEquals(copied, ['mercredi 13 janvier 2027'], 'Enter copies the answer');
+    const [sum] = await search('2 + 2');
+    assertEquals([sum.title, sum.subtitle, sum.icon], ['4', '2 + 2', 'accessories-calculator-symbolic'], 'a calculation is still one');
+    // It is found by the text typed, as a calculation is: it scores as a full match.
+    assert(scoreResult(time, createMatcher('15h Tokyo'), new Frecency(), 0) !== null, 'the result is kept by the ranking');
+});
