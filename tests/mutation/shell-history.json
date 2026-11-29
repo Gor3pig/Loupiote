@@ -22,8 +22,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the down arrow ignores the history",
-   "old": "                if (!this.#history.active)\n                    this.#moveSelection(1);\n                else\n                    this.#recall(this.#history.newer(this.#queries()));",
-   "new": "                this.#moveSelection(1);"
+   "old": "                if (this.#history.active)\n                    this.#recall(this.#history.newer(this.#queries()));\n                else if (!this.#moveInGrid('down'))",
+   "new": "                if (false)\n                    this.#recall(this.#history.newer(this.#queries()));\n                else if (!this.#moveInGrid('down'))"
   },
   {
    "file": "src/ui/launcher.js",
