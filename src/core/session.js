@@ -324,6 +324,8 @@ export class SearchController {
     }
 
     async #run(provider, query, matcher, alive, parent) {
+        if (!matcher.isEmpty && typeof provider.wants === 'function' && !provider.wants(query))
+            return;
         // Own cancellable: a timeout stops this provider only.
         const own = new Gio.Cancellable();
         // Gio.Cancellable.connect() takes the callback only (no signal name); it runs at once if already cancelled.

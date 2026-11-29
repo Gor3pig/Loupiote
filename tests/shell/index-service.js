@@ -14,8 +14,12 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Tracker from 'gi://Tracker';
 
+// A third element is the text of the document, as the index reads it (for "In Contents").
 const FILES = [
-    ['/home/tester/Documents', 'Quokka annuel.odt'],
+    // Found by its name and by its content: shown once, in the files.
+    ['/home/tester/Documents', 'Quokka annuel.odt', 'Le bilan annuel des quokkas du jardin.'],
+    // Found by its content only.
+    ['/home/tester/Documents', 'Notes diverses.txt', 'Penser au devis de la zibeline avant mars, sinon le chantier glisse.'],
     ['/home/tester/Documents', 'Quokka trimestriel.odt'],
     ['/home/tester/Documents', 'Facture mars.pdf'],
     ['/home/tester/Images', 'quokka-photo.png'],
@@ -38,8 +42,9 @@ const DEMO = {
         ['/home/tester/Documents', 'Invoices/'],
     ],
     fr: [
-        ['/home/tester/Documents', 'Plan du projet.odt'], ['/home/tester/Documents', 'Budget 2026.ods'],
+        ['/home/tester/Documents', 'Plan du projet.odt'], ['/home/tester/Documents', 'Budget maison.ods', 'Toiture (devis Martin) 12 400 €, à payer en deux fois.'],
         ['/home/tester/Documents', 'Facture mars.pdf'], ['/home/tester/Documents', 'Facture février.pdf'],
+        ['/home/tester/Documents/Maison', 'devis-toiture-2026.pdf'], ['/home/tester/Documents', 'Travaux printemps.odt', 'Il faudra relancer le devis de la toiture avant mars, sinon le chantier glisse.'],
         ['/home/tester/Documents', 'Notes de réunion.md'], ['/home/tester/Images', 'Vacances à la mer.jpg'],
         ['/home/tester/Images', 'Photo de profil.png'], ['/home/tester/Musique', 'Playlist du matin.ogg'],
         ['/home/tester/Documents', 'Factures/'],
@@ -60,7 +65,7 @@ if (realFile)
 
 const database = Tracker.SparqlConnection.new(
     Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);
-for (const [folder, listed] of FILES) {
+for (const [folder, listed, text] of FILES) {
     const isFolder = listed.endsWith('/');
     const name = isFolder ? listed.slice(0, -1) : listed;
     const url = `file://${folder}/${encodeURIComponent(name)}`;
@@ -70,6 +75,9 @@ for (const [folder, listed] of FILES) {
     if (isFolder) {
         database.update(
             `INSERT DATA { <${url}#content> a nfo:Folder ; nie:isStoredAs <${url}> ; nie:mimeType "inode/directory" . }`, null);
+    } else if (text) {
+        database.update(
+            `INSERT DATA { <${url}#content> a nfo:Document ; nie:isStoredAs <${url}> ; nie:plainTextContent "${text}" . }`, null);
     }
 }
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {
-    baseName, buildFtsTerms, displayFolder, fileActionList, isExcluded, isExcludedType, isLocalFileUri, parentUrl, pathOfUrl, rowsToResults,
+    SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseSnippet, pathOfUrl, rowsToResults,
 } from '../src/providers/files-query.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -209,4 +209,24 @@ test('the labels are translated', () => {
 test('what is not a local file has no file actions', () => {
     for (const url of ['https://example.org/x', 'file://server/share/x', 'file:///a?b=1', 'smb://host/x', '', undefined, null, 5])
         assertEquals(fileActionList(url, echo), [], String(url));
+});
+
+test('a passage of a document: on one line, the words found marked, cut when long', () => {
+    const [a, b] = [SNIPPET_START, SNIPPET_END];
+    assertEquals(parseSnippet(`relancer le ${a}devis${b} de la\n\n ${a}toiture${b}…`), {text: 'relancer le devis de la toiture…', ranges: [[12, 17], [24, 31]]});
+    assertEquals(parseSnippet(`  x\u202eevil ${a}${b}y`), {text: 'x evil y', ranges: []}, 'control and bidirectional characters left out, empty marks too');
+    const long = parseSnippet(`${'mot '.repeat(60)}${a}fin${b}`);
+    assertEquals([long.text.length, long.text.endsWith('…'), long.ranges], [111, true, []]);
+    assertEquals(parseSnippet(''), null);
+    assertEquals(parseSnippet(null), null);
+    assertEquals(parseSnippet(`${a}  ${b}`), null);
+});
+
+test('a row found in a content shows its passage; the others their folder', () => {
+    const rows = [{url: 'file:///h/a.odt', name: 'a.odt', rank: 1, snippet: `le ${SNIPPET_START}devis${SNIPPET_END}`}, {url: 'file:///h/b.odt', name: 'b.odt', rank: 1}];
+    const [found, plain] = rowsToResults(rows, {home: '/h', source: 'content', answers: 'devis'});
+    assertEquals([found.subtitle, found.subtitleRanges, found.matchFields], ['le devis', [[3, 8]], ['devis']]);
+    assertEquals([plain.subtitle, plain.subtitleRanges, plain.matchFields], ['~', undefined, ['devis']]);
+    const [file] = rowsToResults([rows[1]], {home: '/h'});
+    assertEquals([file.matchFields, file.frecencyKey], [undefined, 'files:file:///h/b.odt']);
 });

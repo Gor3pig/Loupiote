@@ -64,6 +64,13 @@ export class Provider {
         return true;
     }
 
+    /**
+     * Whether a text is one this source may answer. A source that says no is not run for it at all
+     * (no wait, no late empty answer): the content of files for a text of fewer than three letters.
+     */
+    wants(_query) {
+        return true;
+    }
     /** Wait this long (ms) after the last keystroke before searching; 0 for cheap sources. */
     get debounceMs() {
         return 0;

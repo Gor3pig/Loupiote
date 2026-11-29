@@ -19,6 +19,7 @@
 .luciole-panel .luciole-row:selected { background-color: rgba(189, 147, 249, 0.18); }
 .luciole-panel .luciole-row-text { color: #f8f8f2; }
 .luciole-panel .luciole-row-match { color: #ff79c6; }
+.luciole-panel .luciole-row-subtitle-match { color: #ff79c6; }
 .luciole-panel .luciole-row-subtitle { color: #a4a9c6; }
 .luciole-panel .luciole-tile-name { color: #a4a9c6; }
 .luciole-panel .luciole-row-badge { background-color: rgba(248, 248, 242, 0.12); }

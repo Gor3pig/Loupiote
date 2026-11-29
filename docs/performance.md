@@ -83,3 +83,14 @@ is drawn into a picture of the window's size first, and only what lies inside th
 rounded outline goes to the screen. On the development computer, with both the
 window and its menu blurred, a frame took 13.1 to 13.6 ms against 13.4 ms before:
 no difference that can be measured.
+
+## Text in files
+
+Since 1.3.0 a search of three letters or more also asks the index for the documents whose
+content holds the words ("In Contents"). It is the slower search, so it waits 150 ms after the
+last key (the names of files wait 50 ms) and is given up after 400 ms; the files found by their
+name are shown first and are never held up by it. A source that has nothing to do with a text
+("3*3" for the content) is not run at all. Measured in the headless test shell with its stand-in
+index: the worst time from a key to the complete results went from 114 ms to 170-200 ms, under the
+budget of 400 ms. On a real index the time of the content query depends on how much text the
+index holds (95 documents with text on the development machine: 20 to 70 ms a query).

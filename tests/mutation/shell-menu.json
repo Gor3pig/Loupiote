@@ -1308,6 +1308,30 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the words found in a passage are not marked",
+   "old": "                    style_class: part.match ? 'luciole-row-subtitle luciole-row-subtitle-match' : 'luciole-row-subtitle',",
+   "new": "                    style_class: 'luciole-row-subtitle',",
+   "command": [
+    "env",
+    "FILES_PARTS=content",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the content is never searched",
+   "old": "        registry.register('content', () => new FilesProvider({kind: 'content', ...fileOptions}));",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=content",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

@@ -23,7 +23,7 @@ const nextIdle = () => new Promise(resolve => GLib.idle_add(GLib.PRIORITY_DEFAUL
 function memoryDatabase(files) {
     const connection = Tracker.SparqlConnection.new(
         Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);
-    for (const [folder, listed] of files) {
+    for (const [folder, listed, text] of files) {
         const isFolder = listed.endsWith('/');
         const name = isFolder ? listed.slice(0, -1) : listed;
         const url = `file://${folder}/${encodeURIComponent(name)}`;
@@ -34,6 +34,9 @@ function memoryDatabase(files) {
         if (isFolder) {
             connection.update(
                 `INSERT DATA { <${url}#content> a nfo:Folder ; nie:isStoredAs <${url}> ; nie:mimeType "inode/directory" . }`, null);
+        } else if (text) {
+            connection.update(
+                `INSERT DATA { <${url}#content> a nfo:Document ; nie:isStoredAs <${url}> ; nie:plainTextContent "${text}" . }`, null);
         }
     }
     return connection;
@@ -598,5 +601,46 @@ test('without a file manager, a folder address that is not local is not opened e
     for (const parentUrl of ['https://example.org/', 'smb://host/x', ''])
         assert((await failureOf(t.provider.activateAction({data: {url, parentUrl}}, {id: 'open-folder'}))) !== null, `${parentUrl} was opened`);
     assertEquals(t.launched, []);
+    t.provider.destroy();
+});
+
+const WITH_CONTENT = [
+    ['/home/me/Documents', 'Travaux printemps.odt', 'Il faudra relancer le devis de la toiture avant mars.'],
+    ['/home/me/Documents', 'Budget maison.ods', 'Toiture (devis Martin) 12 400 euros.'],
+    ['/home/me/Documents', 'devis-toiture.pdf'],
+    ['/home/me/.cache', 'cache.txt', 'devis toiture'],
+];
+
+test('the content of documents: the passage where the words are, marked, under the name', async () => {
+    const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
+    await t.ready;
+    const results = await t.search('devis toiture');
+    assertEquals(results.map(r => r.title).sort(), ['Budget maison.ods', 'Travaux printemps.odt'], 'not by a name alone, and not in a hidden folder');
+    const travaux = results.find(r => r.title === 'Travaux printemps.odt');
+    assertEquals(travaux.subtitle, 'Il faudra relancer le devis de la toiture avant mars.');
+    assertEquals(travaux.subtitleRanges, [[22, 27], [34, 41]]);
+    assertEquals(travaux.matchFields, ['devis toiture'], 'it answers the text typed, which is not in its name');
+    assertEquals([travaux.dedupeKey, travaux.frecencyKey], ['file:///home/me/Documents/Travaux%20printemps.odt', 'files:file:///home/me/Documents/Travaux%20printemps.odt']);
+    t.provider.destroy();
+});
+
+test('the content needs three letters, and is not searched for a type of file', async () => {
+    const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
+    await t.ready;
+    assertEquals([t.provider.wants('de'), t.provider.wants('dev'), t.provider.wants('3*3'), t.provider.wants('a b c')], [false, true, false, true]);
+    assertEquals(await t.search('de'), []);
+    assertEquals(await t.provider.search('devis', {cancellable: new Gio.Cancellable(), limit: 5, typeFilter: 'pdf', emit() {}}), []);
+    t.provider.destroy();
+    const files = setupProvider({files: WITH_CONTENT});
+    assertEquals(files.provider.wants('de'), true, 'the files want any text');
+    files.provider.destroy();
+});
+
+test('the content is a section after the files, with no chip, weighed less than a name', async () => {
+    const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
+    await t.ready;
+    assertEquals([t.provider.id, t.provider.name, t.provider.priority, t.provider.isCategory, t.provider.topHitEligible, t.provider.maxResults],
+        ['content', 'In Contents', 21, false, false, 5]);
+    assert(t.provider.scoreWeight < 0.9 && t.provider.debounceMs > 50, 'after the files, and less');
     t.provider.destroy();
 });

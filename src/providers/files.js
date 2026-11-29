@@ -57,6 +57,25 @@ WHERE {
 ORDER BY DESC(?rank)
 LIMIT 300`;
 
+// The documents whose content holds the words (the index reads the text of documents it knows):
+// the passage where they are, between two markers (SNIPPET_START and SNIPPET_END, given to the
+// index as escapes), and the file that holds it.
+const CONTENT_QUERY = `
+SELECT ?url ?name ?modified (fts:rank(?c) AS ?rank) (fts:snippet(?c, "\\u0002", "\\u0003", "…", 12) AS ?snippet)
+WHERE {
+    ?c fts:match ~terms ;
+       nie:isStoredAs ?f .
+    ?f nie:url ?url ;
+       nfo:fileName ?name ;
+       nfo:fileLastModified ?modified .
+    FILTER NOT EXISTS { ?c a nfo:Folder }
+}
+ORDER BY DESC(?rank)
+LIMIT 40`;
+
+// A search in the content needs a few letters: fewer find too much to be of use.
+const MIN_CONTENT_LETTERS = 3;
+
 /** Connects to the user's LocalSearch index, without blocking the main loop. */
 function openLocalSearch(cancellable) {
     return new Promise((resolve, reject) => {
@@ -159,11 +178,11 @@ function openUri(uri, cancellable) {
  *
  * @returns {Promise<Array<{url: string, name: string, modified: string, rank: number}>>}
  */
-function runQuery(connection, terms, cancellable, {typed = false, folders = false} = {}) {
+function runQuery(connection, terms, cancellable, {typed = false, folders = false, content = false} = {}) {
     return new Promise((resolve, reject) => {
         let statement;
         try {
-            statement = connection.query_statement(typed ? TYPED_QUERY : folders ? FOLDERS_QUERY : QUERY, null);
+            statement = connection.query_statement(content ? CONTENT_QUERY : typed ? TYPED_QUERY : folders ? FOLDERS_QUERY : QUERY, null);
             statement.bind_string('terms', terms);
         } catch (error) {
             reject(error);
@@ -201,6 +220,7 @@ function runQuery(connection, terms, cancellable, {typed = false, folders = fals
                         modified: cursor.get_string(2)[0],
                         rank: cursor.get_double(3),
                         ...(typed ? {mime: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
+                        ...(content ? {snippet: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
                         // A folder: found by the folders' query, or known by its type.
                         folder: folders || (typed && cursor.is_bound(4) && cursor.get_string(4)[0] === 'inode/directory'),
                     });
@@ -286,7 +306,7 @@ export class FilesProvider extends Provider {
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder,
         copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal} = {}) {
         super();
-        this.#kind = kind === 'folders' ? 'folders' : 'files';
+        this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
         this.#open = open;
         this.#exists = exists;
@@ -303,22 +323,40 @@ export class FilesProvider extends Provider {
 
     get name() {
         const _ = this.#gettext ?? (text => text);
+        if (this.#kind === 'content')
+            return _('In Contents');
         return this.#kind === 'folders' ? _('Folders') : _('Files');
     }
 
-    // Folders come right after files.
+    // Folders come right after files; what was found in the content, between them.
     get priority() {
-        return this.#kind === 'folders' ? 22 : 20;
+        return {files: 20, content: 21, folders: 22}[this.#kind];
     }
 
     // A file that matches as well as an application is less likely to be what
-    // the user is after: applications come first.
+    // the user is after: applications come first. A file found by its content counts less than
+    // one found by its name, which keeps it (shown once, in the files).
     get scoreWeight() {
-        return 0.9;
+        return this.#kind === 'content' ? 0.5 : 0.9;
     }
 
+    // The content is searched once the typing pauses a little longer: it is the slower search.
     get debounceMs() {
-        return 50;
+        return this.#kind === 'content' ? 150 : 50;
+    }
+
+    // The content is searched for a few letters at least: fewer find too much to be of use.
+    wants(query) {
+        return this.#kind !== 'content' || (query.match(/[\p{L}\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;
+    }
+
+    // The content follows the files: no chip of its own, never the top hit.
+    get isCategory() {
+        return this.#kind !== 'content';
+    }
+
+    get topHitEligible() {
+        return this.#kind !== 'content';
     }
 
     get timeoutMs() {
@@ -326,6 +364,9 @@ export class FilesProvider extends Provider {
     }
 
     get maxResults() {
+        // A section of passages under the files: five at most.
+        if (this.#kind === 'content')
+            return 5;
         return this.#settings ? this.#settings.get_int('max-results') : 6;
     }
 
@@ -384,6 +425,20 @@ export class FilesProvider extends Provider {
         if (!connection || this.#destroyed || cancellable.is_cancelled())
             return [];
 
+        // In the content: only for a few letters at least, and not for a type of file.
+        if (this.#kind === 'content') {
+            if (typeFilter !== null || !this.wants(query))
+                return [];
+            const rows = await runQuery(connection, terms, cancellable, {content: true});
+            return rowsToResults(rows, {
+                home: GLib.get_home_dir(),
+                excludedFolders: this.#settings.get_strv('excluded-folders'),
+                excludedTypes: this.#settings.get_strv('excluded-types'),
+                iconFor: iconForName,
+                source: 'content',
+                answers: query,
+            });
+        }
         // A type of file ("/pdf") is a search of Files; "/folders" is the Folders' own search (or
         // Files', which then keeps its folders, when Folders is not a source).
         const folders = this.#kind === 'folders';

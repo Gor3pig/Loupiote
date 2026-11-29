@@ -231,7 +231,17 @@ export class ResultsView {
             y_align: Clutter.ActorAlign.CENTER,
         });
         text.add_child(title);
-        if (result.subtitle) {
+        if (result.subtitle && Array.isArray(result.subtitleRanges) && result.subtitleRanges.length > 0) {
+            // A passage of a document: the words found in it marked.
+            const line = new St.BoxLayout({style_class: 'luciole-row-subtitle-line'});
+            for (const part of splitByRanges(result.subtitle, result.subtitleRanges)) {
+                line.add_child(new St.Label({
+                    text: part.text,
+                    style_class: part.match ? 'luciole-row-subtitle luciole-row-subtitle-match' : 'luciole-row-subtitle',
+                }));
+            }
+            text.add_child(line);
+        } else if (result.subtitle) {
             text.add_child(new St.Label({
                 text: result.subtitle,
                 style_class: 'luciole-row-subtitle',

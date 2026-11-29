@@ -1385,6 +1385,10 @@ badge_of() { # badge_of <title>: the state shown on the right of that row, or "n
 }
 typed sombre
 wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the dark style was not found (last: $(last_results))"
+# Every source has answered before Enter: turning the dark style restyles the whole shell, which
+# would be counted in the time of a search still running.
+# (The slowest source, the content, answers within 150 + 400 ms.)
+sleep 0.8
 [ "$(badge_of 'Style sombre')" = "Désactivé off" ] || fail "quick: the row should say the dark style is off ('$(badge_of 'Style sombre')')"
 SHOWN=$(grep -cF "confirmation shown" "$LOG")
 CLOSED_Q=$(launcher_closed_count)
@@ -1435,6 +1439,29 @@ wait_log "[Luciole] closed" $((CLOSED_E + 1)) || fail "emoji: the window did not
 sleep 0.4
 reopen_launcher
 echo "ok: ':' shows a grid of emoji, the arrows go through it by rows, Enter copies the character"
+fi
+
+# The content of documents: a section "Dans le contenu" with the passage, after the files; a file
+# found by its name too is shown once, in the files.
+if part content; then
+fresh_start
+section_rows() { # section_rows: "<section title>=<row titles>;..." as shown
+    shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'luciole-section-title') out.push('|' + a.text + ':'); if ((a.style_class || '') === 'luciole-row' && a.visible) out.push((a.get_accessible_name?.() ?? '').split(',')[0] + ';'); a.get_children().forEach(walk); })(global.stage); return out.join(''); })()"
+}
+typed zibel
+wait_log "query=zibel" 1 8 || fail "content: no search for 'zibel'"
+i=0; while ! section_rows | grep -qF 'Dans le contenu:Notes diverses.txt'; do [ "$i" -lt 30 ] || break; sleep 0.1; i=$((i + 1)); done
+section_rows | grep -qF '|Dans le contenu:Notes diverses.txt' || fail "content: a word of a document's content did not find it ('$(section_rows)')"
+MARKED=$(shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').includes('luciole-row-subtitle-match')) t.push(a.text); a.get_children().forEach(walk); })(global.stage); return t.join(','); })()")
+[ "$MARKED" = "zibeline" ] || fail "content: the word found should be marked in the passage ('$MARKED')"
+clear_entry 6
+typed quokk
+wait_last 'results: [0-9]+ first=.*query=quokk' || fail "content: no results for 'quokk' (last: $(last_results))"
+sleep 0.5
+[ "$(section_rows | grep -o 'Quokka annuel.odt' | wc -l)" = 1 ] || fail "content: a file found by its name and its content is shown twice ('$(section_rows)')"
+section_rows | grep -qF 'Dans le contenu' && fail "content: the file found by its name was repeated in the content ('$(section_rows)')"
+clear_entry 6
+echo "ok: a word of a document finds it in a section of its own; a file found by its name is not repeated"
 fi
 
 # A source switched off or on in the preferences takes effect at once, the window open: its results

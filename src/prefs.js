@@ -29,6 +29,7 @@ const SHORTCUT_SCHEMAS = [
 const PROVIDERS = [
     {id: 'apps', title: () => _('Applications')},
     {id: 'files', title: () => _('Files')},
+    {id: 'content', title: () => _('Text in Files'), subtitle: () => _('Also finds a document by a word in its content')},
     {id: 'folders', title: () => _('Folders')},
     {id: 'calc', title: () => _('Calculator'), subtitle: () => _('Calculations, conversions, dates and time zones')},
     {id: 'system', title: () => _('System'), subtitle: () => _('Actions, Settings panels and quick settings')},

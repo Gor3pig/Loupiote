@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:52+0100\n"
+"POT-Creation-Date: 2026-11-29 16:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -224,6 +224,14 @@ msgstr ""
 
 #: src/prefs.js src/providers/files.js
 msgid "Files"
+msgstr ""
+
+#: src/prefs.js
+msgid "Text in Files"
+msgstr ""
+
+#: src/prefs.js
+msgid "Also finds a document by a word in its content"
 msgstr ""
 
 #: src/prefs.js src/providers/calc.js
@@ -598,6 +606,10 @@ msgstr ""
 
 #: src/providers/emoji.js
 msgid "Emoji"
+msgstr ""
+
+#: src/providers/files.js
+msgid "In Contents"
 msgstr ""
 
 #: src/providers/files.js src/providers/files-query.js

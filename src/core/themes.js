@@ -187,6 +187,7 @@ export function accentStylesheet(colors) {
         `${THEME_SCOPE} .luciole-type-chip { background-color: ${colors.accent}; color: ${onAccent}; }`,
         `${THEME_SCOPE} .luciole-row:selected { background-color: ${rgba(colors.selection ?? colors.accent, SELECTION_TINT)}; }`,
         `${THEME_SCOPE} .luciole-row-match { color: ${colors.match}; }`,
+        `${THEME_SCOPE} .luciole-row-subtitle-match { color: ${colors.match}; }`,
         `${THEME_SCOPE} .luciole-menu-check { color: ${colors.match}; }`,
         '',
     ].join('\n');
@@ -239,6 +240,7 @@ export function themeStylesheet(colors) {
         inPanel('.luciole-row:selected', `background-color: ${rgba(colors.selection ?? colors.accent, SELECTION_TINT)};`),
         inPanel('.luciole-row-text', `color: ${colors.text};`),
         inPanel('.luciole-row-match', `color: ${colors.match};`),
+        inPanel('.luciole-row-subtitle-match', `color: ${colors.match};`),
         inPanel('.luciole-row-subtitle', `color: ${colors.muted};`),
         inPanel('.luciole-tile-name', `color: ${colors.muted};`),
         // The state of a quick setting: the accent when on, a faint tint of the text when off.

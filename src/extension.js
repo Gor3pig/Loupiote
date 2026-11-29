@@ -170,6 +170,7 @@ export default class LucioleExtension extends Extension {
         const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv)};
         registry.register('files', () => new FilesProvider(fileOptions));
         registry.register('folders', () => new FilesProvider({kind: 'folders', ...fileOptions}));
+        registry.register('content', () => new FilesProvider({kind: 'content', ...fileOptions}));
         registry.register('paths', () => new PathsProvider(fileOptions));
         registry.register('system', () => new SystemProvider());
         registry.register('calc', () => new CalcProvider({copyText: text => compat.copyText(text)}));

@@ -172,6 +172,12 @@
     color: #5e5c64;
 }
 
+/* The words found in a passage of a document, as the letters found in a name. */
+.luciole-row-subtitle-match {
+    font-weight: bold;
+    color: #1a5fb4;
+}
+
 /* The emoji, in a grid of tiles: the character big, its name small and grey under it. */
 .luciole-grid-line {
     spacing: 4px;

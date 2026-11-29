@@ -25,6 +25,55 @@ export function buildFtsTerms(raw) {
     return words.map(word => `${word}*`).join(' ');
 }
 
+// What the index puts around the words found in a passage of a document (see CONTENT_QUERY in
+// files.js): two control characters no document text keeps.
+export const SNIPPET_START = '\u0002';
+export const SNIPPET_END = '\u0003';
+// A passage longer than this is cut: it is shown on one line under the name.
+const MAX_SNIPPET = 110;
+
+/**
+ * A passage of a document as the index gives it, the words found between markers: its text on one
+ * line (spaces and line breaks made one space, control characters left out), and where the words
+ * found are in it, as [start, end] ranges.
+ *
+ * @param {string | null} raw
+ * @returns {{text: string, ranges: Array<[number, number]>} | null}
+ */
+export function parseSnippet(raw) {
+    if (typeof raw !== 'string')
+        return null;
+    let text = '';
+    const ranges = [];
+    let start = null;
+    let space = false;
+    for (const char of raw) {
+        if (char === SNIPPET_START) {
+            // (A space still to come before the word is not part of it.)
+            start = text.length + (space ? 1 : 0);
+        } else if (char === SNIPPET_END) {
+            if (start !== null && text.length > start)
+                ranges.push([start, text.length]);
+            start = null;
+        // eslint-disable-next-line no-control-regex -- control characters are what is left out
+        } else if (/\s/u.test(char) || /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(char)) {
+            space = text.length > 0;
+        } else {
+            if (space)
+                text += ' ';
+            space = false;
+            text += char;
+        }
+        if (text.length >= MAX_SNIPPET)
+            break;
+    }
+    if (text === '')
+        return null;
+    const cut = text.length >= MAX_SNIPPET;
+    const kept = ranges.map(([from, to]) => [from, Math.min(to, text.length)]).filter(([from, to]) => to > from);
+    return {text: cut ? `${text}…` : text, ranges: kept};
+}
+
 /**
  * Whether an address is a plain local file or folder: "file:///" and a path, nothing else. A
  * host ("file://server/share"), another scheme, or an address with a query or fragment is not,
@@ -119,7 +168,7 @@ export function isExcludedType(name, types) {
  * @param {string} [options.source] - the source's id, for what it remembers of a result
  * @returns {import('../core/provider.js').Result[]}
  */
-export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], iconFor = () => undefined, source = 'files'}) {
+export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], iconFor = () => undefined, source = 'files', answers = null}) {
     const kept = rows.filter(row =>
         row.url && row.name &&
         !isExcluded(row.url, excludedFolders, home) &&
@@ -132,13 +181,18 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
             continue;
         seen.add(row.url);
         const folder = row.folder === true;
+        // Found in its content: the passage is shown under the name, the words found marked.
+        const passage = row.snippet === undefined ? null : parseSnippet(row.snippet);
         results.push({
             id: row.url,
             title: row.name,
-            subtitle: displayFolder(row.url, home),
+            subtitle: passage ? passage.text : displayFolder(row.url, home),
+            ...passage ? {subtitleRanges: passage.ranges} : {},
+            // The text typed answers itself: what the content gave is not in the name.
+            ...typeof answers === 'string' ? {matchFields: [answers]} : {},
             icon: folder ? FOLDER_ICON : iconFor(row.name),
             providerScore: best > 0 ? row.rank / best : 1,
-            frecencyKey: `${source}:${row.url}`,
+            frecencyKey: `${source === 'content' ? 'files' : source}:${row.url}`,
             dedupeKey: row.url,
             data: {url: row.url, parentUrl: parentUrl(row.url), folder},
             // A local file can be shown in GNOME's previewer; a folder is opened instead.

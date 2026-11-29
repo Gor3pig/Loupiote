@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:52+0100\n"
+"POT-Creation-Date: 2026-11-29 16:26+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -224,6 +224,14 @@ msgstr "Applications"
 #: src/prefs.js src/providers/files.js
 msgid "Files"
 msgstr "Files"
+
+#: src/prefs.js
+msgid "Text in Files"
+msgstr "Text in Files"
+
+#: src/prefs.js
+msgid "Also finds a document by a word in its content"
+msgstr "Also finds a document by a word in its content"
 
 #: src/prefs.js src/providers/calc.js
 msgid "Calculator"
@@ -612,6 +620,10 @@ msgstr "Calculation copied"
 #: src/providers/emoji.js
 msgid "Emoji"
 msgstr "Emoji"
+
+#: src/providers/files.js
+msgid "In Contents"
+msgstr "In Contents"
 
 #: src/providers/files.js src/providers/files-query.js
 msgid "Show in Folder"

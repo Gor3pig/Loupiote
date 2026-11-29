@@ -4,4 +4,5 @@
 .luciole-panel .luciole-type-chip { background-color: #b75384; color: #ffffff; }
 .luciole-panel .luciole-row:selected { background-color: rgba(232, 168, 199, 0.18); }
 .luciole-panel .luciole-row-match { color: #e8a8c7; }
+.luciole-panel .luciole-row-subtitle-match { color: #e8a8c7; }
 .luciole-panel .luciole-menu-check { color: #e8a8c7; }

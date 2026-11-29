@@ -895,3 +895,16 @@ test('":" goes to the emoji alone; with their chip chosen, the source is told so
     await s.controller.search('coeur');
     assertEquals(options[options.length - 1], ['coeur', true]);
 });
+
+test('a source that does not want a text is not run for it at all', async () => {
+    const picky = {...fakeProvider(new FakeScheduler(), {id: 'content', results: [], debounceMs: 150}), wants: query => query.length >= 3};
+    const s = setup([picky]);
+    const {scheduler} = s;
+    s.controller.search('de');
+    await scheduler.advance(200);
+    assertEquals(picky.searches, [], 'no wait, no search, no late answer');
+    assertEquals(scheduler.pendingTimers, 0, 'not even a wait');
+    s.controller.search('devis');
+    await scheduler.advance(200);
+    assertEquals(picky.searches, ['devis']);
+});

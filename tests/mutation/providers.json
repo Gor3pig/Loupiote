@@ -207,14 +207,14 @@
   {
    "file": "src/providers/files.js",
    "label": "excluded folders not read",
-   "old": "excludedFolders: this.#settings.get_strv('excluded-folders'),",
-   "new": "excludedFolders: [],"
+   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,",
+   "new": "            excludedFolders: [],\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,"
   },
   {
    "file": "src/providers/files.js",
    "label": "excluded types not read",
-   "old": "excludedTypes: this.#settings.get_strv('excluded-types'),",
-   "new": "excludedTypes: [],"
+   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,",
+   "new": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: [],\n            iconFor: iconForName,\n            source: this.#kind,"
   },
   {
    "file": "src/providers/files.js",
@@ -381,8 +381,8 @@
   {
    "file": "src/providers/files.js",
    "label": "folders come before files",
-   "old": "        return this.#kind === 'folders' ? 22 : 20;",
-   "new": "        return this.#kind === 'folders' ? 18 : 20;"
+   "old": "        return {files: 20, content: 21, folders: 22}[this.#kind];",
+   "new": "        return {files: 20, content: 21, folders: 18}[this.#kind];"
   },
   {
    "file": "src/providers/files-query.js",
@@ -405,7 +405,7 @@
   {
    "file": "src/providers/files-query.js",
    "label": "a folder is remembered as a file",
-   "old": "            frecencyKey: `${source}:${row.url}`,",
+   "old": "            frecencyKey: `${source === 'content' ? 'files' : source}:${row.url}`,",
    "new": "            frecencyKey: `files:${row.url}`,"
   },
   {
@@ -455,6 +455,102 @@
    "label": "Folders gives nothing for \"/folders\"",
    "old": "        if (folders && typeFilter !== null && typeFilter !== 'folders')",
    "new": "        if (folders && typeFilter !== null)"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content is searched with the names' query",
+   "old": "            const rows = await runQuery(connection, terms, cancellable, {content: true});",
+   "new": "            const rows = await runQuery(connection, terms, cancellable, {});"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content is searched for a type of file",
+   "old": "            if (typeFilter !== null || !this.wants(query))",
+   "new": "            if (!this.wants(query))"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content is searched for two letters",
+   "old": "        return this.#kind !== 'content' || (query.match(/[\\p{L}\\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;",
+   "new": "        return true;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content weighs as much as a name",
+   "old": "        return this.#kind === 'content' ? 0.5 : 0.9;",
+   "new": "        return 0.9;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content has a chip of its own",
+   "old": "        return this.#kind !== 'content';\n    }\n\n    get topHitEligible() {",
+   "new": "        return true;\n    }\n\n    get topHitEligible() {"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content may be the top hit",
+   "old": "    get topHitEligible() {\n        return this.#kind !== 'content';",
+   "new": "    get topHitEligible() {\n        return true;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content shows as many as the files",
+   "old": "        if (this.#kind === 'content')\n            return 5;\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the passage is not read",
+   "old": "                        ...(content ? {snippet: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the words found are not marked",
+   "old": "            if (start !== null && text.length > start)\n                ranges.push([start, text.length]);",
+   "new": "            void start;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the space before a word found is marked with it",
+   "old": "            start = text.length + (space ? 1 : 0);",
+   "new": "            start = text.length;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a passage keeps its line breaks",
+   "old": "        } else if (/\\s/u.test(char) || /[\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069]/u.test(char)) {",
+   "new": "        } else if (/[\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069]/u.test(char)) {"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a long passage is not cut",
+   "old": "        if (text.length >= MAX_SNIPPET)\n            break;\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a row found in a content shows its folder",
+   "old": "            subtitle: passage ? passage.text : displayFolder(row.url, home),",
+   "new": "            subtitle: displayFolder(row.url, home),"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a row found in a content does not answer the text typed",
+   "old": "            ...typeof answers === 'string' ? {matchFields: [answers]} : {},\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a file found in its content is remembered apart from the same file found by its name",
+   "old": "            frecencyKey: `${source === 'content' ? 'files' : source}:${row.url}`,",
+   "new": "            frecencyKey: `${source}:${row.url}`,"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a source runs for a text it does not want",
+   "old": "        if (!matcher.isEmpty && typeof provider.wants === 'function' && !provider.wants(query))\n            return;\n",
+   "new": ""
   }
  ]
 }
