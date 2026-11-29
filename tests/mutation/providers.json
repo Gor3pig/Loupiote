@@ -417,8 +417,8 @@
   {
    "file": "src/providers/files.js",
    "label": "a terminal is never offered",
-   "old": "            terminal: findTerminal(this.#findProgram) !== null,",
-   "new": "            terminal: false,"
+   "old": "            terminal: terminal?.name ?? null,",
+   "new": "            terminal: null,"
   },
   {
    "file": "src/providers/files.js",
@@ -440,20 +440,8 @@
   },
   {
    "file": "src/providers/files-query.js",
-   "label": "Ptyxis is not asked for a new window",
-   "old": "    {program: 'ptyxis', argv: (path, dir) => [path, '--new-window', `--working-directory=${dir}`]},",
-   "new": "    {program: 'ptyxis', argv: (path, dir) => [path, `--working-directory=${dir}`]},"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "a terminal found by a relative name is trusted",
-   "old": "        if (typeof path === 'string' && path.startsWith('/'))",
-   "new": "        if (typeof path === 'string')"
-  },
-  {
-   "file": "src/providers/files-query.js",
    "label": "a folder offers no terminal",
-   "old": "            ...terminal ? [{id: 'terminal', label: _('Open a Terminal Here'), group: 'place'}] : [],",
+   "old": "            ...hasTerminal ? [{id: 'terminal', label: _('Open in %s').replace('%s', () => terminal), group: 'place'}] : [],",
    "new": ""
   },
   {

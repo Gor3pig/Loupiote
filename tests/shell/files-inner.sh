@@ -786,7 +786,7 @@ set -- $(menu_state)
 [ "$(results_visible)" = true ] || fail "menu: the results are hidden behind the menu"
 case "$(menu_title)" in "rapport-test.txt | "*/docs) ;; *) fail "menu: the heading is '$(menu_title)', expected the file and its folder" ;; esac
 [ "$(menu_separators)" = 2 ] || fail "menu: expected the actions in three families (2 separators), got $(menu_separators) ('$(menu_state)')"
-case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Ouvrir un terminal dans son dossier;Copier le fichier;Copier le chemin;Copier le nom") ;;
+case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Ouvrir son dossier dans Terminal;Copier le fichier;Copier le chemin;Copier le nom") ;;
     *) fail "menu: the actions are not in the order open, place, copy ('$(menu_state)')" ;; esac
 echo "ok: Ctrl+K opens GNOME's menu with the 8 actions of a file in three families, over the results, the file and its folder at the top"
 # A fixed theme gives the menu its colours (its background, its muted keys), whatever its
@@ -1021,7 +1021,7 @@ CLOSED_TERM=$(launcher_closed_count)
 sleep 0.3
 chord Control_L+k
 wait_menu || fail "terminal: Ctrl+K did not open the menu"
-case "$(menu_state)" in *"Ouvrir un terminal dans son dossier"*) ;; *) fail "terminal: the menu offers no terminal ('$(menu_state)')" ;; esac
+case "$(menu_state)" in *"Ouvrir son dossier dans Terminal;"*) ;; *) fail "terminal: the menu does not name the automatic terminal ('$(menu_state)')" ;; esac
 n=0; while [ "$n" -lt 4 ]; do press Down; n=$((n + 1)); done
 sleep 0.2
 press Return
@@ -1030,6 +1030,28 @@ i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i 
     fail "terminal: the terminal was asked '$(cat "$TERMINAL_RECORD" 2>/dev/null)'"
 wait_log "[Luciole] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the terminal was asked for"
 echo "ok: a terminal opens in the file's folder, its folder given as one argument, and the window closes"
+sleep 0.4
+reopen_launcher
+clear_entry 8
+# The terminal chosen in the preferences is the one named and started, its folder given apart.
+gsettings set org.gnome.shell.extensions.luciole terminal luciole-test-terminal.desktop
+typed rapport
+wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
+rm -f "$TERMINAL_RECORD"
+CLOSED_TERM=$(launcher_closed_count)
+sleep 0.3
+chord Control_L+k
+wait_menu || fail "terminal: Ctrl+K did not open the menu"
+case "$(menu_state)" in *"Ouvrir son dossier dans Terminal de test"*) ;; *) fail "terminal: the menu does not name the terminal chosen ('$(menu_state)')" ;; esac
+n=0; while [ "$n" -lt 4 ]; do press Down; n=$((n + 1)); done
+sleep 0.2
+press Return
+i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
+[ "$(cat "$TERMINAL_RECORD" 2>/dev/null)" = "$(printf -- '-d\n%s' "$WORK/docs")" ] ||
+    fail "terminal: the terminal chosen was asked '$(cat "$TERMINAL_RECORD" 2>/dev/null)'"
+wait_log "[Luciole] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the chosen terminal was asked for"
+gsettings reset org.gnome.shell.extensions.luciole terminal
+echo "ok: the terminal chosen in the preferences is named in the menu and opened in the folder"
 sleep 0.4
 reopen_launcher
 clear_entry 8

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 16:01+0100\n"
+"POT-Creation-Date: 2026-11-29 12:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -176,6 +176,23 @@ msgstr ""
 
 #: src/prefs.js
 msgid "With a Double Click"
+msgstr ""
+
+#: src/prefs.js
+#, javascript-format
+msgid "Automatic (%s)"
+msgstr ""
+
+#: src/prefs.js
+msgid "Automatic"
+msgstr ""
+
+#: src/prefs.js
+msgid "Terminal"
+msgstr ""
+
+#: src/prefs.js
+msgid "For “Open in…” on a folder or a file"
 msgstr ""
 
 #: src/prefs.js
@@ -484,7 +501,8 @@ msgid "Ctrl+Enter"
 msgstr ""
 
 #: src/providers/files-query.js
-msgid "Open a Terminal Here"
+#, javascript-format
+msgid "Open in %s"
 msgstr ""
 
 #: src/providers/files-query.js
@@ -500,7 +518,8 @@ msgid "Folder copied"
 msgstr ""
 
 #: src/providers/files-query.js
-msgid "Open a Terminal in Its Folder"
+#, javascript-format
+msgid "Open Its Folder in %s"
 msgstr ""
 
 #: src/providers/files-query.js

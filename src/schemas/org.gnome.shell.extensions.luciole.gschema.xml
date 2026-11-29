@@ -82,6 +82,12 @@
       <description>light: what is behind can still be made out; medium: as the lock screen; strong: only colours remain.</description>
     </key>
 
+    <key name="terminal" type="s">
+      <default>""</default>
+      <summary>The terminal that opens a folder</summary>
+      <description>The desktop entry of the terminal used by “Open in…” (for example com.mitchellh.ghostty.desktop). Empty: automatic, the terminal the system prefers (xdg-terminals.list), else GNOME's own.</description>
+    </key>
+
     <key name="open-click" type="s">
       <choices>
         <choice value="single"/>

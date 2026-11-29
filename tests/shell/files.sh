@@ -59,6 +59,25 @@ cat >"$WORK/bin/ptyxis" <<TERMINAL
 printf '%s\\n' "\$@" >"$TERMINAL_RECORD"
 TERMINAL
 chmod +x "$WORK/bin/ptyxis"
+# Its desktop entry, under GNOME's own name, so that it is the automatic choice whatever is installed;
+# and a second terminal of another kind (the folder as an argument apart), to be chosen.
+cat >"$WORK/data/applications/org.gnome.Ptyxis.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Exec=ptyxis
+Categories=System;TerminalEmulator;
+X-TerminalArgDir=--working-directory=
+DESKTOP
+cp "$WORK/bin/ptyxis" "$WORK/bin/lucioleterm"
+cat >"$WORK/data/applications/luciole-test-terminal.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Terminal de test
+Exec=lucioleterm %U
+Categories=System;TerminalEmulator;
+X-TerminalArgDir=-d
+DESKTOP
 export PATH="$WORK/bin:$PATH"
 cat >"$WORK/services/dbus-1/services/org.freedesktop.FileManager1.service" <<SERVICE
 [D-BUS Service]

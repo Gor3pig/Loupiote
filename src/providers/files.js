@@ -7,7 +7,8 @@ import Tracker from 'gi://Tracker';
 
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
-import {buildFtsTerms, fileActionList, findTerminal, isLocalFileUri, pathOfUrl, rowsToResults} from './files-query.js';
+import {buildFtsTerms, fileActionList, isLocalFileUri, pathOfUrl, rowsToResults} from './files-query.js';
+import {currentTerminal} from './terminals.js';
 
 const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
 
@@ -254,7 +255,7 @@ export class FilesProvider extends Provider {
     #showItem;
     #copyFile;
     #spawn;
-    #findProgram;
+    #findTerminal;
     #connection = null;
     #connecting = null;
     #destroyed = false;
@@ -279,10 +280,11 @@ export class FilesProvider extends Provider {
      * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<void>} [options.showItem] - for tests
      * @param {(uri: string) => void} [options.copyFile] - puts a file on the clipboard, for Files to paste
      * @param {(argv: string[]) => void} [options.spawn] - starts a program from its arguments, no shell
-     * @param {(program: string) => string | null} [options.findProgram] - a program's full path, or null
+     * @param {(choice: string, cancellable: Gio.Cancellable) => Promise<{name: string, argvFor: (dir: string) => string[]} | null>} [options.findTerminal] -
+     *   the terminal chosen in the preferences ("" for automatic), or null when none is installed
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder,
-        copyFile = unavailable, spawn = unavailable, findProgram = program => GLib.find_program_in_path(program)} = {}) {
+        copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal} = {}) {
         super();
         this.#kind = kind === 'folders' ? 'folders' : 'files';
         this.#openConnection = openConnection;
@@ -292,7 +294,7 @@ export class FilesProvider extends Provider {
         this.#showItem = showItem;
         this.#copyFile = copyFile;
         this.#spawn = spawn;
-        this.#findProgram = findProgram;
+        this.#findTerminal = findTerminal;
     }
 
     get id() {
@@ -331,6 +333,17 @@ export class FilesProvider extends Provider {
         this.#settings = settings;
         this.#log = log;
         this.#gettext = gettext;
+    }
+
+    // The terminal chosen in the preferences, or the automatic one; null when none can be used.
+    async #terminal() {
+        let choice = '';
+        try {
+            choice = this.#settings?.get_string('terminal') ?? '';
+        } catch {
+            // Settings from before the terminal could be chosen: automatic.
+        }
+        return this.#findTerminal(choice, this.#lifetime);
     }
 
     destroy() {
@@ -440,9 +453,10 @@ export class FilesProvider extends Provider {
     /** The menu actions of a file, besides Open. */
     async actions(result) {
         const url = result.data?.url;
+        const terminal = isLocalFileUri(url) ? await this.#terminal() : null;
         const actions = fileActionList(url, this.#gettext, {
             folder: result.data?.folder === true,
-            terminal: findTerminal(this.#findProgram) !== null,
+            terminal: terminal?.name ?? null,
         });
         // A file no longer there (the index lags behind) has nothing to be opened with.
         if (actions.length > 0 && !await this.#exists(url, this.#lifetime))
@@ -460,7 +474,7 @@ export class FilesProvider extends Provider {
             // A folder opens there; a file, in the folder that holds it.
             const folder = result.data?.folder === true ? result.data?.url : result.data?.parentUrl;
             await this.#checked(folder);
-            const terminal = findTerminal(this.#findProgram);
+            const terminal = await this.#terminal();
             if (!terminal)
                 throw new Error('no terminal is installed');
             this.#spawn(terminal.argvFor(pathOfUrl(folder)));

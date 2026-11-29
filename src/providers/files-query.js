@@ -151,32 +151,6 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
 // The theme's icon for a folder, as Files shows it.
 export const FOLDER_ICON = 'folder';
 
-/**
- * The terminals of GNOME that can open in a folder, in the order they are looked for, and how each
- * is asked to: an argument list, never a command line a shell would read.
- */
-export const TERMINALS = [
-    {program: 'ptyxis', argv: (path, dir) => [path, '--new-window', `--working-directory=${dir}`]},
-    {program: 'kgx', argv: (path, dir) => [path, `--working-directory=${dir}`]},
-    {program: 'gnome-terminal', argv: (path, dir) => [path, `--working-directory=${dir}`]},
-];
-
-/**
- * The first terminal installed, with the arguments that open it in a folder; null when there is
- * none.
- *
- * @param {(program: string) => string | null} findProgram - the program's full path, or null
- * @returns {{program: string, argvFor: (dir: string) => string[]} | null}
- */
-export function findTerminal(findProgram) {
-    for (const terminal of TERMINALS) {
-        const path = findProgram(terminal.program);
-        if (typeof path === 'string' && path.startsWith('/'))
-            return {program: terminal.program, argvFor: dir => terminal.argv(path, dir)};
-    }
-    return null;
-}
-
 /** The last part of a path or an address, decoded: "file:///a/b%20c.odt" -> "b c.odt". */
 export function baseName(url) {
     const path = pathOfUrl(url).replace(/\/+$/, '');
@@ -193,12 +167,14 @@ export function baseName(url) {
  *
  * @param {string} url
  * @param {(text: string) => string} gettext
- * @param {{folder?: boolean, terminal?: boolean}} [options]
+ * @param {{folder?: boolean, terminal?: string | null}} [options] - terminal: the name of the terminal to
+ *   offer, or null for none
  */
-export function fileActionList(url, gettext, {folder = false, terminal = false} = {}) {
+export function fileActionList(url, gettext, {folder = false, terminal = null} = {}) {
     if (!isLocalFileUri(url))
         return [];
     const _ = gettext;
+    const hasTerminal = typeof terminal === 'string' && terminal !== '';
     // Three families, as in Files: open it, find where it is, copy it.
     const openWith = {id: 'open-with', label: _('Open With…'), group: 'open'};
     const copyPath = {id: 'copy-path', label: _('Copy Path'), copy: pathOfUrl(url), confirmation: _('Path copied'), group: 'copy'};
@@ -207,7 +183,7 @@ export function fileActionList(url, gettext, {folder = false, terminal = false} 
         return [
             openWith,
             {id: 'open-folder', label: _('Show in Parent Folder'), hint: _('Ctrl+Enter'), group: 'place'},
-            ...terminal ? [{id: 'terminal', label: _('Open a Terminal Here'), group: 'place'}] : [],
+            ...hasTerminal ? [{id: 'terminal', label: _('Open in %s').replace('%s', () => terminal), group: 'place'}] : [],
             {id: 'copy-file', label: _('Copy Folder'), hint: _('Ctrl+C'), confirmation: _('Folder copied'), group: 'copy'},
             copyPath, copyName,
         ];
@@ -217,7 +193,7 @@ export function fileActionList(url, gettext, {folder = false, terminal = false} 
         // Ctrl+Y always previews; Space only once a result was chosen with the arrows.
         {id: 'preview', label: _('Preview'), hint: _('Ctrl+Y'), group: 'open'},
         {id: 'open-folder', label: _('Show in Folder'), hint: _('Ctrl+Enter'), group: 'place'},
-        ...terminal ? [{id: 'terminal', label: _('Open a Terminal in Its Folder'), group: 'place'}] : [],
+        ...hasTerminal ? [{id: 'terminal', label: _('Open Its Folder in %s').replace('%s', () => terminal), group: 'place'}] : [],
         {id: 'copy-file', label: _('Copy File'), hint: _('Ctrl+C'), confirmation: _('File copied'), group: 'copy'},
         copyPath, copyName,
     ];

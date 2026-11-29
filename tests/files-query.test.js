@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {
-    baseName, buildFtsTerms, displayFolder, fileActionList, findTerminal, isExcluded, isExcludedType, isLocalFileUri, parentUrl, pathOfUrl, rowsToResults,
+    baseName, buildFtsTerms, displayFolder, fileActionList, isExcluded, isExcludedType, isLocalFileUri, parentUrl, pathOfUrl, rowsToResults,
 } from '../src/providers/files-query.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -175,14 +175,14 @@ test('a local file has the file actions, in this order, each with what it needs'
 
 test('the file actions come in three families, as in Files: open, place, copy', () => {
     const groups = list => list.map(action => action.group).join(' ');
-    assertEquals(groups(fileActionList('file:///a/b.txt', echo, {terminal: true})), 'open open place place copy copy copy');
-    assertEquals(groups(fileActionList('file:///a/b', echo, {folder: true, terminal: true})), 'open place place copy copy copy');
+    assertEquals(groups(fileActionList('file:///a/b.txt', echo, {terminal: 'Ghostty'})), 'open open place place copy copy copy');
+    assertEquals(groups(fileActionList('file:///a/b', echo, {folder: true, terminal: 'Ghostty'})), 'open place place copy copy copy');
 });
 
 test('with a terminal installed, a file offers one in its folder, after Show in Folder', () => {
-    const actions = fileActionList('file:///home/me/Documents/a.txt', echo, {terminal: true});
+    const actions = fileActionList('file:///home/me/Documents/a.txt', echo, {terminal: 'Ghostty'});
     assertEquals(actions.map(action => action.id), ['open-with', 'preview', 'open-folder', 'terminal', 'copy-file', 'copy-path', 'copy-name']);
-    assertEquals(actions[3].label, 'Open a Terminal in Its Folder');
+    assertEquals(actions[3].label, 'Open Its Folder in Ghostty', 'the terminal is named, so that what opens is no surprise');
 });
 
 test('a folder has the folder actions: shown in the folder that holds it, never previewed', () => {
@@ -193,26 +193,17 @@ test('a folder has the folder actions: shown in the folder that holds it, never 
     assertEquals([actions[2].label, actions[2].confirmation], ['Copy Folder', 'Folder copied']);
     assertEquals(actions[3].copy, '/home/me/Documents/Compta');
     assertEquals(actions[4].copy, 'Compta');
-    const withTerminal = fileActionList('file:///home/me/Documents/Compta', echo, {folder: true, terminal: true});
+    const withTerminal = fileActionList('file:///home/me/Documents/Compta', echo, {folder: true, terminal: 'Ghostty'});
     assertEquals(withTerminal.map(action => action.id), ['open-with', 'open-folder', 'terminal', 'copy-file', 'copy-path', 'copy-name']);
-    assertEquals(withTerminal[2].label, 'Open a Terminal Here');
+    assertEquals(withTerminal[2].label, 'Open in Ghostty');
+    assertEquals(fileActionList('file:///a', echo, {folder: true, terminal: 'A $& B'})[2].label, 'Open in A $& B', 'a name is taken as it is');
+    assertEquals(fileActionList('file:///a', echo, {folder: true, terminal: ''}).some(action => action.id === 'terminal'), false, 'no name, no terminal');
 });
 
 test('the labels are translated', () => {
     const actions = fileActionList('file:///a/b.txt', text => `[${text}]`);
     assertEquals(actions[0].label, '[Open With…]');
     assertEquals(actions[4].confirmation, '[Path copied]');
-});
-
-test('the first terminal installed is used, opened in the folder by an argument of its own', () => {
-    const only = installed => program => (installed.includes(program) ? `/usr/bin/${program}` : null);
-    assertEquals(findTerminal(only([])), null);
-    const ptyxis = findTerminal(only(['gnome-terminal', 'ptyxis']));
-    assertEquals(ptyxis.program, 'ptyxis');
-    assertEquals(ptyxis.argvFor('/home/me/a "b"; rm'), ['/usr/bin/ptyxis', '--new-window', '--working-directory=/home/me/a "b"; rm']);
-    assertEquals(findTerminal(only(['kgx'])).argvFor('/x'), ['/usr/bin/kgx', '--working-directory=/x']);
-    assertEquals(findTerminal(only(['gnome-terminal'])).argvFor('/x'), ['/usr/bin/gnome-terminal', '--working-directory=/x']);
-    assertEquals(findTerminal(() => 'ptyxis'), null, 'a path that is not absolute is not trusted');
 });
 
 test('what is not a local file has no file actions', () => {

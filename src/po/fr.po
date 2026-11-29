@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 16:01+0100\n"
+"POT-Creation-Date: 2026-11-29 12:39+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -176,6 +176,23 @@ msgstr "D'un simple clic"
 #: src/prefs.js
 msgid "With a Double Click"
 msgstr "D'un double-clic"
+
+#: src/prefs.js
+#, javascript-format
+msgid "Automatic (%s)"
+msgstr "Automatique (%s)"
+
+#: src/prefs.js
+msgid "Automatic"
+msgstr "Automatique"
+
+#: src/prefs.js
+msgid "Terminal"
+msgstr "Terminal"
+
+#: src/prefs.js
+msgid "For “Open in…” on a folder or a file"
+msgstr "Pour « Ouvrir dans… » sur un dossier ou un fichier"
 
 #: src/prefs.js
 msgid "Animations"
@@ -501,8 +518,9 @@ msgid "Ctrl+Enter"
 msgstr "Ctrl+Entrée"
 
 #: src/providers/files-query.js
-msgid "Open a Terminal Here"
-msgstr "Ouvrir un terminal ici"
+#, javascript-format
+msgid "Open in %s"
+msgstr "Ouvrir dans %s"
 
 #: src/providers/files-query.js
 msgid "Copy Folder"
@@ -517,8 +535,9 @@ msgid "Folder copied"
 msgstr "Dossier copié"
 
 #: src/providers/files-query.js
-msgid "Open a Terminal in Its Folder"
-msgstr "Ouvrir un terminal dans son dossier"
+#, javascript-format
+msgid "Open Its Folder in %s"
+msgstr "Ouvrir son dossier dans %s"
 
 #: src/providers/files-query.js
 msgid "Copy File"

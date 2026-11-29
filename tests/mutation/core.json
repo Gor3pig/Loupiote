@@ -2309,6 +2309,120 @@
    "label": "an unknown modifier is shown as a key",
    "old": "        if (!known)\n            return '';",
    "new": "        if (!known)\n            continue;"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a folder argument ending with \"=\" is given apart",
+   "old": "    return argDir.endsWith('=') ? [...terminal.argv, `${argDir}${dir}`] : [...terminal.argv, argDir, dir];",
+   "new": "    return [...terminal.argv, argDir, dir];"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a folder argument without \"=\" is joined to the folder",
+   "old": "    return argDir.endsWith('=') ? [...terminal.argv, `${argDir}${dir}`] : [...terminal.argv, argDir, dir];",
+   "new": "    return [...terminal.argv, `${argDir}${dir}`];"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "the terminal chosen is ignored",
+   "old": "    const picked = (choice ? byId(choice) : null) ??",
+   "new": "    const picked ="
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "the system's preferred terminals are ignored",
+   "old": "        (Array.isArray(preferred) ? preferred : []).map(byId).find(Boolean) ??\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "GNOME's own terminals are not preferred to the others",
+   "old": "        KNOWN_TERMINALS.map(t => byId(t.id)).find(Boolean) ??\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "without GNOME's own, the first listed is taken instead of the first by name",
+   "old": "        [...usable].sort((a, b) => a.name.localeCompare(b.name))[0];",
+   "new": "        usable[0];"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a program found by a relative name is trusted",
+   "old": "        if (typeof path !== 'string' || !path.startsWith('/'))",
+   "new": "        if (typeof path !== 'string')"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "the program is started by its name, not the path found",
+   "old": "argv: [path, ...exec.slice(1), ...extra], argDir});",
+   "new": "argv: [...exec, ...extra], argDir});"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "Ptyxis is not asked for a new window",
+   "old": "argv: [path, ...exec.slice(1), ...extra], argDir});",
+   "new": "argv: [path, ...exec.slice(1)], argDir});"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a terminal that cannot be told a folder is offered",
+   "old": "        if (!argDir)\n            continue;",
+   "new": "        if (false)\n            continue;"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "GNOME's own are not known: their entries must say how to open a folder",
+   "old": " ? entry.argDir.trim() : known?.argDir;",
+   "new": " ? entry.argDir.trim() : undefined;"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "an entry listed twice is offered twice",
+   "old": "        if (usable.some(t => t.id === entry.id))\n            continue;",
+   "new": ""
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "the field codes of Exec are passed on",
+   "old": "        .filter(arg => !/^%[a-zA-Z]$/.test(arg))\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "the action after \":\" is kept in a list's entry",
+   "old": "        const id = line.split(':')[0];",
+   "new": "        const id = line;"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a list's directives are read as terminals",
+   "old": "        if (DESCRIPTOR_PREFIXES.has(id[0]))\n            continue;",
+   "new": ""
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a list may name the same terminal twice",
+   "old": "        if (DESKTOP_ID.test(id) && !ids.includes(id))",
+   "new": "        if (DESKTOP_ID.test(id))"
+  },
+  {
+   "file": "src/core/terminal.js",
+   "label": "a list is read whole, however long",
+   "old": "        if (ids.length >= MAX_LIST_ENTRIES)\n            break;",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a terminal without a name is offered",
+   "old": "    const hasTerminal = typeof terminal === 'string' && terminal !== '';",
+   "new": "    const hasTerminal = typeof terminal === 'string';"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the terminal's name is read as a replacement pattern",
+   "old": "label: _('Open in %s').replace('%s', () => terminal)",
+   "new": "label: _('Open in %s').replace('%s', terminal)"
   }
  ]
 }

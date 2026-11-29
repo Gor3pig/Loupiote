@@ -8,6 +8,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Tracker from 'gi://Tracker';
 
+import {KNOWN_TERMINALS, chooseTerminal, usableTerminals} from '../src/core/terminal.js';
 import {FilesProvider, keepType} from '../src/providers/files.js';
 import {recordingLog} from './fakes/provider.js';
 import {assert, assertEquals, test} from './harness.js';
@@ -48,7 +49,7 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, kind = 'files', terminals = []} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, kind = 'files', terminals = [], terminalChoice = ''} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
@@ -57,11 +58,16 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     const shown = [];
     const copied = [];
     const spawned = [];
+    const asked = [];
     const provider = new FilesProvider({
         kind,
         copyFile: uri => copied.push(uri),
         spawn: argv => spawned.push(argv),
-        findProgram: program => (terminals.includes(program) ? `/usr/bin/${program}` : null),
+        findTerminal: async choice => {
+            asked.push(choice);
+            return chooseTerminal(usableTerminals(KNOWN_TERMINALS.map(t => ({id: t.id, name: t.program, exec: [t.program]})),
+                program => (terminals.includes(program) ? `/usr/bin/${program}` : null)), choice);
+        },
         openConnection: openConnection ?? (async () => {
             opened.push(true);
             return database;
@@ -84,10 +90,11 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     const settings = {
         get_strv: key => (key === 'excluded-folders' ? excludedFolders : excludedTypes),
         get_int: () => 6,
+        get_string: key => (key === 'terminal' ? terminalChoice : ''),
     };
     const ready = provider.init({settings, log, gettext: text => text});
     const search = query => provider.search(query, {cancellable: new Gio.Cancellable(), limit: 6, emit() {}});
-    return {provider, log, opened, launched, chosen, shown, copied, spawned, ready, search, database};
+    return {provider, log, opened, launched, chosen, shown, copied, spawned, asked, ready, search, database};
 }
 
 const titles = results => results.map(r => r.title);
@@ -506,6 +513,17 @@ test('a terminal opens in a folder, or in the folder of a file, when one is inst
         ['/usr/bin/ptyxis', '--new-window', '--working-directory=/home/me/Documents'],
         ['/usr/bin/ptyxis', '--new-window', '--working-directory=/home/me/Documents/Compta 2025'],
     ]);
+    t.provider.destroy();
+});
+
+test('the terminal chosen in the preferences is the one named and opened', async () => {
+    const t = setupProvider({terminals: ['ptyxis', 'kgx'], terminalChoice: 'org.gnome.Console.desktop'});
+    await t.ready;
+    const terminal = (await t.provider.actions({data: {url: 'file:///home/me/Documents', folder: true}})).find(action => action.id === 'terminal');
+    assertEquals(terminal.label, 'Open in kgx');
+    await t.provider.activateAction({data: {url: 'file:///home/me/Documents', folder: true}}, {id: 'terminal'});
+    assertEquals(t.spawned, [['/usr/bin/kgx', '--working-directory=/home/me/Documents']]);
+    assert(t.asked.every(choice => choice === 'org.gnome.Console.desktop'), `asked for ${t.asked}`);
     t.provider.destroy();
 });
 

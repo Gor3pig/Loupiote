@@ -11,7 +11,9 @@ import Pango from 'gi://Pango';
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
+import {chooseTerminal} from './core/terminal.js';
 import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedColor, themeById} from './core/themes.js';
+import {preferredTerminalsNow, usableInstalledTerminals} from './providers/terminals.js';
 
 // The icon shipped next to the code (see `make icon`).
 const ICON_FILE = 'luciole-128x128.png';
@@ -237,6 +239,30 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
+    // The terminal of "Open in…": automatic (it says which one it takes), or one of those installed
+    // that can open in a folder. A choice uninstalled since shows as automatic, which it then is.
+    _terminalRow(settings) {
+        let usable = [];
+        let automatic = null;
+        try {
+            usable = usableInstalledTerminals();
+            automatic = chooseTerminal(usable, '', preferredTerminalsNow());
+        } catch (error) {
+            console.error(`[Luciole] listing the terminals failed: ${error.message}`);
+        }
+        const automaticLabel = automatic ? _('Automatic (%s)').replace('%s', () => automatic.name) : _('Automatic');
+        const ids = ['', ...usable.map(terminal => terminal.id)];
+        const row = new Adw.ComboRow({
+            title: _('Terminal'),
+            subtitle: _('For “Open in…” on a folder or a file'),
+            model: Gtk.StringList.new([automaticLabel, ...usable.map(terminal => terminal.name)]),
+        });
+        row.selected = Math.max(0, ids.indexOf(settings.get_string('terminal')));
+        // Set once the row shows the current choice: only a choice made here is saved.
+        row.connect('notify::selected', () => settings.set_string('terminal', ids[row.selected] ?? ''));
+        return row;
+    }
+
     _animationsRow(settings) {
         const row = new Adw.SwitchRow({
             title: _('Animations'),
@@ -271,6 +297,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         });
         settings.bind('max-results', maxResults, 'value', Gio.SettingsBindFlags.DEFAULT);
         behaviorGroup.add(maxResults);
+        behaviorGroup.add(this._terminalRow(settings));
         page.add(behaviorGroup);
 
         const advanced = new Adw.PreferencesGroup({title: _('Advanced')});
