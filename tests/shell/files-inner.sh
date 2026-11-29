@@ -1480,13 +1480,28 @@ selected_after() {
     last_selected
 }
 FIRST=$(last_selected)
-SECOND=$(selected_after Right "$FIRST")
+# Before going into the grid, left and right move the cursor in the field, to fix what was typed.
+entry_cursor() {
+    shell_eval "(function() { let e = null; (function f(a) { if (e) return; if (a.mapped && (a.style_class || '').split(' ').includes('luciole-entry')) e = a; else a.get_children().forEach(f); })(global.stage); if (!e) return ''; const p = e.clutter_text.get_cursor_position(); return String(p === -1 ? e.get_text().length : p); })()"
+}
+[ "$(entry_cursor)" = 6 ] || fail "emoji: the cursor should be at the end of ':coeur' ($(entry_cursor))"
+press Left
+sleep 0.3
+[ "$(entry_cursor)" = 5 ] || fail "emoji: before going into the grid, the left arrow should move the cursor ($(entry_cursor))"
+press Right
+sleep 0.3
+[ "$(entry_cursor)" = 6 ] || fail "emoji: before going into the grid, the right arrow should move the cursor ($(entry_cursor))"
+[ "$(last_selected)" = "$FIRST" ] || fail "emoji: the arrows in the field moved along the grid ('$(last_selected)')"
+# Down goes into the grid; then the four arrows go through it.
+BELOW=$(selected_after Down "$FIRST")
+case "$BELOW" in emoji:emoji:*) ;; *) fail "emoji: the down arrow did not go to the next row ('$BELOW')" ;; esac
+# (The first tile, chosen at once, is not logged as chosen: the red heart, as the tiles above say.)
+TOP=$(selected_after Up "$BELOW")
+case "$TOP" in "emoji:emoji:❤️") ;; *) fail "emoji: the up arrow did not come back to the first tile ('$TOP')" ;; esac
+SECOND=$(selected_after Right "$TOP")
 case "$SECOND" in emoji:emoji:*) ;; *) fail "emoji: the right arrow did not move along the grid ('$SECOND')" ;; esac
-[ "$SECOND" != "$FIRST" ] || fail "emoji: the right arrow did not move along the grid"
-BELOW=$(selected_after Down "$SECOND")
-[ "$BELOW" != "$SECOND" ] || fail "emoji: the down arrow did not go to the next row"
-[ "$(selected_after Up "$BELOW")" = "$SECOND" ] || fail "emoji: the up arrow did not come back to the row above ('$(last_selected)', was '$SECOND')"
-[ "$(selected_after Left "$SECOND")" != "$SECOND" ] || fail "emoji: the left arrow did not move back along the grid"
+[ "$SECOND" != "$TOP" ] || fail "emoji: the right arrow did not move along the grid"
+[ "$(selected_after Left "$SECOND")" = "$TOP" ] || fail "emoji: the left arrow did not move back along the grid"
 SHOWN=$(grep -cF "confirmation shown" "$LOG")
 CLOSED_E=$(launcher_closed_count)
 press Return

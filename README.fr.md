@@ -165,7 +165,7 @@ Puis ferme et rouvre ta session, et active-la comme ci-dessus.
 | <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | tout, applications, fichiers, dossiers, calculatrice, système, émojis |
 | <kbd>↑</kbd> dans le champ vide | une recherche précédente |
 | <kbd>/</kbd> | un type de fichier : `/pdf`, `/images`, `/documents`, `/dossiers`… |
-| <kbd>:</kbd> | des émojis et caractères (`:coeur`), parcourus avec les quatre flèches |
+| <kbd>:</kbd> | des émojis et caractères (`:coeur`) ; ↓ entre dans la grille, puis les quatre flèches la parcourent |
 | <kbd>~/</kbd> ou un chemin, puis <kbd>Tab</kbd> | compléter un chemin |
 | <kbd>Échap</kbd> | vider le champ, puis fermer |
 

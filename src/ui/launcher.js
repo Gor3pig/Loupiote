@@ -1336,9 +1336,10 @@ export class Launcher {
             // At the end of the field, the right arrow opens the chosen result's actions (as in
             // Alfred); anywhere else it moves the cursor, as usual. Like Backspace, it goes to the
             // input method before the field sees it.
-            // In a grid (the emoji), left and right move along it, not the cursor.
+            // In a grid (the emoji), left and right move along it once the user went into it with
+            // the arrows (or a click); before that, they move the cursor, to fix what was typed.
             if ((event.get_key_symbol() === Clutter.KEY_Left || event.get_key_symbol() === Clutter.KEY_Right) &&
-                !this.#confirmTimer && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))
+                !this.#confirmTimer && this.#navigated && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))
                 return Clutter.EVENT_STOP;
             if (event.get_key_symbol() === Clutter.KEY_Right) {
                 const atEnd = text.get_cursor_position() === -1 || text.get_cursor_position() === entry.get_text().length;

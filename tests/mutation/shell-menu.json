@@ -1287,8 +1287,8 @@
   },
   {
    "file": "src/ui/launcher.js",
-   "label": "left and right move the cursor in a grid",
-   "old": "                !this.#confirmTimer && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))",
+   "label": "left and right move the cursor in a grid even after going into it",
+   "old": "                !this.#confirmTimer && this.#navigated && this.#moveInGrid(event.get_key_symbol() === Clutter.KEY_Left ? 'left' : 'right'))",
    "new": "                false)",
    "command": [
     "env",
@@ -1425,6 +1425,18 @@
    "command": [
     "env",
     "FILES_PARTS=preview",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "left and right go through the grid before going into it",
+   "old": "!this.#confirmTimer && this.#navigated && this.#moveInGrid(",
+   "new": "!this.#confirmTimer && this.#moveInGrid(",
+   "command": [
+    "env",
+    "FILES_PARTS=emoji",
     "sh",
     "tests/shell/files.sh"
    ]

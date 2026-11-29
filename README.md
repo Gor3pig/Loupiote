@@ -162,7 +162,7 @@ Then log out and back in, and enable it as above.
 | <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | everything, applications, files, folders, calculator, system, emoji |
 | <kbd>↑</kbd> in the empty field | a previous search |
 | <kbd>/</kbd> | a type of file: `/pdf`, `/images`, `/documents`, `/folders`… |
-| <kbd>:</kbd> | emoji and symbols (`:heart`), gone through with the four arrows |
+| <kbd>:</kbd> | emoji and symbols (`:heart`); ↓ goes into the grid, then the four arrows go through it |
 | <kbd>~/</kbd> or a path, then <kbd>Tab</kbd> | complete a path |
 | <kbd>Esc</kbd> | clear the field, then close |
 
