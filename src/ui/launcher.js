@@ -1130,7 +1130,14 @@ export class Launcher {
 
         const view = new ResultsView({
             gettext: this.#gettext,
-            onClick: (item, time) => this.#clicked(item, time),
+            // During a preview the dimmed window is only something to see: where it shows beside a
+            // small preview, its parts still take clicks (an actor that is not reactive does not make
+            // its children so), and a click must not open anything behind the preview. (The menu and
+            // the categories already wait for the window to be open.)
+            onClick: (item, time) => {
+                if (!this.#suspended)
+                    this.#clicked(item, time);
+            },
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
         });
 
