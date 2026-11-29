@@ -190,15 +190,33 @@ export default class LucioleExtension extends Extension {
         });
         disposables.add(() => controller.dispose());
 
-        await registry.start(
-            {settings, frecency, log, scheduler, gettext: this.gettext.bind(this)},
-            withFollowers(settings.get_strv('providers-enabled')));
+        const context = {settings, frecency, log, scheduler, gettext: this.gettext.bind(this)};
+        await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));
         if (disposables.disposed) {
             registry.stop();
             return;
         }
         backend.controller = controller;
         log.debug(`search ready: ${registry.providers.map(p => p.id).join(', ')}`);
+
+        // A source switched on or off in the preferences: the sources are started anew, one change
+        // after the other, the search in flight given up first.
+        let restarting = Promise.resolve();
+        disposables.connect(settings, 'changed::providers-enabled', () => {
+            restarting = restarting.then(() => log.guardAsync('restarting the sources', async () => {
+                if (disposables.disposed)
+                    return;
+                controller.dispose();
+                registry.stop();
+                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));
+                if (disposables.disposed) {
+                    registry.stop();
+                    return;
+                }
+                log.debug(`sources restarted: ${registry.providers.map(p => p.id).join(', ')}`);
+                launcher.sourcesChanged();
+            }));
+        });
         // The launcher may already be open: show the recent items.
         if (launcher.isOpen)
             controller.search('');

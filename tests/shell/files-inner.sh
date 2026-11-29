@@ -1374,6 +1374,26 @@ echo "ok: back to the single click, one click opens the result"
 sleep 0.4
 fi
 
+# A source switched off or on in the preferences takes effect at once, the window open: its results
+# and its chip go, then come back.
+if part sources; then
+fresh_start
+CHIPS=$(chip_info)
+typed quok
+wait_last 'results: 3 first=.*query=quok' || fail "sources: results did not come back (last: $(last_results))"
+# (Without the debug messages of GLib, which this shell would print with the value.)
+ENABLED=$(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.luciole providers-enabled 2>/dev/null)
+gsettings set org.gnome.shell.extensions.luciole providers-enabled "['apps']"
+wait_log "[Luciole] sources restarted: apps" || fail "sources: switching the files off did not restart the sources"
+wait_last 'results: 0 first=- query=quok' || fail "sources: the files still answer once switched off (last: $(last_results))"
+[ "$(chip_info)" = hidden ] || fail "sources: with one source left there is nothing to choose, yet the chips show ('$(chip_info)')"
+gsettings set org.gnome.shell.extensions.luciole providers-enabled "$ENABLED"
+wait_log "[Luciole] sources restarted: apps, files, paths" || fail "sources: switching the files back on did not start them with their paths"
+wait_last 'results: 3 first=.*query=quok' || fail "sources: the files did not come back (last: $(last_results))"
+[ "$(chip_info)" = "$CHIPS" ] || fail "sources: the chips did not come back ('$(chip_info)', were '$CHIPS')"
+echo "ok: a source switched off or on takes effect at once, results and chips"
+fi
+
 # Opening a file is covered by the unit tests, with an injected opener: the files here do not exist.
 fresh_start
 typed quok

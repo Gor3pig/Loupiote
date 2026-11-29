@@ -274,6 +274,17 @@ export class Launcher {
         });
     }
 
+    /**
+     * The sources changed (switched on or off in the preferences): while open, the window takes
+     * their categories anew and searches again for what the field holds.
+     */
+    sourcesChanged() {
+        if (!this.#isOpen || !this.#chipBox)
+            return;
+        this.#buildChips();
+        this.#searchAgain();
+    }
+
     close() {
         if (!this.#isOpen)
             return;

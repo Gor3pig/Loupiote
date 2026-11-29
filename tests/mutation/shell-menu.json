@@ -1168,11 +1168,59 @@
   {
    "file": "src/extension.js",
    "label": "the paths are never started",
-   "old": "            withFollowers(settings.get_strv('providers-enabled')));",
-   "new": "            settings.get_strv('providers-enabled'));",
+   "old": "this.gettext.bind(this)};\n        await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "this.gettext.bind(this)};\n        await registry.start(context, settings.get_strv('providers-enabled'));",
    "command": [
     "env",
     "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "a source switched on or off waits for the next start",
+   "old": "                controller.dispose();\n                registry.stop();\n                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "                controller.dispose();",
+   "command": [
+    "env",
+    "FILES_PARTS=sources",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the paths do not come back with the files",
+   "old": "                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "                await registry.start(context, settings.get_strv('providers-enabled'));",
+   "command": [
+    "env",
+    "FILES_PARTS=sources",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the open window keeps its old chips and results",
+   "old": "                launcher.sourcesChanged();\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=sources",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the open window searches again with its old chips",
+   "old": "        this.#buildChips();\n        this.#searchAgain();",
+   "new": "        this.#searchAgain();",
+   "command": [
+    "env",
+    "FILES_PARTS=sources",
     "sh",
     "tests/shell/files.sh"
    ]
