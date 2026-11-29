@@ -9,6 +9,12 @@
       <summary>Shortcut that opens the launcher</summary>
     </key>
 
+    <key name="show-indicator" type="b">
+      <default>true</default>
+      <summary>Show a magnifier in the top bar</summary>
+      <description>A click opens Luciole, as the shortcut does; a right click shows a menu to open it or its preferences.</description>
+    </key>
+
     <key name="providers-enabled" type="as">
       <default>["apps", "files", "folders", "calc", "system"]</default>
       <summary>Enabled result providers</summary>

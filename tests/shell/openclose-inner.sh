@@ -337,6 +337,50 @@ if [ "$ENABLE" = 1 ]; then
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
     echo "transparency: the background is let through, the blur at the strength chosen, inside the rounded outline, only while open and only when something shows"
 
+    # The magnifier in the top bar: a click opens Luciole, a right click its menu, whose first entry
+    # opens Luciole too; the setting shows or hides it at once.
+    top_bar_button() { # "<x> <y>" of its centre, or "none"
+        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+    }
+    top_bar_menu() { # "open" or "closed"
+        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button')) return a.menu.isOpen ? 'open' : 'closed'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+    }
+    WHERE=$(top_bar_button)
+    [ "$WHERE" != none ] || fail "top bar: the magnifier is not shown by default"
+    set -- $WHERE
+    OPENED=$(count opened)
+    pointer "$1" "$2"
+    sleep 0.2
+    click
+    wait_count 'opened' $((OPENED + 1)) || fail "top bar: a click on the magnifier did not open Luciole"
+    [ "$(top_bar_menu)" = closed ] || fail "top bar: a left click opened the menu as well"
+    CLOSED=$(count closed)
+    escape
+    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Luciole did not close"
+    sleep 0.3
+    set -- $(top_bar_button)
+    OPENED=$(count opened)
+    pointer "$1" "$2"
+    sleep 0.2
+    send rclick
+    sleep 0.4
+    [ "$(top_bar_menu)" = open ] || fail "top bar: a right click did not show the menu"
+    [ "$(count opened)" = "$OPENED" ] || fail "top bar: a right click opened Luciole instead of only the menu"
+    press Down
+    press Return
+    wait_count 'opened' $((OPENED + 1)) || fail "top bar: Open Luciole in the menu did not open it"
+    CLOSED=$(count closed)
+    escape
+    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Luciole did not close after the menu"
+    gsettings set org.gnome.shell.extensions.luciole show-indicator false
+    sleep 0.5
+    [ "$(top_bar_button)" = none ] || fail "top bar: the magnifier is still there with the setting off"
+    gsettings set org.gnome.shell.extensions.luciole show-indicator true
+    sleep 0.5
+    [ "$(top_bar_button)" != none ] || fail "top bar: the magnifier did not come back with the setting on"
+    gsettings reset org.gnome.shell.extensions.luciole show-indicator
+    echo "top bar: a click opens Luciole, a right click its menu, which opens it too; the setting shows and hides it at once"
+
     # Screen lock: an open launcher closes, and the shortcut does nothing while locked.
     LOCK_HINT_BEFORE=$(busctl get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \
         org.freedesktop.login1.Session LockedHint 2>&1)

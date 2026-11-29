@@ -1791,8 +1791,8 @@
   {
    "file": "src/core/type-filter.js",
    "label": "the written type has no space after it",
-   "old": "return type ? `/${type.names[0]} ` : '';",
-   "new": "return type ? `/${type.names[0]}` : '';"
+   "old": "return `/${type.names.includes(translated) ? translated : type.names[0]} `;",
+   "new": "return `/${type.names.includes(translated) ? translated : type.names[0]}`;"
   },
   {
    "file": "src/core/session.js",
@@ -1953,7 +1953,7 @@
   {
    "file": "src/core/query-history.js",
    "label": "a long search with a type is not remembered",
-   "old": "export const MAX_QUERY_CHARS = 256 + Math.max(...FILE_TYPES.map(type => typePrefix(type.id).length));",
+   "old": "export const MAX_QUERY_CHARS = 256 + Math.max(...FILE_TYPES.flatMap(type => type.names.map(name => name.length + 2)));",
    "new": "export const MAX_QUERY_CHARS = 256;"
   },
   {
@@ -2285,6 +2285,30 @@
    "label": "an inherited name is taken for a blur strength",
    "old": "    return Object.hasOwn(BLUR_RADII, strength) ? BLUR_RADII[strength] : BLUR_RADII[DEFAULT_BLUR_STRENGTH];",
    "new": "    return BLUR_RADII[strength] ?? BLUR_RADII[DEFAULT_BLUR_STRENGTH];"
+  },
+  {
+   "file": "src/core/type-filter.js",
+   "label": "a type is always shown under its first name",
+   "old": "    return `/${type.names.includes(translated) ? translated : type.names[0]} `;",
+   "new": "    return `/${type.names[0]} `;"
+  },
+  {
+   "file": "src/core/shortcut-label.js",
+   "label": "a modifier written twice is shown twice",
+   "old": "        if (!parts.includes(known[1]))\n            parts.push(known[1]);",
+   "new": "        parts.push(known[1]);"
+  },
+  {
+   "file": "src/core/shortcut-label.js",
+   "label": "the names of keys are not translated",
+   "old": "    const named = {space: _('Space'), return: _('Enter'), tab: 'Tab', escape: 'Esc'};",
+   "new": "    const named = {space: 'Space', return: 'Enter', tab: 'Tab', escape: 'Esc'};"
+  },
+  {
+   "file": "src/core/shortcut-label.js",
+   "label": "an unknown modifier is shown as a key",
+   "old": "        if (!known)\n            return '';",
+   "new": "        if (!known)\n            continue;"
   }
  ]
 }

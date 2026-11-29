@@ -144,6 +144,38 @@ export function unloadStylesheet(file) {
     St.ThemeContext.get_for_stage(global.stage).get_theme().unload_stylesheet(file);
 }
 
+/**
+ * Puts a button of the top bar in place, on the right, before the icons of the system. `role` is
+ * its name in the top bar's list, unique to the extension.
+ */
+export function addToTopBar(role, button) {
+    Main.panel.addToStatusArea(role, button, 0, 'right');
+}
+
+/**
+ * Takes a button of the top bar away. The top bar follows the opening of the button's menu with
+ * connectObject, and the shell keeps that link until it is undone: a menu is not an actor, so its
+ * destruction does not undo it, and every button destroyed would stay in memory (GNOME Shell 50, 51).
+ */
+export function removeFromTopBar(button) {
+    button.menu?.disconnectObject?.(Main.panel);
+    button.destroy();
+}
+
+/**
+ * A button of the top bar opens its menu with any button of the mouse. This keeps the menu for a
+ * right click and gives a left click to `onPrimary` instead. (PanelMenu.Button keeps its click in
+ * `_clickGesture`, a Clutter.ClickGesture, in GNOME Shell 50 and 51.)
+ */
+export function splitTopBarClicks(button, onPrimary) {
+    if (!(button._clickGesture instanceof Clutter.ClickGesture))
+        throw new Error('the click of a top bar button is not where it used to be');
+    button._clickGesture.required_button = Clutter.BUTTON_SECONDARY;
+    const primary = new Clutter.ClickGesture({required_button: Clutter.BUTTON_PRIMARY});
+    primary.connect('recognize', () => onPrimary());
+    button.add_action(primary);
+}
+
 /** The actor that currently receives the keyboard, or null. */
 export function keyFocusActor() {
     return global.stage.get_key_focus();

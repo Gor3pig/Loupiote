@@ -430,7 +430,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the search forgets the type",
-   "old": "        return this.#typeChip === null ? words : `${typePrefix(this.#typeChip)}${words}`;",
+   "old": "        return this.#typeChip === null ? words : `${typePrefix(this.#typeChip, this.#gettext)}${words}`;",
    "new": "        return words;",
    "command": [
     "env",

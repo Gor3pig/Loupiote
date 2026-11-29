@@ -579,7 +579,7 @@ export class Launcher {
     // What the search is: the words, after the type when there is one.
     #currentQuery() {
         const words = this.#entry.get_text();
-        return this.#typeChip === null ? words : `${typePrefix(this.#typeChip)}${words}`;
+        return this.#typeChip === null ? words : `${typePrefix(this.#typeChip, this.#gettext)}${words}`;
     }
 
     #setTypeChip(typeId) {
@@ -589,7 +589,7 @@ export class Launcher {
         if (typeId === null) {
             this.#typeLabel.hide();
         } else {
-            this.#typeLabel.set_text(typeLabels(this.#gettext)[typeId] ?? typePrefix(typeId).trim());
+            this.#typeLabel.set_text(typeLabels(this.#gettext)[typeId] ?? typePrefix(typeId, this.#gettext).trim());
             this.#typeLabel.show();
         }
         // Files only (folders only for "/folders", when they are a source), while a type of file is

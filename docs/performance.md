@@ -77,3 +77,9 @@ a frame at 60 Hz, hence 40. The launcher only redraws when something changes
 (typing, the list growing), so these are upper bounds; still, on a computer
 without a graphics card and a large screen any blur reaches the time of a frame.
 The preferences say so next to it.
+
+Since 1.2.1 the blur ends at the rounded corners of the window and of its menu: it
+is drawn into a picture of the window's size first, and only what lies inside the
+rounded outline goes to the screen. On the development computer, with both the
+window and its menu blurred, a frame took 13.1 to 13.6 ms against 13.4 ms before:
+no difference that can be measured.

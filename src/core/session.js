@@ -413,9 +413,9 @@ export class SearchController {
             result: {
                 id: type.id,
                 title: labels[type.id] ?? type.id,
-                subtitle: typePrefix(type.id).trim(),
+                subtitle: typePrefix(type.id, _).trim(),
                 icon: TYPE_ICONS[type.id] ?? 'text-x-generic-symbolic',
-                completesTo: typePrefix(type.id),
+                completesTo: typePrefix(type.id, _),
             },
             // In the order of the list.
             final: 1 - index / 100,

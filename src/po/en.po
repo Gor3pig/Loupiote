@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:34+0100\n"
+"POT-Creation-Date: 2026-11-28 16:01+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -20,7 +20,8 @@ msgstr ""
 msgid "Choose"
 msgstr "Choose"
 
-#: src/core/help-bar.js src/core/session.js src/providers/calc.js
+#: src/core/help-bar.js src/core/session.js src/core/shortcut-label.js
+#: src/providers/calc.js
 msgid "Enter"
 msgstr "Enter"
 
@@ -40,7 +41,7 @@ msgstr "Open in Files"
 msgid "Preview"
 msgstr "Preview"
 
-#: src/core/help-bar.js
+#: src/core/help-bar.js src/core/shortcut-label.js
 msgid "Space"
 msgstr "Space"
 
@@ -197,6 +198,14 @@ msgid "Shortcut"
 msgstr "Shortcut"
 
 #: src/prefs.js
+msgid "Magnifier in the Top Bar"
+msgstr "Magnifier in the Top Bar"
+
+#: src/prefs.js
+msgid "A click opens Luciole, a right click offers its preferences"
+msgstr "A click opens Luciole, a right click offers its preferences"
+
+#: src/prefs.js
 msgid "Behavior"
 msgstr "Behavior"
 
@@ -232,7 +241,9 @@ msgstr "Theme"
 msgid ""
 "The colors of the window and of its menu of actions. “GNOME” follows the "
 "light or dark style of GNOME and its accent color."
-msgstr "The colors of the window and of its menu of actions. “GNOME” follows the light or dark style of GNOME and its accent color."
+msgstr ""
+"The colors of the window and of its menu of actions. “GNOME” follows the "
+"light or dark style of GNOME and its accent color."
 
 #: src/prefs.js
 msgid "Transparency"
@@ -257,7 +268,8 @@ msgstr "Transparent Menu of Actions"
 #: src/prefs.js
 msgid ""
 "As the window: its transparency and its blur. Otherwise the menu is opaque"
-msgstr "As the window: its transparency and its blur. Otherwise the menu is opaque"
+msgstr ""
+"As the window: its transparency and its blur. Otherwise the menu is opaque"
 
 #: src/prefs.js
 msgid "Window"
@@ -319,7 +331,7 @@ msgstr ""
 msgid "Clear History"
 msgstr "Clear History"
 
-#: src/prefs.js
+#: src/prefs.js src/shell/indicator.js
 msgid "Open Luciole"
 msgstr "Open Luciole"
 
@@ -511,6 +523,10 @@ msgstr "Copy File"
 #: src/providers/files-query.js
 msgid "File copied"
 msgstr "File copied"
+
+#: src/shell/indicator.js
+msgid "Preferences"
+msgstr "Preferences"
 
 #: src/ui/launcher.js
 msgid "All"

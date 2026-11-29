@@ -1,0 +1,112 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import Clutter from 'gi://Clutter';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+import {shortcutLabel} from '../core/shortcut-label.js';
+import * as compat from './compat.js';
+
+const ROLE = 'luciole';
+
+const TopBarButton = GObject.registerClass(
+class LucioleTopBarButton extends PanelMenu.Button {
+    _init({gettext, onOpen, onPreferences}) {
+        const _ = gettext;
+        super._init(0.5, 'Luciole');
+        this.add_style_class_name('luciole-top-bar-button');
+        this.add_child(new St.Icon({icon_name: 'system-search-symbolic', style_class: 'system-status-icon'}));
+        // A left click opens Luciole, as the shortcut; a right click (or Enter on the button) shows
+        // the menu.
+        compat.splitTopBarClicks(this, onOpen);
+
+        this._openItem = new PopupMenu.PopupMenuItem(_('Open Luciole'));
+        this._shortcut = new St.Label({opacity: 150, style: 'padding-left: 24px;', x_expand: true, x_align: Clutter.ActorAlign.END});
+        this._openItem.add_child(this._shortcut);
+        this._openItem.connect('activate', () => onOpen());
+        this.menu.addMenuItem(this._openItem);
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        const preferences = new PopupMenu.PopupMenuItem(_('Preferences'));
+        preferences.connect('activate', () => onPreferences());
+        this.menu.addMenuItem(preferences);
+    }
+
+    setShortcut(text) {
+        this._shortcut.text = text;
+    }
+});
+
+/**
+ * The magnifier of Luciole in the top bar, shown while the setting `show-indicator` is on: a click
+ * opens Luciole, a right click shows a menu to open it or its preferences.
+ */
+export class TopBarIndicator {
+    #settings;
+    #gettext;
+    #log;
+    #onOpen;
+    #onPreferences;
+    #button = null;
+
+    /**
+     * @param {object} options
+     * @param {Gio.Settings} options.settings - 'show-indicator', and 'toggle-shortcut' for the menu
+     * @param {(text: string) => string} options.gettext
+     * @param {object} options.log
+     * @param {() => void} options.onOpen - what the shortcut does
+     * @param {() => void} options.onPreferences
+     * @param {import('../core/disposables.js').Disposables} options.disposables
+     */
+    constructor({settings, gettext, log, onOpen, onPreferences, disposables}) {
+        this.#settings = settings;
+        this.#gettext = gettext;
+        this.#log = log;
+        this.#onOpen = onOpen;
+        this.#onPreferences = onPreferences;
+        disposables.connect(settings, 'changed::show-indicator', () => this.#sync());
+        disposables.connect(settings, 'changed::toggle-shortcut', () => this.#showShortcut());
+        disposables.add(() => this.#remove());
+        this.#sync();
+    }
+
+    /** The button in the top bar, or null when it is hidden. */
+    get button() {
+        return this.#button;
+    }
+
+    #sync() {
+        this.#log.guard('showing the magnifier in the top bar', () => {
+            const wanted = this.#settings.get_boolean('show-indicator');
+            if (wanted && !this.#button) {
+                const button = new TopBarButton({
+                    gettext: this.#gettext,
+                    onOpen: () => this.#log.guard('opening from the top bar', () => this.#onOpen()),
+                    onPreferences: () => this.#log.guard('opening the preferences', () => this.#onPreferences()),
+                });
+                this.#button = button;
+                this.#showShortcut();
+                compat.addToTopBar(ROLE, button);
+            } else if (!wanted) {
+                this.#remove();
+            }
+        });
+    }
+
+    #showShortcut() {
+        if (!this.#button)
+            return;
+        const [accelerator] = this.#settings.get_strv('toggle-shortcut');
+        this.#button.setShortcut(shortcutLabel(accelerator ?? '', this.#gettext));
+    }
+
+    #remove() {
+        const button = this.#button;
+        this.#button = null;
+        if (button)
+            compat.removeFromTopBar(button);
+    }
+}

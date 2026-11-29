@@ -26,7 +26,7 @@ settings and answers are there.
 
 ## What is Luciole?
 
-Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, type a few letters: a small window in the
+Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> (or click the magnifier in the top bar), type a few letters: a small window in the
 middle of the screen shows what matches, while you type. <kbd>Enter</kbd> opens it, <kbd>Esc</kbd>
 puts everything away. Luciole is an extension of GNOME Shell: nothing to start, nothing to keep
 open, and it looks like the rest of your desktop.
@@ -135,7 +135,7 @@ Then log out and back in, and enable it as above.
 ## Settings
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, or Extensions › Luciole, in three pages:
-**General** (the shortcut, whether a result opens with a single or a double click, how many results
+**General** (the shortcut, the magnifier in the top bar, whether a result opens with a single or a double click, how many results
 each source shows), **Appearance** (the theme, among "GNOME", which follows GNOME's accent colour,
 Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized and One Dark; how see-through the
 background is, with an optional blur; a dimmed background, animations) and **Search** (which sources

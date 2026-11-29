@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:34+0100\n"
+"POT-Creation-Date: 2026-11-28 16:01+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -20,7 +20,8 @@ msgstr ""
 msgid "Choose"
 msgstr "Choisir"
 
-#: src/core/help-bar.js src/core/session.js src/providers/calc.js
+#: src/core/help-bar.js src/core/session.js src/core/shortcut-label.js
+#: src/providers/calc.js
 msgid "Enter"
 msgstr "Entrée"
 
@@ -40,7 +41,7 @@ msgstr "Ouvrir dans Fichiers"
 msgid "Preview"
 msgstr "Aperçu"
 
-#: src/core/help-bar.js
+#: src/core/help-bar.js src/core/shortcut-label.js
 msgid "Space"
 msgstr "Espace"
 
@@ -197,6 +198,14 @@ msgid "Shortcut"
 msgstr "Raccourci"
 
 #: src/prefs.js
+msgid "Magnifier in the Top Bar"
+msgstr "Loupe dans la barre du haut"
+
+#: src/prefs.js
+msgid "A click opens Luciole, a right click offers its preferences"
+msgstr "Un clic ouvre Luciole, un clic droit propose ses préférences"
+
+#: src/prefs.js
 msgid "Behavior"
 msgstr "Comportement"
 
@@ -232,7 +241,9 @@ msgstr "Thème"
 msgid ""
 "The colors of the window and of its menu of actions. “GNOME” follows the "
 "light or dark style of GNOME and its accent color."
-msgstr "Les couleurs de la fenêtre et de son menu des actions. « GNOME » suit le style clair ou sombre de GNOME et sa couleur d’accent."
+msgstr ""
+"Les couleurs de la fenêtre et de son menu des actions. « GNOME » suit le "
+"style clair ou sombre de GNOME et sa couleur d’accent."
 
 #: src/prefs.js
 msgid "Transparency"
@@ -257,7 +268,8 @@ msgstr "Menu des actions transparent"
 #: src/prefs.js
 msgid ""
 "As the window: its transparency and its blur. Otherwise the menu is opaque"
-msgstr "Comme la fenêtre : sa transparence et son flou. Sinon, le menu est opaque"
+msgstr ""
+"Comme la fenêtre : sa transparence et son flou. Sinon, le menu est opaque"
 
 #: src/prefs.js
 msgid "Window"
@@ -320,7 +332,7 @@ msgstr ""
 msgid "Clear History"
 msgstr "Effacer l’historique"
 
-#: src/prefs.js
+#: src/prefs.js src/shell/indicator.js
 msgid "Open Luciole"
 msgstr "Ouvrir Luciole"
 
@@ -515,6 +527,10 @@ msgstr "Copier le fichier"
 #: src/providers/files-query.js
 msgid "File copied"
 msgstr "Fichier copié"
+
+#: src/shell/indicator.js
+msgid "Preferences"
+msgstr "Préférences"
 
 #: src/ui/launcher.js
 msgid "All"

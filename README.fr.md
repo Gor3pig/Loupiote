@@ -26,7 +26,7 @@ fichiers, réglages et réponses sont là.
 
 ## Qu'est-ce que Luciole ?
 
-Appuie sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd>, tape quelques lettres : une petite
+Appuie sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> (ou clique sur la loupe de la barre du haut), tape quelques lettres : une petite
 fenêtre au milieu de l'écran montre ce qui correspond, au fil de la frappe. <kbd>Entrée</kbd>
 l'ouvre, <kbd>Échap</kbd> range tout. Luciole est une extension de GNOME Shell : rien à lancer,
 rien à garder ouvert, et elle ressemble au reste de ton bureau.
@@ -137,7 +137,7 @@ Puis ferme et rouvre ta session, et active-la comme ci-dessus.
 ## Réglages
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, ou Extensions › Luciole, en trois pages :
-**Général** (le raccourci, l'ouverture d'un résultat d'un simple ou d'un double clic, le nombre de
+**Général** (le raccourci, la loupe dans la barre du haut, l'ouverture d'un résultat d'un simple ou d'un double clic, le nombre de
 résultats par source), **Apparence** (le thème, parmi « GNOME », qui suit la couleur d'accent de
 GNOME, Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized et One Dark ; la transparence du
 fond, avec un flou en option ; un fond assombri, les animations) et **Recherche** (les sources

@@ -98,10 +98,17 @@ export function fileIsOfType(typeId, {mime, name} = {}) {
     return extension !== '' && type.extensions.includes(extension);
 }
 
-/** How the query is written once a type is chosen: "/pdf " plus the words. */
-export function typePrefix(typeId) {
+/**
+ * How the query is written once a type is chosen: "/pdf " plus the words. With `gettext`, the word
+ * is the one of the type's name in the language of the session ("/text" in English, "/texte" in
+ * French), when it is one of the names the type is read under; otherwise its first name.
+ */
+export function typePrefix(typeId, gettext = null) {
     const type = BY_ID.get(typeId);
-    return type ? `/${type.names[0]} ` : '';
+    if (!type)
+        return '';
+    const translated = gettext ? fold(typeLabels(gettext)[typeId] ?? '') : '';
+    return `/${type.names.includes(translated) ? translated : type.names[0]} `;
 }
 
 /** The names the types are shown under, translated. */

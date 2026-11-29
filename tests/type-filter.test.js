@@ -78,6 +78,19 @@ test('a type is written back the way it is read', () => {
     assertEquals(typePrefix('nope'), '');
 });
 
+test('a type is shown under the word of its name in the language of the session', () => {
+    const english = text => text;
+    const french = text => ({Text: 'Texte', Folders: 'Dossiers', Music: 'Musique', Videos: 'Vidéos'})[text] ?? text;
+    assertEquals(['text', 'folders', 'music', 'videos'].map(id => typePrefix(id, english)), ['/text ', '/folders ', '/music ', '/videos ']);
+    assertEquals(['text', 'folders', 'music', 'videos'].map(id => typePrefix(id, french)), ['/texte ', '/dossiers ', '/musique ', '/videos ']);
+    // A name that is not one the type is read under falls back to its first one.
+    assertEquals(typePrefix('text', () => 'Klartext'), '/texte ');
+    for (const type of FILE_TYPES) {
+        for (const gettext of [english, french])
+            assertEquals(parseTypeQuery(`${typePrefix(type.id, gettext)}x`), {type: type.id, text: 'x'}, `${type.id} read back`);
+    }
+});
+
 test('every type has a translated name', () => {
     const labels = typeLabels(text => `[${text}]`);
     for (const type of FILE_TYPES)

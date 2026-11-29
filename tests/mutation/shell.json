@@ -179,6 +179,42 @@
    "label": "what ends the blur stays on the window after it closes",
    "old": "        actor.remove_effect_by_name(BLUR_END_NAME);\n",
    "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "shortcut cannot close the open launcher",
+   "old": "Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP,",
+   "new": "Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,"
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "GNOME's accent is never read",
+   "old": "    return ACCENT_NAMES.get(St.Settings.get().accent_color) ?? 'blue';",
+   "new": "    return 'blue';"
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "a left click on the magnifier also opens its menu",
+   "old": "    button._clickGesture.required_button = Clutter.BUTTON_SECONDARY;\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "a left click on the magnifier does nothing",
+   "old": "    button.add_action(primary);\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/indicator.js",
+   "label": "the magnifier does not follow its setting",
+   "old": "        disposables.connect(settings, 'changed::show-indicator', () => this.#sync());\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/indicator.js",
+   "label": "Open Luciole in the menu does nothing",
+   "old": "        this._openItem.connect('activate', () => onOpen());\n",
+   "new": ""
   }
  ]
 }

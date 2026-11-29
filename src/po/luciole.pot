@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:34+0100\n"
+"POT-Creation-Date: 2026-11-28 16:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,8 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: src/core/help-bar.js src/core/session.js src/providers/calc.js
+#: src/core/help-bar.js src/core/session.js src/core/shortcut-label.js
+#: src/providers/calc.js
 msgid "Enter"
 msgstr ""
 
@@ -41,7 +42,7 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/core/help-bar.js
+#: src/core/help-bar.js src/core/shortcut-label.js
 msgid "Space"
 msgstr ""
 
@@ -196,6 +197,14 @@ msgid "Shortcut"
 msgstr ""
 
 #: src/prefs.js
+msgid "Magnifier in the Top Bar"
+msgstr ""
+
+#: src/prefs.js
+msgid "A click opens Luciole, a right click offers its preferences"
+msgstr ""
+
+#: src/prefs.js
 msgid "Behavior"
 msgstr ""
 
@@ -313,7 +322,7 @@ msgstr ""
 msgid "Clear History"
 msgstr ""
 
-#: src/prefs.js
+#: src/prefs.js src/shell/indicator.js
 msgid "Open Luciole"
 msgstr ""
 
@@ -500,6 +509,10 @@ msgstr ""
 
 #: src/providers/files-query.js
 msgid "File copied"
+msgstr ""
+
+#: src/shell/indicator.js
+msgid "Preferences"
 msgstr ""
 
 #: src/ui/launcher.js

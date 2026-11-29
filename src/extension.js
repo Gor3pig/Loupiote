@@ -16,6 +16,7 @@ import {FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
 import {measure} from './shell/perf.js';
 import {Previewer} from './shell/previewer.js';
 import {GLibScheduler} from './shell/scheduler.js';
+import {TopBarIndicator} from './shell/indicator.js';
 import {ThemeStylesheet} from './shell/theme-stylesheet.js';
 import {Launcher} from './ui/launcher.js';
 
@@ -93,10 +94,21 @@ export default class LucioleExtension extends Extension {
             // move it under the user's eyes.
             compat.connectMonitorsChanged(disposables, close);
 
-            compat.addKeybinding(settings, SHORTCUT_KEY, () =>
-                log.guard('toggle', () =>
-                    measure(log, launcher.isOpen ? 'close' : 'open', () => launcher.toggle())));
+            const toggle = () => log.guard('toggle', () =>
+                measure(log, launcher.isOpen ? 'close' : 'open', () => launcher.toggle()));
+            compat.addKeybinding(settings, SHORTCUT_KEY, toggle);
             disposables.add(() => compat.removeKeybinding(SHORTCUT_KEY));
+
+            // The magnifier in the top bar: a click does what the shortcut does.
+            this._topBar = new TopBarIndicator({
+                settings, log, disposables,
+                gettext: this.gettext.bind(this),
+                onOpen: toggle,
+                onPreferences: () => this.openPreferences(),
+            });
+            disposables.add(() => {
+                this._topBar = null;
+            });
 
             log.guardAsync('starting the search', () =>
                 this._startSearch({settings, log, scheduler, launcher, backend, disposables}));
