@@ -4,6 +4,7 @@
 import {
     SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseSnippet, pathOfUrl, rowsToResults,
 } from '../src/providers/files-query.js';
+import {sanitizeLabel} from '../src/core/text.js';
 import {assert, assertEquals, test} from './harness.js';
 
 const HOME = '/home/me';
@@ -220,6 +221,22 @@ test('a passage of a document: on one line, the words found marked, cut when lon
     assertEquals(parseSnippet(''), null);
     assertEquals(parseSnippet(null), null);
     assertEquals(parseSnippet(`${a}  ${b}`), null);
+});
+
+test('a passage stays the same once shown, so the words found stay highlighted', () => {
+    const [a, b] = [SNIPPET_START, SNIPPET_END];
+    // A soft hyphen (common in hyphenated ODT and PDF text) is in the middle of a word.
+    assertEquals(parseSnippet(`fac\u00adture du ${a}loyer${b} mensuel`), {text: 'facture du loyer mensuel', ranges: [[11, 16]]});
+    assertEquals(parseSnippet(`un\u0085deux ${a}x\u0090y${b}`), {text: 'un deux xy', ranges: [[8, 10]]});
+    // Whatever the character, the labels' own cleaning (sanitizeLabel) changes nothing in a passage.
+    for (let code = 0; code < 0x3000; code++) {
+        const char = String.fromCharCode(code);
+        if (char === a || char === b)
+            continue;
+        const passage = parseSnippet(`mot${char}mot ${a}fin${b} x`);
+        assertEquals(sanitizeLabel(passage.text), passage.text, `U+${code.toString(16)}`);
+        assertEquals(passage.text.slice(...passage.ranges[0]), 'fin', `U+${code.toString(16)}`);
+    }
 });
 
 test('a row found in a content shows its passage; the others their folder', () => {

@@ -55,8 +55,12 @@ export function parseSnippet(raw) {
             if (start !== null && text.length > start)
                 ranges.push([start, text.length]);
             start = null;
+        } else if (/[\u0080-\u0084\u0086-\u009f\u00ad]/u.test(char)) {
+            // Left out with nothing in their place, as the labels shown leave them out (see
+            // sanitizeLabel): a soft hyphen is in the middle of a word ("fac-ture"), and the ranges
+            // found must stay on the words once the passage is shown.
         // eslint-disable-next-line no-control-regex -- control characters are what is left out
-        } else if (/\s/u.test(char) || /[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(char)) {
+        } else if (/\s/u.test(char) || /[\u0000-\u001f\u007f\u0085\u200b-\u200f\u202a-\u202e\u2066-\u2069]/u.test(char)) {
             space = text.length > 0;
         } else {
             if (space)
