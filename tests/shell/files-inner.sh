@@ -424,9 +424,17 @@ while [ "$i" -lt 25 ]; do
 done
 echo "preview: keyboard focus on $FOCUSED"
 [ "$FOCUSED" = org.gnome.NautilusPreviewer ] || fail "preview: the preview window did not get the keyboard"
+# The window stays on screen, dimmed, right under the preview's window (among the windows).
+UNDER=$(shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); if (!o) return 'none'; const p = o.get_parent(); const above = p.get_children()[p.get_children().indexOf(o) + 1]; return [p === global.window_group ? 'windows' : 'shell', o.visible, o.opacity, o.reactive, above?.meta_window?.get_wm_class?.() ?? 'nothing'].join(' '); })()")
+[ "$UNDER" = "windows true 140 false org.gnome.NautilusPreviewer" ] || fail "preview: the window should stay, dimmed and out of reach, right under the preview ('$UNDER')"
+[ -z "${PREVIEW_SHOT:-}" ] || shell_eval "(function() { const s = new imports.gi.Shell.Screenshot(); const f = imports.gi.Gio.File.new_for_path('$PREVIEW_SHOT').replace(null, false, 0, null); s.screenshot(false, f, () => f.close(null)); return 'asked'; })()" >/dev/null
+[ -z "${PREVIEW_SHOT:-}" ] || sleep 1
 sleep 0.5
 escape_preview "$BACK" || fail "preview: the window did not come back after the preview (grab: $(shell_eval "(function() { const g = global.stage.get_grab_actor(); return (!g || g === global.stage) ? 'none' : (g.style_class || g.constructor.name); })()"); key focus: $(shell_eval "String(global.stage.key_focus?.constructor?.name ?? 'none') + ' ' + String(global.stage.key_focus?.style_class ?? '')"); windows: $(shell_eval "global.get_window_actors().map(a => a.meta_window.get_wm_class()).join(',')"); focus: $(shell_eval "String(global.display.focus_window?.get_wm_class() ?? 'none')"); log: $(grep -F '[Luciole] preview' "$LOG" | tail -n 3 | sed 's/.*\[Luciole\] //' | tr '\n' ';'))"
 grep -F "back from the preview" "$LOG" | tail -n 1 | sed 's/.*\[Luciole\] /preview: /'
+# Back over the windows, opaque and within reach of the pointer.
+BACK_STATE=$(shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.opacity, o.reactive].join(' '); })()")
+[ "$BACK_STATE" = "shell 255 true" ] || fail "preview: the window did not come back over the windows, opaque and within reach ('$BACK_STATE')"
 sleep 0.4
 [ "$(entry_text_length)" = 7 ] || fail "preview: the search was not kept ($(entry_text_length) characters, expected 7)"
 echo "ok: Space on a file chosen with the arrows shows the preview; the window comes back with the same search"

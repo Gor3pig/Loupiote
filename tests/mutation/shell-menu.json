@@ -250,8 +250,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the window does not come back after the preview",
-   "old": "        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)));",
-   "new": "        this.#previewer.show(uri, () => {});",
+   "old": "        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)), {",
+   "new": "        this.#previewer.show(uri, () => {}, {",
    "command": [
     "env",
     "FILES_PARTS=preview",
@@ -1329,6 +1329,66 @@
    "command": [
     "env",
     "FILES_PARTS=content",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the window hides during a preview",
+   "old": "        this.#overlay.opacity = PREVIEW_OPACITY;\n",
+   "new": "        this.#overlay.hide();\n",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the window under a preview still takes the pointer",
+   "old": "        this.#overlay.reactive = false;\n        this.#log.debug('hidden for the preview');",
+   "new": "        this.#log.debug('hidden for the preview');",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the window stays over the preview",
+   "old": "        this.#underWindow = compat.putUnderWindow(this.#overlay, window);",
+   "new": "        this.#underWindow = false;",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the window is not put back over the windows after a preview",
+   "old": "        if (this.#underWindow)\n            compat.putOverWindows(this.#overlay);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/previewer.js",
+   "label": "the preview's window is never said to be there",
+   "old": "                onWindow?.(window);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
     "sh",
     "tests/shell/files.sh"
    ]

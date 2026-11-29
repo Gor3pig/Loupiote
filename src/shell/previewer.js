@@ -33,7 +33,7 @@ function focusPreviewWindow() {
         // the overview, the launcher otherwise hands it back to the overview's controls.
         global.stage.set_key_focus(null);
     }
-    return Boolean(actor);
+    return actor ?? null;
 }
 
 /**
@@ -75,14 +75,15 @@ export class Previewer {
     /**
      * Shows a local file. `onDone(reason)` is called once, when the preview was closed ('closed'),
      * never appeared ('timeout') or could not be asked for ('error'); not after cancel().
+     * `onWindow(actor)`, when given, is called once its window is on screen and has the keyboard.
      */
-    show(uri, onDone) {
+    show(uri, onDone, {onWindow = null} = {}) {
         this.cancel();
         if (!this.#available || typeof uri !== 'string' || !uri.startsWith('file:///')) {
             onDone('error');
             return;
         }
-        const current = {onDone, seen: false, subscription: 0, timer: 0, windowCreated: 0, focusTimer: 0};
+        const current = {onDone, onWindow, seen: false, subscription: 0, timer: 0, windowCreated: 0, focusTimer: 0};
         this.#current = current;
         current.subscription = this.#bus.signal_subscribe(null, 'org.freedesktop.DBus.Properties', 'PropertiesChanged',
             PATH, IFACE, Gio.DBusSignalFlags.NONE, (_bus, _sender, _path, _iface, _signal, params) => {
@@ -168,8 +169,12 @@ export class Previewer {
             return;
         let tries = 0;
         current.focusTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
-            if (focusPreviewWindow()) {
+            const window = focusPreviewWindow();
+            if (window) {
                 this.#log.debug('preview window given the keyboard');
+                const onWindow = current.onWindow;
+                current.onWindow = null;
+                onWindow?.(window);
             } else if (++tries < 20) {
                 return GLib.SOURCE_CONTINUE;
             }

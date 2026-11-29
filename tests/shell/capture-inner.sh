@@ -100,7 +100,7 @@ if [ "$STATE" = open ]; then
 fi
 if [ -n "${CAPTURE_CHORD:-}" ]; then
     chord "$CAPTURE_CHORD"
-    sleep 1
+    sleep "${CAPTURE_CHORD_WAIT:-1}"
 fi
 if [ -n "${CAPTURE_UP:-}" ]; then
     n=$CAPTURE_UP
