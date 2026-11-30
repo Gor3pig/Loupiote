@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {nextSelection} from '../src/core/merge.js';
-import {ACTION_PREFIX, actionResults, DESTRUCTIVE_ACTIONS, KNOWN_ACTIONS, PANEL_PREFIX, panelResults} from '../src/core/system-items.js';
+import {ACTION_PREFIX, actionResults, DESTRUCTIVE_ACTIONS, KNOWN_ACTIONS, PANEL_PREFIX, PANEL_TOP_HIT_MIN, panelResults} from '../src/core/system-items.js';
 import {sanitizeLabel} from '../src/core/text.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -55,6 +55,8 @@ test('the panels of Settings become results matched on their name and, less, the
     assertEquals(result.data, {kind: 'panel', panel: 'gnome-wifi-panel.desktop'});
     assertEquals(result.closeBeforeActivate, true);
     assert(!('explicitSelectionOnly' in result) && !('providerScore' in result), 'a panel is an ordinary result');
+    assertEquals(result.topHitMin, PANEL_TOP_HIT_MIN, 'a panel typed by its name may be the top hit');
+    assert(PANEL_TOP_HIT_MIN > 0.8 && PANEL_TOP_HIT_MIN <= 0.92, `only for a name typed in full or from its start (${PANEL_TOP_HIT_MIN})`);
 });
 
 test('only real panel files with a name become results', () => {

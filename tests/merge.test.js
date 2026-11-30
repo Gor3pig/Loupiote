@@ -183,3 +183,19 @@ test('Tab without a known selection starts at the first or the last section', ()
 test('Tab with nothing to select gives null', () => {
     assert(jumpSection(mergeResults([]), null, 1) === null, 'null');
 });
+
+test('a source never offered as the top hit may offer one result that asks for a higher score', () => {
+    const system = provider('system', 25, {topHitEligible: false});
+    const apps = provider('apps', 1);
+    const sound = (final, extra = {topHitMin: 0.9}) => [
+        {provider: apps, scored: [scored('a', 'Visionneur d’images', 0.4)]},
+        {provider: system, scored: [scored('s', 'Son', final, extra)]},
+    ];
+    assertEquals(mergeResults(sound(1)).topHit?.result.title, 'Son', 'typed by its name');
+    assertEquals(mergeResults(sound(0.92)).topHit?.result.title, 'Son', 'typed from its start');
+    assertEquals(mergeResults(sound(0.89)).topHit, null, 'below the score it asks for');
+    assertEquals(mergeResults(sound(1, {})).topHit, null, 'a result that asks nothing stays out, like its source');
+    assertEquals(mergeResults(sound(0.5, {topHitMin: 0.3})).topHit, null, 'it can not ask for less than any top hit');
+    // Its own section no longer lists it.
+    assertEquals(mergeResults(sound(1)).sections.find(section => section.providerId === 'system'), undefined);
+});

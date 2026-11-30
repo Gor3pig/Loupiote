@@ -56,6 +56,12 @@ export function actionResults(actions, gettext) {
  * @param {Array<{id: string, name: string, keywords?: string[], icon?: unknown}>} panels
  * @param {(text: string) => string} gettext
  */
+// A panel is offered as the top hit only when its name is typed in full or from its start (a
+// match scores 0.92 and up then; a word inside the name, a keyword or letters here and there score
+// less): "son" opens Sound, not an application that merely has those letters. Actions and quick
+// settings are never the top hit, so that Enter never does something drastic by surprise.
+export const PANEL_TOP_HIT_MIN = 0.9;
+
 export function panelResults(panels, gettext) {
     if (!Array.isArray(panels))
         return [];
@@ -72,6 +78,7 @@ export function panelResults(panels, gettext) {
             // The name counts fully, the keywords a little less.
             matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7}))],
             closeBeforeActivate: true,
+            topHitMin: PANEL_TOP_HIT_MIN,
             data: {kind: 'panel', panel: panel.id},
         });
     }

@@ -179,10 +179,22 @@ test('typing "re" and pressing Enter can not restart anything: the action is not
     const system = {id: 'system', name: 'System', priority: 25, topHitEligible: false};
     const scored = results.map(result => ({result, final: scoreResult(result, createMatcher('re'), null, 0)?.final ?? 0})).filter(entry => entry.final > 0);
     const merged = mergeResults([{provider: system, scored}]);
-    assertEquals(merged.topHit, null, 'never the top hit');
+    assert(merged.topHit?.result.data.kind !== 'action', 'an action is never the top hit');
     const restart = merged.items.find(item => item.result.data.action === 'restart');
     assert(restart !== undefined, 'the action is listed');
     assert(restart.result.explicitSelectionOnly === true, 'and marked');
+});
+
+test('no action nor quick setting asks to be the top hit: only the panels do', async () => {
+    const t = await setup();
+    for (const query of ['re', 'sombre', 'eteindre', 'wifi', 'son']) {
+        for (const result of await t.search(query)) {
+            if (result.data.kind === 'panel')
+                assertEquals(typeof result.topHitMin, 'number', result.id);
+            else
+                assert(!('topHitMin' in result), `${result.id} for ${query}`);
+        }
+    }
 });
 
 test('the destroyed provider forgets everything', async () => {

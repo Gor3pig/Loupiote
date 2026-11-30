@@ -76,9 +76,14 @@ export function mergeResults(entries, {topHitMin = 0.55, topHit = true, maxTotal
     if (topHit) {
         for (const section of sections) {
             const first = section.items[0];
-            if (providerOf.get(section.providerId)?.topHitEligible === false)
+            // A source never offered as the top hit may still offer one of its results, from the
+            // higher score that result asks for (`topHitMin`): a Settings panel typed by its name.
+            const min = providerOf.get(section.providerId)?.topHitEligible === false
+                ? first?.result?.topHitMin
+                : topHitMin;
+            if (typeof min !== 'number')
                 continue;
-            if (first && first.final >= topHitMin && (!top || first.final > top.final))
+            if (first && first.final >= Math.max(min, topHitMin) && (!top || first.final > top.final))
                 top = first;
         }
         if (top) {

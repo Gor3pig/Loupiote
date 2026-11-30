@@ -73,7 +73,8 @@ export class SystemProvider extends Provider {
         return _('System');
     }
 
-    // After the applications and the files; never the top hit.
+    // After the applications and the files. Never the top hit, but for a panel typed by its name
+    // (see PANEL_TOP_HIT_MIN).
     get priority() {
         return 25;
     }
