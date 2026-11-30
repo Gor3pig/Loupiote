@@ -24,11 +24,19 @@ class LucioleTopBarButton extends PanelMenu.Button {
         // the menu.
         compat.splitTopBarClicks(this, onOpen);
 
-        this._openItem = new PopupMenu.PopupMenuItem(_('Open Luciole'));
-        this._shortcut = new St.Label({opacity: 150, style: 'padding-left: 24px;', x_expand: true, x_align: Clutter.ActorAlign.END});
-        this._openItem.add_child(this._shortcut);
-        this._openItem.connect('activate', () => onOpen());
-        this.menu.addMenuItem(this._openItem);
+        // The items belong to the menu, which the button destroys with itself: nothing of them is
+        // kept here but the label of the shortcut, reached through setShortcut while the button lives.
+        const openItem = new PopupMenu.PopupMenuItem(_('Open Luciole'));
+        const shortcut = new St.Label({opacity: 150, style: 'padding-left: 24px;', x_expand: true, x_align: Clutter.ActorAlign.END});
+        openItem.add_child(shortcut);
+        openItem.connect('activate', () => onOpen());
+        this.menu.addMenuItem(openItem);
+        this._showShortcut = text => {
+            shortcut.text = text;
+        };
+        this.connect('destroy', () => {
+            this._showShortcut = null;
+        });
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         const preferences = new PopupMenu.PopupMenuItem(_('Preferences'));
         preferences.connect('activate', () => onPreferences());
@@ -36,7 +44,7 @@ class LucioleTopBarButton extends PanelMenu.Button {
     }
 
     setShortcut(text) {
-        this._shortcut.text = text;
+        this._showShortcut?.(text);
     }
 });
 

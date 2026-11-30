@@ -366,6 +366,9 @@ if [ "$ENABLE" = 1 ]; then
     sleep 0.4
     [ "$(top_bar_menu)" = open ] || fail "top bar: a right click did not show the menu"
     [ "$(count opened)" = "$OPENED" ] || fail "top bar: a right click opened Luciole instead of only the menu"
+    # The first entry says the shortcut that opens Luciole.
+    MENU_TEXTS=$(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button')) { const t = []; (function g(b) { if (b.text !== undefined && b.text !== null && b.text !== '') t.push(b.text); b.get_children().forEach(g); })(a.menu.box); return t.join('|'); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
+    case "$MENU_TEXTS" in *"Ctrl+Alt+"*) ;; *) fail "top bar: the menu does not show the shortcut ('$MENU_TEXTS')" ;; esac
     press Down
     press Return
     wait_count 'opened' $((OPENED + 1)) || fail "top bar: Open Luciole in the menu did not open it"
