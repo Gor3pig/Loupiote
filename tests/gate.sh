@@ -73,13 +73,15 @@ pushed_base() {
     git rev-parse --verify --quiet '@{upstream}' >/dev/null && echo '@{upstream}' || echo HEAD
 }
 
+# MUTATION_JOBS=<n>: how many tests in a real shell the mutants run at the same time (three by
+# default); fewer on a machine short of memory, where a shell's measures of what it holds drift.
 mutation() {
     if [ -n "${GATE_FULL:-}" ]; then
-        gjs -m tests/mutation/run.js --no-cache
+        gjs -m tests/mutation/run.js --no-cache ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
     elif [ -n "${GATE_PUSH:-}" ]; then
-        gjs -m tests/mutation/run.js --changed --with-slow --base "$(pushed_base)"
+        gjs -m tests/mutation/run.js --changed --with-slow --base "$(pushed_base)" ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
     else
-        gjs -m tests/mutation/run.js --changed --with-slow --lines
+        gjs -m tests/mutation/run.js --changed --with-slow --lines ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
     fi
 }
 
