@@ -74,27 +74,6 @@ export function leftAndRightButtons() {
 }
 
 /**
- * Puts an actor of the shell's interface among the windows, right under one of them (the preview
- * window): it shows over the other windows and under that one. False when the window is not among
- * the windows of the shell.
- */
-export function putUnderWindow(actor, windowActor) {
-    if (!windowActor || windowActor.get_parent() !== global.window_group)
-        return false;
-    actor.get_parent()?.remove_child(actor);
-    global.window_group.insert_child_below(actor, windowActor);
-    return true;
-}
-
-/** Puts an actor put among the windows (putUnderWindow) back over them, where addToUiGroup puts it. */
-export function putOverWindows(actor) {
-    if (actor.get_parent() === Main.uiGroup)
-        return;
-    actor.get_parent()?.remove_child(actor);
-    addToUiGroup(actor);
-}
-
-/**
  * Geometry {x, y, width, height} of the monitor the launcher appears on: the one of
  * the window that has the focus, else the one the pointer is on (see chooseMonitorIndex).
  */

@@ -27,8 +27,6 @@ import {ResultsView} from './results-view.js';
 const OPEN_MS = 120;
 const CLOSE_MS = 90;
 const SLIDE_PX = 8;
-// How much of the window shows under a preview: dimmed, it is clearly not the one being used.
-const PREVIEW_OPACITY = 140;
 // Longest text the search field takes (typed or pasted); a query is a few words.
 const MAX_QUERY_LENGTH = 256;
 // How long "copied" stays on screen before the window closes.
@@ -82,8 +80,6 @@ export class Launcher {
     #previewer;
     #getPreviewUri;
     #suspended = false;
-    // During a preview, the window is put under the preview's window (see #underPreview).
-    #underWindow = false;
     // The type of file the search is restricted to, shown as a label in the field ("/pdf"), or null.
     #typeChip = null;
     #chipPending = false;
@@ -671,9 +667,7 @@ export class Launcher {
         if (!uri || !this.#isOpen || this.#selectedKey !== item.key)
             return;
         this.#suspend();
-        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)), {
-            onWindow: window => this.#log.guard('staying under the preview', () => this.#underPreview(window)),
-        });
+        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)));
     }
 
     #suspend() {
@@ -684,30 +678,10 @@ export class Launcher {
         this.#unwatchFocus();
         this.#releaseGrab();
         this.#overlay.remove_all_transitions();
-        // It stays on screen, dimmed and out of reach of the pointer, while the preview is over it:
-        // the keyboard and the pointer go to the preview, or to the windows around.
-        this.#overlay.opacity = PREVIEW_OPACITY;
-        this.#overlay.reactive = false;
+        // Hidden while the preview is on screen: whenever the previewer's window comes (it may take
+        // seconds to start), nothing of Luciole can be over it.
+        this.#overlay.hide();
         this.#log.debug('hidden for the preview');
-    }
-
-    // The preview's window is on screen: the window goes right under it, among the windows (the
-    // shell's interface is over every window, the preview's included).
-    #underPreview(window) {
-        if (!this.#suspended || !this.#overlay)
-            return;
-        this.#underWindow = compat.putUnderWindow(this.#overlay, window);
-        this.#log.debug(`under the preview: ${this.#underWindow}`);
-    }
-
-    // Back over the windows, reachable and opaque again, after a preview.
-    #overWindows() {
-        if (!this.#overlay)
-            return;
-        if (this.#underWindow)
-            compat.putOverWindows(this.#overlay);
-        this.#underWindow = false;
-        this.#overlay.reactive = true;
     }
 
     #resume(reason) {
@@ -715,7 +689,6 @@ export class Launcher {
             return;
         this.#suspended = false;
         this.#log.debug(`back from the preview (${reason})`);
-        this.#overWindows();
         if (this.#isOpen || !this.#overlay)
             return;
         if (compat.isScreenLocked()) {
@@ -745,7 +718,6 @@ export class Launcher {
             return;
         this.#suspended = false;
         this.#previewer?.cancel();
-        this.#overWindows();
         this.#overlay?.hide();
     }
 
@@ -1130,14 +1102,7 @@ export class Launcher {
 
         const view = new ResultsView({
             gettext: this.#gettext,
-            // During a preview the dimmed window is only something to see: where it shows beside a
-            // small preview, its parts still take clicks (an actor that is not reactive does not make
-            // its children so), and a click must not open anything behind the preview. (The menu and
-            // the categories already wait for the window to be open.)
-            onClick: (item, time) => {
-                if (!this.#suspended)
-                    this.#clicked(item, time);
-            },
+            onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
         });
 

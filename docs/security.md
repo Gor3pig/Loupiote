@@ -110,7 +110,7 @@ duplicates).
   folders, excluded folders) as files.
 * **The preview shows only a local file that still exists**, through GNOME's own previewer (the
   one the Files application uses), asked over the session bus with the file's address and nothing
-  else. While it is shown, Luciole lets go of the keyboard and gives it to the preview window; it
+  else. While it is shown, Luciole is hidden, lets go of the keyboard and gives it to the preview window; it
   comes back when the previewer says the preview was closed, or after five seconds if no preview
   window ever appeared. A preview already on screen is recognised as such (its state is read, not
   only waited for), so the launcher never comes back over it. Without the previewer installed, no preview is offered.

@@ -1,5 +1,5 @@
 {
- "description": "Mutants for the menu of actions in the live launcher (GNOME's own menu: moving in it, Escape and the clicks are GNOME's, not listed). Not listed because GNOME does it too: giving the keyboard back to the field when the menu closes (the shell's modal stack restores it first). Not listed because equivalent or out of reach: the staleness check of an answer (the gap between asking and the answer is too short to close the window inside it, in a test), and forgetting the menu when closing (opening forgets it too). Not listed because it cannot be provoked in a live shell: a copy that fails (the clipboard always works there); it is covered by the unit tests of the controller. Also not listed because equivalent: the guard on Enter during the confirmation (a field that is not editable does not send Enter at all). Each mutant runs only the part of tests/shell/files.sh that covers it (FILES_PARTS); the whole script runs in the gate. A preview already on screen is noticed twice (its Visible state read after ShowFile, and its window at the timeout): the mutant removes both. Not listed because it cannot be provoked: typing leaving the menu (GNOME's menu holds the keyboard while it is open; the call stays for text typed while a chosen action is still running). Not listed because it cannot be provoked: results arriving during the 0.6 s of a confirmation (the help bar is hidden by the confirmation itself; its own check only covers such late results). Not listed because equivalent: the menu noting a click outside it when its first action was chosen (an action is chosen on a button release, never a press, and the launcher ignores the click once an action is chosen). Not listed because it cannot be provoked reliably: destroying the closed menu before the stage is updated (Clutter then lays out the destroyed menu, with errors in the journal); it shows about two runs in three under the load of the gate, rarely alone, so a mutant would survive by chance. Not listed because the code already refuses them another way: a right click or a click on a category on the dimmed window during a preview (the menu and the categories wait for the window to be open; the shell test checks both).",
+ "description": "Mutants for the menu of actions in the live launcher (GNOME's own menu: moving in it, Escape and the clicks are GNOME's, not listed). Not listed because GNOME does it too: giving the keyboard back to the field when the menu closes (the shell's modal stack restores it first). Not listed because equivalent or out of reach: the staleness check of an answer (the gap between asking and the answer is too short to close the window inside it, in a test), and forgetting the menu when closing (opening forgets it too). Not listed because it cannot be provoked in a live shell: a copy that fails (the clipboard always works there); it is covered by the unit tests of the controller. Also not listed because equivalent: the guard on Enter during the confirmation (a field that is not editable does not send Enter at all). Each mutant runs only the part of tests/shell/files.sh that covers it (FILES_PARTS); the whole script runs in the gate. A preview already on screen is noticed twice (its Visible state read after ShowFile, and its window at the timeout): the mutant removes both. Not listed because it cannot be provoked: typing leaving the menu (GNOME's menu holds the keyboard while it is open; the call stays for text typed while a chosen action is still running). Not listed because it cannot be provoked: results arriving during the 0.6 s of a confirmation (the help bar is hidden by the confirmation itself; its own check only covers such late results). Not listed because equivalent: the menu noting a click outside it when its first action was chosen (an action is chosen on a button release, never a press, and the launcher ignores the click once an action is chosen). Not listed because it cannot be provoked reliably: destroying the closed menu before the stage is updated (Clutter then lays out the destroyed menu, with errors in the journal); it shows about two runs in three under the load of the gate, rarely alone, so a mutant would survive by chance. Not provable in a test shell: how long the preview's window is looked for (FOCUS_TRIES) and that any new window starts the search (its name may come later on Wayland): both matter only when the previewer says it is visible well before its window exists, which cannot be brought about on purpose; the shell test holds a cold previewer for two seconds and checks the keyboard still reaches it.",
  "slow": true,
  "timeout": 400,
  "command": [
@@ -250,8 +250,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the window does not come back after the preview",
-   "old": "        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)), {",
-   "new": "        this.#previewer.show(uri, () => {}, {",
+   "old": "        this.#previewer.show(uri, reason => this.#log.guard('coming back from the preview', () => this.#resume(reason)));",
+   "new": "        this.#previewer.show(uri, () => {});",
    "command": [
     "env",
     "FILES_PARTS=preview",
@@ -1335,57 +1335,9 @@
   },
   {
    "file": "src/ui/launcher.js",
-   "label": "the window hides during a preview",
-   "old": "        this.#overlay.opacity = PREVIEW_OPACITY;\n",
-   "new": "        this.#overlay.hide();\n",
-   "command": [
-    "env",
-    "FILES_PARTS=preview",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
-   "file": "src/ui/launcher.js",
-   "label": "the window under a preview still takes the pointer",
-   "old": "        this.#overlay.reactive = false;\n        this.#log.debug('hidden for the preview');",
+   "label": "the window stays on screen during a preview",
+   "old": "        this.#overlay.hide();\n        this.#log.debug('hidden for the preview');",
    "new": "        this.#log.debug('hidden for the preview');",
-   "command": [
-    "env",
-    "FILES_PARTS=preview",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
-   "file": "src/ui/launcher.js",
-   "label": "the window stays over the preview",
-   "old": "        this.#underWindow = compat.putUnderWindow(this.#overlay, window);",
-   "new": "        this.#underWindow = false;",
-   "command": [
-    "env",
-    "FILES_PARTS=preview",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
-   "file": "src/ui/launcher.js",
-   "label": "the window is not put back over the windows after a preview",
-   "old": "        if (this.#underWindow)\n            compat.putOverWindows(this.#overlay);\n",
-   "new": "",
-   "command": [
-    "env",
-    "FILES_PARTS=preview",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
-   "file": "src/shell/previewer.js",
-   "label": "the preview's window is never said to be there",
-   "old": "                onWindow?.(window);\n",
-   "new": "",
    "command": [
     "env",
     "FILES_PARTS=preview",
@@ -1419,24 +1371,24 @@
   },
   {
    "file": "src/ui/launcher.js",
-   "label": "a click on the dimmed window opens a result during a preview",
-   "old": "                if (!this.#suspended)\n                    this.#clicked(item, time);",
-   "new": "                this.#clicked(item, time);",
-   "command": [
-    "env",
-    "FILES_PARTS=preview",
-    "sh",
-    "tests/shell/files.sh"
-   ]
-  },
-  {
-   "file": "src/ui/launcher.js",
    "label": "left and right go through the grid before going into it",
    "old": "!this.#confirmTimer && this.#navigated && this.#moveInGrid(",
    "new": "!this.#confirmTimer && this.#moveInGrid(",
    "command": [
     "env",
     "FILES_PARTS=emoji",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/previewer.js",
+   "label": "the preview window is never given the keyboard",
+   "old": "            if (focusPreviewWindow()) {",
+   "new": "            if (false) {",
+   "command": [
+    "env",
+    "FILES_PARTS=preview",
     "sh",
     "tests/shell/files.sh"
    ]

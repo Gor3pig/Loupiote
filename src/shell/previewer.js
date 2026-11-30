@@ -13,6 +13,9 @@ const IFACE = 'org.gnome.NautilusPreviewer2';
 // If the preview has not shown up by then (and no window of it is on screen), it is not coming.
 // The previewer may take a few seconds to start the first time.
 const SHOW_TIMEOUT_MS = 5000;
+// How often, and how many times, the preview's window is looked for to give it the keyboard.
+const FOCUS_EVERY_MS = 50;
+const FOCUS_TRIES = 200;
 
 // The previewer's window, as the shell sees it.
 function isPreviewWindow(window) {
@@ -33,7 +36,7 @@ function focusPreviewWindow() {
         // the overview, the launcher otherwise hands it back to the overview's controls.
         global.stage.set_key_focus(null);
     }
-    return actor ?? null;
+    return Boolean(actor);
 }
 
 /**
@@ -75,15 +78,14 @@ export class Previewer {
     /**
      * Shows a local file. `onDone(reason)` is called once, when the preview was closed ('closed'),
      * never appeared ('timeout') or could not be asked for ('error'); not after cancel().
-     * `onWindow(actor)`, when given, is called once its window is on screen and has the keyboard.
      */
-    show(uri, onDone, {onWindow = null} = {}) {
+    show(uri, onDone) {
         this.cancel();
         if (!this.#available || typeof uri !== 'string' || !uri.startsWith('file:///')) {
             onDone('error');
             return;
         }
-        const current = {onDone, onWindow, seen: false, subscription: 0, timer: 0, windowCreated: 0, focusTimer: 0};
+        const current = {onDone, seen: false, subscription: 0, timer: 0, windowCreated: 0, focusTimer: 0};
         this.#current = current;
         current.subscription = this.#bus.signal_subscribe(null, 'org.freedesktop.DBus.Properties', 'PropertiesChanged',
             PATH, IFACE, Gio.DBusSignalFlags.NONE, (_bus, _sender, _path, _iface, _signal, params) => {
@@ -96,11 +98,10 @@ export class Previewer {
                 if (visible === false && current.seen)
                     this.#finish(current, 'closed');
             });
-        // Its window may appear after the property says so: give it the keyboard as it comes.
-        current.windowCreated = global.display.connect('window-created', (_display, window) => {
-            if (isPreviewWindow(window))
-                this.#focusSoon(current);
-        });
+        // Its window may appear after the property says so: give it the keyboard as it comes. Any new
+        // window starts the search, as on Wayland its name may come a moment after it is created; the
+        // search itself only ever takes the previewer's.
+        current.windowCreated = global.display.connect('window-created', () => this.#focusSoon(current));
         current.timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SHOW_TIMEOUT_MS, () => {
             current.timer = 0;
             // A window of the previewer on screen means the preview is there, whatever was heard.
@@ -163,19 +164,18 @@ export class Previewer {
         this.cancel();
     }
 
-    // Gives the preview window the keyboard as soon as the shell shows it (tried for a second).
+    // Gives the preview window the keyboard as soon as the shell shows it. Started at its first sign,
+    // it keeps looking for as long as this preview lasts (ten seconds at most): started cold, the
+    // previewer may take seconds to show its window after saying it is visible, and on Wayland a
+    // new window may not have its name yet when it is created.
     #focusSoon(current) {
         if (current.focusTimer)
             return;
         let tries = 0;
-        current.focusTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
-            const window = focusPreviewWindow();
-            if (window) {
+        current.focusTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, FOCUS_EVERY_MS, () => {
+            if (focusPreviewWindow()) {
                 this.#log.debug('preview window given the keyboard');
-                const onWindow = current.onWindow;
-                current.onWindow = null;
-                onWindow?.(window);
-            } else if (++tries < 20) {
+            } else if (++tries < FOCUS_TRIES) {
                 return GLib.SOURCE_CONTINUE;
             }
             current.focusTimer = 0;

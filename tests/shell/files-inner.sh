@@ -409,8 +409,37 @@ sleep 0.3
 case "$(help_text)" in *"Aperçu Espace"*) ;; *) fail "preview: the help does not say that Space previews the chosen file ('$(help_text)')" ;; esac
 HIDDEN=$(grep -cF "hidden for the preview" "$LOG")
 BACK=$(grep -cF "back from the preview" "$LOG")
+# overlay_state: "<parent> <visible> <opacity> <reactive>" of Luciole's window.
+overlay_state() {
+    shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); if (!o) return 'none'; return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.visible, o.opacity, o.reactive].join(' '); })()"
+}
+# Started cold, the previewer can take seconds to show its window: it is held for two seconds as
+# soon as it starts (stopped, then let go), like a slow first start.
+pkill -f "libexec/org[.]gnome[.]NautilusPreviewer" 2>/dev/null
+(
+    i=0
+    while [ "$i" -lt 300 ]; do
+        PID=$(pgrep -f "libexec/org[.]gnome[.]NautilusPreviewer" | head -n 1)
+        if [ -n "$PID" ]; then
+            kill -STOP "$PID"
+            sleep 2
+            kill -CONT "$PID"
+            echo held > "$WORK/previewer-held"
+            break
+        fi
+        sleep 0.01
+        i=$((i + 1))
+    done
+) &
+HOLD=$!
 typed " "
 wait_log "hidden for the preview" $((HIDDEN + 1)) || fail "preview: Space on a chosen file did not step aside"
+# Hidden at once, before the preview's window exists: whenever it comes, nothing of Luciole is over it.
+[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Luciole should be hidden as soon as the preview is asked for ('$(overlay_state)')"
+wait "$HOLD"
+[ -f "$WORK/previewer-held" ] || fail "preview: the previewer was not held, the slow start was not tried"
+rm -f "$WORK/previewer-held"
+echo "preview: previewer held 2 s as it started"
 echo "preview: $(grep -F 'previewer' "$LOG" | tail -n 1 | sed 's/.*\[Luciole\] //')"
 i=0
 while [ "$i" -lt 50 ]; do
@@ -419,9 +448,9 @@ while [ "$i" -lt 50 ]; do
     i=$((i + 1))
 done
 echo "preview: windows now: $(shell_eval "global.get_window_actors().map(a => a.meta_window.get_wm_class()).join(',')")"
-# The window gets the keyboard soon after it shows (later on a busy machine): up to 5 s.
+# The window gets the keyboard soon after it shows, even after a slow start (held 2 s above): up to 8 s.
 i=0
-while [ "$i" -lt 25 ]; do
+while [ "$i" -lt 40 ]; do
     FOCUSED=$(shell_eval "String(global.display.focus_window?.get_wm_class() ?? 'none')")
     [ "$FOCUSED" = org.gnome.NautilusPreviewer ] && break
     sleep 0.2
@@ -429,51 +458,9 @@ while [ "$i" -lt 25 ]; do
 done
 echo "preview: keyboard focus on $FOCUSED"
 [ "$FOCUSED" = org.gnome.NautilusPreviewer ] || fail "preview: the preview window did not get the keyboard"
-# The window stays on screen, dimmed, right under the preview's window (among the windows).
-UNDER=$(shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); if (!o) return 'none'; const p = o.get_parent(); const above = p.get_children()[p.get_children().indexOf(o) + 1]; return [p === global.window_group ? 'windows' : 'shell', o.visible, o.opacity, o.reactive, above?.meta_window?.get_wm_class?.() ?? 'nothing'].join(' '); })()")
-[ "$UNDER" = "windows true 140 false org.gnome.NautilusPreviewer" ] || fail "preview: the window should stay, dimmed and out of reach, right under the preview ('$UNDER')"
-# Out of reach means a click on it does nothing, even where a part of it shows beside a small
-# preview: the preview's window is moved aside and the overview left (over the desktop, as in daily
-# use), then a click on the dimmed result and one on the dimmed field open nothing and leave the
-# keyboard to the preview. The overview comes back afterwards, as the rest of this test expects.
-shell_eval "(function() { const pw = global.get_window_actors().find(a => /Previewer/.test(a.meta_window.get_wm_class())); pw.meta_window.move_frame(true, 1100, 600); return 'moved'; })()" >/dev/null
-press Super_L
-sleep 1.5
-ACTIVATED=$(grep -cF "activating " "$LOG")
-set -- $(result_row_center 0)
-[ -n "${1:-}" ] || fail "preview: no dimmed row to click"
-pointer "$1" "$2"
-sleep 0.15
-# Otherwise the click below would prove nothing: the pointer must be over the dimmed row itself.
-UNDER_POINTER=$(shell_eval "(function() { const [x, y] = global.get_pointer(); const at = global.stage.get_actor_at_pos(imports.gi.Clutter.PickMode.REACTIVE, x, y); return String(at?.style_class ?? at?.constructor?.name); })()")
-[ "$UNDER_POINTER" = luciole-row ] || fail "preview: the pointer is not over the dimmed row ($UNDER_POINTER), the click would prove nothing"
-click
-sleep 0.5
-# A right click there does not open the menu of actions either.
-send rclick
-sleep 0.5
-[ "$(menu_title)" = none ] || fail "preview: a right click on the dimmed row opened the menu of actions during the preview"
-# Nor does a click on a category change what is shown.
-CHIPS_BEFORE=$(chip_info)
-set -- $(chip_center 1)
-[ -n "${1:-}" ] || fail "preview: no dimmed category to click"
-pointer "$1" "$2"
-sleep 0.15
-click
-sleep 0.5
-[ "$(chip_info)" = "$CHIPS_BEFORE" ] || fail "preview: a click on a dimmed category changed it during the preview ($CHIPS_BEFORE -> $(chip_info))"
-ENTRY_AT=$(shell_eval "(function() { let e = null; (function f(a) { if (e) return; if (a.mapped && (a.style_class || '').split(' ').includes('luciole-entry')) e = a; else a.get_children().forEach(f); })(global.stage); if (!e) return ''; const [x, y] = e.get_transformed_position(); const [w, h] = e.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); })()")
-[ -n "$ENTRY_AT" ] || fail "preview: no dimmed field to click"
-pointer $ENTRY_AT
-sleep 0.15
-click
-sleep 0.5
-[ "$(grep -cF "activating " "$LOG")" = "$ACTIVATED" ] || fail "preview: a click on the dimmed window opened a result during the preview"
-FOCUSED=$(shell_eval "String(global.display.focus_window?.get_wm_class() ?? 'none')")
-[ "$FOCUSED" = org.gnome.NautilusPreviewer ] || fail "preview: a click on the dimmed window took the keyboard from the preview ($FOCUSED)"
-press Super_L
-sleep 1.5
-echo "ok: a click on the dimmed window during a preview does nothing"
+# Luciole stays hidden the whole time the preview is on screen.
+[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Luciole should stay hidden during the preview ('$(overlay_state)')"
+echo "ok: Luciole is hidden as soon as the preview is asked for, and a slow preview still gets the keyboard"
 [ -z "${PREVIEW_SHOT:-}" ] || shell_eval "(function() { const s = new imports.gi.Shell.Screenshot(); const f = imports.gi.Gio.File.new_for_path('$PREVIEW_SHOT').replace(null, false, 0, null); s.screenshot(false, f, () => f.close(null)); return 'asked'; })()" >/dev/null
 [ -z "${PREVIEW_SHOT:-}" ] || sleep 1
 sleep 0.5
