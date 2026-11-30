@@ -11,7 +11,7 @@ import {chooseTerminal, parseTerminalList, usableTerminals} from '../core/termin
 
 const LIST = 'xdg-terminals.list';
 // A list larger than this is not one.
-const MAX_LIST_BYTES = 64 * 1024;
+export const MAX_LIST_BYTES = 64 * 1024;
 
 /** The installed applications that are terminals, as {id, name, exec, argDir}. */
 export function installedTerminalEntries() {
@@ -42,7 +42,7 @@ export function usableInstalledTerminals() {
 // Where the lists of preferred terminals are, the most important first: for the desktop in use
 // ("gnome-xdg-terminals.list") then any desktop, in the user's configuration, the system's, then
 // the data folders, as the xdg-terminal-exec specification says.
-function listFiles() {
+export function listFiles() {
     const desktops = (GLib.getenv('XDG_CURRENT_DESKTOP') ?? '').split(':')
         .map(name => name.trim().toLowerCase()).filter(name => /^[a-z0-9_-]+$/.test(name));
     const names = [...desktops.map(desktop => `${desktop}-${LIST}`), LIST];
@@ -72,25 +72,6 @@ export async function preferredTerminals(cancellable = null) {
     for (const id of texts.flatMap(parseTerminalList)) {
         if (!ids.includes(id))
             ids.push(id);
-    }
-    return ids;
-}
-
-/** The same, read at once: for the preferences, which run in their own process. */
-export function preferredTerminalsNow() {
-    const ids = [];
-    for (const file of listFiles()) {
-        let text;
-        try {
-            const bytes = file.load_contents(null)[1];
-            text = bytes.length <= MAX_LIST_BYTES ? new TextDecoder().decode(bytes) : '';
-        } catch {
-            continue;
-        }
-        for (const id of parseTerminalList(text)) {
-            if (!ids.includes(id))
-                ids.push(id);
-        }
     }
     return ids;
 }

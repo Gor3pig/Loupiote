@@ -11,9 +11,9 @@ import Pango from 'gi://Pango';
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
-import {chooseTerminal} from './core/terminal.js';
+import {chooseTerminal, parseTerminalList} from './core/terminal.js';
 import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedColor, themeById} from './core/themes.js';
-import {preferredTerminalsNow, usableInstalledTerminals} from './providers/terminals.js';
+import {MAX_LIST_BYTES, listFiles, usableInstalledTerminals} from './providers/terminals.js';
 
 // The icon shipped next to the code (see `make icon`).
 const ICON_FILE = 'luciole-128x128.png';
@@ -159,6 +159,27 @@ function drawChoice(cr, width, height, colors, ring) {
 function isUsableShortcut(keyval, mods) {
     const isFunctionKey = keyval >= Gdk.KEY_F1 && keyval <= Gdk.KEY_F12;
     return mods !== 0 || isFunctionKey;
+}
+
+// The terminals the system prefers, in order, read at once: the preferences run in their own
+// process, where reading a few small files is fine (the shell reads them without blocking, see
+// preferredTerminals).
+function preferredTerminalsNow() {
+    const ids = [];
+    for (const file of listFiles()) {
+        let text;
+        try {
+            const bytes = file.load_contents(null)[1];
+            text = bytes.length <= MAX_LIST_BYTES ? new TextDecoder().decode(bytes) : '';
+        } catch {
+            continue;
+        }
+        for (const id of parseTerminalList(text)) {
+            if (!ids.includes(id))
+                ids.push(id);
+        }
+    }
+    return ids;
 }
 
 export default class LucioleExtensionPreferences extends ExtensionPreferences {
