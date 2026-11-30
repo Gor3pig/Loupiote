@@ -1,9 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {
-    BLUR_RADII, DEFAULT_BLUR_STRENGTH, OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, blurRadius, normalizeOpacity,
-} from '../src/core/appearance.js';
+import {BLUR_RADII, DEFAULT_BLUR_STRENGTH, OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, blurRadius, menuLook, normalizeOpacity} from '../src/core/appearance.js';
 import {assertEquals, test} from './harness.js';
 
 const DARK = {red: 42, green: 42, blue: 45, alpha: 255};
@@ -57,4 +55,15 @@ test('the blur has three strengths, medium by default (the lock screen\'s)', () 
 test('an unknown strength gives the medium blur, inherited names included', () => {
     for (const odd of ['', 'Strong', 'max', 'toString', '__proto__', 'constructor', undefined, null, 5])
         assertEquals(blurRadius(odd), 30, String(odd));
+});
+
+test('the menu of actions is as see-through as the window only when the window is blurred', () => {
+    const blurred = {opacity: 70, blur: 18};
+    assertEquals(menuLook(true, blurred), blurred);
+    const opaque = {opacity: OPACITY_MAX, blur: 0};
+    assertEquals(menuLook(true, {opacity: 70, blur: 0}), opaque, 'see-through without blur: the results would read through it');
+    assertEquals(menuLook(false, blurred), opaque, 'not asked for');
+    assertEquals(menuLook('yes', blurred), opaque, 'only a true setting');
+    assertEquals(menuLook(true, null), opaque);
+    assertEquals(menuLook(true, undefined), opaque);
 });

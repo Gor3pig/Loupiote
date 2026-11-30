@@ -8,7 +8,7 @@ import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
-import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, normalizeOpacity} from '../core/appearance.js';
+import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, menuLook, normalizeOpacity} from '../core/appearance.js';
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
@@ -757,8 +757,7 @@ export class Launcher {
         const popup = new ContextMenu({
             owner: this.#overlay,
             themed: this.#log.guard('reading the theme of the menu', () => this.#getMenuThemed(), false),
-            look: this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false)
-                ? this.#look : {opacity: OPACITY_MAX, blur: 0},
+            look: menuLook(this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false), this.#look),
             title: item.result.title,
             subtitle: item.result.subtitle ?? '',
             entries: menuEntries(usable),

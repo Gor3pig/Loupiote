@@ -1392,6 +1392,18 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the menu is as see-through as the window even without the blur",
+   "old": "            look: menuLook(this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false), this.#look),",
+   "new": "            look: this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false) ? this.#look : {opacity: 100, blur: 0},",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

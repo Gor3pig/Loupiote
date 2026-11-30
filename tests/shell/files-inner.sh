@@ -876,31 +876,36 @@ menu_reopened() {
     sleep 0.2
 }
 gsettings set org.gnome.shell.extensions.luciole panel-opacity 75
-menu_reopened
-case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
 # With the blur, the menu is drawn on the screen (GNOME draws its menus through a buffer, where a
 # background blur would see nothing); without it, as GNOME draws it.
 menu_redirect() {
     shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
 }
+# See-through without the blur, the results under the menu would read through it: it stays opaque.
+menu_reopened
+[ "$(menu_alpha)" = 255 ] || fail "menu: at 75 % without blur the menu should stay opaque (alpha $(menu_alpha))"
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.ALWAYS)')" ] || fail "menu: without the blur the menu should be drawn as GNOME draws it ($(menu_redirect))"
-# What the screen shows at the menu's corner, over a test card: sharp without blur.
-MENU_SHARP=$(corner_look popup-menu-content)
-corner_sharp "$MENU_SHARP" || fail "menu: without blur the test card behind the menu's corner should show sharp (dot, bar, beside, plain: '$MENU_SHARP')"
+# The dot of the test card lies outside the menu's rounded corner: whatever the menu, it shows as
+# sharp as the screen draws it. Read here, it is what the blur must leave as it is.
+set -- $(corner_look popup-menu-content)
+[ "$#" = 4 ] || fail "menu: the screen at the menu's corner could not be read ('$*')"
+DOT_SHARP=$1
 gsettings set org.gnome.shell.extensions.luciole background-blur true
 menu_reopened
+case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % with the blur the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
 MENU_CORNER=$(corner_look popup-menu-content)
-corner_blurred "$MENU_CORNER" "$MENU_SHARP" || fail "menu: with the blur, the screen at the menu's corner shows '$MENU_CORNER' (dot, bar, beside, plain; '$MENU_SHARP' without blur): the bar should be smoothed away inside the menu, the dot outside its rounded corner as sharp as without blur, and the plain place unchanged"
-gsettings reset org.gnome.shell.extensions.luciole background-blur
+set -- $MENU_CORNER
+corner_blurred "$MENU_CORNER" "$DOT_SHARP $2 $3 $4" || fail "menu: with the blur, the screen at the menu's corner shows '$MENU_CORNER' (dot, bar, beside, plain; the dot was $DOT_SHARP without blur): the bar should be smoothed away inside the menu, the dot outside its rounded corner left sharp"
 gsettings set org.gnome.shell.extensions.luciole menu-transparency false
 menu_reopened
-[ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque (alpha $(menu_alpha))"
+[ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque, even blurred (alpha $(menu_alpha))"
 gsettings reset org.gnome.shell.extensions.luciole menu-transparency
+gsettings reset org.gnome.shell.extensions.luciole background-blur
 gsettings reset org.gnome.shell.extensions.luciole panel-opacity
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: back to 100 % the menu is not opaque (alpha $(menu_alpha))"
-echo "ok: the menu of actions is as see-through as the window, unless the option is off"
+echo "ok: the menu of actions is as see-through as the window when it is blurred; opaque without the blur or with the option off"
 # The window was closed and reopened above: what follows counts its closings from here.
 CLOSED_BEFORE=$(launcher_closed_count)
 # From the keyboard the menu opens under the start of the row's name, like the menu key in Files:

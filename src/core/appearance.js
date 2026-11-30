@@ -40,3 +40,18 @@ export function blurRadius(strength) {
 export function blurApplies(blur, opacity) {
     return blur === true && normalizeOpacity(opacity) < OPACITY_MAX;
 }
+
+/**
+ * The look of the menu of actions: the window's own when the menu is asked to be as see-through as
+ * the window and the window is blurred; else fully opaque. Without the blur, the results under the
+ * menu would read through it, mixed with its lines.
+ *
+ * @param {boolean} transparent - the setting "Transparent Menu of Actions"
+ * @param {{opacity: number, blur: number}} windowLook - the window's opacity (percent) and blur radius
+ * @returns {{opacity: number, blur: number}}
+ */
+export function menuLook(transparent, windowLook) {
+    if (transparent === true && windowLook?.blur > 0)
+        return windowLook;
+    return {opacity: OPACITY_MAX, blur: 0};
+}

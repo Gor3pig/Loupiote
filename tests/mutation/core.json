@@ -339,7 +339,7 @@
   {
    "file": "src/core/merge.js",
    "label": "top hit threshold ignored",
-   "old": "if (first && first.final >= topHitMin && (!top || first.final > top.final))",
+   "old": "if (first && first.final >= Math.max(min, topHitMin) && (!top || first.final > top.final))",
    "new": "if (first && (!top || first.final > top.final))"
   },
   {
@@ -1479,8 +1479,8 @@
   {
    "file": "src/core/merge.js",
    "label": "a source that wants its own section can be the top hit",
-   "old": "            if (providerOf.get(section.providerId)?.topHitEligible === false)\n                continue;\n",
-   "new": "\n"
+   "old": "            const min = providerOf.get(section.providerId)?.topHitEligible === false\n",
+   "new": "            const min = false\n"
   },
   {
    "file": "src/core/merge.js",
@@ -3335,6 +3335,60 @@
    "label": "file endings that are site endings too taken as addresses",
    "old": "'ca', 'us',\n",
    "new": "'ca', 'us', 'me', 'info', 'page',\n"
+  },
+  {
+   "file": "src/core/merge.js",
+   "label": "panels never top hit",
+   "old": "                ? first?.result?.topHitMin\n",
+   "new": "                ? undefined\n"
+  },
+  {
+   "file": "src/core/merge.js",
+   "label": "every result of a non-eligible source may be top hit",
+   "old": "                ? first?.result?.topHitMin\n",
+   "new": "                ? (first?.result?.topHitMin ?? topHitMin)\n"
+  },
+  {
+   "file": "src/core/merge.js",
+   "label": "a result may ask for a lower top hit score",
+   "old": "            if (first && first.final >= Math.max(min, topHitMin) && (!top || first.final > top.final))",
+   "new": "            if (first && first.final >= min && (!top || first.final > top.final))"
+  },
+  {
+   "file": "src/core/merge.js",
+   "label": "the result's own minimum ignored",
+   "old": "            if (first && first.final >= Math.max(min, topHitMin) && (!top || first.final > top.final))",
+   "new": "            if (first && first.final >= topHitMin && (!top || first.final > top.final))"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "panels no longer ask to be top hit",
+   "old": "            topHitMin: PANEL_TOP_HIT_MIN,\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "panels top hit from a word inside the name",
+   "old": "export const PANEL_TOP_HIT_MIN = 0.9;",
+   "new": "export const PANEL_TOP_HIT_MIN = 0.75;"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "menu see-through without blur",
+   "old": "    if (transparent === true && windowLook?.blur > 0)",
+   "new": "    if (transparent === true)"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "menu see-through when not asked",
+   "old": "    if (transparent === true && windowLook?.blur > 0)",
+   "new": "    if (windowLook?.blur > 0)"
+  },
+  {
+   "file": "src/core/appearance.js",
+   "label": "menu setting not strictly true",
+   "old": "    if (transparent === true && windowLook?.blur > 0)",
+   "new": "    if (transparent && windowLook?.blur > 0)"
   }
  ]
 }

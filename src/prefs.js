@@ -345,7 +345,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         lookGroup.add(strength);
         const menu = new Adw.SwitchRow({
             title: _('Transparent Menu of Actions'),
-            subtitle: _('As the window: its transparency and its blur. Otherwise the menu is opaque'),
+            subtitle: _('As the window, when it is blurred: its transparency and its blur. Otherwise the menu is opaque'),
         });
         settings.bind('menu-transparency', menu, 'active', Gio.SettingsBindFlags.DEFAULT);
         lookGroup.add(menu);

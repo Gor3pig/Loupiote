@@ -456,9 +456,11 @@ msgstr "Transparent Menu of Actions"
 
 #: src/prefs.js
 msgid ""
-"As the window: its transparency and its blur. Otherwise the menu is opaque"
+"As the window, when it is blurred: its transparency and its blur. Otherwise "
+"the menu is opaque"
 msgstr ""
-"As the window: its transparency and its blur. Otherwise the menu is opaque"
+"As the window, when it is blurred: its transparency and its blur. Otherwise "
+"the menu is opaque"
 
 #: src/prefs.js
 msgid "Window"
