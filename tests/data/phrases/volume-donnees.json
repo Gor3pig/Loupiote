@@ -406,5 +406,101 @@
   "expected": {
    "bits_per_second": 370370.3704
   }
+ },
+ {
+  "id": "h4-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "10 Mb/s pendant 1 heure combien de Go",
+  "expected": {
+   "bytes": 4500000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "débit 100 Mbit/s pendant 10 min",
+  "expected": {
+   "bytes": 7500000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "5 Mo/s pendant 2 minutes",
+  "expected": {
+   "bytes": 600000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "volume de 3 Go par heure, quel débit ?",
+  "expected": {
+   "bits_per_second": 6666666.6667
+  }
+ },
+ {
+  "id": "h4-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "caméra à 4 Mbps non-stop 24 h, ça fait quel volume",
+  "expected": {
+   "bytes": 43200000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "2 To par mois, quel débit moyen",
+  "expected": {
+   "bits_per_second": 6172839.5062
+  }
+ },
+ {
+  "id": "h4-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "50 Go par jour en débit",
+  "expected": {
+   "bits_per_second": 4629629.6296
+  }
+ },
+ {
+  "id": "h4-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "8 Mb/s sur 30 minutes, combien d'octets",
+  "expected": {
+   "bytes": 1800000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-9",
+  "lang": "en",
+  "phrase": "1 Gbps for 1 hour how many GB",
+  "expected": {
+   "bytes": 450000000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-10",
+  "lang": "en",
+  "phrase": "20 GB per day average bitrate",
+  "expected": {
+   "bits_per_second": 1851851.8519
+  }
+ },
+ {
+  "id": "h4-volume-donnees-11",
+  "lang": "en",
+  "phrase": "15 MB/s for 5 minutes total size",
+  "expected": {
+   "bytes": 4500000000.0
+  }
+ },
+ {
+  "id": "h4-volume-donnees-12",
+  "lang": "en",
+  "phrase": "500 GB a month bandwidth in Mbps",
+  "expected": {
+   "bits_per_second": 1543209.8765
+  }
  }
 ]

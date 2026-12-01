@@ -111,7 +111,9 @@ function sayWord(text) {
         .replace(/pieds?\s+carr[eé]s?|square\s+f(?:ee|oo)t|sq\.?\s*f(?:ee|oo)?t/gi, ' ft2 ')
         .replace(/miles?\s+carr[eé]s?|square\s+miles?|sq\.?\s*mi(?:les?)?/gi, ' mi2 ')
         .replace(/kilom[eè]tres?\s+carr[eé]s?|square\s+kilomet(?:er|re)s?/gi, ' km2 ')
-        .replace(/(\d)\s*"/g, '$1 pouces ')
+        .replace(/(\d)\s*(?:"|'')/g, '$1 pouces ')
+        .replace(/(\d)\s*in(?![A-Za-z])(?=\s*\d|\s*$)/gi, '$1 pouces ')
+        .replace(/24\s*h\s*\/\s*24/gi, ' continu ')
         .replace(/[ΩΩω]/g, ' ohm ')
         .replace(/°\s*[cC]?/g, ' celsius ')
         .replace(/([€$£])/g, ' $1 ')
@@ -143,6 +145,12 @@ function readNumber(words, i, english) {
     const parts = [text];
     if (/^\d{1,3}$/.test(text)) {
         while (/^\d{3}$/.test(words[i + used] ?? '')) {
+            text += words[i + used];
+            parts.push(words[i + used]);
+            used++;
+        }
+        // "1 250,00": the last group may carry decimals.
+        if (/^\d{3}[.,]\d+$/.test(words[i + used] ?? '') && !/[.,]/.test(text)) {
             text += words[i + used];
             parts.push(words[i + used]);
             used++;

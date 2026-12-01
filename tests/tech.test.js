@@ -109,10 +109,12 @@ test('raid: the capacity of each level, and the numbers of disks it allows', () 
     near(usable('raid 5 4 x 4000000 Mo'), 12);
     assertEquals(failures('raid 0 3 disques 2 To'), 0);
     assertEquals(failures('raid 1 2 disques 2 To'), 1);
+    assertEquals(failures('raid 1 3 disques 2 To'), 2);
+    near(usable('raid 1 3 disques 2 To'), 2);
     assertEquals(failures('raid 5 3 disques 2 To'), 1);
     assertEquals(failures('raid 6 4 disques 2 To'), 2);
     assertEquals(failures('raid 10 4 disques 2 To'), 1);
-    for (const phrase of ['raid 0 1 disque 2 To', 'raid 1 3 disques 2 To', 'raid 1 1 disque 2 To', 'raid 5 2 disques 2 To', 'raid 6 3 disques 2 To', 'raid 10 3 disques 2 To',
+    for (const phrase of ['raid 0 1 disque 2 To', 'raid 1 1 disque 2 To', 'raid 5 2 disques 2 To', 'raid 6 3 disques 2 To', 'raid 10 3 disques 2 To',
         'raid 10 5 disques 2 To', 'raid 10 2 disques 2 To', 'raid 7 4 disques 2 To', 'raid 5', 'raid 5 4 disques', 'raid 5 2 To', 'raid 5 4 disques 0 To', 'raid 5 2,5 disques 2 To',
         'raid 5 4 disques 2 To 3 To', 'raid 5 4 disques 2 To chat', 'raid', 'disques 4 x 2 To', 'raid 5 4 disques 2 kg', 'raid 5 4 x 2'])
         assertEquals(ask(phrase), null, phrase);

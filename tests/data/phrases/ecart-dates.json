@@ -406,5 +406,101 @@
   "expected": {
    "days": 102
   }
+ },
+ {
+  "id": "h4-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 3 janvier 2027 et le 28 février 2027",
+  "expected": {
+   "days": 56
+  }
+ },
+ {
+  "id": "h4-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "jours du 14/07/2026 au 25/12/2026",
+  "expected": {
+   "days": 164
+  }
+ },
+ {
+  "id": "h4-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "écart 1er mai 2027 → 15 août 2027",
+  "expected": {
+   "days": 106
+  }
+ },
+ {
+  "id": "h4-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "nb de jours entre 12/11/2025 et 03/02/2026",
+  "expected": {
+   "days": 83
+  }
+ },
+ {
+  "id": "h4-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "combien de jours entre aujourd'hui et le 31 décembre 2027",
+  "expected": {
+   "days": 297
+  }
+ },
+ {
+  "id": "h4-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "il y a combien de jours entre le 20 juin et le 2 septembre ?",
+  "expected": {
+   "days": 74
+  }
+ },
+ {
+  "id": "h4-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "écart de jours 15/10/2024 → 15/10/2025",
+  "expected": {
+   "days": 365
+  }
+ },
+ {
+  "id": "h4-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "du 24 décembre au 6 janvier, ça fait combien de jours",
+  "expected": {
+   "days": 13
+  }
+ },
+ {
+  "id": "h4-ecart-dates-9",
+  "lang": "en",
+  "phrase": "days between 5 March 2027 and 30 April 2027",
+  "expected": {
+   "days": 56
+  }
+ },
+ {
+  "id": "h4-ecart-dates-10",
+  "lang": "en",
+  "phrase": "how many days from July 4 2026 to January 20 2027",
+  "expected": {
+   "days": 200
+  }
+ },
+ {
+  "id": "h4-ecart-dates-11",
+  "lang": "en",
+  "phrase": "days between 2025-11-20 and 2026-02-14",
+  "expected": {
+   "days": 86
+  }
+ },
+ {
+  "id": "h4-ecart-dates-12",
+  "lang": "en",
+  "phrase": "number of days from 25 Dec 2026 to 14 Feb 2027",
+  "expected": {
+   "days": 51
+  }
  }
 ]

@@ -457,5 +457,113 @@
    "ht": 1500,
    "ttc": 1800.0
   }
+ },
+ {
+  "id": "h4-tva-1",
+  "lang": "fr",
+  "phrase": "120 € HT en TTC",
+  "expected": {
+   "ht": 120,
+   "ttc": 144.0
+  }
+ },
+ {
+  "id": "h4-tva-2",
+  "lang": "fr",
+  "phrase": "TTC 99,90 vers HT",
+  "expected": {
+   "ht": 83.25,
+   "ttc": 99.9
+  }
+ },
+ {
+  "id": "h4-tva-3",
+  "lang": "fr",
+  "phrase": "tva 5,5% sur 80 HT",
+  "expected": {
+   "ht": 80,
+   "ttc": 84.4
+  }
+ },
+ {
+  "id": "h4-tva-4",
+  "lang": "fr",
+  "phrase": "250 ht tva 10%",
+  "expected": {
+   "ht": 250,
+   "ttc": 275.0
+  }
+ },
+ {
+  "id": "h4-tva-5",
+  "lang": "fr",
+  "phrase": "1 250,00 € TTC combien en HT",
+  "expected": {
+   "ht": 1041.6667,
+   "ttc": 1250
+  }
+ },
+ {
+  "id": "h4-tva-6",
+  "lang": "fr",
+  "phrase": "prix HT 45 + TVA",
+  "expected": {
+   "ht": 45,
+   "ttc": 54.0
+  }
+ },
+ {
+  "id": "h4-tva-7",
+  "lang": "fr",
+  "phrase": "ttc 59€ taux 5.5, c'est quoi en HT ?",
+  "expected": {
+   "ht": 55.9242,
+   "ttc": 59
+  }
+ },
+ {
+  "id": "h4-tva-8",
+  "lang": "fr",
+  "phrase": "800€ HT avec 20% de TVA",
+  "expected": {
+   "ht": 800,
+   "ttc": 960.0
+  }
+ },
+ {
+  "id": "h4-tva-9",
+  "lang": "en",
+  "phrase": "add 20% VAT to 350 ex VAT",
+  "expected": {
+   "ht": 350,
+   "ttc": 420.0
+  }
+ },
+ {
+  "id": "h4-tva-10",
+  "lang": "en",
+  "phrase": "price excluding VAT 80, plus 10% VAT",
+  "expected": {
+   "ht": 80,
+   "ttc": 88.0
+  }
+ },
+ {
+  "id": "h4-tva-11",
+  "lang": "en",
+  "phrase": "remove VAT from 1,200 incl",
+  "expected": {
+   "ht": 1000.0,
+   "ttc": 1200
+  }
+ },
+ {
+  "id": "h4-tva-12",
+  "lang": "en",
+  "phrase": "150 inc vat 20% to ex vat",
+  "expected": {
+   "ht": 125.0,
+   "ttc": 150
+  }
  }
 ]

@@ -406,5 +406,101 @@
   "expected": {
    "minutes": 80.0
   }
+ },
+ {
+  "id": "h4-trajet-1",
+  "lang": "fr",
+  "phrase": "120 km à 90 km/h combien de temps",
+  "expected": {
+   "minutes": 80.0
+  }
+ },
+ {
+  "id": "h4-trajet-2",
+  "lang": "fr",
+  "phrase": "je roule 2h à 110 km/h de moyenne, quelle distance ?",
+  "expected": {
+   "km": 220.0
+  }
+ },
+ {
+  "id": "h4-trajet-3",
+  "lang": "fr",
+  "phrase": "180 km en 2h15, vitesse moyenne ?",
+  "expected": {
+   "kmh": 80.0
+  }
+ },
+ {
+  "id": "h4-trajet-4",
+  "lang": "fr",
+  "phrase": "Paris Lyon 465 km à 130 km/h durée",
+  "expected": {
+   "minutes": 214.6154
+  }
+ },
+ {
+  "id": "h4-trajet-5",
+  "lang": "fr",
+  "phrase": "vitesse pour faire 50 km en 40 min",
+  "expected": {
+   "kmh": 75.0
+  }
+ },
+ {
+  "id": "h4-trajet-6",
+  "lang": "fr",
+  "phrase": "45 min à 60 km/h ça fait combien de km",
+  "expected": {
+   "km": 45.0
+  }
+ },
+ {
+  "id": "h4-trajet-7",
+  "lang": "fr",
+  "phrase": "1h30 à 80 km/h, distance ?",
+  "expected": {
+   "km": 120.0
+  }
+ },
+ {
+  "id": "h4-trajet-8",
+  "lang": "fr",
+  "phrase": "100 km en 1h20, ça fait du combien",
+  "expected": {
+   "kmh": 75.0
+  }
+ },
+ {
+  "id": "h4-trajet-9",
+  "lang": "en",
+  "phrase": "distance after 2.5 hours at 90 km/h",
+  "expected": {
+   "km": 225.0
+  }
+ },
+ {
+  "id": "h4-trajet-10",
+  "lang": "en",
+  "phrase": "time to travel 300 km at 100 km/h",
+  "expected": {
+   "minutes": 180.0
+  }
+ },
+ {
+  "id": "h4-trajet-11",
+  "lang": "en",
+  "phrase": "speed: 42 km in 35 min",
+  "expected": {
+   "kmh": 72.0
+  }
+ },
+ {
+  "id": "h4-trajet-12",
+  "lang": "en",
+  "phrase": "how long does 75 km take at 50 km/h",
+  "expected": {
+   "minutes": 90.0
+  }
  }
 ]

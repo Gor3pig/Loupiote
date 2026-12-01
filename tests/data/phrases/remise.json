@@ -406,5 +406,101 @@
   "expected": {
    "value": 750.0
   }
+ },
+ {
+  "id": "h4-remise-1",
+  "lang": "fr",
+  "phrase": "prix 80 € remise 15%",
+  "expected": {
+   "value": 68.0
+  }
+ },
+ {
+  "id": "h4-remise-2",
+  "lang": "fr",
+  "phrase": "-30% sur 49,90",
+  "expected": {
+   "value": 34.93
+  }
+ },
+ {
+  "id": "h4-remise-3",
+  "lang": "fr",
+  "phrase": "soldes 40 % 135 €",
+  "expected": {
+   "value": 81.0
+  }
+ },
+ {
+  "id": "h4-remise-4",
+  "lang": "fr",
+  "phrase": "250 moins 12,5 %",
+  "expected": {
+   "value": 218.75
+  }
+ },
+ {
+  "id": "h4-remise-5",
+  "lang": "fr",
+  "phrase": "combien après réduction de 20% sur 1 299 €",
+  "expected": {
+   "value": 1039.2
+  }
+ },
+ {
+  "id": "h4-remise-6",
+  "lang": "fr",
+  "phrase": "jean à 65 euros -25%",
+  "expected": {
+   "value": 48.75
+  }
+ },
+ {
+  "id": "h4-remise-7",
+  "lang": "fr",
+  "phrase": "remise de 5% sur 2000",
+  "expected": {
+   "value": 1900.0
+  }
+ },
+ {
+  "id": "h4-remise-8",
+  "lang": "fr",
+  "phrase": "45€ - 10 pour cent",
+  "expected": {
+   "value": 40.5
+  }
+ },
+ {
+  "id": "h4-remise-9",
+  "lang": "en",
+  "phrase": "30% off 120",
+  "expected": {
+   "value": 84.0
+  }
+ },
+ {
+  "id": "h4-remise-10",
+  "lang": "en",
+  "phrase": "price 89.99 with 15% discount",
+  "expected": {
+   "value": 76.4915
+  }
+ },
+ {
+  "id": "h4-remise-11",
+  "lang": "en",
+  "phrase": "sale 60 at 70% off",
+  "expected": {
+   "value": 18.0
+  }
+ },
+ {
+  "id": "h4-remise-12",
+  "lang": "en",
+  "phrase": "250 minus 33%",
+  "expected": {
+   "value": 167.5
+  }
  }
 ]

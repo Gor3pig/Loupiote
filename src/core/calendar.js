@@ -12,7 +12,7 @@
 // milliseconds at midnight: no time zone, no change of the clocks. Pure.
 
 import {fill, formatDay} from './datetime.js';
-import {hasWord, meaningful, ofType, onlyWords} from './phrase.js';
+import {hasWord, meaningful, ofType, onlyWords, onlyWordsOr} from './phrase.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 // How far a date may be from today: some 400 years.
@@ -220,7 +220,7 @@ function daysBetween(allTokens, ctx) {
 
 // --- The day of the week, the week of a day ---------------------------------------------------
 
-const WEEKDAY_WORDS = set('quoi', 'un', 'ne', 'nee', 'un', 'born', 'jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
+const WEEKDAY_WORDS = set('did', 'fall', 'quoi', 'un', 'ne', 'nee', 'un', 'born', 'jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
     'nom', 'name', 'sommes-nous', 'sera-t-on');
 const WEEKDAY_ASKED = set('jour', 'day', 'weekday');
 const askedDayAsWhat = tokens => tokens.some((token, i) => token.w === 'un' && tokens[i + 1]?.w === 'quoi');
@@ -247,7 +247,7 @@ function weekdayAnswer(token, ctx) {
     return answer('jour-semaine', {weekday: weekday(day)}, longDate(day, ctx), detail);
 }
 
-const WEEK_WORDS = set('date', 'semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
+const WEEK_WORDS = set('pour', 'date', 'semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
     'actuelle', 'courante', 'cours', 'cette', 'current', 'this', 'we', 'are', 'in', 'lundi', 'monday', 'debut', 'start', 'iso',
     'commence', 'starts', 'begins', 'today');
 const WEEK_ASKED = set('semaine', 'sem', 'week');
@@ -288,7 +288,7 @@ function spanText(from, to, ctx, text) {
 
 // --- A date plus or minus a while -------------------------------------------------------------
 
-const SHIFT_WORDS = set('quand', 'when', 'etait', 'was', 'c', 'il', 'y', 'a', 'date', 'dans', 'in', 'sera', 'will', 'be', 'apres', 'after', 'avant', 'before', 'later', 'plus', 'tard',
+const SHIFT_WORDS = set('mois', 'jour', 'quel', 'du', 'quand', 'when', 'etait', 'was', 'c', 'il', 'y', 'a', 'date', 'dans', 'in', 'sera', 'will', 'be', 'apres', 'after', 'avant', 'before', 'later', 'plus', 'tard',
     'jour', 'day', 'on', 'from', 'now', 'today', 'ago', 'partir', 'compter', 'echeance', 'deadline');
 
 function shifted(tokens, ctx) {
@@ -348,7 +348,7 @@ function shifted(tokens, ctx) {
 
 // --- Age and time since a date ----------------------------------------------------------------
 
-const SINCE_WORDS = set('pour', 'quelqu\'', 'un', 'tenure', 'quelquun', 'someone', 'suis', 'maries', 'marie', 'mariage', 'married', 'pacse', 'pacses', 'embauche', 'arrive', 'arrivee', 'depuis', 'depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
+const SINCE_WORDS = set('fils', 'fille', 'enfant', 'exact', 'exacte', 'il', 'elle', 'a', 'quel', 'quelle', 'pour', 'quelqu\'', 'un', 'tenure', 'quelquun', 'someone', 'suis', 'maries', 'marie', 'mariage', 'married', 'pacse', 'pacses', 'embauche', 'arrive', 'arrivee', 'depuis', 'depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
     'time', 'if', 'am', 'i', 'mon', 'my', 'seniority', 'le', 'annees', 'years', 'ans', 'mois', 'months', 'jours', 'days', 'embauche',
     'hired', 'debut', 'started', 'naissance', 'birth', 'date', 'passe', 'passed', 'elapsed', 'ai-je', 'have', 'has', 'been',
     'il', 'today', 'aujourd\'', 'hui', 'aurais', 'mariage', 'married', 'personne', 'someone', 'quelqu\'', 'un', 'person', 'you', 'je');
@@ -357,7 +357,7 @@ const SINCE_ASKED = set('depuis', 'since', 'anciennete', 'ecoule', 'seniority');
 
 function sinceDate(tokens, ctx) {
     const kept = meaningful(tokens);
-    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, SINCE_WORDS))
+    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWordsOr(tokens, SINCE_WORDS, hasWord(tokens, SINCE_ASKED) || hasWord(tokens, AGE_ASKED) ? 2 : 0))
         return null;
     const age = hasWord(tokens, AGE_ASKED);
     if (!age && !hasWord(tokens, SINCE_ASKED))

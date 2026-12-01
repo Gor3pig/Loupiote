@@ -431,5 +431,106 @@
    "liters": 80.0,
    "cost": 132.0
   }
+ },
+ {
+  "id": "h4-carburant-1",
+  "lang": "fr",
+  "phrase": "400 km à 6,5 L/100",
+  "expected": {
+   "liters": 26.0
+  }
+ },
+ {
+  "id": "h4-carburant-2",
+  "lang": "fr",
+  "phrase": "consommation 7 l/100 km sur 250 km",
+  "expected": {
+   "liters": 17.5
+  }
+ },
+ {
+  "id": "h4-carburant-3",
+  "lang": "fr",
+  "phrase": "800 km 5,8 l/100 prix 1,85 €/L",
+  "expected": {
+   "liters": 46.4,
+   "cost": 85.84
+  }
+ },
+ {
+  "id": "h4-carburant-4",
+  "lang": "fr",
+  "phrase": "trajet de 120 km, voiture qui consomme 8 L aux 100",
+  "expected": {
+   "liters": 9.6
+  }
+ },
+ {
+  "id": "h4-carburant-5",
+  "lang": "fr",
+  "phrase": "combien de gazole pour 650 km à 4,9 l/100, gasoil à 1,72",
+  "expected": {
+   "liters": 31.85,
+   "cost": 54.782
+  }
+ },
+ {
+  "id": "h4-carburant-6",
+  "lang": "fr",
+  "phrase": "plein pour 1 000 km 6 L/100",
+  "expected": {
+   "liters": 60.0
+  }
+ },
+ {
+  "id": "h4-carburant-7",
+  "lang": "fr",
+  "phrase": "coût essence 300 km 7,2 L/100 1,95 €",
+  "expected": {
+   "liters": 21.6,
+   "cost": 42.12
+  }
+ },
+ {
+  "id": "h4-carburant-8",
+  "lang": "fr",
+  "phrase": "35 km aller à 5,5 l/100, combien de litres ?",
+  "expected": {
+   "liters": 1.925
+  }
+ },
+ {
+  "id": "h4-carburant-9",
+  "lang": "en",
+  "phrase": "fuel for 500 km at 7.5 l/100km",
+  "expected": {
+   "liters": 37.5
+  }
+ },
+ {
+  "id": "h4-carburant-10",
+  "lang": "en",
+  "phrase": "cost of 240 km at 6 L/100 km with fuel at 1.80 per litre",
+  "expected": {
+   "liters": 14.4,
+   "cost": 25.92
+  }
+ },
+ {
+  "id": "h4-carburant-11",
+  "lang": "en",
+  "phrase": "how much petrol for 90 km at 9 l per 100 km",
+  "expected": {
+   "liters": 8.1
+  }
+ },
+ {
+  "id": "h4-carburant-12",
+  "lang": "en",
+  "phrase": "road trip 1,200 km 5.5 L/100km diesel 1.65/L",
+  "expected": {
+   "liters": 66.0,
+   "cost": 108.9
+  }
  }
 ]

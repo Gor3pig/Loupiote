@@ -406,5 +406,101 @@
   "expected": {
    "date": "2028-09-09"
   }
+ },
+ {
+  "id": "h4-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "dans 45 jours",
+  "expected": {
+   "date": "2027-04-23"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "dans 3 semaines",
+  "expected": {
+   "date": "2027-03-30"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "31/01/2027 + 1 mois",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "15 mars 2027 moins 100 jours",
+  "expected": {
+   "date": "2026-12-05"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "dans 6 mois ça fait quelle date",
+  "expected": {
+   "date": "2027-09-09"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "date dans 2 ans",
+  "expected": {
+   "date": "2029-03-09"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "il y a 10 jours c'était quel jour du mois",
+  "expected": {
+   "date": "2027-02-27"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "15 août 2026 + 18 mois",
+  "expected": {
+   "date": "2028-02-15"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-9",
+  "lang": "en",
+  "phrase": "30 days from now",
+  "expected": {
+   "date": "2027-04-08"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-10",
+  "lang": "en",
+  "phrase": "in 2 weeks",
+  "expected": {
+   "date": "2027-03-23"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-11",
+  "lang": "en",
+  "phrase": "20 December 2027 plus 3 months",
+  "expected": {
+   "date": "2028-03-20"
+  }
+ },
+ {
+  "id": "h4-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "10 January 2028 minus 1 year",
+  "expected": {
+   "date": "2027-01-10"
+  }
  }
 ]

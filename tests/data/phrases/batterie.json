@@ -406,5 +406,101 @@
   "expected": {
    "wh": 72.0
   }
+ },
+ {
+  "id": "h4-batterie-1",
+  "lang": "fr",
+  "phrase": "batterie 60 Wh appareil 15 W autonomie",
+  "expected": {
+   "hours": 4.0
+  }
+ },
+ {
+  "id": "h4-batterie-2",
+  "lang": "fr",
+  "phrase": "5000 mAh 3,7 V en Wh",
+  "expected": {
+   "wh": 18.5
+  }
+ },
+ {
+  "id": "h4-batterie-3",
+  "lang": "fr",
+  "phrase": "j'ai 100 Wh de batterie et mon truc tire 8 W, ça tient combien",
+  "expected": {
+   "hours": 12.5
+  }
+ },
+ {
+  "id": "h4-batterie-4",
+  "lang": "fr",
+  "phrase": "powerbank 20000 mAh 3.7V combien de Wh",
+  "expected": {
+   "wh": 74.0
+  }
+ },
+ {
+  "id": "h4-batterie-5",
+  "lang": "fr",
+  "phrase": "durée d'une batterie de 48 Wh avec une conso de 12 watts",
+  "expected": {
+   "hours": 4.0
+  }
+ },
+ {
+  "id": "h4-batterie-6",
+  "lang": "fr",
+  "phrase": "2200 mAh à 12 V énergie",
+  "expected": {
+   "wh": 26.4
+  }
+ },
+ {
+  "id": "h4-batterie-7",
+  "lang": "fr",
+  "phrase": "batterie 500 Wh et 250 W de consommation",
+  "expected": {
+   "hours": 2.0
+  }
+ },
+ {
+  "id": "h4-batterie-8",
+  "lang": "fr",
+  "phrase": "4000mAh 3,85 V",
+  "expected": {
+   "wh": 15.4
+  }
+ },
+ {
+  "id": "h4-batterie-9",
+  "lang": "en",
+  "phrase": "battery life 50 Wh at 10 W",
+  "expected": {
+   "hours": 5.0
+  }
+ },
+ {
+  "id": "h4-batterie-10",
+  "lang": "en",
+  "phrase": "3000 mAh 3.7 V to Wh",
+  "expected": {
+   "wh": 11.1
+  }
+ },
+ {
+  "id": "h4-batterie-11",
+  "lang": "en",
+  "phrase": "how long will a 99 Wh battery last at 22 W",
+  "expected": {
+   "hours": 4.5
+  }
+ },
+ {
+  "id": "h4-batterie-12",
+  "lang": "en",
+  "phrase": "10000 mAh at 5 V in watt hours",
+  "expected": {
+   "wh": 50.0
+  }
  }
 ]

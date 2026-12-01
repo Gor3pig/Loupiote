@@ -406,5 +406,101 @@
   "expected": {
    "value": 19.99
   }
+ },
+ {
+  "id": "h4-partage-1",
+  "lang": "fr",
+  "phrase": "partager 250 euros entre 5 personnes",
+  "expected": {
+   "value": 50.0
+  }
+ },
+ {
+  "id": "h4-partage-2",
+  "lang": "fr",
+  "phrase": "addition 134,60 / 4",
+  "expected": {
+   "value": 33.65
+  }
+ },
+ {
+  "id": "h4-partage-3",
+  "lang": "fr",
+  "phrase": "on est 6 pour 420€ ça fait combien chacun",
+  "expected": {
+   "value": 70.0
+  }
+ },
+ {
+  "id": "h4-partage-4",
+  "lang": "fr",
+  "phrase": "répartir 95 € entre 3",
+  "expected": {
+   "value": 31.6667
+  }
+ },
+ {
+  "id": "h4-partage-5",
+  "lang": "fr",
+  "phrase": "resto 212 euros à 7 personnes",
+  "expected": {
+   "value": 30.2857
+  }
+ },
+ {
+  "id": "h4-partage-6",
+  "lang": "fr",
+  "phrase": "loyer 1 450 € à 3 en colocation, chacun paie ?",
+  "expected": {
+   "value": 483.3333
+  }
+ },
+ {
+  "id": "h4-partage-7",
+  "lang": "fr",
+  "phrase": "cagnotte 360 pour 9 copains",
+  "expected": {
+   "value": 40.0
+  }
+ },
+ {
+  "id": "h4-partage-8",
+  "lang": "fr",
+  "phrase": "180 € à 4 chacun",
+  "expected": {
+   "value": 45.0
+  }
+ },
+ {
+  "id": "h4-partage-9",
+  "lang": "en",
+  "phrase": "split 90 between 4 people",
+  "expected": {
+   "value": 22.5
+  }
+ },
+ {
+  "id": "h4-partage-10",
+  "lang": "en",
+  "phrase": "bill 156.40 divided by 5 people",
+  "expected": {
+   "value": 31.28
+  }
+ },
+ {
+  "id": "h4-partage-11",
+  "lang": "en",
+  "phrase": "split 240 3 ways",
+  "expected": {
+   "value": 80.0
+  }
+ },
+ {
+  "id": "h4-partage-12",
+  "lang": "en",
+  "phrase": "1,000 split 8 ways, how much each",
+  "expected": {
+   "value": 125.0
+  }
  }
 ]

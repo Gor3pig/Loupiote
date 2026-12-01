@@ -457,5 +457,113 @@
    "tip": 7.25,
    "total": 79.75
   }
+ },
+ {
+  "id": "h4-pourboire-1",
+  "lang": "fr",
+  "phrase": "pourboire 10% sur 48 €",
+  "expected": {
+   "tip": 4.8,
+   "total": 52.8
+  }
+ },
+ {
+  "id": "h4-pourboire-2",
+  "lang": "fr",
+  "phrase": "15 % de pourboire pour 62,50",
+  "expected": {
+   "tip": 9.375,
+   "total": 71.875
+  }
+ },
+ {
+  "id": "h4-pourboire-3",
+  "lang": "fr",
+  "phrase": "addition 85 + 12% de pourboire",
+  "expected": {
+   "tip": 10.2,
+   "total": 95.2
+  }
+ },
+ {
+  "id": "h4-pourboire-4",
+  "lang": "fr",
+  "phrase": "quel pourboire pour 130 euros à 8% ?",
+  "expected": {
+   "tip": 10.4,
+   "total": 140.4
+  }
+ },
+ {
+  "id": "h4-pourboire-5",
+  "lang": "fr",
+  "phrase": "pourboire de 5 pour cent sur 200",
+  "expected": {
+   "tip": 10.0,
+   "total": 210.0
+  }
+ },
+ {
+  "id": "h4-pourboire-6",
+  "lang": "fr",
+  "phrase": "resto 73,20 pourboire 18 %",
+  "expected": {
+   "tip": 13.176,
+   "total": 86.376
+  }
+ },
+ {
+  "id": "h4-pourboire-7",
+  "lang": "fr",
+  "phrase": "service 10 % sur 156",
+  "expected": {
+   "tip": 15.6,
+   "total": 171.6
+  }
+ },
+ {
+  "id": "h4-pourboire-8",
+  "lang": "fr",
+  "phrase": "pourboire 7% sur 39,50 €",
+  "expected": {
+   "tip": 2.765,
+   "total": 42.265
+  }
+ },
+ {
+  "id": "h4-pourboire-9",
+  "lang": "en",
+  "phrase": "tip 18% on 54.20",
+  "expected": {
+   "tip": 9.756,
+   "total": 63.956
+  }
+ },
+ {
+  "id": "h4-pourboire-10",
+  "lang": "en",
+  "phrase": "20 percent tip on 80",
+  "expected": {
+   "tip": 16.0,
+   "total": 96.0
+  }
+ },
+ {
+  "id": "h4-pourboire-11",
+  "lang": "en",
+  "phrase": "how much to tip on 45 at 15%",
+  "expected": {
+   "tip": 6.75,
+   "total": 51.75
+  }
+ },
+ {
+  "id": "h4-pourboire-12",
+  "lang": "en",
+  "phrase": "gratuity 12.5% of 160",
+  "expected": {
+   "tip": 20.0,
+   "total": 180.0
+  }
  }
 ]

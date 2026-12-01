@@ -475,5 +475,113 @@
    "time": "05:10",
    "day_offset": 0
   }
+ },
+ {
+  "id": "h4-heure-plus-duree-1",
+  "lang": "fr",
+  "phrase": "10h10 + 3h45",
+  "expected": {
+   "time": "13:55",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-2",
+  "lang": "fr",
+  "phrase": "dans 2h30",
+  "expected": {
+   "time": "16:50",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-3",
+  "lang": "fr",
+  "phrase": "quelle heure sera-t-il dans 11 heures ?",
+  "expected": {
+   "time": "01:20",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-4",
+  "lang": "fr",
+  "phrase": "22h40 + 2h30",
+  "expected": {
+   "time": "01:10",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-5",
+  "lang": "fr",
+  "phrase": "9h00 moins 1h15",
+  "expected": {
+   "time": "07:45",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-6",
+  "lang": "fr",
+  "phrase": "00h20 - 45 min",
+  "expected": {
+   "time": "23:35",
+   "day_offset": -1
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-7",
+  "lang": "fr",
+  "phrase": "dans 90 minutes",
+  "expected": {
+   "time": "15:50",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-8",
+  "lang": "fr",
+  "phrase": "17h30 plus 6h50",
+  "expected": {
+   "time": "00:20",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-9",
+  "lang": "en",
+  "phrase": "in 5 hours",
+  "expected": {
+   "time": "19:20",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-10",
+  "lang": "en",
+  "phrase": "what time will it be in 2 hours 45 minutes?",
+  "expected": {
+   "time": "17:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-11",
+  "lang": "en",
+  "phrase": "8:30am + 3h15",
+  "expected": {
+   "time": "11:45",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h4-heure-plus-duree-12",
+  "lang": "en",
+  "phrase": "11pm plus 2 hours",
+  "expected": {
+   "time": "01:00",
+   "day_offset": 1
+  }
  }
 ]

@@ -457,5 +457,113 @@
    "value": 0.6944,
    "unit": "Wh"
   }
+ },
+ {
+  "id": "h4-energie-1",
+  "lang": "fr",
+  "phrase": "500 kcal en kJ",
+  "expected": {
+   "value": 2092.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h4-energie-2",
+  "lang": "fr",
+  "phrase": "1 kWh en kJ",
+  "expected": {
+   "value": 3600.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h4-energie-3",
+  "lang": "fr",
+  "phrase": "2000 kJ en kcal",
+  "expected": {
+   "value": 478.0115,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h4-energie-4",
+  "lang": "fr",
+  "phrase": "100 Wh en J",
+  "expected": {
+   "value": 360000.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "h4-energie-5",
+  "lang": "fr",
+  "phrase": "250 kcal en Wh",
+  "expected": {
+   "value": 290.5556,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h4-energie-6",
+  "lang": "fr",
+  "phrase": "3 kWh en kcal",
+  "expected": {
+   "value": 2581.262,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h4-energie-7",
+  "lang": "fr",
+  "phrase": "4184 J en cal",
+  "expected": {
+   "value": 1000.0,
+   "unit": "cal"
+  }
+ },
+ {
+  "id": "h4-energie-8",
+  "lang": "fr",
+  "phrase": "75 kJ en Wh",
+  "expected": {
+   "value": 20.8333,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h4-energie-9",
+  "lang": "en",
+  "phrase": "1000 kcal to kJ",
+  "expected": {
+   "value": 4184.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h4-energie-10",
+  "lang": "en",
+  "phrase": "720 kJ to kWh",
+  "expected": {
+   "value": 0.2,
+   "unit": "kWh"
+  }
+ },
+ {
+  "id": "h4-energie-11",
+  "lang": "en",
+  "phrase": "50 Wh to kcal",
+  "expected": {
+   "value": 43.021,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h4-energie-12",
+  "lang": "en",
+  "phrase": "how many joules in 2 kWh",
+  "expected": {
+   "value": 7200000.0,
+   "unit": "J"
+  }
  }
 ]

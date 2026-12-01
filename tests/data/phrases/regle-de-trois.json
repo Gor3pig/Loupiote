@@ -406,5 +406,101 @@
   "expected": {
    "value": 6.0
   }
+ },
+ {
+  "id": "h4-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "3 kg coûtent 12 €, combien pour 5 kg",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "règle de trois : 4 est à 10 comme 6 est à ?",
+  "expected": {
+   "value": 15.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "250 g pour 6 personnes, pour 10 personnes ?",
+  "expected": {
+   "value": 416.6667
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "12 litres pour 150 km, pour 400 km combien",
+  "expected": {
+   "value": 32.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "2 pour 7, 5 pour ?",
+  "expected": {
+   "value": 17.5
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "pour 4 portions il faut 300 g de farine, et pour 6 portions ?",
+  "expected": {
+   "value": 450.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "9 → 15 donc 12 → ?",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "3 bouteilles = 7,50 € alors 11 bouteilles =",
+  "expected": {
+   "value": 27.5
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-9",
+  "lang": "en",
+  "phrase": "if 4 cost 10 how much do 9 cost",
+  "expected": {
+   "value": 22.5
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-10",
+  "lang": "en",
+  "phrase": "3 is to 8 as 12 is to what",
+  "expected": {
+   "value": 32.0
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "5 tickets cost 42, what do 8 tickets cost",
+  "expected": {
+   "value": 67.2
+  }
+ },
+ {
+  "id": "h4-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "recipe uses 200 g for 4 people, how much for 7",
+  "expected": {
+   "value": 350.0
+  }
  }
 ]

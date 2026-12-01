@@ -457,5 +457,113 @@
    "value": 95000.0,
    "unit": "Pa"
   }
+ },
+ {
+  "id": "h4-pression-1",
+  "lang": "fr",
+  "phrase": "2,2 bar en psi",
+  "expected": {
+   "value": 31.9083,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h4-pression-2",
+  "lang": "fr",
+  "phrase": "32 psi en bar",
+  "expected": {
+   "value": 2.2063,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h4-pression-3",
+  "lang": "fr",
+  "phrase": "1013 hPa en atm",
+  "expected": {
+   "value": 0.9998,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h4-pression-4",
+  "lang": "fr",
+  "phrase": "1 atm en Pa",
+  "expected": {
+   "value": 101325.0,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "h4-pression-5",
+  "lang": "fr",
+  "phrase": "pneu à 2.5 bars, ça fait combien de psi",
+  "expected": {
+   "value": 36.2594,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h4-pression-6",
+  "lang": "fr",
+  "phrase": "3 atm → bar",
+  "expected": {
+   "value": 3.0398,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h4-pression-7",
+  "lang": "fr",
+  "phrase": "101325 Pa en hPa",
+  "expected": {
+   "value": 1013.25,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "h4-pression-8",
+  "lang": "fr",
+  "phrase": "35 psi en hPa",
+  "expected": {
+   "value": 2413.1651,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "h4-pression-9",
+  "lang": "en",
+  "phrase": "30 psi to bar",
+  "expected": {
+   "value": 2.0684,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h4-pression-10",
+  "lang": "en",
+  "phrase": "1 bar in atm",
+  "expected": {
+   "value": 0.9869,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h4-pression-11",
+  "lang": "en",
+  "phrase": "1000 hPa to psi",
+  "expected": {
+   "value": 14.5038,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h4-pression-12",
+  "lang": "en",
+  "phrase": "how many psi is 2 atm",
+  "expected": {
+   "value": 29.3919,
+   "unit": "psi"
+  }
  }
 ]

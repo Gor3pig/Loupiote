@@ -406,5 +406,101 @@
   "expected": {
    "percent": -20.0
   }
+ },
+ {
+  "id": "h4-evolution-1",
+  "lang": "fr",
+  "phrase": "évolution de 80 à 100",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h4-evolution-2",
+  "lang": "fr",
+  "phrase": "de 250 à 200 en %",
+  "expected": {
+   "percent": -20.0
+  }
+ },
+ {
+  "id": "h4-evolution-3",
+  "lang": "fr",
+  "phrase": "variation 1200 → 1500",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h4-evolution-4",
+  "lang": "fr",
+  "phrase": "mon loyer est passé de 640 à 672, quelle hausse en pourcentage ?",
+  "expected": {
+   "percent": 5.0
+  }
+ },
+ {
+  "id": "h4-evolution-5",
+  "lang": "fr",
+  "phrase": "baisse de 50 à 42",
+  "expected": {
+   "percent": -16.0
+  }
+ },
+ {
+  "id": "h4-evolution-6",
+  "lang": "fr",
+  "phrase": "évolution en % entre 18,5 et 22,2",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "h4-evolution-7",
+  "lang": "fr",
+  "phrase": "prix passé de 3,20 à 2,80, c'est quelle variation",
+  "expected": {
+   "percent": -12.5
+  }
+ },
+ {
+  "id": "h4-evolution-8",
+  "lang": "fr",
+  "phrase": "de 40 à 100 en pourcentage d'évolution",
+  "expected": {
+   "percent": 150.0
+  }
+ },
+ {
+  "id": "h4-evolution-9",
+  "lang": "en",
+  "phrase": "percent change from 50 to 65",
+  "expected": {
+   "percent": 30.0
+  }
+ },
+ {
+  "id": "h4-evolution-10",
+  "lang": "en",
+  "phrase": "increase from 200 to 230 in %",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h4-evolution-11",
+  "lang": "en",
+  "phrase": "decrease from 90 to 63",
+  "expected": {
+   "percent": -30.0
+  }
+ },
+ {
+  "id": "h4-evolution-12",
+  "lang": "en",
+  "phrase": "change from 12.5 to 10",
+  "expected": {
+   "percent": -20.0
+  }
  }
 ]

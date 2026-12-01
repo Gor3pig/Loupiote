@@ -406,5 +406,101 @@
   "expected": {
    "minutes": 50.0
   }
+ },
+ {
+  "id": "h4-pourcentage-durees-1",
+  "lang": "fr",
+  "phrase": "20% de 3h",
+  "expected": {
+   "minutes": 36.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-2",
+  "lang": "fr",
+  "phrase": "2h30 x 3",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-3",
+  "lang": "fr",
+  "phrase": "7h30 ÷ 4",
+  "expected": {
+   "minutes": 112.5
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-4",
+  "lang": "fr",
+  "phrase": "15 % de 8 h",
+  "expected": {
+   "minutes": 72.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-5",
+  "lang": "fr",
+  "phrase": "1h45 divisé par 3",
+  "expected": {
+   "minutes": 35.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-6",
+  "lang": "fr",
+  "phrase": "durée 45min × 6",
+  "expected": {
+   "minutes": 270
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-7",
+  "lang": "fr",
+  "phrase": "75% de 2h40",
+  "expected": {
+   "minutes": 120.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-8",
+  "lang": "fr",
+  "phrase": "50 % de 1h15 ?",
+  "expected": {
+   "minutes": 37.5
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-9",
+  "lang": "en",
+  "phrase": "30% of 4 hours",
+  "expected": {
+   "minutes": 72.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-10",
+  "lang": "en",
+  "phrase": "2h20 times 5",
+  "expected": {
+   "minutes": 700
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-11",
+  "lang": "en",
+  "phrase": "3h40 divided by 4",
+  "expected": {
+   "minutes": 55.0
+  }
+ },
+ {
+  "id": "h4-pourcentage-durees-12",
+  "lang": "en",
+  "phrase": "12.5% of 6h",
+  "expected": {
+   "minutes": 45.0
+  }
  }
 ]

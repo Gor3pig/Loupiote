@@ -457,5 +457,113 @@
    "value": 107.9914,
    "unit": "nœuds"
   }
+ },
+ {
+  "id": "h4-vitesse-1",
+  "lang": "fr",
+  "phrase": "90 km/h en m/s",
+  "expected": {
+   "value": 25.0,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h4-vitesse-2",
+  "lang": "fr",
+  "phrase": "10 m/s en km/h",
+  "expected": {
+   "value": 36.0,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h4-vitesse-3",
+  "lang": "fr",
+  "phrase": "50 mph en km/h",
+  "expected": {
+   "value": 80.4672,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h4-vitesse-4",
+  "lang": "fr",
+  "phrase": "130 km/h en mph",
+  "expected": {
+   "value": 80.7783,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h4-vitesse-5",
+  "lang": "fr",
+  "phrase": "20 nœuds en km/h",
+  "expected": {
+   "value": 37.04,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h4-vitesse-6",
+  "lang": "fr",
+  "phrase": "convertir 100 km/h en m/s",
+  "expected": {
+   "value": 27.7778,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h4-vitesse-7",
+  "lang": "fr",
+  "phrase": "30 m/s → mph",
+  "expected": {
+   "value": 67.1081,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h4-vitesse-8",
+  "lang": "fr",
+  "phrase": "70 mph c'est combien en m/s",
+  "expected": {
+   "value": 31.2928,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h4-vitesse-9",
+  "lang": "en",
+  "phrase": "60 mph to km/h",
+  "expected": {
+   "value": 96.5606,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h4-vitesse-10",
+  "lang": "en",
+  "phrase": "15 knots in km/h",
+  "expected": {
+   "value": 27.78,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h4-vitesse-11",
+  "lang": "en",
+  "phrase": "5 m/s to mph",
+  "expected": {
+   "value": 11.1847,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h4-vitesse-12",
+  "lang": "en",
+  "phrase": "120 kph in mph",
+  "expected": {
+   "value": 74.5645,
+   "unit": "mph"
+  }
  }
 ]

@@ -406,5 +406,101 @@
   "expected": {
    "value": "DCCCLXXXVIII"
   }
+ },
+ {
+  "id": "h4-romains-1",
+  "lang": "fr",
+  "phrase": "XLII en chiffres arabes",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "h4-romains-2",
+  "lang": "fr",
+  "phrase": "convertir 1984 en romain",
+  "expected": {
+   "value": "MCMLXXXIV"
+  }
+ },
+ {
+  "id": "h4-romains-3",
+  "lang": "fr",
+  "phrase": "chiffre romain de 49",
+  "expected": {
+   "value": "XLIX"
+  }
+ },
+ {
+  "id": "h4-romains-4",
+  "lang": "fr",
+  "phrase": "MMXXIV c'est quelle année",
+  "expected": {
+   "value": 2024
+  }
+ },
+ {
+  "id": "h4-romains-5",
+  "lang": "fr",
+  "phrase": "CDXLIV = ?",
+  "expected": {
+   "value": 444
+  }
+ },
+ {
+  "id": "h4-romains-6",
+  "lang": "fr",
+  "phrase": "quel nombre est DCCCXLVII",
+  "expected": {
+   "value": 847
+  }
+ },
+ {
+  "id": "h4-romains-7",
+  "lang": "fr",
+  "phrase": "3999 en chiffres romains",
+  "expected": {
+   "value": "MMMCMXCIX"
+  }
+ },
+ {
+  "id": "h4-romains-8",
+  "lang": "fr",
+  "phrase": "21 en chiffres romains",
+  "expected": {
+   "value": "XXI"
+  }
+ },
+ {
+  "id": "h4-romains-9",
+  "lang": "en",
+  "phrase": "roman numeral for 58",
+  "expected": {
+   "value": "LVIII"
+  }
+ },
+ {
+  "id": "h4-romains-10",
+  "lang": "en",
+  "phrase": "MCMXLV to number",
+  "expected": {
+   "value": 1945
+  }
+ },
+ {
+  "id": "h4-romains-11",
+  "lang": "en",
+  "phrase": "what is XCIV in numbers",
+  "expected": {
+   "value": 94
+  }
+ },
+ {
+  "id": "h4-romains-12",
+  "lang": "en",
+  "phrase": "2019 in roman numerals",
+  "expected": {
+   "value": "MMXIX"
+  }
  }
 ]

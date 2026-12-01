@@ -406,5 +406,101 @@
   "expected": {
    "date": "2027-12-31"
   }
+ },
+ {
+  "id": "h4-jours-ouvres-1",
+  "lang": "fr",
+  "phrase": "jours ouvrés entre le 1er mars 2027 et le 31 mars 2027",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-2",
+  "lang": "fr",
+  "phrase": "jours ouvrés du 3 mai 2027 au 28 mai 2027",
+  "expected": {
+   "days": 18
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-3",
+  "lang": "fr",
+  "phrase": "10 jours ouvrés après le 15/03/2027",
+  "expected": {
+   "date": "2027-03-30"
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-4",
+  "lang": "fr",
+  "phrase": "30 jours ouvrés après le 1er avril 2027 ça donne quelle date",
+  "expected": {
+   "date": "2027-05-14"
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-5",
+  "lang": "fr",
+  "phrase": "nb jours ouvrés entre 13/12/2027 et 07/01/2028",
+  "expected": {
+   "days": 20
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-6",
+  "lang": "fr",
+  "phrase": "5 jours ouvrés après le 12 novembre 2027",
+  "expected": {
+   "date": "2027-11-19"
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-7",
+  "lang": "fr",
+  "phrase": "combien de jours ouvrés du 9 mars 2027 au 14 juillet 2027",
+  "expected": {
+   "days": 88
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-8",
+  "lang": "fr",
+  "phrase": "45 jours ouvrés après le 20 août 2027",
+  "expected": {
+   "date": "2027-10-22"
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-9",
+  "lang": "en",
+  "phrase": "working days between 4 Jan 2027 and 26 Feb 2027",
+  "expected": {
+   "days": 40
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-10",
+  "lang": "en",
+  "phrase": "20 working days after 9 April 2027",
+  "expected": {
+   "date": "2027-05-10"
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-11",
+  "lang": "en",
+  "phrase": "business days from 1 July 2027 to 31 July 2027",
+  "expected": {
+   "days": 21
+  }
+ },
+ {
+  "id": "h4-jours-ouvres-12",
+  "lang": "en",
+  "phrase": "15 business days after 20 December 2027",
+  "expected": {
+   "date": "2028-01-10"
+  }
  }
 ]

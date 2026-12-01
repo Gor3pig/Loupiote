@@ -406,5 +406,101 @@
   "expected": {
    "seconds": 2500.0
   }
+ },
+ {
+  "id": "h4-transfert-1",
+  "lang": "fr",
+  "phrase": "télécharger 4 Go à 100 Mbit/s",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "h4-transfert-2",
+  "lang": "fr",
+  "phrase": "1,5 To à 1 Gb/s",
+  "expected": {
+   "seconds": 12000.0
+  }
+ },
+ {
+  "id": "h4-transfert-3",
+  "lang": "fr",
+  "phrase": "fichier 700 Mo débit 8 Mb/s",
+  "expected": {
+   "seconds": 700.0
+  }
+ },
+ {
+  "id": "h4-transfert-4",
+  "lang": "fr",
+  "phrase": "ça prend combien de temps 12 Go sur du 50 Mbps",
+  "expected": {
+   "seconds": 1920.0
+  }
+ },
+ {
+  "id": "h4-transfert-5",
+  "lang": "fr",
+  "phrase": "80 Go à 12,5 Mo/s",
+  "expected": {
+   "seconds": 6400.0
+  }
+ },
+ {
+  "id": "h4-transfert-6",
+  "lang": "fr",
+  "phrase": "500 Mo en 2 min quel débit",
+  "expected": {
+   "bits_per_second": 33333333.3333
+  }
+ },
+ {
+  "id": "h4-transfert-7",
+  "lang": "fr",
+  "phrase": "transférer 25 Go en 1h30, débit moyen ?",
+  "expected": {
+   "bits_per_second": 37037037.037
+  }
+ },
+ {
+  "id": "h4-transfert-8",
+  "lang": "fr",
+  "phrase": "10 Go en 15 minutes, débit ?",
+  "expected": {
+   "bits_per_second": 88888888.8889
+  }
+ },
+ {
+  "id": "h4-transfert-9",
+  "lang": "en",
+  "phrase": "how long to download 8 GB at 200 Mbps",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "h4-transfert-10",
+  "lang": "en",
+  "phrase": "transfer 2 TB at 10 Gbit/s",
+  "expected": {
+   "seconds": 1600.0
+  }
+ },
+ {
+  "id": "h4-transfert-11",
+  "lang": "en",
+  "phrase": "250 MB in 40 seconds speed",
+  "expected": {
+   "bits_per_second": 50000000.0
+  }
+ },
+ {
+  "id": "h4-transfert-12",
+  "lang": "en",
+  "phrase": "copy 60 GB over 2 hours what rate",
+  "expected": {
+   "bits_per_second": 66666666.6667
+  }
  }
 ]

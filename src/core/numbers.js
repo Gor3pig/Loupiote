@@ -104,7 +104,7 @@ const EN_SPELL = set('in', 'words', 'letters', 'write', 'spell', 'how', 'to', 'd
 
 function spelled(tokens, ctx) {
     const numbers = tokens.filter(isNumber);
-    if (numbers.length !== 1 || tokens.some(token => ['qty', 'pct', 'dur', 'ratio', 'dims', 'cur', 'op'].includes(token.type)))
+    if (numbers.length !== 1 || tokens.some(token => ['qty', 'pct', 'dur', 'ratio', 'dims', 'op'].includes(token.type)))
         return null;
     const [token] = numbers;
     if (!Number.isInteger(token.v) || token.v < 0 || token.v >= 1e12)
@@ -143,7 +143,7 @@ function statistics(tokens, ctx) {
     if (!kind)
         return null;
     // Groups of three digits are numbers of a list here: "120 450 780".
-    const values = tokens.filter(isNumber).flatMap(token => (token.parts?.length > 1 ? token.parts.map(Number) : [token.v]));
+    const values = tokens.filter(isNumber).flatMap(token => (token.parts?.length > 1 ? token.parts.map(part => Number(part.replace(',', '.'))) : [token.v]));
     const words = tokens.filter(token => token.type === 'word');
     if (values.length < 2 || values.length > 60 || tokens.some(token => ['qty', 'pct', 'dur', 'ratio', 'dims'].includes(token.type)) ||
         tokens.some(token => token.type === 'op' && !['+'].includes(token.op)) || !onlyWords(words, new Set([...STATS_WORDS, ...Object.values(STATS).flat()])))
@@ -194,13 +194,15 @@ export function fromRoman(text) {
     return rest === '' && value >= 1 && value <= 3999 && toRoman(value) === text ? value : null;
 }
 
-const ROMAN_CUES = set('c\'est', 'c\'', 'est', 'quoi', 'decimal', 'decimale', 'quoi', 'c', 'valeur', 'vaut', 'que', 'arabes', 'nombre', 'numbers', 'for', 'pour', 'en', 'nombres', 'chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
+const ROMAN_CUES = set('annee', '=', 'quelle', 'c\'est', 'c\'', 'est', 'quoi', 'decimal', 'decimale', 'quoi', 'c', 'valeur', 'vaut', 'que', 'arabes', 'nombre', 'numbers', 'for', 'pour', 'en', 'nombres', 'chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
     'ecris', 'comment', 'what', 'is', 'que', 'vaut', 'valeur', 'arabes', 'arabe', 'arabic', 'nombre', 'number', 'numbers', 'digits', 'chiffres', 'as', 'a', 'the',
     'quel', 'quelle', 'est', 'l', 'equivalent', 'de', 'combien', 'fait', 'ca', 'sont', 'font');
 
+const numeral0 = raw => raw.some(word => /^[MDCLXVI]+$/.test(word) && fromRoman(word) !== null);
+
 function roman(text, ctx) {
     // (A question mark at the end says nothing.)
-    const raw = text.trim().replace(/\s*[?!.]+$/, '').split(/\s+/);
+    const raw = text.trim().replace(/(?:\s*[?!.])+$/, '').split(/\s+/);
     const {locale, _} = ctx;
     if (raw.length === 0 || raw.length > 8)
         return null;
@@ -210,7 +212,7 @@ function roman(text, ctx) {
         const value = raw[0].length >= 4 ? fromRoman(raw[0]) : null;
         return value === null ? null : answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: raw[0]}));
     }
-    const cue = folded.includes('combien') && folded.includes("c'est") || folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'decimal', 'decimale'].includes(word)) ||
+    const cue = folded.includes('=') || folded.includes("c'est") && numeral0(raw) || folded.includes('combien') && folded.includes("c'est") || folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'decimal', 'decimale'].includes(word)) ||
         folded.join(' ').startsWith('what is');
     const numeral = raw.filter(word => /^[MDCLXVI]+$/.test(word) && fromRoman(word) !== null);
     const lowerNumeral = raw.filter((word, i) => /^[mdclxvi]+$/.test(folded[i]) && !ROMAN_CUES.has(folded[i]) && fromRoman(folded[i].toUpperCase()) !== null);
@@ -239,7 +241,7 @@ function roman(text, ctx) {
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const RATIO_CUES = set('ratio', 'format', 'rapport', 'proportion', 'aspect', 'proportions');
-const RATIO_WORDS = set('redimensionner', 'donne', 'donnes', 'quelle', 'combien', 'pour', 'une', 'un', 'quel', 'format', 'pour', 'avec', 'with', 'width', 'height', 'hauteur', 'largeur', 'de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
+const RATIO_WORDS = set('px', 'pixels', 'pixel', 'redimensionner', 'donne', 'donnes', 'quelle', 'combien', 'pour', 'une', 'un', 'quel', 'format', 'pour', 'avec', 'with', 'width', 'height', 'hauteur', 'largeur', 'de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
     'resolution', 'video', 'quel', 'quelle', 'what', 'is', 'pour', 'for', 'at', 'a', 'en', 'in', 'large', 'wide', 'width', 'largeur', 'haut', 'high', 'tall',
     'height', 'hauteur', 'de', 'avec', 'with', 'donne', 'give', 'calcule', 'trouve', 'find', 'les', 'dimensions');
 

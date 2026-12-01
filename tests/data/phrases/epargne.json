@@ -406,5 +406,101 @@
   "expected": {
    "final": 9180.184
   }
+ },
+ {
+  "id": "h4-epargne-1",
+  "lang": "fr",
+  "phrase": "placer 10 000 € à 3 % pendant 10 ans",
+  "expected": {
+   "final": 13439.1638
+  }
+ },
+ {
+  "id": "h4-epargne-2",
+  "lang": "fr",
+  "phrase": "épargne 200 € par mois à 4 % sur 15 ans",
+  "expected": {
+   "final": 48931.4093
+  }
+ },
+ {
+  "id": "h4-epargne-3",
+  "lang": "fr",
+  "phrase": "placer 5000 euros à 2,5% 8 ans + 100 €/mois",
+  "expected": {
+   "final": 16694.9396
+  }
+ },
+ {
+  "id": "h4-epargne-4",
+  "lang": "fr",
+  "phrase": "1500 € à 1,5% pour 3 ans, ça rapporte quoi ?",
+  "expected": {
+   "final": 1568.5176
+  }
+ },
+ {
+  "id": "h4-epargne-5",
+  "lang": "fr",
+  "phrase": "livret 20 000 à 3% pendant 5 ans",
+  "expected": {
+   "final": 23185.4815
+  }
+ },
+ {
+  "id": "h4-epargne-6",
+  "lang": "fr",
+  "phrase": "je mets 300 par mois pendant 20 ans à 5%",
+  "expected": {
+   "final": 121741.3456
+  }
+ },
+ {
+  "id": "h4-epargne-7",
+  "lang": "fr",
+  "phrase": "capital 40 000 € rendement 4 % 12 ans versement 250 € par mois",
+  "expected": {
+   "final": 109939.2723
+  }
+ },
+ {
+  "id": "h4-epargne-8",
+  "lang": "fr",
+  "phrase": "intérêts composés 1000 à 7% sur 30 ans",
+  "expected": {
+   "final": 7612.255
+  }
+ },
+ {
+  "id": "h4-epargne-9",
+  "lang": "en",
+  "phrase": "invest 10,000 at 5% for 20 years",
+  "expected": {
+   "final": 26532.9771
+  }
+ },
+ {
+  "id": "h4-epargne-10",
+  "lang": "en",
+  "phrase": "save 150 a month for 10 years at 3.5%",
+  "expected": {
+   "final": 21453.1476
+  }
+ },
+ {
+  "id": "h4-epargne-11",
+  "lang": "en",
+  "phrase": "5000 at 4% for 7 years plus 200 monthly",
+  "expected": {
+   "final": 25880.6297
+  }
+ },
+ {
+  "id": "h4-epargne-12",
+  "lang": "en",
+  "phrase": "compound interest on 2500 at 6% over 12 years",
+  "expected": {
+   "final": 5030.4912
+  }
  }
 ]

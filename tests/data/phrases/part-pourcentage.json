@@ -406,5 +406,101 @@
   "expected": {
    "percent": 40.0
   }
+ },
+ {
+  "id": "h4-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 60 en pourcentage",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "12 représente quel % de 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "combien de % font 7 de 28",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "21/24 en %",
+  "expected": {
+   "percent": 87.5
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "52 euros sur 130 €, c'est quel pourcentage",
+  "expected": {
+   "percent": 40.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "j'ai 17 sur 20, ça fait combien en pourcentage",
+  "expected": {
+   "percent": 85.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "9 en pourcentage de 150",
+  "expected": {
+   "percent": 6.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "33 de 45 en %",
+  "expected": {
+   "percent": 73.3333
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-9",
+  "lang": "en",
+  "phrase": "what percent is 15 of 60",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-10",
+  "lang": "en",
+  "phrase": "8 out of 40 as a percentage",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "42 is what % of 120",
+  "expected": {
+   "percent": 35.0
+  }
+ },
+ {
+  "id": "h4-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "percentage 27/36",
+  "expected": {
+   "percent": 75.0
+  }
  }
 ]

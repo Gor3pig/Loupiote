@@ -422,5 +422,101 @@
   "expected": {
    "minutes": 145
   }
+ },
+ {
+  "id": "h4-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "entre 8h15 et 17h40 ça fait combien",
+  "expected": {
+   "minutes": 565
+  }
+ },
+ {
+  "id": "h4-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "22h30 → 6h10 durée",
+  "expected": {
+   "minutes": 460
+  }
+ },
+ {
+  "id": "h4-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "j'ai commencé à 9:05 et fini à 12h50, ça fait combien de temps ?",
+  "expected": {
+   "minutes": 225
+  }
+ },
+ {
+  "id": "h4-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "de 13h45 à 18h",
+  "expected": {
+   "minutes": 255
+  }
+ },
+ {
+  "id": "h4-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "temps écoulé entre midi et 15h25",
+  "expected": {
+   "minutes": 205
+  }
+ },
+ {
+  "id": "h4-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "ecart 23h50 00h35",
+  "expected": {
+   "minutes": 45
+  }
+ },
+ {
+  "id": "h4-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "garde de nuit de 19h à 7h, combien d'heures ?",
+  "expected": {
+   "minutes": 720
+  }
+ },
+ {
+  "id": "h4-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "combien de minutes de 7h30 à 16h15 ?",
+  "expected": {
+   "minutes": 525
+  }
+ },
+ {
+  "id": "h4-ecart-heures-9",
+  "lang": "en",
+  "phrase": "hours between 9am and 5:30pm",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h4-ecart-heures-10",
+  "lang": "en",
+  "phrase": "time from 10:15 pm to 6:45 am",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h4-ecart-heures-11",
+  "lang": "en",
+  "phrase": "how long is 1:30pm to 4:10pm?",
+  "expected": {
+   "minutes": 160
+  }
+ },
+ {
+  "id": "h4-ecart-heures-12",
+  "lang": "en",
+  "phrase": "elapsed 06:20 to 14:05",
+  "expected": {
+   "minutes": 465
+  }
  }
 ]

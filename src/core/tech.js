@@ -12,7 +12,7 @@
 
 import {answer, fill, quantities, set, wordOf} from './answers.js';
 import {formatDuration} from './durations.js';
-import {hasWord, onlyWords} from './phrase.js';
+import {hasWord, onlyWords, onlyWordsOr} from './phrase.js';
 import {formatMoney, plainNumber} from './quantity.js';
 
 const isNumber = token => token?.type === 'num';
@@ -125,7 +125,7 @@ const RESOLUTIONS = {hd: [1280, 720], fhd: [1920, 1080], '1080p': [1920, 1080], 
 
 function screenDensity(tokens, ctx) {
     const inches = quantities(tokens, 'inch');
-    if (inches.length !== 1 || tokens.length > 10 || tokens.some(token => token.type === 'qty' && token.unit.kind !== 'inch'))
+    if (inches.length !== 1 || tokens.length > 12 || tokens.some(token => token.type === 'qty' && token.unit.kind !== 'inch'))
         return null;
     const all = tokens.filter(token => token.type === 'dims');
     if (all.length > 1 || tokens.filter(token => token.type === 'num' && token.k).length > 1)
@@ -149,7 +149,8 @@ function screenDensity(tokens, ctx) {
             rest.push(token);
     }
     dims = size;
-    if (!dims || !onlyWords(rest, SCREEN_WORDS) || rest.some(token => token.type !== 'word') || !(dims[0] > 0 && dims[1] > 0))
+    const cued = rest.some(token => ['ppi', 'ppp', 'dpi', 'densite', 'density', 'pixels'].includes(token.w));
+    if (!dims || !onlyWordsOr(rest, SCREEN_WORDS, cued ? 2 : 0) || rest.some(token => token.type !== 'word') || !(dims[0] > 0 && dims[1] > 0))
         return null;
     const diagonal = inches[0].token.v;
     if (!(diagonal > 0))
@@ -223,8 +224,8 @@ function raid(tokens, ctx) {
     let failures;
     if (level === 0 && count >= 2) {
         [usable, failures] = [count * sizeTb, 0];
-    } else if (level === 1 && count === 2) {
-        [usable, failures] = [sizeTb, 1];
+    } else if (level === 1 && count >= 2) {
+        [usable, failures] = [sizeTb, count - 1];
     } else if (level === 5 && count >= 3) {
         [usable, failures] = [(count - 1) * sizeTb, 1];
     } else if (level === 6 && count >= 4) {
@@ -241,19 +242,19 @@ function raid(tokens, ctx) {
 
 // --- Batteries -------------------------------------------------------------------------------
 
-const BATTERY_WORDS = set('conso', 'load', 'runtime', 'battery', 'watt', 'heures', 'watts', 'wh', 'hours', 'combien', 'heures', 'avec', 'appareil', 'device', 'un', 'une', 'hours', 'd', 'combien', 'autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
+const BATTERY_WORDS = set('to', 'conso', 'load', 'runtime', 'battery', 'watt', 'heures', 'watts', 'wh', 'hours', 'combien', 'heures', 'avec', 'appareil', 'device', 'un', 'une', 'hours', 'd', 'combien', 'autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
     'how', 'long', 'will', 'last', 'lasts', 'energie', 'energy', 'capacite', 'capacity', 'tient', 'dure', 'duree', 'the', 'my', 'ma', 'mon', 'powerbank', 'pack',
     'smartphone', 'telephone', 'phone', 'laptop', 'portable', 'draws', 'consomme', 'sous', 'under', 'cell', 'cellule', 'tension', 'voltage');
 
 function battery(tokens, ctx) {
-    if (tokens.length > 10)
+    if (tokens.length > 16)
         return null;
     const charge = quantities(tokens, 'charge');
     const volts = quantities(tokens, 'voltage');
     const energy = quantities(tokens, 'energy');
     const power = quantities(tokens, 'power');
     const words = tokens.filter(token => token.type === 'word');
-    if (tokens.some(token => token.type === 'qty' && !['charge', 'voltage', 'energy', 'power'].includes(token.unit.kind)) || !onlyWords(words, BATTERY_WORDS) ||
+    if (tokens.some(token => token.type === 'qty' && !['charge', 'voltage', 'energy', 'power'].includes(token.unit.kind)) || !onlyWordsOr(words, BATTERY_WORDS, energy.length === 1 && power.length === 1 ? 3 : 0) ||
         tokens.some(token => !['word', 'qty', 'cur', 'num'].includes(token.type) && token.type !== 'op'))
         return null;
     const {locale, _} = ctx;

@@ -457,5 +457,113 @@
    "monthly": 499.4924,
    "interest_total": 11926.91
   }
+ },
+ {
+  "id": "h4-pret-1",
+  "lang": "fr",
+  "phrase": "prêt 200 000 € sur 20 ans à 3,5 %",
+  "expected": {
+   "monthly": 1159.9194,
+   "interest_total": 78380.6646
+  }
+ },
+ {
+  "id": "h4-pret-2",
+  "lang": "fr",
+  "phrase": "emprunt 15000 euros 5 ans taux 4%",
+  "expected": {
+   "monthly": 276.2478,
+   "interest_total": 1574.8698
+  }
+ },
+ {
+  "id": "h4-pret-3",
+  "lang": "fr",
+  "phrase": "mensualité crédit 250 000 à 3,9% sur 25 ans",
+  "expected": {
+   "monthly": 1305.8274,
+   "interest_total": 141748.2298
+  }
+ },
+ {
+  "id": "h4-pret-4",
+  "lang": "fr",
+  "phrase": "crédit auto 18 000 € 60 mois 5,2 %",
+  "expected": {
+   "monthly": 341.334,
+   "interest_total": 2480.0395
+  }
+ },
+ {
+  "id": "h4-pret-5",
+  "lang": "fr",
+  "phrase": "prêt de 120 000 à 2,8 % sur 15 ans, mensualité ?",
+  "expected": {
+   "monthly": 817.2041,
+   "interest_total": 27096.7443
+  }
+ },
+ {
+  "id": "h4-pret-6",
+  "lang": "fr",
+  "phrase": "combien je paie par mois pour un prêt immo de 300 000 sur 30 ans à 4 %",
+  "expected": {
+   "monthly": 1432.2459,
+   "interest_total": 215608.5191
+  }
+ },
+ {
+  "id": "h4-pret-7",
+  "lang": "fr",
+  "phrase": "taux 3% durée 10 ans capital 50 000 mensualité du prêt",
+  "expected": {
+   "monthly": 482.8037,
+   "interest_total": 7936.4468
+  }
+ },
+ {
+  "id": "h4-pret-8",
+  "lang": "fr",
+  "phrase": "prêt conso 5 000 € 24 mois 7,5%",
+  "expected": {
+   "monthly": 224.998,
+   "interest_total": 399.9511
+  }
+ },
+ {
+  "id": "h4-pret-9",
+  "lang": "en",
+  "phrase": "loan 25,000 for 5 years at 6% interest",
+  "expected": {
+   "monthly": 483.32,
+   "interest_total": 3999.2023
+  }
+ },
+ {
+  "id": "h4-pret-10",
+  "lang": "en",
+  "phrase": "mortgage 400000 over 30 years 5.5%",
+  "expected": {
+   "monthly": 2271.156,
+   "interest_total": 417616.1619
+  }
+ },
+ {
+  "id": "h4-pret-11",
+  "lang": "en",
+  "phrase": "monthly payment on a 12000 loan, 36 months, 4.9%",
+  "expected": {
+   "monthly": 359.1122,
+   "interest_total": 928.0406
+  }
+ },
+ {
+  "id": "h4-pret-12",
+  "lang": "en",
+  "phrase": "car loan 30,000 at 3.2% for 72 months",
+  "expected": {
+   "monthly": 458.4995,
+   "interest_total": 3011.9632
+  }
  }
 ]

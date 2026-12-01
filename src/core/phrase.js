@@ -316,6 +316,15 @@ const FILLERS = new Set(['vers',
     'virgule', 'inconnue',
 ]);
 
+/**
+ * True when every word is a filler or one of the words given, but at most <slack> words that are
+ * neither (names of things: "Paris", "caméra"), each made of letters.
+ */
+export function onlyWordsOr(tokens, allowed, slack) {
+    const unknown = tokens.filter(token => token.type === 'word' && !FILLERS.has(token.w) && !allowed.has(token.w));
+    return unknown.length <= slack && unknown.every(token => /^\p{L}[\p{L}-]*$/u.test(token.w));
+}
+
 /** True when every word of the tokens is a filler or one of the words given. */
 export function onlyWords(tokens, allowed) {
     return tokens.every(token => token.type !== 'word' || FILLERS.has(token.w) || allowed.has(token.w));

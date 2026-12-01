@@ -508,5 +508,125 @@
    "months": 11,
    "days": 8
   }
+ },
+ {
+  "id": "h4-anciennete-1",
+  "lang": "fr",
+  "phrase": "j'ai quel âge si je suis né le 12/08/1985",
+  "expected": {
+   "years": 41,
+   "months": 6,
+   "days": 25
+  }
+ },
+ {
+  "id": "h4-anciennete-2",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 1er septembre 2019",
+  "expected": {
+   "years": 7,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "h4-anciennete-3",
+  "lang": "fr",
+  "phrase": "mariés depuis le 20/06/2015, ça fait combien de temps ?",
+  "expected": {
+   "years": 11,
+   "months": 8,
+   "days": 17
+  }
+ },
+ {
+  "id": "h4-anciennete-4",
+  "lang": "fr",
+  "phrase": "mon fils est né le 3 novembre 2021, il a quel âge ?",
+  "expected": {
+   "years": 5,
+   "months": 4,
+   "days": 6
+  }
+ },
+ {
+  "id": "h4-anciennete-5",
+  "lang": "fr",
+  "phrase": "embauché le 15/01/2024 : ancienneté ?",
+  "expected": {
+   "years": 3,
+   "months": 1,
+   "days": 22
+  }
+ },
+ {
+  "id": "h4-anciennete-6",
+  "lang": "fr",
+  "phrase": "né le 9 mars 2000, âge exact",
+  "expected": {
+   "years": 27,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "h4-anciennete-7",
+  "lang": "fr",
+  "phrase": "depuis le 28 mai 2020 ça fait combien de temps",
+  "expected": {
+   "years": 6,
+   "months": 9,
+   "days": 9
+  }
+ },
+ {
+  "id": "h4-anciennete-8",
+  "lang": "fr",
+  "phrase": "âge pour une naissance le 22 décembre 1972",
+  "expected": {
+   "years": 54,
+   "months": 2,
+   "days": 15
+  }
+ },
+ {
+  "id": "h4-anciennete-9",
+  "lang": "en",
+  "phrase": "how old am I if I was born on 14 February 1990",
+  "expected": {
+   "years": 37,
+   "months": 0,
+   "days": 23
+  }
+ },
+ {
+  "id": "h4-anciennete-10",
+  "lang": "en",
+  "phrase": "tenure since 1 June 2018",
+  "expected": {
+   "years": 8,
+   "months": 9,
+   "days": 8
+  }
+ },
+ {
+  "id": "h4-anciennete-11",
+  "lang": "en",
+  "phrase": "time since 25 December 2023",
+  "expected": {
+   "years": 3,
+   "months": 2,
+   "days": 12
+  }
+ },
+ {
+  "id": "h4-anciennete-12",
+  "lang": "en",
+  "phrase": "age of someone born 27 Nov 2001",
+  "expected": {
+   "years": 25,
+   "months": 3,
+   "days": 10
+  }
  }
 ]

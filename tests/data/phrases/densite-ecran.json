@@ -406,5 +406,101 @@
   "expected": {
    "ppi": 264.8057
   }
+ },
+ {
+  "id": "h4-densite-ecran-1",
+  "lang": "fr",
+  "phrase": "écran 27 pouces 2560x1440 ppi",
+  "expected": {
+   "ppi": 108.7855
+  }
+ },
+ {
+  "id": "h4-densite-ecran-2",
+  "lang": "fr",
+  "phrase": "24'' 1920×1080 densité de pixels",
+  "expected": {
+   "ppi": 91.7878
+  }
+ },
+ {
+  "id": "h4-densite-ecran-3",
+  "lang": "fr",
+  "phrase": "15,6 pouces 1920x1080 ppi ?",
+  "expected": {
+   "ppi": 141.212
+  }
+ },
+ {
+  "id": "h4-densite-ecran-4",
+  "lang": "fr",
+  "phrase": "13.3 pouces 2560 x 1600 pixels par pouce",
+  "expected": {
+   "ppi": 226.983
+  }
+ },
+ {
+  "id": "h4-densite-ecran-5",
+  "lang": "fr",
+  "phrase": "tv 55 pouces 3840x2160 combien de ppi",
+  "expected": {
+   "ppi": 80.1057
+  }
+ },
+ {
+  "id": "h4-densite-ecran-6",
+  "lang": "fr",
+  "phrase": "smartphone 6,1\" 2532×1170 ppi",
+  "expected": {
+   "ppi": 457.2543
+  }
+ },
+ {
+  "id": "h4-densite-ecran-7",
+  "lang": "fr",
+  "phrase": "ppi 32\" 2560×1440",
+  "expected": {
+   "ppi": 91.7878
+  }
+ },
+ {
+  "id": "h4-densite-ecran-8",
+  "lang": "fr",
+  "phrase": "14 pouces 2880x1800 densité ppi",
+  "expected": {
+   "ppi": 242.5881
+  }
+ },
+ {
+  "id": "h4-densite-ecran-9",
+  "lang": "en",
+  "phrase": "ppi of a 5.5 inch 1920x1080 screen",
+  "expected": {
+   "ppi": 400.5286
+  }
+ },
+ {
+  "id": "h4-densite-ecran-10",
+  "lang": "en",
+  "phrase": "pixel density 34 inch 3440x1440",
+  "expected": {
+   "ppi": 109.6834
+  }
+ },
+ {
+  "id": "h4-densite-ecran-11",
+  "lang": "en",
+  "phrase": "27in 3840 x 2160 ppi",
+  "expected": {
+   "ppi": 163.1783
+  }
+ },
+ {
+  "id": "h4-densite-ecran-12",
+  "lang": "en",
+  "phrase": "16 inch 3456x2234 pixels per inch",
+  "expected": {
+   "ppi": 257.1986
+  }
  }
 ]

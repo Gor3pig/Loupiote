@@ -53,7 +53,7 @@ export async function corpusProvider(locale = 'fr-FR') {
 }
 
 // Texts are compared without case, accents, spaces or hyphens.
-const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\s-]/g, '');
+const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\u00b2/g, '2').replace(/[\s-]/g, '');
 
 // The names a unit goes by, one key each: a unit read as "nœuds" or as "kn" is the same.
 const UNIT_ALIASES = {noeuds: 'kn', 'nœuds': 'kn', 'nœud': 'kn', noeud: 'kn', knots: 'kn', knot: 'kn', kt: 'kn', hectare: 'ha', hectares: 'ha', ares: 'a', are: 'a', acres: 'acre', pascals: 'pa', pascal: 'pa',

@@ -433,5 +433,106 @@
    "kwh": 0.52,
    "cost": 0.156
   }
+ },
+ {
+  "id": "h4-electricite-1",
+  "lang": "fr",
+  "phrase": "radiateur 1500 W allumé 8 h",
+  "expected": {
+   "kwh": 12.0
+  }
+ },
+ {
+  "id": "h4-electricite-2",
+  "lang": "fr",
+  "phrase": "four 2 kW pendant 45 min",
+  "expected": {
+   "kwh": 1.5
+  }
+ },
+ {
+  "id": "h4-electricite-3",
+  "lang": "fr",
+  "phrase": "PC 150W allumé 24h/24 pendant 1 an",
+  "expected": {
+   "kwh": 1314.0
+  }
+ },
+ {
+  "id": "h4-electricite-4",
+  "lang": "fr",
+  "phrase": "frigo 120 W en continu pendant un an, kWh à 0,2276 €",
+  "expected": {
+   "kwh": 1051.2,
+   "cost": 239.2531
+  }
+ },
+ {
+  "id": "h4-electricite-5",
+  "lang": "fr",
+  "phrase": "lave-linge 2200 W 1h30 à 0,25 €/kWh",
+  "expected": {
+   "kwh": 3.3,
+   "cost": 0.825
+  }
+ },
+ {
+  "id": "h4-electricite-6",
+  "lang": "fr",
+  "phrase": "chauffe-eau 3 kW 4 heures, prix du kWh 0,21",
+  "expected": {
+   "kwh": 12.0,
+   "cost": 2.52
+  }
+ },
+ {
+  "id": "h4-electricite-7",
+  "lang": "fr",
+  "phrase": "sèche-cheveux 1800 W 10 min",
+  "expected": {
+   "kwh": 0.3
+  }
+ },
+ {
+  "id": "h4-electricite-8",
+  "lang": "fr",
+  "phrase": "box 12 W pendant 1 an",
+  "expected": {
+   "kwh": 105.12
+  }
+ },
+ {
+  "id": "h4-electricite-9",
+  "lang": "en",
+  "phrase": "kettle 2.2 kW for 6 minutes",
+  "expected": {
+   "kwh": 0.22
+  }
+ },
+ {
+  "id": "h4-electricite-10",
+  "lang": "en",
+  "phrase": "heater 2000 W 5 hours cost at 0.30 per kWh",
+  "expected": {
+   "kwh": 10.0,
+   "cost": 3.0
+  }
+ },
+ {
+  "id": "h4-electricite-11",
+  "lang": "en",
+  "phrase": "server 300 W running for 1 year at 0.15 per kWh",
+  "expected": {
+   "kwh": 2628.0,
+   "cost": 394.2
+  }
+ },
+ {
+  "id": "h4-electricite-12",
+  "lang": "en",
+  "phrase": "how much energy does a 60 W bulb use in 10 hours",
+  "expected": {
+   "kwh": 0.6
+  }
  }
 ]

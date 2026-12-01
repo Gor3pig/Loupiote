@@ -406,5 +406,101 @@
   "expected": {
    "value": 12.0
   }
+ },
+ {
+  "id": "h4-prix-unitaire-1",
+  "lang": "fr",
+  "phrase": "3,20 € les 800 g, prix au kilo",
+  "expected": {
+   "value": 4.0
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-2",
+  "lang": "fr",
+  "phrase": "bouteille 1,5 L à 2,10 € prix au litre",
+  "expected": {
+   "value": 1.4
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-3",
+  "lang": "fr",
+  "phrase": "paquet 250g 1.89€ au kg",
+  "expected": {
+   "value": 7.56
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-4",
+  "lang": "fr",
+  "phrase": "huile 75 cl 6,90€ c'est combien le litre",
+  "expected": {
+   "value": 9.2
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-5",
+  "lang": "fr",
+  "phrase": "lessive 4,5 L 11,25 € → €/L",
+  "expected": {
+   "value": 2.5
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-6",
+  "lang": "fr",
+  "phrase": "fromage 350 g à 5,60 €, prix au kilo ?",
+  "expected": {
+   "value": 16.0
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-7",
+  "lang": "fr",
+  "phrase": "12 € les 600 ml au litre",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-8",
+  "lang": "fr",
+  "phrase": "café 500 g 6,45 € → €/kg",
+  "expected": {
+   "value": 12.9
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-9",
+  "lang": "en",
+  "phrase": "price per kg: 400g for 3.60",
+  "expected": {
+   "value": 9.0
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-10",
+  "lang": "en",
+  "phrase": "2 litre bottle costs 3.18, price per litre",
+  "expected": {
+   "value": 1.59
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-11",
+  "lang": "en",
+  "phrase": "cost per kilo 750 g at 4.50",
+  "expected": {
+   "value": 6.0
+  }
+ },
+ {
+  "id": "h4-prix-unitaire-12",
+  "lang": "en",
+  "phrase": "per litre 330 ml 0.99",
+  "expected": {
+   "value": 3.0
+  }
  }
 ]

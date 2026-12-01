@@ -10,7 +10,7 @@
 // the search. Pure: the language is given.
 
 import {answer, fill, formatBytes, formatRate, formatSeconds, quantities, set, wordOf} from './answers.js';
-import {hasWord, onlyWords} from './phrase.js';
+import {hasWord, onlyWords, onlyWordsOr} from './phrase.js';
 import {formatMoney, plainNumber, rateTarget, unitOf} from './quantity.js';
 
 const isNumber = token => token?.type === 'num';
@@ -20,7 +20,7 @@ const times = tokens => tokens.filter(token => secondsOf(token) !== null);
 
 // --- Transfers and data ----------------------------------------------------------------------
 
-const TRANSFER_WORDS = set('cle', 'usb', 'disque', 'sur', 'une', 'clef', 'vers', 'transferes', 'transferee', 'transferred', 'transfere', 'throughput', 'vitesse', 'debit', 'mbit', 'mbyte', 'gbit', 'gbyte', 'kbit', 'kbyte', 'tbit', 'tbyte', 's', 'envoi', 'fichier', 'de', 'en', 'speed', 'connexion', 'une', 'un', 'prend', 'ca', 'bandwidth', 'debit', 'avec', 'a', 'faut', 'il', 'pour', 'long', 'combien', 'temps', 'temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
+const TRANSFER_WORDS = set('over', 'what', 'rate', 'copy', 'cle', 'usb', 'disque', 'sur', 'une', 'clef', 'vers', 'transferes', 'transferee', 'transferred', 'transfere', 'throughput', 'vitesse', 'debit', 'mbit', 'mbyte', 'gbit', 'gbyte', 'kbit', 'kbyte', 'tbit', 'tbyte', 's', 'envoi', 'fichier', 'de', 'en', 'speed', 'connexion', 'une', 'un', 'prend', 'ca', 'bandwidth', 'debit', 'avec', 'a', 'faut', 'il', 'pour', 'long', 'combien', 'temps', 'temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
     'how', 'long', 'to', 'speed', 'needed', 'for', 'quel', 'upload', 'a', 'en', 'at', 'in', 'uploader', 'charger', 'mettre', 'sauvegarder',
     'sauvegarde', 'backup', 'telechargement', 'necessaire', 'il', 'faut', 'take', 'takes', 'will', 'it', 'moyen', 'bitrate', 'vitesse', 'requise',
     'minimum', 'copy', 'send', 'sending', 'copying', 'downloading', 'uploading', 'duree', 'needs', 'need', 'required', 'envoi', 'copie', 'sur', 'avec',
@@ -30,7 +30,7 @@ function transfer(tokens, ctx) {
     const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));
     const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');
     const durations = times(tokens);
-    if (sizes.length !== 1 || !onlyWords(tokens, TRANSFER_WORDS) || tokens.length > 12)
+    if (sizes.length !== 1 || !onlyWordsOr(tokens, TRANSFER_WORDS, 2) || tokens.length > 14)
         return null;
     const bits = sizes[0].v * sizes[0].unit.size;
     const {locale, _} = ctx;
@@ -51,7 +51,7 @@ function transfer(tokens, ctx) {
     return null;
 }
 
-const DATA_WORDS = set('octets', 'octet', 'bytes', 'necessaire', 'required', 'needed', 'requis', 'requise', 'debit', 'bitrate', 'nombre', 'il', 'faut', 'go', 'gb', 'mo', 'to', 'consommees', 'consomme', 'used', 'use', 'user', 'donnees', 'data', 'combien', 'de', 'en', 'at', 'for', 'pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
+const DATA_WORDS = set('total', 'size', 'non-stop', 'nonstop', 'continu', 'octets', 'octet', 'bytes', 'necessaire', 'required', 'needed', 'requis', 'requise', 'debit', 'bitrate', 'nombre', 'il', 'faut', 'go', 'gb', 'mo', 'to', 'consommees', 'consomme', 'used', 'use', 'user', 'donnees', 'data', 'combien', 'de', 'en', 'at', 'for', 'pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
     'consume', 'debit', 'moyen', 'quel', 'par', 'per', 'a', 'en', 'in', 'moyenne', 'average', 'bitrate', 'mbps', 'pour', 'de', 'transferees',
     'transferred', 'telecharges', 'downloaded', 'en', 'chaque', 'every', 'each', 'rate', 'bandwidth', 'bande', 'passante', 'consommation', 'usage',
     'trafic', 'traffic', 'mois', 'month', 'jour', 'day', 'semaine', 'week', 'heure', 'hour', 'an', 'year', 'annee', 'seconde', 'second', 'minute', 'at',
@@ -77,7 +77,7 @@ function dataVolume(tokens, ctx) {
     const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));
     const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');
     const {locale, _} = ctx;
-    if (!onlyWords(tokens, DATA_WORDS) || tokens.length > 12)
+    if (!onlyWordsOr(tokens, DATA_WORDS, 2) || tokens.length > 14)
         return null;
     // A rate over a while: "10 Mb/s pendant un mois".
     if (rates.length === 1 && sizes.length === 0) {
@@ -103,12 +103,12 @@ function dataVolume(tokens, ctx) {
 
 // --- Trips and paces -------------------------------------------------------------------------
 
-const TRIP_WORDS = set('parcourus', 'parcourue', 'je', 'roule', 'vitesse', 'moyenne', 'combien', 'de', 'dure', 'last', 'lasts', 'takes', 'sur', 'kilo', 'parcourue', 'parcouru', 'faire', 'time', 'quelle', 'vitesse', 'pour', 'travel', 'temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
+const TRIP_WORDS = set('couru', 'ran', 'after', 'durée', 'duree', 'aller', 'retour', 'qui', 'consomme', 'voiture', 'parcourus', 'parcourue', 'je', 'roule', 'vitesse', 'moyenne', 'combien', 'de', 'dure', 'last', 'lasts', 'takes', 'sur', 'kilo', 'parcourue', 'parcouru', 'faire', 'time', 'quelle', 'vitesse', 'pour', 'travel', 'temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
     'how', 'long', 'is', 'at', 'in', 'for', 'average', 'speed', 'travel', 'drive', 'trip', 'duration', 'il', 'faut', 'mettre', 'roule', 'rouler',
     'route', 'arrive', 'arriver', 'take', 'takes', 'will', 'it', 'duree', 'moyen', 'far', 'loin', 'parcourt', 'parcours', 'parcourir', 'travelled',
     'traveled', 'miles', 'kilometres', 'kilometers', 'mph', 'voiture', 'car', 'velo', 'bike', 'marche', 'walk', 'walking', 'riding', 'driving',
     'what', 'my', 'ma', 'mon', 'quelle', 'quel', 'cover', 'covers', 'go', 'goes', 'train', 'avion', 'plane', 'bus', 'to', 'get', 'there', 'la', 'bas');
-const PACE_CUES = set('final', 'finale', 'temps', 'allure', 'pace', 'running', 'course', 'courir', 'run', 'footing', 'jogging', 'cours');
+const PACE_CUES = set('couru', 'courir', 'ran', 'jai', 'final', 'finale', 'temps', 'allure', 'pace', 'running', 'course', 'courir', 'run', 'footing', 'jogging', 'cours');
 
 const KM = 1000;
 const MILE = 1609.344;
@@ -119,7 +119,7 @@ function trip(tokens, ctx) {
     const durations = times(tokens).filter(token => secondsOf(token) < 86400 * 2);
     const allowed = new Set([...TRIP_WORDS, ...PACE_CUES]);
     // A pace ("6 min/km") is not a trip.
-    if (tokens.some(token => token.type === 'op') || !onlyWords(tokens, allowed) || tokens.some(token => token.type === 'qty' && ['volume', 'mass', 'bit', 'byte', 'power', 'voltage'].includes(token.unit.kind)) || tokens.length > 12)
+    if (tokens.some(token => token.type === 'op') || !onlyWordsOr(tokens, allowed, distances.length === 1 && speeds.length === 1 ? 2 : 0) || tokens.some(token => token.type === 'qty' && ['volume', 'mass', 'bit', 'byte', 'power', 'voltage'].includes(token.unit.kind)) || tokens.length > 12)
         return null;
     const imperial = [...distances, ...speeds].some(token => token.unit.size === MILE || Math.abs(token.unit.size - MILE / 3600) < 1e-9);
     const {locale, _} = ctx;
@@ -231,13 +231,13 @@ function race(tokens, ctx) {
 
 // --- Fuel ------------------------------------------------------------------------------------
 
-const FUEL_WORDS = set('gasoil', 'plein', 'tank', 'sur', 'on', 'faire', 'avec', 'au', 'needed', 'need', 'liters', 'litres', 'combien', 'pour', 'de', 'il', 'faut', 'liter', 'consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
+const FUEL_WORDS = set('road', 'with', 'fuel', 'qui', 'consomme', 'aller', 'retour', 'voiture', 'cost', 'trip', 'gasoil', 'plein', 'tank', 'sur', 'on', 'faire', 'avec', 'au', 'needed', 'need', 'liters', 'litres', 'combien', 'pour', 'de', 'il', 'faut', 'liter', 'consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
     'pour', 'a', 'le', 'litre', 'prix', 'cout', 'aux', 'per', 'l', 'liters', 'liter', 'gas', 'petrol', 'de', 'au', 'of', 'at', 'for', 'how', 'much',
     'trajet', 'voyage', 'kilometres', 'on', 'my', 'car', 'voiture', 'ma', 'mon', 'consumption', 'it', 'will', 'whole', 'prix', 'coute', 'coût',
     'depense', 'dépense', 'sp95', 'sp98', 'e10', 'une', 'un', 'a', 'cents', 'euros', 'tank', 'full', 'plein');
 
 function fuel(tokens, ctx) {
-    if (!onlyWords(tokens, FUEL_WORDS) || tokens.length > 18)
+    if (!onlyWordsOr(tokens, FUEL_WORDS, 2) || tokens.length > 20)
         return null;
     const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length');
     const volumes = quantities(tokens, 'volume');

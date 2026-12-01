@@ -406,5 +406,101 @@
   "expected": {
    "words": "two billion"
   }
+ },
+ {
+  "id": "h4-en-lettres-1",
+  "lang": "fr",
+  "phrase": "1990 en lettres",
+  "expected": {
+   "words": "mille neuf cent quatre-vingt-dix"
+  }
+ },
+ {
+  "id": "h4-en-lettres-2",
+  "lang": "fr",
+  "phrase": "écris 21 en toutes lettres",
+  "expected": {
+   "words": "vingt et un"
+  }
+ },
+ {
+  "id": "h4-en-lettres-3",
+  "lang": "fr",
+  "phrase": "en lettres : 71",
+  "expected": {
+   "words": "soixante et onze"
+  }
+ },
+ {
+  "id": "h4-en-lettres-4",
+  "lang": "fr",
+  "phrase": "2450 en lettres",
+  "expected": {
+   "words": "deux mille quatre cent cinquante"
+  }
+ },
+ {
+  "id": "h4-en-lettres-5",
+  "lang": "fr",
+  "phrase": "3 200 000 en toutes lettres",
+  "expected": {
+   "words": "trois millions deux cent mille"
+  }
+ },
+ {
+  "id": "h4-en-lettres-6",
+  "lang": "fr",
+  "phrase": "chèque de 300 euros, montant en lettres",
+  "expected": {
+   "words": "trois cents"
+  }
+ },
+ {
+  "id": "h4-en-lettres-7",
+  "lang": "fr",
+  "phrase": "80 en lettres",
+  "expected": {
+   "words": "quatre-vingts"
+  }
+ },
+ {
+  "id": "h4-en-lettres-8",
+  "lang": "fr",
+  "phrase": "1 500 000 000 en lettres",
+  "expected": {
+   "words": "un milliard cinq cents millions"
+  }
+ },
+ {
+  "id": "h4-en-lettres-9",
+  "lang": "en",
+  "phrase": "write 1990 in words",
+  "expected": {
+   "words": "one thousand nine hundred ninety"
+  }
+ },
+ {
+  "id": "h4-en-lettres-10",
+  "lang": "en",
+  "phrase": "342 in words",
+  "expected": {
+   "words": "three hundred forty-two"
+  }
+ },
+ {
+  "id": "h4-en-lettres-11",
+  "lang": "en",
+  "phrase": "spell out 12,500",
+  "expected": {
+   "words": "twelve thousand five hundred"
+  }
+ },
+ {
+  "id": "h4-en-lettres-12",
+  "lang": "en",
+  "phrase": "1,000,000 in words",
+  "expected": {
+   "words": "one million"
+  }
  }
 ]

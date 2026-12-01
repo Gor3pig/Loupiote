@@ -398,5 +398,101 @@
   "expected": {
    "weekday": 5
   }
+ },
+ {
+  "id": "h4-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour était le 14 juillet 1789",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h4-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "jour de la semaine du 25/12/2027",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h4-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "le 1er janvier 2028 c'est quel jour ?",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h4-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "ça tombe quel jour le 29 février 2028",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h4-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "né le 03/05/1990, c'était un quel jour ?",
+  "expected": {
+   "weekday": 4
+  }
+ },
+ {
+  "id": "h4-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "jour du 11 novembre 2026",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h4-jour-semaine-7",
+  "lang": "fr",
+  "phrase": "le 8 mai 2027 tombe un quel jour",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h4-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "quel jour sera le 31 décembre ?",
+  "expected": {
+   "weekday": 5
+  }
+ },
+ {
+  "id": "h4-jour-semaine-9",
+  "lang": "en",
+  "phrase": "what day of the week is 4 July 2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h4-jour-semaine-10",
+  "lang": "en",
+  "phrase": "weekday of March 15 2028",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h4-jour-semaine-11",
+  "lang": "en",
+  "phrase": "what day was 21 July 1969",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h4-jour-semaine-12",
+  "lang": "en",
+  "phrase": "which day of the week did 31 October 2025 fall on",
+  "expected": {
+   "weekday": 5
+  }
  }
 ]

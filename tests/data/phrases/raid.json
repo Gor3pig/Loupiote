@@ -457,5 +457,113 @@
    "usable_tb": 12,
    "failures": 1
   }
+ },
+ {
+  "id": "h4-raid-1",
+  "lang": "fr",
+  "phrase": "raid 5 avec 4 disques de 4 To",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-2",
+  "lang": "fr",
+  "phrase": "RAID 1 2 disques de 8 To",
+  "expected": {
+   "usable_tb": 8,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-3",
+  "lang": "fr",
+  "phrase": "raid 6 6 disques 10 To",
+  "expected": {
+   "usable_tb": 40,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h4-raid-4",
+  "lang": "fr",
+  "phrase": "raid10 8 x 2 To",
+  "expected": {
+   "usable_tb": 8,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-5",
+  "lang": "fr",
+  "phrase": "raid 0 3 disques 4To",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 0
+  }
+ },
+ {
+  "id": "h4-raid-6",
+  "lang": "fr",
+  "phrase": "capacité utile raid 5 5 × 12 To",
+  "expected": {
+   "usable_tb": 48,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-7",
+  "lang": "fr",
+  "phrase": "RAID 1 sur 3 disques de 6 To, combien d'espace",
+  "expected": {
+   "usable_tb": 6,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h4-raid-8",
+  "lang": "fr",
+  "phrase": "raid 6 de 8 disques de 16 To",
+  "expected": {
+   "usable_tb": 96,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h4-raid-9",
+  "lang": "en",
+  "phrase": "raid 5 3 x 8TB drives",
+  "expected": {
+   "usable_tb": 16,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-10",
+  "lang": "en",
+  "phrase": "RAID 10 with 6 disks of 4 TB",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h4-raid-11",
+  "lang": "en",
+  "phrase": "raid 6 usable capacity 5 drives 18TB",
+  "expected": {
+   "usable_tb": 54,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h4-raid-12",
+  "lang": "en",
+  "phrase": "raid 0 2 disks 10 TB",
+  "expected": {
+   "usable_tb": 20,
+   "failures": 0
+  }
  }
 ]
