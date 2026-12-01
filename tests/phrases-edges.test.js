@@ -310,8 +310,7 @@ test('weeks: the number, the Monday, the span', () => {
 });
 
 test('dates: plus and minus a while, ages, working days, holidays', () => {
-    for (const text of ['25/12 +', '25/12 + 45', '25/12 45 jours', '25/12 + + 3 jours', '+ 3 jours', '45 jours après avant le 25/12', 'il y a 3 semaines',
-        'date dans 3 jours 5h', '25/12 + 3 jours +', '31/02 + 3 jours'])
+    for (const text of ['25/12 +', '25/12 + 45', '25/12 45 jours', '25/12 + + 3 jours', '+ 3 jours', '45 jours après avant le 25/12',         'date dans 3 jours 5h', '25/12 + 3 jours +', '31/02 + 3 jours'])
         assertEquals(ask(text), null, text);
     assertEquals(ask('25/12 + 1 an et 2 mois').answer.date, '2029-02-25');
     assertEquals(ask('25/12 + 1 an - 2 mois').answer.date, '2028-10-25');
@@ -360,9 +359,11 @@ test('holidays: names, years, the next one', () => {
     assertEquals(ask('pentecôte 2027').answer.date, '2027-05-16');
     assertEquals(ask('pentecôte 2027').also, [{calc: 'jour-semaine', weekday: 7}, {calc: 'feries', date: '2027-05-17'}]);
     assertEquals(ask('lundi de pentecôte 2027').answer.date, '2027-05-17');
-    assertEquals(ask('noël').answer.date, '2027-12-25');
-    assertEquals(ask('nouvel an').answer.date, '2028-01-01', 'a holiday gone by: the next one');
-    assertEquals(ask('nouvel an 2027').answer.date, '2027-01-01');
+    assertEquals(ask('quand est noël').answer.date, '2027-12-25');
+    assertEquals(ask('noël'), null, 'a name alone is a name to look for');
+    assertEquals(ask('noël 2027'), null);
+    assertEquals(ask('date du nouvel an').answer.date, '2028-01-01', 'a holiday gone by: the next one');
+    assertEquals(ask('date du nouvel an 2027').answer.date, '2027-01-01');
     assertEquals(ask('pâques').answer.date, '2027-03-28');
     assertEquals(plain(ask('pâques').detail), 'Pâques · lundi de Pâques le 29 mars');
     assertEquals(plain(ask('pentecôte 2027').detail), 'Pentecôte · lundi de Pentecôte le 17 mai');
@@ -373,9 +374,9 @@ test('holidays: names, years, the next one', () => {
     assertEquals(ask('fériés 12'), null);
     assertEquals(ask('quand est pâques').answer.date, '2027-03-28');
     assertEquals(ask('pâques vacances'), null);
-    for (const [phrase, date] of [['toussaint 2027', '2027-11-01'], ['armistice 2027', '2027-11-11'], ['assomption 2027', '2027-08-15'],
-        ['fête nationale 2027', '2027-07-14'], ['fête du travail 2027', '2027-05-01'], ['victoire 2027', '2027-05-08'], ['ascension 2027', '2027-05-06'],
-        ['christmas 2027', '2027-12-25'], ['easter monday 2027', '2027-03-29'], ['whit monday 2027', '2027-05-17'], ['bastille day 2027', '2027-07-14']])
+    for (const [phrase, date] of [['date de toussaint 2027', '2027-11-01'], ['date de l\'armistice 2027', '2027-11-11'], ['date assomption 2027', '2027-08-15'],
+        ['date fête nationale 2027', '2027-07-14'], ['date fête du travail 2027', '2027-05-01'], ['date victoire 2027', '2027-05-08'], ['ascension 2027', '2027-05-06'],
+        ['when is christmas 2027', '2027-12-25'], ['easter monday 2027', '2027-03-29'], ['whit monday 2027', '2027-05-17'], ['when is bastille day 2027', '2027-07-14']])
         assertEquals(ask(phrase).answer.date, date, phrase);
     assertEquals(ask('prochain jour férié').answer.date, '2027-03-29');
     assertEquals(plain(ask('prochain jour férié').detail), 'lundi de Pâques · dans 20 jours');
@@ -420,8 +421,8 @@ test('more edges: minutes after hours, quarters, equal times, named days, far da
     assertEquals(plain(ask('jours ouvrés du 29/03/2027 au 30/03/2027').detail).endsWith('1 férié déduit'), true);
     assertEquals(plain(ask('jours ouvrés du 26/03/2027 au 29/03/2027').detail).endsWith('1 férié déduit'), true);
     assertEquals(plain(ask('jours ouvrés du 30/03/2027 au 31/03/2027').detail).endsWith('aucun férié'), true);
-    assertEquals(ask('noël', Date.UTC(2027, 11, 25, 12)).answer.date, '2027-12-25', 'today is that day');
-    assertEquals(ask('noël', Date.UTC(2027, 11, 26, 12)).answer.date, '2028-12-25');
+    assertEquals(ask('date de noël', Date.UTC(2027, 11, 25, 12)).answer.date, '2027-12-25', 'today is that day');
+    assertEquals(ask('date de noël', Date.UTC(2027, 11, 26, 12)).answer.date, '2028-12-25');
     assertEquals(ask('fériés 2027', Date.UTC(2027, 2, 29, 12)).rows[0].result, 'lundi 29 mars');
     assertEquals(ask('fériés 2027', Date.UTC(2026, 11, 1, 12)).rows[0].result, 'vendredi 1 janvier');
     assertEquals(ask('fériés 2027', Date.UTC(2026, 11, 1, 12)).rows.length, 3);

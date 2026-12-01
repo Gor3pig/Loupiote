@@ -163,5 +163,137 @@
    "ohms": 8.0,
    "watts": 72
   }
+ },
+ {
+  "id": "h1-ohm-1",
+  "lang": "fr",
+  "phrase": "12 V et 4 ohms",
+  "expected": {
+   "volts": 12.0,
+   "amps": 3.0,
+   "ohms": 4.0,
+   "watts": 36.0
+  }
+ },
+ {
+  "id": "h1-ohm-2",
+  "lang": "fr",
+  "phrase": "230 V 2000 W intensité",
+  "expected": {
+   "volts": 230.0,
+   "amps": 8.6957,
+   "ohms": 26.45,
+   "watts": 2000.0
+  }
+ },
+ {
+  "id": "h1-ohm-3",
+  "lang": "fr",
+  "phrase": "loi d'ohm 2 A 50 Ω",
+  "expected": {
+   "volts": 100.0,
+   "amps": 2.0,
+   "ohms": 50.0,
+   "watts": 200.0
+  }
+ },
+ {
+  "id": "h1-ohm-4",
+  "lang": "fr",
+  "phrase": "résistance pour 5 V et 20 mA",
+  "expected": {
+   "volts": 5.0,
+   "amps": 0.02,
+   "ohms": 250.0,
+   "watts": 0.1
+  }
+ },
+ {
+  "id": "h1-ohm-5",
+  "lang": "fr",
+  "phrase": "puissance 9 V 0,5 A",
+  "expected": {
+   "volts": 9.0,
+   "amps": 0.5,
+   "ohms": 18.0,
+   "watts": 4.5
+  }
+ },
+ {
+  "id": "h1-ohm-6",
+  "lang": "fr",
+  "phrase": "tension 3 A dans 8 ohms",
+  "expected": {
+   "volts": 24.0,
+   "amps": 3.0,
+   "ohms": 8.0,
+   "watts": 72.0
+  }
+ },
+ {
+  "id": "h1-ohm-7",
+  "lang": "fr",
+  "phrase": "intensité d'un appareil 1500 W sur 230 V",
+  "expected": {
+   "volts": 230.0,
+   "amps": 6.5217,
+   "ohms": 35.2667,
+   "watts": 1500.0
+  }
+ },
+ {
+  "id": "h1-ohm-8",
+  "lang": "fr",
+  "phrase": "60 W 12 V courant",
+  "expected": {
+   "volts": 12.0,
+   "amps": 5.0,
+   "ohms": 2.4,
+   "watts": 60.0
+  }
+ },
+ {
+  "id": "h1-ohm-9",
+  "lang": "en",
+  "phrase": "ohm's law 24 V 6 ohms",
+  "expected": {
+   "volts": 24.0,
+   "amps": 4.0,
+   "ohms": 6.0,
+   "watts": 96.0
+  }
+ },
+ {
+  "id": "h1-ohm-10",
+  "lang": "en",
+  "phrase": "current at 120 V and 1800 W",
+  "expected": {
+   "volts": 120.0,
+   "amps": 15.0,
+   "ohms": 8.0,
+   "watts": 1800.0
+  }
+ },
+ {
+  "id": "h1-ohm-11",
+  "lang": "en",
+  "phrase": "resistance for 3.3 V and 15 mA",
+  "expected": {
+   "volts": 3.3,
+   "amps": 0.015,
+   "ohms": 220.0,
+   "watts": 0.0495
+  }
+ },
+ {
+  "id": "h1-ohm-12",
+  "lang": "en",
+  "phrase": "power 10 A through 22 ohms",
+  "expected": {
+   "volts": 220.0,
+   "amps": 10.0,
+   "ohms": 22.0,
+   "watts": 2200.0
+  }
  }
 ]

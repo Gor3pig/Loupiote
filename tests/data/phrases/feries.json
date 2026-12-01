@@ -118,5 +118,101 @@
   "expected": {
    "date": "2027-05-06"
   }
+ },
+ {
+  "id": "h1-feries-1",
+  "lang": "fr",
+  "phrase": "date de pâques 2028",
+  "expected": {
+   "date": "2028-04-16"
+  }
+ },
+ {
+  "id": "h1-feries-2",
+  "lang": "fr",
+  "phrase": "lundi de pentecôte 2027",
+  "expected": {
+   "date": "2027-05-17"
+  }
+ },
+ {
+  "id": "h1-feries-3",
+  "lang": "fr",
+  "phrase": "ascension 2029 c'est quand",
+  "expected": {
+   "date": "2029-05-10"
+  }
+ },
+ {
+  "id": "h1-feries-4",
+  "lang": "fr",
+  "phrase": "combien de jours fériés en semaine en 2027",
+  "expected": {
+   "count": 7
+  }
+ },
+ {
+  "id": "h1-feries-5",
+  "lang": "fr",
+  "phrase": "quand tombe le lundi de pâques en 2030",
+  "expected": {
+   "date": "2030-04-22"
+  }
+ },
+ {
+  "id": "h1-feries-6",
+  "lang": "fr",
+  "phrase": "fériés tombant en semaine 2028",
+  "expected": {
+   "count": 9
+  }
+ },
+ {
+  "id": "h1-feries-7",
+  "lang": "fr",
+  "phrase": "jeudi de l'ascension cette année",
+  "expected": {
+   "date": "2027-05-06"
+  }
+ },
+ {
+  "id": "h1-feries-8",
+  "lang": "fr",
+  "phrase": "paques 2031 quelle date",
+  "expected": {
+   "date": "2031-04-13"
+  }
+ },
+ {
+  "id": "h1-feries-9",
+  "lang": "en",
+  "phrase": "when is Easter 2027",
+  "expected": {
+   "date": "2027-03-28"
+  }
+ },
+ {
+  "id": "h1-feries-10",
+  "lang": "en",
+  "phrase": "Easter Monday 2029 date",
+  "expected": {
+   "date": "2029-04-02"
+  }
+ },
+ {
+  "id": "h1-feries-11",
+  "lang": "en",
+  "phrase": "how many public holidays fall on weekdays in 2029",
+  "expected": {
+   "count": 9
+  }
+ },
+ {
+  "id": "h1-feries-12",
+  "lang": "en",
+  "phrase": "Ascension Day 2028",
+  "expected": {
+   "date": "2028-05-25"
+  }
  }
 ]

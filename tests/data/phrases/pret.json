@@ -133,5 +133,113 @@
    "monthly": 1035.87,
    "interest_total": 36457.04
   }
+ },
+ {
+  "id": "h1-pret-1",
+  "lang": "fr",
+  "phrase": "mensualité prêt 200 000 € sur 20 ans à 3,5 %",
+  "expected": {
+   "monthly": 1159.92,
+   "interest_total": 78380.66
+  }
+ },
+ {
+  "id": "h1-pret-2",
+  "lang": "fr",
+  "phrase": "pret 15000 euros 5 ans 4,9%",
+  "expected": {
+   "monthly": 282.38,
+   "interest_total": 1942.91
+  }
+ },
+ {
+  "id": "h1-pret-3",
+  "lang": "fr",
+  "phrase": "emprunt de 250 000 à 3,2 % sur 25 ans, combien par mois ?",
+  "expected": {
+   "monthly": 1211.7,
+   "interest_total": 113509.24
+  }
+ },
+ {
+  "id": "h1-pret-4",
+  "lang": "fr",
+  "phrase": "combien je rembourse par mois pour 10 000 € à 6 % sur 48 mois",
+  "expected": {
+   "monthly": 234.85,
+   "interest_total": 1272.81
+  }
+ },
+ {
+  "id": "h1-pret-5",
+  "lang": "fr",
+  "phrase": "crédit auto 22 500 € taux 5,25 % durée 6 ans",
+  "expected": {
+   "monthly": 364.98,
+   "interest_total": 3778.27
+  }
+ },
+ {
+  "id": "h1-pret-6",
+  "lang": "fr",
+  "phrase": "mensualité 180000 15 ans 2,95 %",
+  "expected": {
+   "monthly": 1238.72,
+   "interest_total": 42970.14
+  }
+ },
+ {
+  "id": "h1-pret-7",
+  "lang": "fr",
+  "phrase": "prêt immobilier 320 000 € 3,85 % 30 ans",
+  "expected": {
+   "monthly": 1500.19,
+   "interest_total": 220067.08
+  }
+ },
+ {
+  "id": "h1-pret-8",
+  "lang": "fr",
+  "phrase": "remboursement mensuel emprunt 8 000 € 3 ans 7,5 %",
+  "expected": {
+   "monthly": 248.85,
+   "interest_total": 958.59
+  }
+ },
+ {
+  "id": "h1-pret-9",
+  "lang": "en",
+  "phrase": "monthly payment for 300000 loan at 4% over 30 years",
+  "expected": {
+   "monthly": 1432.25,
+   "interest_total": 215608.52
+  }
+ },
+ {
+  "id": "h1-pret-10",
+  "lang": "en",
+  "phrase": "loan 25000 at 6.5% for 5 years",
+  "expected": {
+   "monthly": 489.15,
+   "interest_total": 4349.22
+  }
+ },
+ {
+  "id": "h1-pret-11",
+  "lang": "en",
+  "phrase": "mortgage 150 000 at 3.75% over 20 years monthly payment",
+  "expected": {
+   "monthly": 889.33,
+   "interest_total": 63439.79
+  }
+ },
+ {
+  "id": "h1-pret-12",
+  "lang": "en",
+  "phrase": "car loan 12000 over 36 months at 5.9%",
+  "expected": {
+   "monthly": 364.52,
+   "interest_total": 1122.71
+  }
  }
 ]

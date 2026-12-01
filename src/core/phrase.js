@@ -95,10 +95,16 @@ function quarter(words, i) {
 // A time of day or a number of hours at words[i]: [token, words used] or null.
 function readHours(words, i) {
     const word = words[i];
-    if (['midi', 'noon'].includes(word))
-        return [{type: 'hm', h: 12, m: 0, clock: true}, 1];
-    if (['minuit', 'midnight'].includes(word))
-        return [{type: 'hm', h: 0, m: 0, clock: true}, 1];
+    if (['midi', 'noon', 'minuit', 'midnight'].includes(word)) {
+        const base = {type: 'hm', h: ['midi', 'noon'].includes(word) ? 12 : 0, m: 0, clock: true};
+        // "midi et quart", "minuit et demie", "midi moins le quart".
+        const more = quarter(words, i + 1);
+        if (more) {
+            const minutes = base.h * 60 + more[0];
+            [base.h, base.m] = [Math.floor(((minutes + 1440) % 1440) / 60), ((minutes % 60) + 60) % 60];
+        }
+        return [base, 1 + (more ? more[1] : 0)];
+    }
     let match = /^(\d{1,2})(?::(\d{2}))?(am|pm)$/.exec(word);
     let used = 1;
     if (!match && ['am', 'pm'].includes(words[i + 1])) {
@@ -265,7 +271,8 @@ function partOfDay(token, words, i) {
  * @param {boolean} [options.monthFirst] - "03/04" is the 4th of March (the session writes the month first)
  */
 export function tokenize(text, {monthFirst = false} = {}) {
-    if (typeof text !== 'string' || text.length > MAX_PHRASE)
+    // (Extra spaces are not characters: the length is that of the sentence as it is read.)
+    if (typeof text !== 'string' || text.trim().replace(/\s+/g, ' ').length > MAX_PHRASE)
         return null;
     const words = normalize(text).split(' ').filter(word => word !== '');
     if (words.length === 0)

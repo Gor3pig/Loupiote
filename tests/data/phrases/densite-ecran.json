@@ -118,5 +118,101 @@
   "expected": {
    "ppi": 141.21
   }
+ },
+ {
+  "id": "h1-densite-ecran-1",
+  "lang": "fr",
+  "phrase": "ppi écran 27 pouces 2560x1440",
+  "expected": {
+   "ppi": 108.7855
+  }
+ },
+ {
+  "id": "h1-densite-ecran-2",
+  "lang": "fr",
+  "phrase": "densité de pixels 24 pouces 1920×1080",
+  "expected": {
+   "ppi": 91.7878
+  }
+ },
+ {
+  "id": "h1-densite-ecran-3",
+  "lang": "fr",
+  "phrase": "pixels par pouce 15,6 pouces 1920 x 1080",
+  "expected": {
+   "ppi": 141.212
+  }
+ },
+ {
+  "id": "h1-densite-ecran-4",
+  "lang": "fr",
+  "phrase": "dpi d'un 32 pouces en 3840x2160",
+  "expected": {
+   "ppi": 137.6817
+  }
+ },
+ {
+  "id": "h1-densite-ecran-5",
+  "lang": "fr",
+  "phrase": "résolution 6,1 pouces 2532x1170 ppi",
+  "expected": {
+   "ppi": 457.2543
+  }
+ },
+ {
+  "id": "h1-densite-ecran-6",
+  "lang": "fr",
+  "phrase": "ppi 13,3 pouces 2560 x 1600",
+  "expected": {
+   "ppi": 226.983
+  }
+ },
+ {
+  "id": "h1-densite-ecran-7",
+  "lang": "fr",
+  "phrase": "densité écran 34 pouces 3440×1440",
+  "expected": {
+   "ppi": 109.6834
+  }
+ },
+ {
+  "id": "h1-densite-ecran-8",
+  "lang": "fr",
+  "phrase": "combien de ppi un 21,5 pouces 1920x1080",
+  "expected": {
+   "ppi": 102.4608
+  }
+ },
+ {
+  "id": "h1-densite-ecran-9",
+  "lang": "en",
+  "phrase": "ppi of a 27 inch 3840x2160 monitor",
+  "expected": {
+   "ppi": 163.1783
+  }
+ },
+ {
+  "id": "h1-densite-ecran-10",
+  "lang": "en",
+  "phrase": "pixel density 14 inch 1920x1200",
+  "expected": {
+   "ppi": 161.7254
+  }
+ },
+ {
+  "id": "h1-densite-ecran-11",
+  "lang": "en",
+  "phrase": "dpi 6.7 inch 2796x1290",
+  "expected": {
+   "ppi": 459.588
+  }
+ },
+ {
+  "id": "h1-densite-ecran-12",
+  "lang": "en",
+  "phrase": "pixels per inch for 43 inch 3840 x 2160",
+  "expected": {
+   "ppi": 102.4608
+  }
  }
 ]

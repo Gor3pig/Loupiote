@@ -118,5 +118,101 @@
   "expected": {
    "minutes": 145
   }
+ },
+ {
+  "id": "h1-somme-durees-1",
+  "lang": "fr",
+  "phrase": "1h30 + 2h45",
+  "expected": {
+   "minutes": 255
+  }
+ },
+ {
+  "id": "h1-somme-durees-2",
+  "lang": "fr",
+  "phrase": "3h20 + 45 min + 1h15",
+  "expected": {
+   "minutes": 320
+  }
+ },
+ {
+  "id": "h1-somme-durees-3",
+  "lang": "fr",
+  "phrase": "additionner 2h10 et 3h55",
+  "expected": {
+   "minutes": 365
+  }
+ },
+ {
+  "id": "h1-somme-durees-4",
+  "lang": "fr",
+  "phrase": "5h - 1h40",
+  "expected": {
+   "minutes": 200
+  }
+ },
+ {
+  "id": "h1-somme-durees-5",
+  "lang": "fr",
+  "phrase": "total de 45min, 1h20 et 2h05",
+  "expected": {
+   "minutes": 250
+  }
+ },
+ {
+  "id": "h1-somme-durees-6",
+  "lang": "fr",
+  "phrase": "combien font 7 h 30 moins 2 h 50 ?",
+  "expected": {
+   "minutes": 280
+  }
+ },
+ {
+  "id": "h1-somme-durees-7",
+  "lang": "fr",
+  "phrase": "12 min + 35 min + 50 min ça fait combien",
+  "expected": {
+   "minutes": 97
+  }
+ },
+ {
+  "id": "h1-somme-durees-8",
+  "lang": "fr",
+  "phrase": "2 h 15 + 1 h 45 + 30 min",
+  "expected": {
+   "minutes": 270
+  }
+ },
+ {
+  "id": "h1-somme-durees-9",
+  "lang": "en",
+  "phrase": "1h45 + 2h30",
+  "expected": {
+   "minutes": 255
+  }
+ },
+ {
+  "id": "h1-somme-durees-10",
+  "lang": "en",
+  "phrase": "add 3 hours 20 minutes and 1 hour 55 minutes",
+  "expected": {
+   "minutes": 315
+  }
+ },
+ {
+  "id": "h1-somme-durees-11",
+  "lang": "en",
+  "phrase": "4h15 minus 1h50",
+  "expected": {
+   "minutes": 145
+  }
+ },
+ {
+  "id": "h1-somme-durees-12",
+  "lang": "en",
+  "phrase": "total of 25 min, 40 min and 1h10",
+  "expected": {
+   "minutes": 135
+  }
  }
 ]

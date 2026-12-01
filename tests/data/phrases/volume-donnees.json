@@ -118,5 +118,101 @@
   "expected": {
    "bytes": 10800000000.0
   }
+ },
+ {
+  "id": "h1-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "volume pour 20 Mbit/s pendant 1 h",
+  "expected": {
+   "bytes": 9000000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "combien de Go en 24 h à 10 Mbit/s",
+  "expected": {
+   "bytes": 108000000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "débit moyen pour 500 Go par mois",
+  "expected": {
+   "bits_per_second": 1543209.88
+  }
+ },
+ {
+  "id": "h1-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "données consommées 5 Mbit/s pendant 2 h 30",
+  "expected": {
+   "bytes": 5625000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "1 To par mois c'est quel débit",
+  "expected": {
+   "bits_per_second": 3086419.75
+  }
+ },
+ {
+  "id": "h1-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "volume de données 100 Mbit/s pendant 8 heures",
+  "expected": {
+   "bytes": 360000000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "débit pour 2 Go par jour",
+  "expected": {
+   "bits_per_second": 185185.19
+  }
+ },
+ {
+  "id": "h1-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "flux 4 Mbit/s pendant 90 min quel volume",
+  "expected": {
+   "bytes": 2700000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-9",
+  "lang": "en",
+  "phrase": "data used at 25 Mbps for 3 hours",
+  "expected": {
+   "bytes": 33750000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-10",
+  "lang": "en",
+  "phrase": "bandwidth for 300 GB per month",
+  "expected": {
+   "bits_per_second": 925925.93
+  }
+ },
+ {
+  "id": "h1-volume-donnees-11",
+  "lang": "en",
+  "phrase": "data volume 1 Gbit/s for 10 minutes",
+  "expected": {
+   "bytes": 75000000000.0
+  }
+ },
+ {
+  "id": "h1-volume-donnees-12",
+  "lang": "en",
+  "phrase": "average rate for 50 GB per day",
+  "expected": {
+   "bits_per_second": 4629629.63
+  }
  }
 ]

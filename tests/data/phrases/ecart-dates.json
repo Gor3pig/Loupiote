@@ -118,5 +118,101 @@
   "expected": {
    "days": 111
   }
+ },
+ {
+  "id": "h1-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 1er avril et le 15 août",
+  "expected": {
+   "days": 136
+  }
+ },
+ {
+  "id": "h1-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "nombre de jours du 12/03/2027 au 25/12/2027",
+  "expected": {
+   "days": 288
+  }
+ },
+ {
+  "id": "h1-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "jours entre le 3 janvier 2026 et le 9 mars 2027",
+  "expected": {
+   "days": 430
+  }
+ },
+ {
+  "id": "h1-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "ecart en jours entre 14/07 et 01/11",
+  "expected": {
+   "days": 110
+  }
+ },
+ {
+  "id": "h1-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "combien de jours séparent le 20 décembre et le 5 janvier ?",
+  "expected": {
+   "days": 16
+  }
+ },
+ {
+  "id": "h1-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "il y a combien de jours entre le 29 février 2024 et le 1er mars 2025",
+  "expected": {
+   "days": 366
+  }
+ },
+ {
+  "id": "h1-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "combien de jours jusqu'au 14 juillet",
+  "expected": {
+   "days": 127
+  }
+ },
+ {
+  "id": "h1-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "du 15 mai au 2 juin ça fait combien de jours",
+  "expected": {
+   "days": 18
+  }
+ },
+ {
+  "id": "h1-ecart-dates-9",
+  "lang": "en",
+  "phrase": "how many days between March 20 and June 30",
+  "expected": {
+   "days": 102
+  }
+ },
+ {
+  "id": "h1-ecart-dates-10",
+  "lang": "en",
+  "phrase": "days from 1 January 2027 to 31 December 2027",
+  "expected": {
+   "days": 364
+  }
+ },
+ {
+  "id": "h1-ecart-dates-11",
+  "lang": "en",
+  "phrase": "days until 25 December",
+  "expected": {
+   "days": 291
+  }
+ },
+ {
+  "id": "h1-ecart-dates-12",
+  "lang": "en",
+  "phrase": "days between October 3rd and February 14?",
+  "expected": {
+   "days": 134
+  }
  }
 ]

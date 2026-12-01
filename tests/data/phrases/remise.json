@@ -118,5 +118,101 @@
   "expected": {
    "value": 52.0
   }
+ },
+ {
+  "id": "h1-remise-1",
+  "lang": "fr",
+  "phrase": "80 € moins 15 %",
+  "expected": {
+   "value": 68.0
+  }
+ },
+ {
+  "id": "h1-remise-2",
+  "lang": "fr",
+  "phrase": "remise de 30% sur 249,99",
+  "expected": {
+   "value": 174.99
+  }
+ },
+ {
+  "id": "h1-remise-3",
+  "lang": "fr",
+  "phrase": "prix après réduction de 20 % sur 59 €",
+  "expected": {
+   "value": 47.2
+  }
+ },
+ {
+  "id": "h1-remise-4",
+  "lang": "fr",
+  "phrase": "-40% sur 120 euros",
+  "expected": {
+   "value": 72.0
+  }
+ },
+ {
+  "id": "h1-remise-5",
+  "lang": "fr",
+  "phrase": "soldes 50 % sur 89,90",
+  "expected": {
+   "value": 44.95
+  }
+ },
+ {
+  "id": "h1-remise-6",
+  "lang": "fr",
+  "phrase": "combien ça fait 1 299 € avec 10 % de remise",
+  "expected": {
+   "value": 1169.1
+  }
+ },
+ {
+  "id": "h1-remise-7",
+  "lang": "fr",
+  "phrase": "réduc 25% 36€",
+  "expected": {
+   "value": 27.0
+  }
+ },
+ {
+  "id": "h1-remise-8",
+  "lang": "fr",
+  "phrase": "prix remisé 12,5 % de 400",
+  "expected": {
+   "value": 350.0
+  }
+ },
+ {
+  "id": "h1-remise-9",
+  "lang": "en",
+  "phrase": "60 minus 15%",
+  "expected": {
+   "value": 51.0
+  }
+ },
+ {
+  "id": "h1-remise-10",
+  "lang": "en",
+  "phrase": "25% off 79.99",
+  "expected": {
+   "value": 59.99
+  }
+ },
+ {
+  "id": "h1-remise-11",
+  "lang": "en",
+  "phrase": "price after 30% discount on 140",
+  "expected": {
+   "value": 98.0
+  }
+ },
+ {
+  "id": "h1-remise-12",
+  "lang": "en",
+  "phrase": "how much is 450 with 12% off",
+  "expected": {
+   "value": 396.0
+  }
  }
 ]

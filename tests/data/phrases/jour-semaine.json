@@ -118,5 +118,101 @@
   "expected": {
    "weekday": 3
   }
+ },
+ {
+  "id": "h1-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour tombe le 14 juillet 2027",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h1-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "le 25 décembre c'est quel jour",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h1-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "jour de la semaine du 1er janvier 2030",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h1-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "c'était quel jour le 21 juillet 1969 ?",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h1-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "15/08/2028 quel jour",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h1-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "quel jour de la semaine sera le 29 février 2028",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h1-jour-semaine-7",
+  "lang": "fr",
+  "phrase": "le 3 mai ça tombe quel jour ?",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h1-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "jour semaine 11/11/2031",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h1-jour-semaine-9",
+  "lang": "en",
+  "phrase": "what day of the week is 4 July 2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h1-jour-semaine-10",
+  "lang": "en",
+  "phrase": "what day was 25 December 2000?",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h1-jour-semaine-11",
+  "lang": "en",
+  "phrase": "day of week for 31 October 2029",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h1-jour-semaine-12",
+  "lang": "en",
+  "phrase": "which day is March 17",
+  "expected": {
+   "weekday": 3
+  }
  }
 ]

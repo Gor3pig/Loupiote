@@ -88,7 +88,7 @@ const OTHER = [
     ['jours-ouvres', 'jours ouvrés du 1 au 31 décembre', {days: 23}],
     ['jours-ouvres', 'nombre de jours ouvrés en 2027', {days: 254}],
     ['feries', 'prochain jour férié', {date: '2027-03-29'}],
-    ['feries', 'toussaint 2027', {date: '2027-11-01'}],
+    ['feries', 'date de toussaint 2027', {date: '2027-11-01'}],
 ];
 
 test('other ways of saying the same things are understood', () => {
@@ -122,8 +122,8 @@ test('case, accents, a question mark and extra spaces change nothing', async () 
 });
 
 test('words the calculation does not know leave the sentence to the search', () => {
-    for (const phrase of ['rapport 13h45', 'planning semaine 12', 'semaine.ods', 'horaires 9h-18h.pdf', 'vacances de pâques', 'prêt 2027',
-        'entre 13h45 et 18h30 rapport', 'jours ouvrés.xlsx', 'lune 2027', 'fériés', 'jours fériés', 'quel jour', 'combien', '13h45', 'dans', 'il y a 3 jours']) {
+    for (const phrase of ['rapport 13h45', 'planning semaine 12', 'semaine.ods', 'semaine', 'Noël 2026', 'horaires 9h-18h.pdf', 'vacances de pâques', 'prêt 2027',
+        'entre 13h45 et 18h30 rapport', 'jours ouvrés.xlsx', 'lune 2027', 'fériés', 'jours fériés', 'quel jour', 'combien', '13h45', 'dans']) {
         assertEquals(ask(phrase), null, phrase);
     }
     assertEquals(ask('x'.repeat(81)), null, 'a long text is never one');
@@ -176,7 +176,7 @@ test('an answer is said as in the mock-up: the answer first, what was understood
     assertEquals(said(ask('7h30 x 5')), '37 h 30 min | 7 h 30 min × 5 · 2 250 min');
     assertEquals(said(ask('jours entre le 1/11 et le 15/12')).split(' | ')[0], '44 jours');
     assertEquals(said(ask('quel jour le 14/07/2027')), 'mercredi 14 juillet 2027 | dans 127 jours · semaine 28');
-    assertEquals(said(ask('semaine')), 'semaine 10 | du lundi 8 au dimanche 14 mars 2027');
+    assertEquals(said(ask('semaine en cours')), 'semaine 10 | du lundi 8 au dimanche 14 mars 2027');
     assertEquals(said(ask('semaine 12')).split(' | ')[0], 'du lundi 22 au dimanche 28 mars 2027');
     assertEquals(said(ask('31/01 + 1 mois')).split(' | ')[0], 'mardi 29 février 2028');
     assertEquals(said(ask('depuis le 1/09/2020')).split(' | ')[0], '6 ans, 6 mois et 8 jours');

@@ -62,7 +62,7 @@ const answer = (calc, fields, result, detail, extra = {}) => ({kind: 'time', cal
 
 // --- The time between two times ---------------------------------------------------------------
 
-const GAP_WORDS = set('entre', 'between', 'from', 'to', 'jusqu\'', 'heures', 'heure', 'minutes', 'minute', 'temps', 'duree',
+const GAP_WORDS = set('duration', 'entre', 'between', 'from', 'to', 'jusqu\'', 'heures', 'heure', 'minutes', 'minute', 'temps', 'duree',
     'ecart', 'difference', 'long', 'hours', 'time', 'until', 'till', 'le', 'on', 'travaillees', 'travaille', 'travail', 'worked',
     'work', 'lendemain', 'next', 'day', 'il', 'passe', 'passes', 'total', 'elapsed', 'ecoule', 'ecoulees', 'shift', 'journee');
 // The words that join two times: "9h à 17h", "13:45 to 18:30".
@@ -221,7 +221,7 @@ function timeIn(tokens, ctx) {
 
 // --- The time left until a time ---------------------------------------------------------------
 
-const LEFT_WORDS = set('jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left', 'temps', 'minutes',
+const LEFT_WORDS = set('encore', 'still', 'left', 'remaining', 'remains', 'jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left', 'temps', 'minutes',
     'heures', 'long', 'dans', 'time', 'hours');
 const LEFT_ASKED = set('jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left');
 

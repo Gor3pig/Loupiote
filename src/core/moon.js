@@ -127,7 +127,7 @@ const KIND_WORDS = [
  */
 export function evaluateMoon(text, ctx) {
     const tokens = tokenize(text, {monthFirst: false});
-    if (!tokens || !hasWord(tokens, set('lune', 'moon', 'quartier', 'quarter')) || !onlyWords(tokens.filter(token => token.type === 'word'), MOON_WORDS))
+    if (!tokens || !hasWord(tokens, set('lune', 'moon', 'quartier', 'quarter', 'lunaire', 'lunar')) || !onlyWords(tokens.filter(token => token.type === 'word'), MOON_WORDS))
         return null;
     const words = tokens.filter(token => token.type === 'word').map(token => token.w);
     const dates = tokens.filter(token => token.type === 'date');

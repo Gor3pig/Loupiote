@@ -118,5 +118,101 @@
   "expected": {
    "percent": -20.0
   }
+ },
+ {
+  "id": "h1-evolution-1",
+  "lang": "fr",
+  "phrase": "évolution de 120 à 150",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-evolution-2",
+  "lang": "fr",
+  "phrase": "variation en % de 80 à 60",
+  "expected": {
+   "percent": -25.0
+  }
+ },
+ {
+  "id": "h1-evolution-3",
+  "lang": "fr",
+  "phrase": "hausse de 1 500 à 1 650 en pourcentage",
+  "expected": {
+   "percent": 10.0
+  }
+ },
+ {
+  "id": "h1-evolution-4",
+  "lang": "fr",
+  "phrase": "de 45,50 à 52 combien de %",
+  "expected": {
+   "percent": 14.2857
+  }
+ },
+ {
+  "id": "h1-evolution-5",
+  "lang": "fr",
+  "phrase": "baisse de 200 à 170 en %",
+  "expected": {
+   "percent": -15.0
+  }
+ },
+ {
+  "id": "h1-evolution-6",
+  "lang": "fr",
+  "phrase": "augmentation entre 2 300 et 2 760",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "h1-evolution-7",
+  "lang": "fr",
+  "phrase": "pourcentage d'évolution de 3,2 à 4",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-evolution-8",
+  "lang": "fr",
+  "phrase": "evolution de 950 a 1140",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "h1-evolution-9",
+  "lang": "en",
+  "phrase": "percent change from 50 to 65",
+  "expected": {
+   "percent": 30.0
+  }
+ },
+ {
+  "id": "h1-evolution-10",
+  "lang": "en",
+  "phrase": "percentage increase from 1200 to 1500",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-evolution-11",
+  "lang": "en",
+  "phrase": "change from 80 to 68 in percent",
+  "expected": {
+   "percent": -15.0
+  }
+ },
+ {
+  "id": "h1-evolution-12",
+  "lang": "en",
+  "phrase": "% change 250 to 310",
+  "expected": {
+   "percent": 24.0
+  }
  }
 ]

@@ -118,5 +118,101 @@
   "expected": {
    "date": "2027-02-28"
   }
+ },
+ {
+  "id": "h1-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "dans 45 jours",
+  "expected": {
+   "date": "2027-04-23"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "31/01/2027 + 1 mois",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "quelle date dans 3 semaines",
+  "expected": {
+   "date": "2027-03-30"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "15 mars 2027 moins 10 jours",
+  "expected": {
+   "date": "2027-03-05"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "date dans 6 mois",
+  "expected": {
+   "date": "2027-09-09"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "le 30 août + 18 mois",
+  "expected": {
+   "date": "2029-02-28"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "il y a 100 jours c'était quand",
+  "expected": {
+   "date": "2026-11-29"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "29/02/2028 + 1 an",
+  "expected": {
+   "date": "2029-02-28"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-9",
+  "lang": "en",
+  "phrase": "what's the date in 90 days",
+  "expected": {
+   "date": "2027-06-07"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-10",
+  "lang": "en",
+  "phrase": "date in 2 weeks",
+  "expected": {
+   "date": "2027-03-23"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-11",
+  "lang": "en",
+  "phrase": "12 April 2027 plus 5 months",
+  "expected": {
+   "date": "2027-09-12"
+  }
+ },
+ {
+  "id": "h1-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "1 May 2027 minus 30 days",
+  "expected": {
+   "date": "2027-04-01"
+  }
  }
 ]

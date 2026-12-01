@@ -127,5 +127,107 @@
    "kwh": 43.8,
    "cost": 8.76
   }
+ },
+ {
+  "id": "h1-electricite-1",
+  "lang": "fr",
+  "phrase": "consommation radiateur 2000 W pendant 3 h",
+  "expected": {
+   "kwh": 6.0
+  }
+ },
+ {
+  "id": "h1-electricite-2",
+  "lang": "fr",
+  "phrase": "coût d'un appareil de 1500 W 2h à 0,25 €/kWh",
+  "expected": {
+   "kwh": 3.0,
+   "cost": 0.75
+  }
+ },
+ {
+  "id": "h1-electricite-3",
+  "lang": "fr",
+  "phrase": "60 W pendant 10 heures combien de kWh",
+  "expected": {
+   "kwh": 0.6
+  }
+ },
+ {
+  "id": "h1-electricite-4",
+  "lang": "fr",
+  "phrase": "conso d'un frigo de 150 W sur un an",
+  "expected": {
+   "kwh": 1314.0
+  }
+ },
+ {
+  "id": "h1-electricite-5",
+  "lang": "fr",
+  "phrase": "four 2 400 W 45 min prix kwh 0,2516",
+  "expected": {
+   "kwh": 1.8,
+   "cost": 0.45
+  }
+ },
+ {
+  "id": "h1-electricite-6",
+  "lang": "fr",
+  "phrase": "combien coûte un PC de 350 W allumé 8 h, kWh à 0,27 €",
+  "expected": {
+   "kwh": 2.8,
+   "cost": 0.76
+  }
+ },
+ {
+  "id": "h1-electricite-7",
+  "lang": "fr",
+  "phrase": "box 12 W toute l'année à 0,25 € le kWh",
+  "expected": {
+   "kwh": 105.12,
+   "cost": 26.28
+  }
+ },
+ {
+  "id": "h1-electricite-8",
+  "lang": "fr",
+  "phrase": "énergie 800 W 30 minutes",
+  "expected": {
+   "kwh": 0.4
+  }
+ },
+ {
+  "id": "h1-electricite-9",
+  "lang": "en",
+  "phrase": "energy 1200 W for 5 hours",
+  "expected": {
+   "kwh": 6.0
+  }
+ },
+ {
+  "id": "h1-electricite-10",
+  "lang": "en",
+  "phrase": "cost of running 2000 W heater for 4 hours at 0.30 per kWh",
+  "expected": {
+   "kwh": 8.0,
+   "cost": 2.4
+  }
+ },
+ {
+  "id": "h1-electricite-11",
+  "lang": "en",
+  "phrase": "100 W bulb for 24 hours in kWh",
+  "expected": {
+   "kwh": 2.4
+  }
+ },
+ {
+  "id": "h1-electricite-12",
+  "lang": "en",
+  "phrase": "cost of 45 W running for a year at 0.22/kWh",
+  "expected": {
+   "kwh": 394.2,
+   "cost": 86.72
+  }
  }
 ]

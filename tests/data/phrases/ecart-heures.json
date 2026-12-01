@@ -134,5 +134,101 @@
   "expected": {
    "minutes": 45
   }
+ },
+ {
+  "id": "h1-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "combien de temps entre 8h30 et 17h15 ?",
+  "expected": {
+   "minutes": 525
+  }
+ },
+ {
+  "id": "h1-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "ecart entre 22h et 6h30",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h1-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "de 13:45 à 18:10 ça fait combien",
+  "expected": {
+   "minutes": 265
+  }
+ },
+ {
+  "id": "h1-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "durée de 9 h 05 à 12 h 50",
+  "expected": {
+   "minutes": 225
+  }
+ },
+ {
+  "id": "h1-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "il y a combien d'heures entre midi et 19h20",
+  "expected": {
+   "minutes": 440
+  }
+ },
+ {
+  "id": "h1-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "temps entre minuit et 7h45",
+  "expected": {
+   "minutes": 465
+  }
+ },
+ {
+  "id": "h1-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "de 10h et quart à 16h moins le quart, combien de temps",
+  "expected": {
+   "minutes": 330
+  }
+ },
+ {
+  "id": "h1-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "nombre d'heures entre 7h et 15h et demie",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h1-ecart-heures-9",
+  "lang": "en",
+  "phrase": "how long from 9:15 am to 5:30 pm",
+  "expected": {
+   "minutes": 495
+  }
+ },
+ {
+  "id": "h1-ecart-heures-10",
+  "lang": "en",
+  "phrase": "time between 23:00 and 02:15",
+  "expected": {
+   "minutes": 195
+  }
+ },
+ {
+  "id": "h1-ecart-heures-11",
+  "lang": "en",
+  "phrase": "hours between 8am and 4:45pm?",
+  "expected": {
+   "minutes": 525
+  }
+ },
+ {
+  "id": "h1-ecart-heures-12",
+  "lang": "en",
+  "phrase": "duration from noon to 3:20 pm",
+  "expected": {
+   "minutes": 200
+  }
  }
 ]

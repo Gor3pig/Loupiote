@@ -118,5 +118,101 @@
   "expected": {
    "value": 32
   }
+ },
+ {
+  "id": "h1-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "si 3 kg coûtent 12 €, combien pour 7 kg",
+  "expected": {
+   "value": 28.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "règle de trois 5 → 40, 8 → ?",
+  "expected": {
+   "value": 64.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "4 pour 10, combien pour 25",
+  "expected": {
+   "value": 62.5
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "150 g pour 4 personnes, combien pour 6",
+  "expected": {
+   "value": 225.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "si 2,5 m coûtent 18 €, combien coûtent 4 m",
+  "expected": {
+   "value": 28.8
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "produit en croix 7 = 21, 12 = ?",
+  "expected": {
+   "value": 36.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "règle de 3 : 8 pour 30 donc 20 pour ?",
+  "expected": {
+   "value": 75.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "200 g de farine pour 6 crêpes, combien pour 15 crêpes",
+  "expected": {
+   "value": 500.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-9",
+  "lang": "en",
+  "phrase": "if 4 cost 10, how much do 9 cost",
+  "expected": {
+   "value": 22.5
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-10",
+  "lang": "en",
+  "phrase": "rule of three 6 is to 15 as 10 is to ?",
+  "expected": {
+   "value": 25.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "3 for 7.50, how much for 8",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h1-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "if 5 liters cost 9, how much for 12 liters",
+  "expected": {
+   "value": 21.6
+  }
  }
 ]

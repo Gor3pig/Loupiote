@@ -118,5 +118,101 @@
   "expected": {
    "value": 3.56
   }
+ },
+ {
+  "id": "h1-prix-unitaire-1",
+  "lang": "fr",
+  "phrase": "prix au kilo 3,50 € les 750 g",
+  "expected": {
+   "value": 4.67
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-2",
+  "lang": "fr",
+  "phrase": "2,49 € les 500 g prix au kg",
+  "expected": {
+   "value": 4.98
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-3",
+  "lang": "fr",
+  "phrase": "1,5 l à 1,89 € prix au litre",
+  "expected": {
+   "value": 1.26
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-4",
+  "lang": "fr",
+  "phrase": "prix au litre bouteille 75 cl 12,90 €",
+  "expected": {
+   "value": 17.2
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-5",
+  "lang": "fr",
+  "phrase": "paquet de 250 g à 2,15 € ça fait combien le kilo",
+  "expected": {
+   "value": 8.6
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-6",
+  "lang": "fr",
+  "phrase": "4,99 € pour 1,2 kg prix au kg",
+  "expected": {
+   "value": 4.16
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-7",
+  "lang": "fr",
+  "phrase": "33 cl à 0,95 € combien le litre",
+  "expected": {
+   "value": 2.88
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-8",
+  "lang": "fr",
+  "phrase": "prix kilo 400g 3,29€",
+  "expected": {
+   "value": 8.22
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-9",
+  "lang": "en",
+  "phrase": "price per kg 2.99 for 450 g",
+  "expected": {
+   "value": 6.64
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-10",
+  "lang": "en",
+  "phrase": "4.50 for 1.5 kg price per kilo",
+  "expected": {
+   "value": 3.0
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-11",
+  "lang": "en",
+  "phrase": "price per liter 750 ml for 8.99",
+  "expected": {
+   "value": 11.99
+  }
+ },
+ {
+  "id": "h1-prix-unitaire-12",
+  "lang": "en",
+  "phrase": "1.29 for 330 ml, price per litre",
+  "expected": {
+   "value": 3.91
+  }
  }
 ]

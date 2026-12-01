@@ -124,5 +124,107 @@
   "expected": {
    "liters": 7.2
   }
+ },
+ {
+  "id": "h1-carburant-1",
+  "lang": "fr",
+  "phrase": "consommation 6,5 L/100 pour 450 km",
+  "expected": {
+   "liters": 29.25
+  }
+ },
+ {
+  "id": "h1-carburant-2",
+  "lang": "fr",
+  "phrase": "litres pour 800 km à 5,8 l/100 km, gazole à 1,72 €",
+  "expected": {
+   "liters": 46.4,
+   "cost": 79.81
+  }
+ },
+ {
+  "id": "h1-carburant-3",
+  "lang": "fr",
+  "phrase": "combien d'essence pour 320 km à 7 l aux 100",
+  "expected": {
+   "liters": 22.4
+  }
+ },
+ {
+  "id": "h1-carburant-4",
+  "lang": "fr",
+  "phrase": "carburant 1 200 km 6 L/100 km 1,85 €/l",
+  "expected": {
+   "liters": 72.0,
+   "cost": 133.2
+  }
+ },
+ {
+  "id": "h1-carburant-5",
+  "lang": "fr",
+  "phrase": "coût essence 250 km conso 8,2 l/100 prix 1,79",
+  "expected": {
+   "liters": 20.5,
+   "cost": 36.7
+  }
+ },
+ {
+  "id": "h1-carburant-6",
+  "lang": "fr",
+  "phrase": "trajet de 95 km à 4,9 L/100, combien de litres",
+  "expected": {
+   "liters": 4.655
+  }
+ },
+ {
+  "id": "h1-carburant-7",
+  "lang": "fr",
+  "phrase": "budget carburant 2 000 km à 7,5 l/100 à 1,90 € le litre",
+  "expected": {
+   "liters": 150.0,
+   "cost": 285.0
+  }
+ },
+ {
+  "id": "h1-carburant-8",
+  "lang": "fr",
+  "phrase": "combien de litres pour faire 640 km avec 5,5 l au 100",
+  "expected": {
+   "liters": 35.2
+  }
+ },
+ {
+  "id": "h1-carburant-9",
+  "lang": "en",
+  "phrase": "fuel for 500 km at 6 L/100km",
+  "expected": {
+   "liters": 30.0
+  }
+ },
+ {
+  "id": "h1-carburant-10",
+  "lang": "en",
+  "phrase": "fuel cost 350 km at 7.2 l/100 km, 1.85 per litre",
+  "expected": {
+   "liters": 25.2,
+   "cost": 46.62
+  }
+ },
+ {
+  "id": "h1-carburant-11",
+  "lang": "en",
+  "phrase": "liters needed 1200 km 5.4 L/100 km",
+  "expected": {
+   "liters": 64.8
+  }
+ },
+ {
+  "id": "h1-carburant-12",
+  "lang": "en",
+  "phrase": "how much fuel for 220 km at 8 L/100 km at 1.70 a liter",
+  "expected": {
+   "liters": 17.6,
+   "cost": 29.92
+  }
  }
 ]

@@ -118,5 +118,101 @@
   "expected": {
    "value": "MDCLXVI"
   }
+ },
+ {
+  "id": "h1-romains-1",
+  "lang": "fr",
+  "phrase": "MCMLXXXIV en chiffres",
+  "expected": {
+   "value": 1984
+  }
+ },
+ {
+  "id": "h1-romains-2",
+  "lang": "fr",
+  "phrase": "2027 en chiffres romains",
+  "expected": {
+   "value": "MMXXVII"
+  }
+ },
+ {
+  "id": "h1-romains-3",
+  "lang": "fr",
+  "phrase": "XIV en nombre",
+  "expected": {
+   "value": 14
+  }
+ },
+ {
+  "id": "h1-romains-4",
+  "lang": "fr",
+  "phrase": "que vaut MMXXIV",
+  "expected": {
+   "value": 2024
+  }
+ },
+ {
+  "id": "h1-romains-5",
+  "lang": "fr",
+  "phrase": "écrire 49 en romain",
+  "expected": {
+   "value": "XLIX"
+  }
+ },
+ {
+  "id": "h1-romains-6",
+  "lang": "fr",
+  "phrase": "chiffre romain CDXLIV",
+  "expected": {
+   "value": 444
+  }
+ },
+ {
+  "id": "h1-romains-7",
+  "lang": "fr",
+  "phrase": "3999 en romains",
+  "expected": {
+   "value": "MMMCMXCIX"
+  }
+ },
+ {
+  "id": "h1-romains-8",
+  "lang": "fr",
+  "phrase": "convertir 1515 en chiffres romains",
+  "expected": {
+   "value": "MDXV"
+  }
+ },
+ {
+  "id": "h1-romains-9",
+  "lang": "en",
+  "phrase": "XLII in numbers",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "h1-romains-10",
+  "lang": "en",
+  "phrase": "1999 in roman numerals",
+  "expected": {
+   "value": "MCMXCIX"
+  }
+ },
+ {
+  "id": "h1-romains-11",
+  "lang": "en",
+  "phrase": "what is MMMCCXL",
+  "expected": {
+   "value": 3240
+  }
+ },
+ {
+  "id": "h1-romains-12",
+  "lang": "en",
+  "phrase": "roman numeral for 888",
+  "expected": {
+   "value": "DCCCLXXXVIII"
+  }
  }
 ]

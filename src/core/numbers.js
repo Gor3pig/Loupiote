@@ -188,7 +188,7 @@ export function fromRoman(text) {
     return rest === '' && value >= 1 && value <= 3999 && toRoman(value) === text ? value : null;
 }
 
-const ROMAN_CUES = set('chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
+const ROMAN_CUES = set('nombre', 'numbers', 'for', 'pour', 'en', 'nombres', 'chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
     'ecris', 'comment', 'what', 'is', 'que', 'vaut', 'valeur', 'arabes', 'arabe', 'arabic', 'nombre', 'number', 'numbers', 'digits', 'chiffres', 'as', 'a', 'the',
     'quel', 'quelle', 'est', 'l', 'equivalent', 'de', 'combien', 'fait', 'ca', 'sont', 'font');
 
@@ -204,7 +204,7 @@ function roman(text, ctx) {
         const value = raw[0].length >= 4 ? fromRoman(raw[0]) : null;
         return value === null ? null : answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: raw[0]}));
     }
-    const cue = folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert'].includes(word)) ||
+    const cue = folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers'].includes(word)) ||
         folded.join(' ').startsWith('what is');
     const numeral = raw.filter(word => /^[MDCLXVI]+$/.test(word) && fromRoman(word) !== null);
     const lowerNumeral = raw.filter((word, i) => /^[mdclxvi]+$/.test(folded[i]) && !ROMAN_CUES.has(folded[i]) && fromRoman(folded[i].toUpperCase()) !== null);
@@ -212,7 +212,8 @@ function roman(text, ctx) {
     const others = folded.filter((word, i) => !numeral.includes(raw[i]) && !digits.includes(raw[i]) && !lowerNumeral.includes(raw[i]));
     const romanAsked = folded.some(word => ['romain', 'romains', 'roman', 'numerals', 'numeral'].includes(word));
     // Roman to Arabic: "convertir XLII", "XVI en chiffres", "what is XLIX".
-    if (cue && digits.length === 0 && (numeral.length === 1 || numeral.length === 0 && lowerNumeral.length === 1) && others.every(word => ROMAN_CUES.has(word)) && !romanAsked) {
+    if (cue && digits.length === 0 && (numeral.length === 1 || numeral.length === 0 && lowerNumeral.length === 1 && !romanAsked) && others.every(word => ROMAN_CUES.has(word)) &&
+        (!romanAsked || folded.findIndex(word => ['romain', 'romains', 'roman'].includes(word)) < raw.indexOf(numeral[0]))) {
         const word = numeral[0] ?? lowerNumeral[0];
         const value = fromRoman(word.toUpperCase());
         return answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: word.toUpperCase()}));
@@ -231,7 +232,7 @@ function roman(text, ctx) {
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const RATIO_CUES = set('ratio', 'format', 'rapport', 'proportion', 'aspect', 'proportions');
-const RATIO_WORDS = set('de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
+const RATIO_WORDS = set('quel', 'format', 'pour', 'avec', 'with', 'width', 'height', 'hauteur', 'largeur', 'de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
     'resolution', 'video', 'quel', 'quelle', 'what', 'is', 'pour', 'for', 'at', 'a', 'en', 'in', 'large', 'wide', 'width', 'largeur', 'haut', 'high', 'tall',
     'height', 'hauteur', 'de', 'avec', 'with', 'donne', 'give', 'calcule', 'trouve', 'find', 'les', 'dimensions');
 
@@ -244,7 +245,7 @@ function aspectRatio(tokens, ctx) {
     // A size to its format: "1920x1080 ratio", "rapport 1440 900".
     const dims = tokens.find(token => token.type === 'dims');
     const pair = dims ? [dims.a, dims.b] : tokens.filter(isNumber).length === 2 ? tokens.filter(isNumber).map(token => token.v) : null;
-    if (ratios.length === 0 && pair && !(dims && tokens.some(isNumber)) && !hasWord(tokens, set('a', 'sur', 'pour', 'to', 'by')) && hasWord(tokens, RATIO_CUES) && onlyWords(words, RATIO_WORDS) && tokens.every(token => ['dims', 'num', 'word'].includes(token.type)) &&
+    if (ratios.length === 0 && pair && !(dims && tokens.some(isNumber)) && !hasWord(tokens, set('a', 'sur', 'to', 'by')) && hasWord(tokens, RATIO_CUES) && onlyWords(words, RATIO_WORDS) && tokens.every(token => ['dims', 'num', 'word'].includes(token.type)) &&
         pair.every(value => Number.isInteger(value) && value > 0)) {
         const divisor = gcd(pair[0], pair[1]);
         const text = `${pair[0] / divisor}:${pair[1] / divisor}`;
@@ -253,13 +254,14 @@ function aspectRatio(tokens, ctx) {
     // A side from the other: "16:9 de 1280 de large", "hauteur en 4:3 pour 1024 de large".
     const numbers = tokens.filter(isNumber);
     if (ratios.length === 1 && numbers.length === 1 && onlyWords(words, RATIO_WORDS) && ratios[0].a > 0 && ratios[0].b > 0) {
-        const names = words.map(word => word.w);
-        // The side said right after the number is the one given: "1280 de large", "1200 high"; else the side asked
-        // ("hauteur pour 3440") is the other one.
+        // The side right next to the number is the one given: "height 1080", "1280 de large", "1200 high"; a side
+        // set apart by a "pour" or a "for" ("hauteur pour 3440") is the one asked, and the other is given.
+        const sideOf = word => (['large', 'wide', 'width', 'largeur'].includes(word) ? 'width' : ['haut', 'high', 'tall', 'height', 'hauteur'].includes(word) ? 'height' : null);
         const at = tokens.indexOf(numbers[0]);
-        const after = tokens.slice(at + 1).filter(token => token.type === 'word' && token.w !== 'de').map(token => token.w)[0];
-        const given = ['large', 'wide', 'width'].includes(after) ? 'width' : ['haut', 'high', 'tall', 'height'].includes(after) ? 'height'
-            : names.includes('hauteur') || names.includes('height') ? 'width' : names.includes('largeur') || names.includes('width') ? 'height' : null;
+        const before = sideOf(wordOf(tokens[at - 1]));
+        const after = sideOf(tokens.slice(at + 1).filter(token => token.type === 'word' && !['de', 'of'].includes(token.w)).map(token => token.w)[0]);
+        const named = words.map(word => sideOf(word.w)).find(side => side !== null) ?? null;
+        const given = before ?? after ?? (named === null ? null : named === 'width' ? 'height' : 'width');
         if (given === null)
             return null;
         // "height for 1600 width": the side asked is the other one.

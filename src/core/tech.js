@@ -59,7 +59,7 @@ function electricity(tokens, ctx) {
 
 // --- Ohm's law -------------------------------------------------------------------------------
 
-const OHM_WORDS = set('loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
+const OHM_WORDS = set('dans', 'through', 'sur', 'across', 'd', 'un', 'une', 'appareil', 'intensite', 'tension', 'power', 'current', 'loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
     'pour', 'en', 'at', 'de', 'calcul', 'calculer', 'watts', 'amperes', 'volts', 'ohms', 'for', 'and', 'et', 'with', 'avec', 'sous', 'under', 'a',
     'combien', 'how', 'much', 'quelle', 'quel', 'quelles', 'what', 'electrique', 'electrical', 'circuit', 'appareil', 'device');
 
@@ -115,7 +115,7 @@ function ohm(tokens, ctx) {
 
 const SCREEN_WORDS = set('ppp', 'ppi', 'dpi', 'pixels', 'pixel', 'par', 'pouce', 'densite', 'ecran', 'resolution', 'screen', 'density', 'of', 'a', 'de',
     'un', 'display', 'monitor', 'inch', 'inches', 'per', 'full', 'hd', 'fhd', 'qhd', 'wqhd', 'uhd', 'calculer', 'calcul', 'combien', 'how', 'many',
-    'sharpness', 'nettete', 'dalle', 'panel', 'laptop', 'portable', 'telephone', 'phone', 'tv', 'television', 'moniteur', 'et', 'and', 'en', 'in', 'with');
+    'sharpness', 'nettete', 'dalle', 'panel', 'laptop', 'portable', 'telephone', 'phone', 'moniteur', 'et', 'and', 'en', 'in', 'with');
 const RESOLUTIONS = {hd: [1280, 720], fhd: [1920, 1080], '1080p': [1920, 1080], '720p': [1280, 720], '1440p': [2560, 1440], '2160p': [3840, 2160], qhd: [2560, 1440], wqhd: [2560, 1440], uhd: [3840, 2160]};
 
 function screenDensity(tokens, ctx) {
@@ -227,7 +227,7 @@ function raid(tokens, ctx) {
 
 // --- Batteries -------------------------------------------------------------------------------
 
-const BATTERY_WORDS = set('autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
+const BATTERY_WORDS = set('heures', 'avec', 'appareil', 'device', 'un', 'une', 'hours', 'd', 'combien', 'autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
     'how', 'long', 'will', 'last', 'lasts', 'energie', 'energy', 'capacite', 'capacity', 'tient', 'dure', 'duree', 'the', 'my', 'ma', 'mon', 'powerbank', 'pack',
     'smartphone', 'telephone', 'phone', 'laptop', 'portable', 'draws', 'consomme', 'sous', 'under', 'cell', 'cellule', 'tension', 'voltage');
 

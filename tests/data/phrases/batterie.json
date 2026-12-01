@@ -118,5 +118,101 @@
   "expected": {
    "wh": 17.325
   }
+ },
+ {
+  "id": "h1-batterie-1",
+  "lang": "fr",
+  "phrase": "autonomie batterie 100 Wh pour 25 W",
+  "expected": {
+   "hours": 4.0
+  }
+ },
+ {
+  "id": "h1-batterie-2",
+  "lang": "fr",
+  "phrase": "batterie 5000 mAh 3,7 V en Wh",
+  "expected": {
+   "wh": 18.5
+  }
+ },
+ {
+  "id": "h1-batterie-3",
+  "lang": "fr",
+  "phrase": "combien d'heures avec 60 Wh à 12 W",
+  "expected": {
+   "hours": 5.0
+  }
+ },
+ {
+  "id": "h1-batterie-4",
+  "lang": "fr",
+  "phrase": "énergie batterie 10 000 mAh 3,85 V",
+  "expected": {
+   "wh": 38.5
+  }
+ },
+ {
+  "id": "h1-batterie-5",
+  "lang": "fr",
+  "phrase": "autonomie 1 000 Wh avec un appareil de 300 W",
+  "expected": {
+   "hours": 3.3333
+  }
+ },
+ {
+  "id": "h1-batterie-6",
+  "lang": "fr",
+  "phrase": "Wh d'une batterie 2600 mAh 3,6 V",
+  "expected": {
+   "wh": 9.36
+  }
+ },
+ {
+  "id": "h1-batterie-7",
+  "lang": "fr",
+  "phrase": "batterie 500 Wh consommation 45 W combien de temps",
+  "expected": {
+   "hours": 11.1111
+  }
+ },
+ {
+  "id": "h1-batterie-8",
+  "lang": "fr",
+  "phrase": "capacité en Wh de 20000 mAh à 5 V",
+  "expected": {
+   "wh": 100.0
+  }
+ },
+ {
+  "id": "h1-batterie-9",
+  "lang": "en",
+  "phrase": "battery life 99 Wh at 30 W",
+  "expected": {
+   "hours": 3.3
+  }
+ },
+ {
+  "id": "h1-batterie-10",
+  "lang": "en",
+  "phrase": "4000 mAh at 3.85 V in Wh",
+  "expected": {
+   "wh": 15.4
+  }
+ },
+ {
+  "id": "h1-batterie-11",
+  "lang": "en",
+  "phrase": "how long will a 1500 Wh battery last at 200 W",
+  "expected": {
+   "hours": 7.5
+  }
+ },
+ {
+  "id": "h1-batterie-12",
+  "lang": "en",
+  "phrase": "energy of 3000 mAh 7.4 V battery",
+  "expected": {
+   "wh": 22.2
+  }
  }
 ]

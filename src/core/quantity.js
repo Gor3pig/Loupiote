@@ -106,7 +106,7 @@ function sayDataUnits(raw) {
 function sayWord(text) {
     return sayDataUnits(text)
         // Squared units said in words or with the sign: "m²", "pieds carrés", "square feet", "sq ft", "mile carré".
-        .replace(/(mm|cm|km|m|ft|mi)\s*[²2](?![\d])/gi, (whole, unit) => ` ${unit.toLowerCase()}2 `)
+        .replace(/(?<![A-Za-z])(mm|cm|km|m|ft|mi)(?:\s*²|2(?!\d))/gi, (whole, unit) => ` ${unit.toLowerCase()}2 `)
         .replace(/m[eè]tres?\s+carr[eé]s?|square\s+met(?:er|re)s?/gi, ' m2 ')
         .replace(/pieds?\s+carr[eé]s?|square\s+f(?:ee|oo)t|sq\.?\s*f(?:ee|oo)?t/gi, ' ft2 ')
         .replace(/miles?\s+carr[eé]s?|square\s+miles?|sq\.?\s*mi(?:les?)?/gi, ' mi2 ')
@@ -119,6 +119,8 @@ function sayWord(text) {
         // "règle de trois" is a name, not a number; "?" is the unknown asked for.
         .replace(/r[eéèÉÈ]gle\s+de\s+(?:3|trois)|rule\s+of\s+(?:3|three)/gi, ' regledetrois ')
         .replace(/\?/g, ' inconnue ')
+        // An arrow, however it is drawn.
+        .replace(/[\u2192\u21d2\u27f6\u2794]/g, ' > ')
         // A comma and a space: a pause, which keeps "35, 260" from being read as 35260.
         .replace(/,\s+/g, ' virgule ');
 }
@@ -186,7 +188,7 @@ function readDuration(words, i) {
  * @param {string} text
  */
 export function quantify(text) {
-    if (typeof text !== 'string' || text.length > MAX_PHRASE)
+    if (typeof text !== 'string' || text.trim().replace(/\s+/g, ' ').length > MAX_PHRASE)
         return null;
     const words = normalize(sayWord(text)).split(' ').filter(word => word !== '');
     if (words.length === 0)

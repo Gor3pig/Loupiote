@@ -133,5 +133,113 @@
    "ht": 49.99,
    "ttc": 59.99
   }
+ },
+ {
+  "id": "h1-tva-1",
+  "lang": "fr",
+  "phrase": "tva 20% sur 150 € ht",
+  "expected": {
+   "ht": 150.0,
+   "ttc": 180.0
+  }
+ },
+ {
+  "id": "h1-tva-2",
+  "lang": "fr",
+  "phrase": "120 € TTC en HT",
+  "expected": {
+   "ht": 100.0,
+   "ttc": 120.0
+  }
+ },
+ {
+  "id": "h1-tva-3",
+  "lang": "fr",
+  "phrase": "prix ttc de 49,90 HT",
+  "expected": {
+   "ht": 49.9,
+   "ttc": 59.88
+  }
+ },
+ {
+  "id": "h1-tva-4",
+  "lang": "fr",
+  "phrase": "HT de 1 250 € TTC à 5,5 %",
+  "expected": {
+   "ht": 1184.83,
+   "ttc": 1250.0
+  }
+ },
+ {
+  "id": "h1-tva-5",
+  "lang": "fr",
+  "phrase": "tva 10 % 85 euros ht",
+  "expected": {
+   "ht": 85.0,
+   "ttc": 93.5
+  }
+ },
+ {
+  "id": "h1-tva-6",
+  "lang": "fr",
+  "phrase": "combien en ttc 2 400 € ht",
+  "expected": {
+   "ht": 2400.0,
+   "ttc": 2880.0
+  }
+ },
+ {
+  "id": "h1-tva-7",
+  "lang": "fr",
+  "phrase": "montant ht pour 36 € ttc",
+  "expected": {
+   "ht": 30.0,
+   "ttc": 36.0
+  }
+ },
+ {
+  "id": "h1-tva-8",
+  "lang": "fr",
+  "phrase": "ht de 19,99 ttc",
+  "expected": {
+   "ht": 16.66,
+   "ttc": 19.99
+  }
+ },
+ {
+  "id": "h1-tva-9",
+  "lang": "en",
+  "phrase": "price incl VAT for 200 excl VAT",
+  "expected": {
+   "ht": 200.0,
+   "ttc": 240.0
+  }
+ },
+ {
+  "id": "h1-tva-10",
+  "lang": "en",
+  "phrase": "net price of 96 including 20% VAT",
+  "expected": {
+   "ht": 80.0,
+   "ttc": 96.0
+  }
+ },
+ {
+  "id": "h1-tva-11",
+  "lang": "en",
+  "phrase": "add 5.5% VAT to 300",
+  "expected": {
+   "ht": 300.0,
+   "ttc": 316.5
+  }
+ },
+ {
+  "id": "h1-tva-12",
+  "lang": "en",
+  "phrase": "remove 20% VAT from 75",
+  "expected": {
+   "ht": 62.5,
+   "ttc": 75.0
+  }
  }
 ]

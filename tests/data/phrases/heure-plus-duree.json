@@ -151,5 +151,113 @@
    "time": "15:50",
    "day_offset": 0
   }
+ },
+ {
+  "id": "h1-heure-plus-duree-1",
+  "lang": "fr",
+  "phrase": "quelle heure sera-t-il dans 3h45",
+  "expected": {
+   "time": "18:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-2",
+  "lang": "fr",
+  "phrase": "dans 90 minutes",
+  "expected": {
+   "time": "15:50",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-3",
+  "lang": "fr",
+  "phrase": "13h45 + 2h30",
+  "expected": {
+   "time": "16:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-4",
+  "lang": "fr",
+  "phrase": "22h30 plus 4 heures",
+  "expected": {
+   "time": "02:30",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-5",
+  "lang": "fr",
+  "phrase": "8 h 15 moins 45 min",
+  "expected": {
+   "time": "07:30",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-6",
+  "lang": "fr",
+  "phrase": "il sera quelle heure dans 12 h ?",
+  "expected": {
+   "time": "02:20",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-7",
+  "lang": "fr",
+  "phrase": "1h10 moins 2h",
+  "expected": {
+   "time": "23:10",
+   "day_offset": -1
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-8",
+  "lang": "fr",
+  "phrase": "midi et quart + 7h50",
+  "expected": {
+   "time": "20:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-9",
+  "lang": "en",
+  "phrase": "what time will it be in 5 hours",
+  "expected": {
+   "time": "19:20",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-10",
+  "lang": "en",
+  "phrase": "11:40 pm plus 50 minutes",
+  "expected": {
+   "time": "00:30",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-11",
+  "lang": "en",
+  "phrase": "3:15 pm + 2h20",
+  "expected": {
+   "time": "17:35",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h1-heure-plus-duree-12",
+  "lang": "en",
+  "phrase": "time in 10 hours 30 minutes",
+  "expected": {
+   "time": "00:50",
+   "day_offset": 1
+  }
  }
 ]

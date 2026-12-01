@@ -251,7 +251,8 @@ const WEEK_ASKED = set('semaine', 'sem', 'week');
 
 function weekNumber(tokens, ctx) {
     const kept = meaningful(tokens);
-    if (!onlyWords(tokens, WEEK_WORDS) || !hasWord(tokens, WEEK_ASKED) || kept.length > 2)
+    // The word "semaine" alone is as likely a name to look for: something has to ask ("quelle", "numéro", "week number"...).
+    if (!onlyWords(tokens, WEEK_WORDS) || !hasWord(tokens, WEEK_ASKED) || kept.length > 2 || kept.length === 0 && tokens.length < 2)
         return null;
     const {_} = ctx;
     if (kept.length === 0 || kept.length === 1 && kept[0].type === 'date') {
@@ -284,9 +285,8 @@ function spanText(from, to, ctx, text) {
 
 // --- A date plus or minus a while -------------------------------------------------------------
 
-const SHIFT_WORDS = set('date', 'dans', 'in', 'sera', 'will', 'be', 'apres', 'after', 'avant', 'before', 'later', 'plus', 'tard',
+const SHIFT_WORDS = set('quand', 'when', 'etait', 'was', 'c', 'il', 'y', 'a', 'date', 'dans', 'in', 'sera', 'will', 'be', 'apres', 'after', 'avant', 'before', 'later', 'plus', 'tard',
     'jour', 'day', 'on', 'from', 'now', 'today', 'ago', 'partir', 'compter', 'echeance', 'deadline');
-const SHIFT_ASKED = set('date', 'jour', 'day', 'sera', 'echeance', 'deadline');
 
 function shifted(tokens, ctx) {
     const kept = meaningful(tokens);
@@ -304,7 +304,7 @@ function shifted(tokens, ctx) {
     if (kept.length >= 2 && last.type === 'date' && kept.slice(0, -1).every(token => token.type === 'cal') && (after !== before)) {
         base = resolveDate(last, ctx.today);
         rest = kept.slice(0, -1).flatMap(token => [{type: 'op', op: after ? '+' : '-'}, token]);
-    } else if (ago && kept.every(token => token.type === 'cal') && hasWord(tokens, SHIFT_ASKED)) {
+    } else if (ago && kept.every(token => token.type === 'cal')) {
         base = ctx.today;
         rest = kept.flatMap(token => [{type: 'op', op: '-'}, token]);
     } else if (kept[0].type === 'date') {
@@ -312,7 +312,7 @@ function shifted(tokens, ctx) {
         rest = kept.slice(1);
         if (rest.length < 2 || rest[0].type !== 'op')
             return null;
-    } else if (hasWord(tokens, set('dans', 'in')) && hasWord(tokens, SHIFT_ASKED) && kept.every(token => token.type === 'cal' || token.type === 'op')) {
+    } else if (hasWord(tokens, set('dans', 'in')) && kept.every(token => token.type === 'cal' || token.type === 'op')) {
         base = ctx.today;
         rest = [{type: 'op', op: '+'}, ...kept];
     } else {
@@ -455,8 +455,9 @@ const HOLIDAY_NAMES = Object.freeze({
 const HOLIDAY_DATE_WORDS = set('date', 'quand', 'when', 'is', 'in', 'day', 'tombe', 'cette', 'annee', 'this', 'year', 'next', 'prochain',
     'prochaine', 'jour', 'quel', 'weekday', 'falls', 'fall', 'on', 'tombera', 'sera', 'est', 'jeudi', 'lundi', 'dimanche', 'thursday',
     'monday', 'sunday', 'what', 'which', 'fete', 'celebre', 'ferie', 'holiday');
-const COUNT_WORDS = set('feries', 'ferie', 'jours', 'jour', 'holidays', 'holiday', 'public', 'bank', 'french', 'france', 'en',
+const COUNT_WORDS = set('tombant', 'tombent', 'falling', 'feries', 'ferie', 'jours', 'jour', 'holidays', 'holiday', 'public', 'bank', 'french', 'france', 'en',
     'semaine', 'in', 'week', 'weekdays', 'weekday', 'on', 'liste', 'list', 'cette', 'annee', 'this', 'year', 'tombent', 'fall');
+const HOLIDAY_ASKED = set('date', 'quand', 'when', 'jour', 'day', 'quel', 'quelle', 'what', 'tombe', 'falls');
 const COUNT_ASKED = set('feries', 'ferie', 'holidays');
 
 function dayOfHoliday(key, year) {
@@ -486,7 +487,9 @@ function publicHolidays(tokens, ctx) {
     // A holiday by its name: the words left, fillers taken off either end.
     const words = tokens.filter(token => token.type === 'word').map(token => token.w);
     const key = findHoliday(words, tokens);
-    if (key) {
+    // "Noël 2026" alone is a name to look for; Easter, Ascension and Pentecost move, so they are asked as they are.
+    const MOVABLE = new Set(['easter', 'easter-monday', 'ascension', 'pentecost', 'whit-monday']);
+    if (key && (MOVABLE.has(key) || words.length > 1 || hasWord(tokens, HOLIDAY_ASKED))) {
         let day = dayOfHoliday(key, year ?? partsOf(ctx.today)[0]);
         if (year === null && day < ctx.today)
             day = dayOfHoliday(key, partsOf(ctx.today)[0] + 1);

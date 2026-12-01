@@ -118,5 +118,101 @@
   "expected": {
    "percent": 75.0
   }
+ },
+ {
+  "id": "h1-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 60 en pourcentage",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "combien de % représente 18 sur 240",
+  "expected": {
+   "percent": 7.5
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "350 c'est quel pourcentage de 1400",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "part de 1 200 dans 8 000 en %",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "17 sur 23 en %",
+  "expected": {
+   "percent": 73.913
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "quel pourcentage fait 7 sur 9 ?",
+  "expected": {
+   "percent": 77.7778
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "pourcentage de 320 sur 2 560",
+  "expected": {
+   "percent": 12.5
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "3 sur 40 ça fait combien de pourcents",
+  "expected": {
+   "percent": 7.5
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-9",
+  "lang": "en",
+  "phrase": "what percent of 80 is 20",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-10",
+  "lang": "en",
+  "phrase": "30 out of 120 as a percentage",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "45 is what percentage of 200",
+  "expected": {
+   "percent": 22.5
+  }
+ },
+ {
+  "id": "h1-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "percentage of 7 out of 35",
+  "expected": {
+   "percent": 20.0
+  }
  }
 ]

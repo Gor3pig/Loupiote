@@ -133,5 +133,113 @@
    "value": 2.206322,
    "unit": "bar"
   }
+ },
+ {
+  "id": "h1-pression-1",
+  "lang": "fr",
+  "phrase": "2,5 bar en psi",
+  "expected": {
+   "value": 36.259434,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h1-pression-2",
+  "lang": "fr",
+  "phrase": "32 psi en bar",
+  "expected": {
+   "value": 2.2063223,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h1-pression-3",
+  "lang": "fr",
+  "phrase": "1013 hPa en atm",
+  "expected": {
+   "value": 0.99975327,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h1-pression-4",
+  "lang": "fr",
+  "phrase": "1 atm en Pa",
+  "expected": {
+   "value": 101325.0,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "h1-pression-5",
+  "lang": "fr",
+  "phrase": "3 bars en hPa",
+  "expected": {
+   "value": 3000.0,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "h1-pression-6",
+  "lang": "fr",
+  "phrase": "convertir 100 000 Pa en bar",
+  "expected": {
+   "value": 1.0,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h1-pression-7",
+  "lang": "fr",
+  "phrase": "pression 35 psi en bars",
+  "expected": {
+   "value": 2.4131651,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h1-pression-8",
+  "lang": "fr",
+  "phrase": "980 hPa en bar",
+  "expected": {
+   "value": 0.98,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h1-pression-9",
+  "lang": "en",
+  "phrase": "30 psi to bar",
+  "expected": {
+   "value": 2.0684272,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h1-pression-10",
+  "lang": "en",
+  "phrase": "2.2 bar in psi",
+  "expected": {
+   "value": 31.908302,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h1-pression-11",
+  "lang": "en",
+  "phrase": "1 atm to psi",
+  "expected": {
+   "value": 14.695949,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h1-pression-12",
+  "lang": "en",
+  "phrase": "1020 hPa in atm",
+  "expected": {
+   "value": 1.0066617,
+   "unit": "atm"
+  }
  }
 ]

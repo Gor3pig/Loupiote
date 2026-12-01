@@ -118,5 +118,101 @@
   "expected": {
    "ratio": "683:384"
   }
+ },
+ {
+  "id": "h1-ratio-1",
+  "lang": "fr",
+  "phrase": "format de 1920x1080",
+  "expected": {
+   "ratio": "16:9"
+  }
+ },
+ {
+  "id": "h1-ratio-2",
+  "lang": "fr",
+  "phrase": "ratio 1280 x 1024",
+  "expected": {
+   "ratio": "5:4"
+  }
+ },
+ {
+  "id": "h1-ratio-3",
+  "lang": "fr",
+  "phrase": "quel format pour 1024×768",
+  "expected": {
+   "ratio": "4:3"
+  }
+ },
+ {
+  "id": "h1-ratio-4",
+  "lang": "fr",
+  "phrase": "16:9 largeur 1280 hauteur ?",
+  "expected": {
+   "value": 720.0
+  }
+ },
+ {
+  "id": "h1-ratio-5",
+  "lang": "fr",
+  "phrase": "hauteur en 4:3 pour 800 de large",
+  "expected": {
+   "value": 600.0
+  }
+ },
+ {
+  "id": "h1-ratio-6",
+  "lang": "fr",
+  "phrase": "rapport largeur hauteur 1440x1080",
+  "expected": {
+   "ratio": "4:3"
+  }
+ },
+ {
+  "id": "h1-ratio-7",
+  "lang": "fr",
+  "phrase": "21:9 hauteur 1440 largeur",
+  "expected": {
+   "value": 3360.0
+  }
+ },
+ {
+  "id": "h1-ratio-8",
+  "lang": "fr",
+  "phrase": "en 3:2 avec 3000 de large, quelle hauteur",
+  "expected": {
+   "value": 2000.0
+  }
+ },
+ {
+  "id": "h1-ratio-9",
+  "lang": "en",
+  "phrase": "aspect ratio of 3840x2160",
+  "expected": {
+   "ratio": "16:9"
+  }
+ },
+ {
+  "id": "h1-ratio-10",
+  "lang": "en",
+  "phrase": "aspect ratio 1600 x 1200",
+  "expected": {
+   "ratio": "4:3"
+  }
+ },
+ {
+  "id": "h1-ratio-11",
+  "lang": "en",
+  "phrase": "16:9 with height 1080, width?",
+  "expected": {
+   "value": 1920.0
+  }
+ },
+ {
+  "id": "h1-ratio-12",
+  "lang": "en",
+  "phrase": "4:3 width 1400 height",
+  "expected": {
+   "value": 1050.0
+  }
  }
 ]

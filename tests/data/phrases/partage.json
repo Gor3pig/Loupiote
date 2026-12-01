@@ -118,5 +118,101 @@
   "expected": {
    "value": 37.5
   }
+ },
+ {
+  "id": "h1-partage-1",
+  "lang": "fr",
+  "phrase": "120 € divisé entre 4 personnes",
+  "expected": {
+   "value": 30.0
+  }
+ },
+ {
+  "id": "h1-partage-2",
+  "lang": "fr",
+  "phrase": "partager 87,60 à 3",
+  "expected": {
+   "value": 29.2
+  }
+ },
+ {
+  "id": "h1-partage-3",
+  "lang": "fr",
+  "phrase": "addition de 245 € pour 6",
+  "expected": {
+   "value": 40.83
+  }
+ },
+ {
+  "id": "h1-partage-4",
+  "lang": "fr",
+  "phrase": "1 350 euros à partager entre 5",
+  "expected": {
+   "value": 270.0
+  }
+ },
+ {
+  "id": "h1-partage-5",
+  "lang": "fr",
+  "phrase": "combien chacun si 76 € pour 8 personnes",
+  "expected": {
+   "value": 9.5
+  }
+ },
+ {
+  "id": "h1-partage-6",
+  "lang": "fr",
+  "phrase": "diviser la note de 312,40 par 7 personnes",
+  "expected": {
+   "value": 44.63
+  }
+ },
+ {
+  "id": "h1-partage-7",
+  "lang": "fr",
+  "phrase": "partage 50€ entre 3",
+  "expected": {
+   "value": 16.67
+  }
+ },
+ {
+  "id": "h1-partage-8",
+  "lang": "fr",
+  "phrase": "on est 9, l'addition fait 423 €, ça fait combien chacun",
+  "expected": {
+   "value": 47.0
+  }
+ },
+ {
+  "id": "h1-partage-9",
+  "lang": "en",
+  "phrase": "split 150 between 4 people",
+  "expected": {
+   "value": 37.5
+  }
+ },
+ {
+  "id": "h1-partage-10",
+  "lang": "en",
+  "phrase": "divide 92.40 among 3",
+  "expected": {
+   "value": 30.8
+  }
+ },
+ {
+  "id": "h1-partage-11",
+  "lang": "en",
+  "phrase": "split the bill of 268 for 5",
+  "expected": {
+   "value": 53.6
+  }
+ },
+ {
+  "id": "h1-partage-12",
+  "lang": "en",
+  "phrase": "how much each if 1000 shared by 6",
+  "expected": {
+   "value": 166.67
+  }
  }
 ]

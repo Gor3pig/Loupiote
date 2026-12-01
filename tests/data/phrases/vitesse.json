@@ -133,5 +133,113 @@
    "value": 31.2928,
    "unit": "m/s"
   }
+ },
+ {
+  "id": "h1-vitesse-1",
+  "lang": "fr",
+  "phrase": "100 km/h en m/s",
+  "expected": {
+   "value": 27.777778,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h1-vitesse-2",
+  "lang": "fr",
+  "phrase": "30 nœuds en km/h",
+  "expected": {
+   "value": 55.56,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h1-vitesse-3",
+  "lang": "fr",
+  "phrase": "65 mph en km/h",
+  "expected": {
+   "value": 104.60736,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h1-vitesse-4",
+  "lang": "fr",
+  "phrase": "10 m/s en km/h",
+  "expected": {
+   "value": 36.0,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h1-vitesse-5",
+  "lang": "fr",
+  "phrase": "130 km/h en mph",
+  "expected": {
+   "value": 80.778255,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h1-vitesse-6",
+  "lang": "fr",
+  "phrase": "convertir 20 noeuds en m/s",
+  "expected": {
+   "value": 10.288889,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h1-vitesse-7",
+  "lang": "fr",
+  "phrase": "340 m/s en km/h",
+  "expected": {
+   "value": 1224.0,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h1-vitesse-8",
+  "lang": "fr",
+  "phrase": "vitesse 50 km/h en noeuds",
+  "expected": {
+   "value": 26.99784,
+   "unit": "kn"
+  }
+ },
+ {
+  "id": "h1-vitesse-9",
+  "lang": "en",
+  "phrase": "60 mph to km/h",
+  "expected": {
+   "value": 96.56064,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h1-vitesse-10",
+  "lang": "en",
+  "phrase": "25 knots in mph",
+  "expected": {
+   "value": 28.769486,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h1-vitesse-11",
+  "lang": "en",
+  "phrase": "120 km/h to mph",
+  "expected": {
+   "value": 74.564543,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h1-vitesse-12",
+  "lang": "en",
+  "phrase": "15 m/s in knots",
+  "expected": {
+   "value": 29.157667,
+   "unit": "kn"
+  }
  }
 ]

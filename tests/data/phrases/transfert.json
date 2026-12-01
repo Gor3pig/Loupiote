@@ -118,5 +118,101 @@
   "expected": {
    "bits_per_second": 53333333.333
   }
+ },
+ {
+  "id": "h1-transfert-1",
+  "lang": "fr",
+  "phrase": "temps pour télécharger 4 Go à 100 Mbit/s",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "h1-transfert-2",
+  "lang": "fr",
+  "phrase": "combien de temps pour transférer 700 Mo à 20 Mo/s",
+  "expected": {
+   "seconds": 35.0
+  }
+ },
+ {
+  "id": "h1-transfert-3",
+  "lang": "fr",
+  "phrase": "durée transfert 1,5 To à 1 Gbit/s",
+  "expected": {
+   "seconds": 12000.0
+  }
+ },
+ {
+  "id": "h1-transfert-4",
+  "lang": "fr",
+  "phrase": "débit pour envoyer 10 Go en 5 minutes",
+  "expected": {
+   "bits_per_second": 266666666.67
+  }
+ },
+ {
+  "id": "h1-transfert-5",
+  "lang": "fr",
+  "phrase": "50 Go à 300 Mb/s combien de temps",
+  "expected": {
+   "seconds": 1333.3333
+  }
+ },
+ {
+  "id": "h1-transfert-6",
+  "lang": "fr",
+  "phrase": "téléchargement de 2 Go avec une connexion à 8 Mbit/s",
+  "expected": {
+   "seconds": 2000.0
+  }
+ },
+ {
+  "id": "h1-transfert-7",
+  "lang": "fr",
+  "phrase": "quel débit pour 500 Mo en 30 secondes",
+  "expected": {
+   "bits_per_second": 133333333.33
+  }
+ },
+ {
+  "id": "h1-transfert-8",
+  "lang": "fr",
+  "phrase": "copier 250 Go a 120 Mo/s ça prend combien",
+  "expected": {
+   "seconds": 2083.3333
+  }
+ },
+ {
+  "id": "h1-transfert-9",
+  "lang": "en",
+  "phrase": "how long to download 25 GB at 50 Mbps",
+  "expected": {
+   "seconds": 4000.0
+  }
+ },
+ {
+  "id": "h1-transfert-10",
+  "lang": "en",
+  "phrase": "transfer time 3 TB at 200 MB/s",
+  "expected": {
+   "seconds": 15000.0
+  }
+ },
+ {
+  "id": "h1-transfert-11",
+  "lang": "en",
+  "phrase": "bandwidth needed to send 8 GB in 10 minutes",
+  "expected": {
+   "bits_per_second": 106666666.67
+  }
+ },
+ {
+  "id": "h1-transfert-12",
+  "lang": "en",
+  "phrase": "time to upload 600 MB at 10 Mbit/s",
+  "expected": {
+   "seconds": 480.0
+  }
  }
 ]

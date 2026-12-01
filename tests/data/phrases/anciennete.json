@@ -148,5 +148,125 @@
    "months": 11,
    "days": 14
   }
+ },
+ {
+  "id": "h1-anciennete-1",
+  "lang": "fr",
+  "phrase": "quel âge si né le 14/06/1985",
+  "expected": {
+   "years": 41,
+   "months": 8,
+   "days": 23
+  }
+ },
+ {
+  "id": "h1-anciennete-2",
+  "lang": "fr",
+  "phrase": "age depuis le 3 septembre 1990",
+  "expected": {
+   "years": 36,
+   "months": 6,
+   "days": 6
+  }
+ },
+ {
+  "id": "h1-anciennete-3",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 1er février 2015",
+  "expected": {
+   "years": 12,
+   "months": 1,
+   "days": 8
+  }
+ },
+ {
+  "id": "h1-anciennete-4",
+  "lang": "fr",
+  "phrase": "j'ai quel age, né le 22 novembre 2001 ?",
+  "expected": {
+   "years": 25,
+   "months": 3,
+   "days": 15
+  }
+ },
+ {
+  "id": "h1-anciennete-5",
+  "lang": "fr",
+  "phrase": "ancienneté depuis 07/01/2019",
+  "expected": {
+   "years": 8,
+   "months": 2,
+   "days": 2
+  }
+ },
+ {
+  "id": "h1-anciennete-6",
+  "lang": "fr",
+  "phrase": "âge d'une personne née le 28 décembre 1972",
+  "expected": {
+   "years": 54,
+   "months": 2,
+   "days": 9
+  }
+ },
+ {
+  "id": "h1-anciennete-7",
+  "lang": "fr",
+  "phrase": "combien d'années d'ancienneté depuis le 10 octobre 2008",
+  "expected": {
+   "years": 18,
+   "months": 4,
+   "days": 27
+  }
+ },
+ {
+  "id": "h1-anciennete-8",
+  "lang": "fr",
+  "phrase": "mon age né le 9 mars 1980",
+  "expected": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "h1-anciennete-9",
+  "lang": "en",
+  "phrase": "how old is someone born on 5 July 1995",
+  "expected": {
+   "years": 31,
+   "months": 8,
+   "days": 4
+  }
+ },
+ {
+  "id": "h1-anciennete-10",
+  "lang": "en",
+  "phrase": "age born 19 April 1968",
+  "expected": {
+   "years": 58,
+   "months": 10,
+   "days": 18
+  }
+ },
+ {
+  "id": "h1-anciennete-11",
+  "lang": "en",
+  "phrase": "seniority since 1 September 2012",
+  "expected": {
+   "years": 14,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "h1-anciennete-12",
+  "lang": "en",
+  "phrase": "how old am I if born 20 January 2004",
+  "expected": {
+   "years": 23,
+   "months": 1,
+   "days": 17
+  }
  }
 ]

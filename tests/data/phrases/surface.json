@@ -133,5 +133,113 @@
    "value": 7.769964,
    "unit": "km²"
   }
+ },
+ {
+  "id": "h1-surface-1",
+  "lang": "fr",
+  "phrase": "3 hectares en m²",
+  "expected": {
+   "value": 30000.0,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "h1-surface-2",
+  "lang": "fr",
+  "phrase": "250 m2 en ares",
+  "expected": {
+   "value": 2.5,
+   "unit": "a"
+  }
+ },
+ {
+  "id": "h1-surface-3",
+  "lang": "fr",
+  "phrase": "1 acre en m²",
+  "expected": {
+   "value": 4046.8564,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "h1-surface-4",
+  "lang": "fr",
+  "phrase": "5000 m² en hectares",
+  "expected": {
+   "value": 0.5,
+   "unit": "ha"
+  }
+ },
+ {
+  "id": "h1-surface-5",
+  "lang": "fr",
+  "phrase": "12 km² en hectares",
+  "expected": {
+   "value": 1200.0,
+   "unit": "ha"
+  }
+ },
+ {
+  "id": "h1-surface-6",
+  "lang": "fr",
+  "phrase": "1 500 pieds carrés en m²",
+  "expected": {
+   "value": 139.35456,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "h1-surface-7",
+  "lang": "fr",
+  "phrase": "45 cm² en mm²",
+  "expected": {
+   "value": 4500.0,
+   "unit": "mm²"
+  }
+ },
+ {
+  "id": "h1-surface-8",
+  "lang": "fr",
+  "phrase": "2 miles carrés en km²",
+  "expected": {
+   "value": 5.1799762,
+   "unit": "km²"
+  }
+ },
+ {
+  "id": "h1-surface-9",
+  "lang": "en",
+  "phrase": "1 hectare in acres",
+  "expected": {
+   "value": 2.4710538,
+   "unit": "acre"
+  }
+ },
+ {
+  "id": "h1-surface-10",
+  "lang": "en",
+  "phrase": "1000 sq ft to m2",
+  "expected": {
+   "value": 92.90304,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "h1-surface-11",
+  "lang": "en",
+  "phrase": "5 acres in square meters",
+  "expected": {
+   "value": 20234.282,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "h1-surface-12",
+  "lang": "en",
+  "phrase": "1 square mile in km2",
+  "expected": {
+   "value": 2.5899881,
+   "unit": "km²"
+  }
  }
 ]

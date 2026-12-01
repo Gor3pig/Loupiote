@@ -118,5 +118,101 @@
   "expected": {
    "final": 54274.33
   }
+ },
+ {
+  "id": "h1-epargne-1",
+  "lang": "fr",
+  "phrase": "10 000 € placés à 3 % pendant 10 ans",
+  "expected": {
+   "final": 13439.16
+  }
+ },
+ {
+  "id": "h1-epargne-2",
+  "lang": "fr",
+  "phrase": "épargne 5000 € à 2,5 % sur 8 ans avec 100 € par mois",
+  "expected": {
+   "final": 16694.94
+  }
+ },
+ {
+  "id": "h1-epargne-3",
+  "lang": "fr",
+  "phrase": "combien j'aurai avec 200 € par mois à 4 % pendant 20 ans",
+  "expected": {
+   "final": 72768.35
+  }
+ },
+ {
+  "id": "h1-epargne-4",
+  "lang": "fr",
+  "phrase": "capital 20 000 à 1,5 % pendant 5 ans",
+  "expected": {
+   "final": 21545.68
+  }
+ },
+ {
+  "id": "h1-epargne-5",
+  "lang": "fr",
+  "phrase": "placement 1 000 € à 5 % sur 30 ans",
+  "expected": {
+   "final": 4321.94
+  }
+ },
+ {
+  "id": "h1-epargne-6",
+  "lang": "fr",
+  "phrase": "livret 3% 15 000 € 3 ans versement 50 €/mois",
+  "expected": {
+   "final": 18270.81
+  }
+ },
+ {
+  "id": "h1-epargne-7",
+  "lang": "fr",
+  "phrase": "intérêts composés 8 000 euros 6 % 12 ans",
+  "expected": {
+   "final": 16097.57
+  }
+ },
+ {
+  "id": "h1-epargne-8",
+  "lang": "fr",
+  "phrase": "épargner 300 € par mois pendant 15 ans à 3,5 %",
+  "expected": {
+   "final": 70571.86
+  }
+ },
+ {
+  "id": "h1-epargne-9",
+  "lang": "en",
+  "phrase": "10000 invested at 5% for 10 years",
+  "expected": {
+   "final": 16288.95
+  }
+ },
+ {
+  "id": "h1-epargne-10",
+  "lang": "en",
+  "phrase": "savings 2000 at 4% for 15 years plus 150 per month",
+  "expected": {
+   "final": 40300.44
+  }
+ },
+ {
+  "id": "h1-epargne-11",
+  "lang": "en",
+  "phrase": "compound interest 50000 at 2.75% over 7 years",
+  "expected": {
+   "final": 60456.47
+  }
+ },
+ {
+  "id": "h1-epargne-12",
+  "lang": "en",
+  "phrase": "500 a month at 6% for 25 years",
+  "expected": {
+   "final": 338144.48
+  }
  }
 ]

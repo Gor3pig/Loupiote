@@ -118,5 +118,101 @@
   "expected": {
    "words": "one million two hundred thirty-four thousand five hundred sixty-seven"
   }
+ },
+ {
+  "id": "h1-en-lettres-1",
+  "lang": "fr",
+  "phrase": "21 en lettres",
+  "expected": {
+   "words": "vingt-et-un"
+  }
+ },
+ {
+  "id": "h1-en-lettres-2",
+  "lang": "fr",
+  "phrase": "1 234 en toutes lettres",
+  "expected": {
+   "words": "mille-deux-cent-trente-quatre"
+  }
+ },
+ {
+  "id": "h1-en-lettres-3",
+  "lang": "fr",
+  "phrase": "écrire 80 en lettres",
+  "expected": {
+   "words": "quatre-vingts"
+  }
+ },
+ {
+  "id": "h1-en-lettres-4",
+  "lang": "fr",
+  "phrase": "comment écrire 1999 en lettres",
+  "expected": {
+   "words": "mille-neuf-cent-quatre-vingt-dix-neuf"
+  }
+ },
+ {
+  "id": "h1-en-lettres-5",
+  "lang": "fr",
+  "phrase": "71 en lettres",
+  "expected": {
+   "words": "soixante-et-onze"
+  }
+ },
+ {
+  "id": "h1-en-lettres-6",
+  "lang": "fr",
+  "phrase": "200 000 en lettres",
+  "expected": {
+   "words": "deux-cent-mille"
+  }
+ },
+ {
+  "id": "h1-en-lettres-7",
+  "lang": "fr",
+  "phrase": "3 500 000 en lettres",
+  "expected": {
+   "words": "trois-millions-cinq-cent-mille"
+  }
+ },
+ {
+  "id": "h1-en-lettres-8",
+  "lang": "fr",
+  "phrase": "orthographe de 2 000 000 001 en lettres",
+  "expected": {
+   "words": "deux-milliards-un"
+  }
+ },
+ {
+  "id": "h1-en-lettres-9",
+  "lang": "en",
+  "phrase": "45 in words",
+  "expected": {
+   "words": "forty-five"
+  }
+ },
+ {
+  "id": "h1-en-lettres-10",
+  "lang": "en",
+  "phrase": "1234 in words",
+  "expected": {
+   "words": "one thousand two hundred thirty-four"
+  }
+ },
+ {
+  "id": "h1-en-lettres-11",
+  "lang": "en",
+  "phrase": "write 1000000 in words",
+  "expected": {
+   "words": "one million"
+  }
+ },
+ {
+  "id": "h1-en-lettres-12",
+  "lang": "en",
+  "phrase": "spell out 3050 in words",
+  "expected": {
+   "words": "three thousand fifty"
+  }
  }
 ]

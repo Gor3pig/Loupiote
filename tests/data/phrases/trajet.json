@@ -118,5 +118,101 @@
   "expected": {
    "minutes": 39
   }
+ },
+ {
+  "id": "h1-trajet-1",
+  "lang": "fr",
+  "phrase": "350 km à 110 km/h combien de temps",
+  "expected": {
+   "minutes": 190.9091
+  }
+ },
+ {
+  "id": "h1-trajet-2",
+  "lang": "fr",
+  "phrase": "vitesse moyenne 240 km en 2h30",
+  "expected": {
+   "kmh": 96.0
+  }
+ },
+ {
+  "id": "h1-trajet-3",
+  "lang": "fr",
+  "phrase": "distance parcourue en 45 min à 80 km/h",
+  "expected": {
+   "km": 60.0
+  }
+ },
+ {
+  "id": "h1-trajet-4",
+  "lang": "fr",
+  "phrase": "temps de trajet 520 km à 90 km/h de moyenne",
+  "expected": {
+   "minutes": 346.6667
+  }
+ },
+ {
+  "id": "h1-trajet-5",
+  "lang": "fr",
+  "phrase": "combien de km en 3h15 à 70 km/h",
+  "expected": {
+   "km": 227.5
+  }
+ },
+ {
+  "id": "h1-trajet-6",
+  "lang": "fr",
+  "phrase": "à quelle vitesse pour faire 150 km en 1h20",
+  "expected": {
+   "kmh": 112.5
+  }
+ },
+ {
+  "id": "h1-trajet-7",
+  "lang": "fr",
+  "phrase": "durée pour 42 km à 15 km/h",
+  "expected": {
+   "minutes": 168.0
+  }
+ },
+ {
+  "id": "h1-trajet-8",
+  "lang": "fr",
+  "phrase": "vitesse moyenne si 600 km en 6 h 40",
+  "expected": {
+   "kmh": 90.0
+  }
+ },
+ {
+  "id": "h1-trajet-9",
+  "lang": "en",
+  "phrase": "how long to drive 300 km at 120 km/h",
+  "expected": {
+   "minutes": 150.0
+  }
+ },
+ {
+  "id": "h1-trajet-10",
+  "lang": "en",
+  "phrase": "average speed 180 km in 2 hours 15 minutes",
+  "expected": {
+   "kmh": 80.0
+  }
+ },
+ {
+  "id": "h1-trajet-11",
+  "lang": "en",
+  "phrase": "distance in 1h30 at 65 km/h",
+  "expected": {
+   "km": 97.5
+  }
+ },
+ {
+  "id": "h1-trajet-12",
+  "lang": "en",
+  "phrase": "travel time 75 km at 50 km/h",
+  "expected": {
+   "minutes": 90.0
+  }
  }
 ]

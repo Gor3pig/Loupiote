@@ -229,7 +229,7 @@ test('money: sharing and tips: the people, the amount, the label', () => {
     assertEquals(ask('87,50 à 1'), null, 'one person is nobody to share with');
     near(ask('87,50 à 2').answer.value, 43.75);
     near(ask('1000 à partager en 1000').answer.value, 1);
-    assertEquals(ask('1000 à partager en 1001'), null);
+    assertEquals(ask('1001 à partager en 1001'), null, 'more than a thousand people');
     assertEquals(ask('1000 à partager en 2,5'), null);
     assertEquals(ask('0 à partager en 4'), null);
     assertEquals(ask('87,50 à 4 et 5'), null);

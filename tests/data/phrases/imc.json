@@ -133,5 +133,113 @@
    "bmi": 29.22,
    "category": "surpoids"
   }
+ },
+ {
+  "id": "h1-imc-1",
+  "lang": "fr",
+  "phrase": "imc 70 kg 1,75 m",
+  "expected": {
+   "bmi": 22.8571,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h1-imc-2",
+  "lang": "fr",
+  "phrase": "IMC pour 85 kg et 1m80",
+  "expected": {
+   "bmi": 26.2346,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h1-imc-3",
+  "lang": "fr",
+  "phrase": "indice de masse corporelle 52 kg 1,68 m",
+  "expected": {
+   "bmi": 18.424,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h1-imc-4",
+  "lang": "fr",
+  "phrase": "calcul imc 102 kg 1.78",
+  "expected": {
+   "bmi": 32.1929,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h1-imc-5",
+  "lang": "fr",
+  "phrase": "imc 1m62 58kg",
+  "expected": {
+   "bmi": 22.1003,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h1-imc-6",
+  "lang": "fr",
+  "phrase": "mon imc 95 kg pour 1,85 m",
+  "expected": {
+   "bmi": 27.7575,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h1-imc-7",
+  "lang": "fr",
+  "phrase": "imc 48 kg 1,60 m",
+  "expected": {
+   "bmi": 18.75,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h1-imc-8",
+  "lang": "fr",
+  "phrase": "imc 120kg 1m70",
+  "expected": {
+   "bmi": 41.5225,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h1-imc-9",
+  "lang": "en",
+  "phrase": "BMI 80 kg 1.80 m",
+  "expected": {
+   "bmi": 24.6914,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h1-imc-10",
+  "lang": "en",
+  "phrase": "bmi for 65 kg and 1.58 m",
+  "expected": {
+   "bmi": 26.0375,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h1-imc-11",
+  "lang": "en",
+  "phrase": "body mass index 110 kg 1.90 m",
+  "expected": {
+   "bmi": 30.4709,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h1-imc-12",
+  "lang": "en",
+  "phrase": "bmi 50kg 1.72m",
+  "expected": {
+   "bmi": 16.901,
+   "category": "maigreur"
+  }
  }
 ]

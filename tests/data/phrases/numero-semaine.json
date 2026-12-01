@@ -2,7 +2,7 @@
  {
   "id": "d-numero-semaine-1",
   "lang": "fr",
-  "phrase": "semaine",
+  "phrase": "semaine actuelle",
   "expected": {
    "week": 10
   }
@@ -117,6 +117,102 @@
   "phrase": "week 20",
   "expected": {
    "monday": "2027-05-17"
+  }
+ },
+ {
+  "id": "h1-numero-semaine-1",
+  "lang": "fr",
+  "phrase": "on est en quelle semaine",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h1-numero-semaine-2",
+  "lang": "fr",
+  "phrase": "numéro de semaine du 25 décembre 2027",
+  "expected": {
+   "week": 51
+  }
+ },
+ {
+  "id": "h1-numero-semaine-3",
+  "lang": "fr",
+  "phrase": "semaine 23 c'est quand",
+  "expected": {
+   "monday": "2027-06-07"
+  }
+ },
+ {
+  "id": "h1-numero-semaine-4",
+  "lang": "fr",
+  "phrase": "quel numéro de semaine le 1er janvier 2027",
+  "expected": {
+   "week": 53
+  }
+ },
+ {
+  "id": "h1-numero-semaine-5",
+  "lang": "fr",
+  "phrase": "le lundi de la semaine 40",
+  "expected": {
+   "monday": "2027-10-04"
+  }
+ },
+ {
+  "id": "h1-numero-semaine-6",
+  "lang": "fr",
+  "phrase": "n° semaine 14/07/2027",
+  "expected": {
+   "week": 28
+  }
+ },
+ {
+  "id": "h1-numero-semaine-7",
+  "lang": "fr",
+  "phrase": "semaine 1 commence quand",
+  "expected": {
+   "monday": "2027-01-04"
+  }
+ },
+ {
+  "id": "h1-numero-semaine-8",
+  "lang": "fr",
+  "phrase": "quelle semaine sera le 31 décembre 2029 ?",
+  "expected": {
+   "week": 1
+  }
+ },
+ {
+  "id": "h1-numero-semaine-9",
+  "lang": "en",
+  "phrase": "what week number is it",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h1-numero-semaine-10",
+  "lang": "en",
+  "phrase": "week number of 15 August 2027",
+  "expected": {
+   "week": 32
+  }
+ },
+ {
+  "id": "h1-numero-semaine-11",
+  "lang": "en",
+  "phrase": "when does week 12 start",
+  "expected": {
+   "monday": "2027-03-22"
+  }
+ },
+ {
+  "id": "h1-numero-semaine-12",
+  "lang": "en",
+  "phrase": "which week is 30 December 2030",
+  "expected": {
+   "week": 1
   }
  }
 ]

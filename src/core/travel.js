@@ -20,7 +20,7 @@ const times = tokens => tokens.filter(token => secondsOf(token) !== null);
 
 // --- Transfers and data ----------------------------------------------------------------------
 
-const TRANSFER_WORDS = set('temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
+const TRANSFER_WORDS = set('connexion', 'une', 'un', 'prend', 'ca', 'bandwidth', 'debit', 'avec', 'a', 'faut', 'il', 'pour', 'long', 'combien', 'temps', 'temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
     'how', 'long', 'to', 'speed', 'needed', 'for', 'quel', 'upload', 'a', 'en', 'at', 'in', 'uploader', 'charger', 'mettre', 'sauvegarder',
     'sauvegarde', 'backup', 'telechargement', 'necessaire', 'il', 'faut', 'take', 'takes', 'will', 'it', 'moyen', 'bitrate', 'vitesse', 'requise',
     'minimum', 'copy', 'send', 'sending', 'copying', 'downloading', 'uploading', 'duree', 'needs', 'need', 'required', 'envoi', 'copie', 'sur', 'avec',
@@ -51,7 +51,7 @@ function transfer(tokens, ctx) {
     return null;
 }
 
-const DATA_WORDS = set('pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
+const DATA_WORDS = set('go', 'gb', 'mo', 'to', 'consommees', 'consomme', 'used', 'use', 'user', 'donnees', 'data', 'combien', 'de', 'en', 'at', 'for', 'pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
     'consume', 'debit', 'moyen', 'quel', 'par', 'per', 'a', 'en', 'in', 'moyenne', 'average', 'bitrate', 'mbps', 'pour', 'de', 'transferees',
     'transferred', 'telecharges', 'downloaded', 'en', 'chaque', 'every', 'each', 'rate', 'bandwidth', 'bande', 'passante', 'consommation', 'usage',
     'trafic', 'traffic', 'mois', 'month', 'jour', 'day', 'semaine', 'week', 'heure', 'hour', 'an', 'year', 'annee', 'seconde', 'second', 'minute', 'at',
@@ -103,7 +103,7 @@ function dataVolume(tokens, ctx) {
 
 // --- Trips and paces -------------------------------------------------------------------------
 
-const TRIP_WORDS = set('temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
+const TRIP_WORDS = set('sur', 'kilo', 'parcourue', 'parcouru', 'faire', 'time', 'quelle', 'vitesse', 'pour', 'travel', 'temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
     'how', 'long', 'is', 'at', 'in', 'for', 'average', 'speed', 'travel', 'drive', 'trip', 'duration', 'il', 'faut', 'mettre', 'roule', 'rouler',
     'route', 'arrive', 'arriver', 'take', 'takes', 'will', 'it', 'duree', 'moyen', 'far', 'loin', 'parcourt', 'parcours', 'parcourir', 'travelled',
     'traveled', 'miles', 'kilometres', 'kilometers', 'mph', 'voiture', 'car', 'velo', 'bike', 'marche', 'walk', 'walking', 'riding', 'driving',
@@ -119,7 +119,8 @@ function trip(tokens, ctx) {
     const speeds = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'speed');
     const durations = times(tokens).filter(token => secondsOf(token) < 86400 * 2);
     const allowed = new Set([...TRIP_WORDS, ...PACE_CUES]);
-    if (!onlyWords(tokens, allowed) || tokens.some(token => token.type === 'qty' && ['volume', 'mass', 'bit', 'byte', 'power', 'voltage'].includes(token.unit.kind)) || tokens.length > 12)
+    // A pace ("6 min/km") is not a trip.
+    if (tokens.some(token => token.type === 'op') || !onlyWords(tokens, allowed) || tokens.some(token => token.type === 'qty' && ['volume', 'mass', 'bit', 'byte', 'power', 'voltage'].includes(token.unit.kind)) || tokens.length > 12)
         return null;
     const imperial = [...distances, ...speeds].some(token => token.unit.size === MILE || Math.abs(token.unit.size - MILE / 3600) < 1e-9);
     const {locale, _} = ctx;
@@ -180,7 +181,7 @@ function paceOf(tokens, index) {
 const RACES = [[['semi-marathon'], 21097.5], [['semi', 'marathon'], 21097.5], [['half', 'marathon'], 21097.5], [['semi'], 21097.5], [['marathon'], 42195]];
 
 function race(tokens, ctx) {
-    const allowed = new Set([...TRIP_WORDS, ...PACE_CUES, 'semi', 'marathon', 'semi-marathon', 'half', 'au', 'par', 'per', 'km', 'quelle', 'for', 'temps', 'time', 'finish', 'finishing']);
+    const allowed = new Set([...TRIP_WORDS, ...PACE_CUES, 'semi', 'marathon', 'semi-marathon', 'half', 'au', 'par', 'per', 'km', 'kilo', 'quelle', 'for', 'temps', 'time', 'finish', 'finishing']);
     // (A pace written "6'15" is a word to the cutting.)
     if (!onlyWords(tokens.filter((token, index) => paceOf(tokens, index) === null), allowed))
         return null;
@@ -196,7 +197,9 @@ function race(tokens, ctx) {
     const k = tokens.find(token => token.type === 'num' && token.k);
     const lengths = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length');
     // A length alone is a trip unless the pace is asked: "au km", "par km", "allure", "pace".
-    const askedPace = hasWord(tokens, PACE_CUES) || tokens.some((token, i) => ['au', 'par', 'per'].includes(wordOf(token)) && wordOf(tokens[i + 1]) === 'km');
+    // ("6 min/km" and "4 min 50 au kilo" are paces too.)
+    const askedPace = hasWord(tokens, PACE_CUES) || tokens.some((token, i) => ['au', 'par', 'per'].includes(wordOf(token)) && ['km', 'kilo', 'kilometre'].includes(wordOf(tokens[i + 1])) ||
+        token.type === 'op' && token.op === '/' && ['km', 'kilo'].includes(wordOf(tokens[i + 1])));
     if (meters === null && k && [5, 10, 15, 20].includes(k.raw))
         meters = k.raw * KM;
     if (meters === null && lengths.length === 1 && askedPace)
@@ -226,7 +229,7 @@ function race(tokens, ctx) {
 
 // --- Fuel ------------------------------------------------------------------------------------
 
-const FUEL_WORDS = set('consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
+const FUEL_WORDS = set('faire', 'avec', 'au', 'needed', 'need', 'liters', 'litres', 'combien', 'pour', 'de', 'il', 'faut', 'liter', 'consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
     'pour', 'a', 'le', 'litre', 'prix', 'cout', 'aux', 'per', 'l', 'liters', 'liter', 'gas', 'petrol', 'de', 'au', 'of', 'at', 'for', 'how', 'much',
     'trajet', 'voyage', 'kilometres', 'on', 'my', 'car', 'voiture', 'ma', 'mon', 'consumption', 'it', 'will', 'whole', 'prix', 'coute', 'coût',
     'depense', 'dépense', 'sp95', 'sp98', 'e10', 'une', 'un', 'a', 'cents', 'euros', 'tank', 'full', 'plein');
@@ -242,7 +245,7 @@ function fuel(tokens, ctx) {
     const at = volumes[0].index;
     const next = tokens[at + 1];
     const hundred = tokens[at + 2];
-    const separated = next?.type === 'op' && next.op === '/' || ['aux', 'per'].includes(wordOf(next));
+    const separated = next?.type === 'op' && next.op === '/' || ['aux', 'au', 'per'].includes(wordOf(next));
     const isHundred = hundred?.type === 'num' && hundred.v === 100 || hundred?.type === 'qty' && hundred.v === 100 && hundred.unit.kind === 'length';
     if (!separated || !isHundred)
         return null;
