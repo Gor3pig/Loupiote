@@ -301,7 +301,7 @@ test('weeks: the number, the Monday, the span', () => {
     assertEquals(ask('semaine 12 2028').answer.monday, '2028-03-20');
     assertEquals(ask('semaine 52').answer.monday, '2027-12-27');
     assertEquals(plain(ask('semaine 12').detail), 'semaine 12 de 2027');
-    assertEquals(plain(ask('semaine 1/01/2027').detail), 'du lundi 28 décembre au dimanche 3 janvier 2027 · semaine 53 de 2026');
+    assertEquals(plain(ask('semaine 1/01/2027').detail), 'du lundi 28 décembre 2026 au dimanche 3 janvier 2027 · semaine 53 de 2026');
     assertEquals(plain(ask('semaine du 29/03/2027').detail), 'du lundi 29 mars au dimanche 4 avril 2027');
     assertEquals(plain(ask('semaine du 8/03/2027').detail), 'du lundi 8 au dimanche 14 mars 2027');
     assertEquals(plain(ask('semaine du 14/03/2027').detail), 'du lundi 8 au dimanche 14 mars 2027');
@@ -347,10 +347,10 @@ test('dates: plus and minus a while, ages, working days, holidays', () => {
     assertEquals(ask('jours ouvrés du 29/03/2027 au 30/03/2027').answer.days, 1);
     assertEquals(ask('jours ouvrés du 26/03/2027 au 29/03/2027').answer.days, 1);
     assertEquals(ask('jours ouvrés du 23/12/2026 au 4/01/2027').answer.days, 7);
-    assert(detail('jours ouvrés du 23/12/2026 au 4/01/2027').endsWith('2 fériés en semaine retirés'), detail('jours ouvrés du 23/12/2026 au 4/01/2027'));
-    assert(detail('jours ouvrés en mars').endsWith('1 férié en semaine retiré'), detail('jours ouvrés en mars'));
-    assert(detail('jours ouvrés du 1/12 au 31/12').endsWith('aucun férié en semaine'), detail('jours ouvrés du 1/12 au 31/12'));
-    assert(detail('jours ouvrés du 1/12 au 31/12').includes('bornes comprises'), 'both ends counted');
+    assert(detail('jours ouvrés du 23/12/2026 au 4/01/2027').endsWith('2 fériés déduits'), detail('jours ouvrés du 23/12/2026 au 4/01/2027'));
+    assert(detail('jours ouvrés en mars').endsWith('1 férié déduit'), detail('jours ouvrés en mars'));
+    assert(detail('jours ouvrés du 1/12 au 31/12').endsWith('aucun férié'), detail('jours ouvrés du 1/12 au 31/12'));
+    assert(detail('jours ouvrés du 1/12 au 31/12').includes('inclus'), 'both ends counted');
     assertEquals(ask('jours ouvrés en 2027').answer.days, 254);
     assertEquals(ask('1 jour ouvré en 2027'), null);
     assertEquals(ask('jours ouvrés'), null, 'nothing to count');
@@ -417,9 +417,9 @@ test('more edges: minutes after hours, quarters, equal times, named days, far da
     assertEquals(ask('jours ouvrés du 1/12/2027 au 1/12/2027').answer.days, 1);
     assertEquals(ask('5000 jours ouvrés après le 3/12') !== null, true);
     assertEquals(ask('4999 jours ouvrés après le 3/12') !== null, true);
-    assertEquals(plain(ask('jours ouvrés du 29/03/2027 au 30/03/2027').detail).endsWith('1 férié en semaine retiré'), true);
-    assertEquals(plain(ask('jours ouvrés du 26/03/2027 au 29/03/2027').detail).endsWith('1 férié en semaine retiré'), true);
-    assertEquals(plain(ask('jours ouvrés du 30/03/2027 au 31/03/2027').detail).endsWith('aucun férié en semaine'), true);
+    assertEquals(plain(ask('jours ouvrés du 29/03/2027 au 30/03/2027').detail).endsWith('1 férié déduit'), true);
+    assertEquals(plain(ask('jours ouvrés du 26/03/2027 au 29/03/2027').detail).endsWith('1 férié déduit'), true);
+    assertEquals(plain(ask('jours ouvrés du 30/03/2027 au 31/03/2027').detail).endsWith('aucun férié'), true);
     assertEquals(ask('noël', Date.UTC(2027, 11, 25, 12)).answer.date, '2027-12-25', 'today is that day');
     assertEquals(ask('noël', Date.UTC(2027, 11, 26, 12)).answer.date, '2028-12-25');
     assertEquals(ask('fériés 2027', Date.UTC(2027, 2, 29, 12)).rows[0].result, 'lundi 29 mars');
@@ -429,4 +429,9 @@ test('more edges: minutes after hours, quarters, equal times, named days, far da
     assertEquals(elapsed(Date.UTC(2026, 0, 31), Date.UTC(2027, 2, 1)), {years: 1, months: 0, days: 29});
     assert(ask('âge 2/03/2000').detail.includes('anniversaire dans'), 'a month gone by, not a birthday today');
     assert(!ask('âge 2/03/2000').detail.includes('aujourd’hui'), 'not today');
+});
+
+test('a span of the same month in two years says both years', () => {
+    assertEquals(plain(ask('jours ouvrés du 1/03/2026 au 31/03/2027').detail).startsWith('du lundi 2 mars 2026 au'), false, 'the first day is not told from its month alone');
+    assert(plain(ask('jours ouvrés du 1/03/2026 au 31/03/2027').detail).includes('2026'), 'the year of the first day');
 });

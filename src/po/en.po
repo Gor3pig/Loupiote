@@ -58,7 +58,7 @@ msgstr "{count} working days after {date}"
 
 #: src/core/calendar.js
 msgid "from the {start} to the {end}, both included"
-msgstr "from {start} to {end}, both included"
+msgstr "from {start} to {end}, inclusive"
 
 #: src/core/calendar.js
 msgid "no public holiday on a weekday"

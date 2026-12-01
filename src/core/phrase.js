@@ -302,6 +302,7 @@ const FILLERS = new Set([
     'was', 'will', 'be', 'do', 'does', 'i', 'are', 'that', 'this', 'au', 'aux', 'an', 'et', 'and', 'calcule',
     'calculer', 'calculate', 'compute', 'donne', 'give', 'stp', 'merci', 'thanks', 'dis-moi', 'tell', 'can', 'you', 'peux-tu',
     'est-ce', 'que', 'qu\'', 'ya', 'exactly', 'exactement', 'environ', 'about',
+    'virgule', 'inconnue',
 ]);
 
 /** True when every word of the tokens is a filler or one of the words given. */

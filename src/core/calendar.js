@@ -211,7 +211,7 @@ function daysBetween(tokens, ctx) {
     const [start, end] = dates;
     const days = Math.round(Math.abs(end - start) / DAY_MS);
     const {_} = ctx;
-    const detail = fill(_('from the {start} to the {end}'), {start: longDate(Math.min(start, end), ctx), end: longDate(Math.max(start, end), ctx)}) +
+    const detail = spanText(Math.min(start, end), Math.max(start, end), ctx, _('from the {start} to the {end}')) +
         (days >= 7 ? ` · ${weeksAndDays(days, ctx)}` : '');
     return answer('ecart-dates', {days}, count(days, 'day', ctx), detail);
 }
@@ -260,7 +260,7 @@ function weekNumber(tokens, ctx) {
             return null;
         const [year, week] = isoWeek(day);
         const monday = day - (weekday(day) - 1) * DAY_MS;
-        return answer('numero-semaine', {week}, fill(_('week {week}'), {week}), weekSpan(monday, ctx) + (year === partsOf(day)[0] ? '' : ` · ${fill(_('week {week} of {year}'), {week, year})}`));
+        return answer('numero-semaine', {week}, fill(_('week {week}'), {week}), spanText(monday, monday + 6 * DAY_MS, ctx, ctx._('from the {start} to the {end}')) + (year === partsOf(day)[0] ? '' : ` · ${fill(_('week {week} of {year}'), {week, year})}`));
     }
     // "semaine 12", "week 20 2028": its Monday (this year unless said).
     const [number, year] = kept;
@@ -270,16 +270,16 @@ function weekNumber(tokens, ctx) {
     const monday = mondayOfWeek(of, number.v);
     if (monday === null)
         return null;
-    return answer('numero-semaine', {monday: iso(monday)}, weekSpan(monday, ctx), fill(_('week {week} of {year}'), {week: number.v, year: of}));
+    return answer('numero-semaine', {monday: iso(monday)}, spanText(monday, monday + 6 * DAY_MS, ctx, ctx._('from the {start} to the {end}')), fill(_('week {week} of {year}'), {week: number.v, year: of}));
 }
 
-// "du lundi 22 au dimanche 28 mars 2027".
-function weekSpan(monday, ctx) {
-    // In French, a week inside one month leaves the month to the end: "du lundi 8 au dimanche 14 mars".
-    const short = ctx.locale.startsWith('fr') && partsOf(monday)[1] === partsOf(monday + 6 * DAY_MS)[1];
-    const start = short ? new Intl.DateTimeFormat(ctx.locale, {timeZone: 'UTC', weekday: 'long', day: 'numeric'}).format(new Date(monday))
-        : formatDay(monday, 'UTC', ctx.locale);
-    return fill(ctx._('from the {start} to the {end}'), {start, end: longDate(monday + 6 * DAY_MS, ctx)});
+// "du lundi 22 au dimanche 28 mars 2027": two days, said by the text (with {start} and {end}). In
+// French, days inside one month leave the month to the end ("du lundi 8 au dimanche 14 mars").
+function spanText(from, to, ctx, text) {
+    const short = ctx.locale.startsWith('fr') && partsOf(from)[1] === partsOf(to)[1] && partsOf(from)[0] === partsOf(to)[0];
+    const start = short ? new Intl.DateTimeFormat(ctx.locale, {timeZone: 'UTC', weekday: 'long', day: 'numeric'}).format(new Date(from))
+        : formatDay(from, 'UTC', ctx.locale, partsOf(from)[0] !== partsOf(to)[0]);
+    return fill(text, {start, end: longDate(to, ctx)});
 }
 
 // --- A date plus or minus a while -------------------------------------------------------------
@@ -427,7 +427,7 @@ function workingDays(tokens, ctx) {
     const days = workingDaysBetween(start, end);
     const off = holidays(partsOf(start)[0]).concat(partsOf(end)[0] === partsOf(start)[0] ? [] : holidays(partsOf(end)[0]))
         .filter(holiday => holiday.day >= start && holiday.day <= end && weekday(holiday.day) <= 5).length;
-    const detail = `${fill(_('from the {start} to the {end}, both included'), {start: longDate(start, ctx), end: longDate(end, ctx)})} · ${
+    const detail = `${spanText(start, end, ctx, _('from the {start} to the {end}, both included'))} · ${
         off === 0 ? _('no public holiday on a weekday') : fill(off === 1 ? _('{count} public holiday off') : _('{count} public holidays off'), {count: off})}`;
     const result = fill(new Intl.PluralRules(ctx.locale).select(days) === 'one' ? _('{count} working day') : _('{count} working days'),
         {count: days});

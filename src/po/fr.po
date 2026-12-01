@@ -58,19 +58,19 @@ msgstr "{count} jours ouvrés après le {date}"
 
 #: src/core/calendar.js
 msgid "from the {start} to the {end}, both included"
-msgstr "du {start} au {end}, bornes comprises"
+msgstr "du {start} au {end} inclus"
 
 #: src/core/calendar.js
 msgid "no public holiday on a weekday"
-msgstr "aucun férié en semaine"
+msgstr "aucun férié"
 
 #: src/core/calendar.js
 msgid "{count} public holiday off"
-msgstr "{count} férié en semaine retiré"
+msgstr "{count} férié déduit"
 
 #: src/core/calendar.js
 msgid "{count} public holidays off"
-msgstr "{count} fériés en semaine retirés"
+msgstr "{count} fériés déduits"
 
 #: src/core/calendar.js
 msgid "{count} working day"

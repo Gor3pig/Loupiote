@@ -3188,12 +3188,6 @@
   },
   {
    "file": "src/core/calendar.js",
-   "label": "calendar.js:263 + -> -",
-   "old": "x) + ",
-   "new": "x) - "
-  },
-  {
-   "file": "src/core/calendar.js",
    "label": "calendar.js:267 !== -> ===",
    "old": "er.type !== ",
    "new": "er.type === "
@@ -3218,39 +3212,9 @@
   },
   {
    "file": "src/core/calendar.js",
-   "label": "calendar.js:279 === -> !==",
-   "old": "f(monday)[1] === ",
-   "new": "f(monday)[1] !== "
-  },
-  {
-   "file": "src/core/calendar.js",
    "label": "calendar.js:279 && -> ||",
    "old": "r') && ",
    "new": "r') || "
-  },
-  {
-   "file": "src/core/calendar.js",
-   "label": "calendar.js:279 + -> -",
-   "old": "f(monday + ",
-   "new": "f(monday - "
-  },
-  {
-   "file": "src/core/calendar.js",
-   "label": "calendar.js:279 * -> /",
-   "old": "f(monday + 6 * ",
-   "new": "f(monday + 6 / "
-  },
-  {
-   "file": "src/core/calendar.js",
-   "label": "calendar.js:282 + -> -",
-   "old": "e(monday + ",
-   "new": "e(monday - "
-  },
-  {
-   "file": "src/core/calendar.js",
-   "label": "calendar.js:282 * -> /",
-   "old": "e(monday + 6 * ",
-   "new": "e(monday + 6 / "
   },
   {
    "file": "src/core/calendar.js",
@@ -4217,6 +4181,30 @@
    "label": "natural.js:77 !== -> ===",
    "old": "e !== ",
    "new": "e === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "a span in one month keeps its month in French only on the same year",
+   "old": " && partsOf(from)[0] === partsOf(to)[0];",
+   "new": ";"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "a span in one month is not short in another language",
+   "old": "const short = ctx.locale.startsWith('fr') &&",
+   "new": "const short = true &&"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "a span across two months is written whole",
+   "old": "partsOf(from)[1] === partsOf(to)[1] &&",
+   "new": "true &&"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "a span over two years tells the year of its first day",
+   "old": "partsOf(from)[0] !== partsOf(to)[0]);\n    return fill",
+   "new": "false);\n    return fill"
   }
  ]
 }
