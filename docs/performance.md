@@ -25,12 +25,18 @@ magnitude, not what a physical machine will do. They are not a promise.
 | Keystroke to the first results (applications) | 16 ms of work | median 7 to 10 ms, worst 18 to 38 ms across runs |
 | Keystroke to complete results with files, 50 ms debounce included | target 150 ms, ceiling 400 ms | 68 ms worst, against a small stand-in index |
 | One file query against a real index of about 2 400 entries | | 63 to 153 ms |
+| Keystroke to the files and folders of a typed word, real index of about 1 700 entries (since 1.3.5) | target 150 ms, ceiling 400 ms | median 78 ms, worst 94 ms (1.3.4: median 152 to 170 ms) |
+| Keystroke to the passages found in the content, same index (since 1.3.5) | ceiling 400 ms | median 138 ms (1.3.4: about 200 ms) |
 | Memory over 150 open/close cycles | no growth once warm | flat after about 110 cycles |
 
-Honest reading of the file numbers: with the real index the whole path is
-expected to take roughly 110 to 200 ms (50 ms debounce plus the query), which
-is within the ceiling and around the target. That figure is an estimate to be
-confirmed on a real desktop.
+Reading of the file numbers: the index answers its queries one after the other.
+Up to 1.3.4, Files, Folders and the content each sent their own query at every
+key and waited for each other: about 150 ms with a real index. Since 1.3.5 Files
+and Folders share a single query and the content is asked once the names are
+found, which brings the files and folders of a typed word to about 80 ms. These
+figures come from the real Luciole in a headless test shell, served a copy of a
+real index by TinySPARQL, a word typed one letter every 120 ms; a physical
+machine will differ.
 
 Memory: GNOME Shell itself grows by a few hundred kB per enable/disable cycle
 even with an empty extension, and its resident memory is noisy. The tests
@@ -87,8 +93,8 @@ no difference that can be measured.
 ## Text in files
 
 Since 1.3.0 a search of three letters or more also asks the index for the documents whose
-content holds the words ("In Contents"). It is the slower search, so it waits 150 ms after the
-last key (the names of files wait 50 ms) and is given up after 400 ms; the files found by their
+content holds the words ("In Contents"). It is the slower search, so it waits 100 ms after the
+last key (150 ms up to 1.3.4; the names of files wait 50 ms), starts once the names are found, and is given up after 400 ms; the files found by their
 name are shown first and are never held up by it. A source that has nothing to do with a text
 ("3*3" for the content) is not run at all. Measured in the headless test shell with its stand-in
 index: the worst time from a key to the complete results went from 114 ms to 170-200 ms, under the
