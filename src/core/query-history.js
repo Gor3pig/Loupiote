@@ -7,7 +7,7 @@
 // serialize() and QueryHistory.from(). A search is remembered only once it was useful (the
 // caller records it when a result is opened), never while it is being typed.
 
-import {sanitizeLabel} from './text.js';
+import {fold, sanitizeLabel} from './text.js';
 import {FILE_TYPES} from './type-filter.js';
 
 export const MAX_QUERIES = 20;
@@ -66,7 +66,7 @@ export class QueryHistory {
      */
     record(query) {
         const text = normalize(query);
-        if (text === '')
+        if (text === '' || isHealthQuery(text))
             return;
         if (this.#entries[0] === text)
             return;
@@ -130,4 +130,8 @@ export class HistoryCursor {
             return null;
         return {position: Math.min(this.#index, entries.length - 1) + 1, total: entries.length};
     }
-}
+}// A body mass index typed with its numbers is about a person's health: it is never remembered.
+const HEALTH_WORDS = /\b(?:imc|bmi|indice de masse corporelle|body mass index)\b/;
+const isHealthQuery = text => HEALTH_WORDS.test(fold(text)) && /\d/.test(text);
+
+

@@ -5,9 +5,12 @@
 // calculation reads it whole or not at all. Pure: the time now, the place and the language are given.
 
 import {bareDate, evaluateCalendar} from './calendar.js';
-import {formatDay} from './datetime.js';
+import {formatDay, momentAt} from './datetime.js';
 import {evaluateDurations} from './durations.js';
+import {evaluateConversions} from './conversions.js';
 import {evaluateMoney} from './money.js';
+import {evaluateMoon} from './moon.js';
+import {evaluateNumbers} from './numbers.js';
 import {evaluateTech} from './tech.js';
 import {evaluateTravel} from './travel.js';
 import {tokenize} from './phrase.js';
@@ -62,13 +65,23 @@ function context({now, zone, locale, gettext}) {
             return [token.y ?? year, token.m, token.d];
         },
         dayName: ([y, m, d]) => formatDay(Date.UTC(y, m - 1, d), 'UTC', locale),
+        // The calendar day of a moment here, and the moments a day starts and ends at here.
+        dayOf: ms => {
+            const [dy, dm, dd] = clockIn(zone, ms);
+            return [dy, dm - 1, dd];
+        },
+        dayBounds: dayMs => {
+            const [dy, dm, dd] = [new Date(dayMs).getUTCFullYear(), new Date(dayMs).getUTCMonth() + 1, new Date(dayMs).getUTCDate()];
+            const following = new Date(dayMs + DAY_MS);
+            return [momentAt(zone, [dy, dm, dd], 0, 0), momentAt(zone, [following.getUTCFullYear(), following.getUTCMonth() + 1, following.getUTCDate()], 0, 0)];
+        },
     };
 }
 
 // The sentences about amounts: money, trips, transfers, hardware, numbers.
 function evaluateAmounts(text, ctx) {
     const tokens = quantify(text);
-    return tokens ? evaluateTravel(tokens, ctx) ?? evaluateTech(tokens, ctx) ?? evaluateMoney(tokens, ctx) : null;
+    return evaluateNumbers(text, ctx) ?? (tokens ? evaluateConversions(tokens, ctx) ?? evaluateTravel(tokens, ctx) ?? evaluateTech(tokens, ctx) ?? evaluateMoney(tokens, ctx) : null);
 }
 
 /**
@@ -91,7 +104,7 @@ export function evaluateSentence(text, {now, zone, locale, gettext = t => t}) {
         if (!tokens)
             return null;
         const ctx = context({now, zone, locale, gettext});
-        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx) ?? evaluateAmounts(text.trim(), ctx);
+        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx) ?? evaluateMoon(text.trim(), ctx) ?? evaluateAmounts(text.trim(), ctx);
         return found ? {...found, text: text.trim().replace(/\s+/g, ' ')} : null;
     } catch {
         // A date out of range, a time zone Intl does not know: not one of these.

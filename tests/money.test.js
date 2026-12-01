@@ -179,7 +179,7 @@ test('money: other ways of saying the same things are understood', () => {
 test('money: what is not a calculation is left to the search', () => {
     for (const phrase of ['10 à 4', '2027 à 4', 'rapport 120 à 3', 'chapitre 3 à 5', 'page 10 à 12', 'budget 2027', 'tva', 'prêt', 'remise',
         'facture 2027 ht.pdf', 'tva 20 %', '15 %', '50 sur', 'pourboire', 'de 80', 'de 80 à', 'à 95', 'taux 3,5 % sur 20 ans', 'prix au kilo',
-        '3 pour 12', '3 pour 12 pour 7 pour 8 pour 9', 'loyer 1350', '1350 à 3 personnes sans', 'moyenne des notes 12 15 18'])
+        '3 pour 12', '3 pour 12 pour 7 pour 8 pour 9', 'loyer 1350', '1350 à 3 personnes sans'])
         assertEquals(ask(phrase), null, phrase);
 });
 

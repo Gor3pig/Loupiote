@@ -106,7 +106,7 @@ test('case, accents, a question mark and extra spaces change nothing', async () 
     const entries = loadCorpus('tests/data/phrases').filter(entry => entry.expected && READY.includes(entry.calc));
     const variants = [
         // (In capitals, "Mb/s" and "MB/s" are the same: a rate in bits or bytes is not guessed.)
-        phrase => (/[kKMGT]b(it)?(\/s|ps)/.test(phrase) ? phrase : phrase.toUpperCase()),
+        phrase => (/[kKMGT]b(it)?(\/s|ps)|\d\s*To\b/.test(phrase) ? phrase : phrase.toUpperCase()),
         phrase => phrase.normalize('NFD').replace(/[̀-ͯ]/g, ''),
         phrase => `${phrase} ?`,
         phrase => `  ${phrase.replace(/ /g, '  ')}  `,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:13+0100\n"
+"POT-Creation-Date: 2026-12-01 22:18+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -20,11 +20,11 @@ msgstr ""
 msgid "from the {start} to the {end}"
 msgstr "du {start} au {end}"
 
-#: src/core/calendar.js
+#: src/core/calendar.js src/core/moon.js
 msgid "today"
 msgstr "aujourd’hui"
 
-#: src/core/calendar.js
+#: src/core/calendar.js src/core/moon.js
 msgid "in {days}"
 msgstr "dans {days}"
 
@@ -401,6 +401,110 @@ msgstr "{a} pour {b}, {c} pour ?"
 msgid "? for {c}, {a} for {b}"
 msgstr "? pour {c}, {a} pour {b}"
 
+#: src/core/moon.js
+msgid "New moon"
+msgstr "Nouvelle lune"
+
+#: src/core/moon.js
+msgid "First quarter"
+msgstr "Premier quartier"
+
+#: src/core/moon.js
+msgid "Full moon"
+msgstr "Pleine lune"
+
+#: src/core/moon.js
+msgid "Last quarter"
+msgstr "Dernier quartier"
+
+#: src/core/moon.js
+msgid "Waxing crescent"
+msgstr "Premier croissant"
+
+#: src/core/moon.js
+msgid "Waxing gibbous"
+msgstr "Lune gibbeuse croissante"
+
+#: src/core/moon.js
+msgid "Waning gibbous"
+msgstr "Lune gibbeuse décroissante"
+
+#: src/core/moon.js
+msgid "Waning crescent"
+msgstr "Dernier croissant"
+
+#: src/core/moon.js
+msgid "{lit} % lit"
+msgstr "{lit} % éclairée"
+
+#: src/core/numbers.js
+msgid "{number} in words"
+msgstr "{number} en lettres"
+
+#: src/core/numbers.js
+msgid "mean"
+msgstr "moyenne"
+
+#: src/core/numbers.js
+msgid "sum"
+msgstr "somme"
+
+#: src/core/numbers.js
+msgid "median"
+msgstr "médiane"
+
+#: src/core/numbers.js
+msgid "minimum"
+msgstr "minimum"
+
+#: src/core/numbers.js
+msgid "maximum"
+msgstr "maximum"
+
+#: src/core/numbers.js
+msgid "{label} of {count} numbers"
+msgstr "{label} de {count} nombres"
+
+#: src/core/numbers.js
+msgid "{numeral} in Arabic numerals"
+msgstr "{numeral} en chiffres arabes"
+
+#: src/core/numbers.js
+msgid "{number} in Roman numerals"
+msgstr "{number} en chiffres romains"
+
+#: src/core/numbers.js
+msgid "{asked} for a {given} of {number}"
+msgstr "{asked} pour une {given} de {number}"
+
+#: src/core/numbers.js
+msgid "width"
+msgstr "largeur"
+
+#: src/core/numbers.js
+msgid "height"
+msgstr "hauteur"
+
+#: src/core/numbers.js
+msgid "underweight"
+msgstr "maigreur"
+
+#: src/core/numbers.js
+msgid "normal weight"
+msgstr "poids normal"
+
+#: src/core/numbers.js
+msgid "overweight"
+msgstr "surpoids"
+
+#: src/core/numbers.js
+msgid "obesity"
+msgstr "obésité"
+
+#: src/core/numbers.js
+msgid "{kilos} kg, {meters} m"
+msgstr "{kilos} kg, {meters} m"
+
 #: src/core/quick-settings.js
 msgid "Dark Style"
 msgstr "Style sombre"
@@ -494,8 +598,10 @@ msgid "{capacity} TB usable"
 msgstr "{capacity} To utiles"
 
 #: src/core/tech.js
-msgid "RAID {level}, {count} disks of {size} TB · failures tolerated: {failures}"
-msgstr "RAID {level}, {count} disques de {size} To · pannes tolérées : {failures}"
+msgid ""
+"RAID {level}, {count} disks of {size} TB · failures tolerated: {failures}"
+msgstr ""
+"RAID {level}, {count} disques de {size} To · pannes tolérées : {failures}"
 
 #: src/core/tech.js
 msgid "{charge} at {volts} V"

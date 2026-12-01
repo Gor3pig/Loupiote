@@ -17,6 +17,8 @@ export const READY = Object.freeze([
     'tva', 'remise', 'part-pourcentage', 'evolution', 'partage', 'pourboire', 'pret', 'epargne', 'prix-unitaire', 'regle-de-trois',
     'transfert', 'trajet', 'allure', 'carburant', 'volume-donnees',
     'electricite', 'ohm', 'densite-ecran', 'raid', 'batterie', 'thermostat',
+    'vitesse', 'surface', 'pression', 'energie',
+    'en-lettres', 'stats', 'romains', 'ratio', 'imc', 'lune',
 ]);
 
 /** "Now" for every corpus: Tuesday 9 March 2027, 14:20 in Paris. */

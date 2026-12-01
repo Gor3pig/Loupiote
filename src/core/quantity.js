@@ -34,7 +34,7 @@ add('time', 2592000, 'mois', 'month', 'months');
 add('time', 31536000, 'an', 'ans', 'annee', 'annees', 'year', 'years');
 add('speed', 1000 / 3600, 'kmh', 'kph');
 add('speed', 1609.344 / 3600, 'mph');
-add('speed', 1852 / 3600, 'kn', 'kt', 'kts', 'noeud', 'noeuds', 'knot', 'knots');
+add('speed', 1852 / 3600, 'kn', 'kt', 'kts', 'noeud', 'noeuds', 'nœud', 'nœuds', 'knot', 'knots');
 add('power', 1, 'w', 'watt', 'watts');
 add('power', 1000, 'kw', 'kilowatt', 'kilowatts');
 add('voltage', 1, 'v', 'volt', 'volts');
@@ -45,9 +45,9 @@ add('resistance', 1000, 'kohm', 'kohms');
 add('energy', 3600, 'wh');
 add('energy', 3600000, 'kwh');
 add('energy', 1, 'j', 'joule', 'joules');
-add('energy', 1000, 'kj');
-add('energy', 4.184, 'cal');
-add('energy', 4184, 'kcal');
+add('energy', 1000, 'kj', 'kilojoule', 'kilojoules');
+add('energy', 4.184, 'cal', 'calorie', 'calories');
+add('energy', 4184, 'kcal', 'kilocalorie', 'kilocalories');
 add('charge', 3.6, 'mah');
 add('charge', 3600, 'ah');
 add('bit', 1, 'bit', 'bits');
@@ -63,8 +63,8 @@ add('byte', 8e12, 'tbyte');
 add('pressure', 100000, 'bar', 'bars');
 add('pressure', 6894.757, 'psi');
 add('pressure', 100, 'hpa');
-add('pressure', 1, 'pa');
-add('pressure', 101325, 'atm');
+add('pressure', 1, 'pa', 'pascal', 'pascals');
+add('pressure', 101325, 'atm', 'atmosphere', 'atmospheres');
 add('area', 1e-6, 'mm2');
 add('area', 1e-4, 'cm2');
 add('area', 1, 'm2');
@@ -87,9 +87,9 @@ const PERCENT_WORDS = new Set(['%', 'pourcent', 'pourcents', 'percent', 'pct']);
 // it ("en Mb/s"); a size does ("4 Go": "Go" and "To" are words otherwise). Without a capital, only
 // "k" is a prefix, and "mb/s" is read as bits.
 function sayDataUnits(raw) {
-    // In capitals only, the case says nothing: "GO" is bytes. (A rate, "MB/S", is bits or bytes: left alone.)
+    // In capitals only, the case says nothing: "GO" is bytes ("TO" is "to"). (A rate, "MB/S", is bits or bytes: left alone.)
     const text = raw !== raw.toLowerCase() && raw === raw.toUpperCase()
-        ? raw.replace(/(?<=\d\s*)([KMGT])O(?![A-Za-z])(?!\s*\d)/g, '$1o')
+        ? raw.replace(/(?<=\d\s*)([KMG])O(?![A-Za-z])(?!\s*\d)/g, '$1o')
         : raw;
     const names = {k: 'k', K: 'k', m: 'm', M: 'm', g: 'g', G: 'g', t: 't', T: 't'};
     const say = (prefix, kind, rate) => {
@@ -105,6 +105,12 @@ function sayDataUnits(raw) {
 // Signs and symbols said in words, so that they are cut apart whatever is around them.
 function sayWord(text) {
     return sayDataUnits(text)
+        // Squared units said in words or with the sign: "m²", "pieds carrés", "square feet", "sq ft", "mile carré".
+        .replace(/(mm|cm|km|m|ft|mi)\s*[²2](?![\d])/gi, (whole, unit) => ` ${unit.toLowerCase()}2 `)
+        .replace(/m[eè]tres?\s+carr[eé]s?|square\s+met(?:er|re)s?/gi, ' m2 ')
+        .replace(/pieds?\s+carr[eé]s?|square\s+f(?:ee|oo)t|sq\.?\s*f(?:ee|oo)?t/gi, ' ft2 ')
+        .replace(/miles?\s+carr[eé]s?|square\s+miles?|sq\.?\s*mi(?:les?)?/gi, ' mi2 ')
+        .replace(/kilom[eè]tres?\s+carr[eé]s?|square\s+kilomet(?:er|re)s?/gi, ' km2 ')
         .replace(/(\d)\s*"/g, '$1 pouces ')
         .replace(/[ΩΩω]/g, ' ohm ')
         .replace(/°\s*[cC]?/g, ' celsius ')

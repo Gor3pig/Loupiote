@@ -1,0 +1,1780 @@
+{
+ "description": "Mutants for the calculations on numbers, conversions and the Moon (numbers.js, conversions.js, moon.js) and for the history that never keeps a body mass index: operators, comparisons and limits of each line, all killed by tests/numbers.test.js. Not listed because equivalent or redundant: guards a later check repeats, the limit on the number of tokens, the unit table's own refusals, the order of the new Moon and the following phase in a search that starts before the first. Checked one by one.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:17 === -> !==",
+   "old": "?.type === ",
+   "new": "?.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:27 < -> <=",
+   "old": "n < ",
+   "new": "n <= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:27 20 -> 21",
+   "old": "n < 20",
+   "new": "n < 21"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:30 <= -> <",
+   "old": "ns <= ",
+   "new": "ns < "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:30 6 -> 7",
+   "old": "= 6",
+   "new": "= 7"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:30 6 -> 5",
+   "old": "= 6",
+   "new": "= 5"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:31 === -> !==",
+   "old": "        return units === 0 ? F",
+   "new": "        return units !== 0 ? F"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:32 === -> !==",
+   "old": "    if (tens === 7",
+   "new": "    if (tens !== 7"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:32 7 -> 8",
+   "old": "= 7",
+   "new": "= 8"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:32 7 -> 6",
+   "old": "= 7",
+   "new": "= 6"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:34 === -> !==",
+   "old": "    if (tens === 8",
+   "new": "    if (tens !== 8"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:34 8 -> 9",
+   "old": "== 8",
+   "new": "== 9"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:34 8 -> 7",
+   "old": "== 8",
+   "new": "== 7"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:35 === -> !==",
+   "old": "        return units === 0 ? `",
+   "new": "        return units !== 0 ? `"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:43 === -> !==",
+   "old": "ds === ",
+   "new": "ds !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:47 > -> >=",
+   "old": "    if (rest > 0)",
+   "new": "    if (rest >= 0)"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:54 === -> !==",
+   "old": "chWords(n) {\n    if (n === 0)",
+   "new": "chWords(n) {\n    if (n !== 0)"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:60 === -> !==",
+   "old": "f (group === ",
+   "new": "f (group !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:62 + -> -",
+   "old": "(i + ",
+   "new": "(i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:64 === -> !==",
+   "old": "(name === ",
+   "new": "(name !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:65 === -> !==",
+   "old": "h(group === ",
+   "new": "h(group !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:82 >= -> >",
+   "old": "n >= ",
+   "new": "n > "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:82 100 -> 101",
+   "old": "= 100",
+   "new": "= 101"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:82 100 -> 99",
+   "old": "= 100",
+   "new": "= 99"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:85 > -> >=",
+   "old": "    if (rest > 0 ",
+   "new": "    if (rest >= 0 "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:85 < -> <=",
+   "old": "t < ",
+   "new": "t <= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:85 && -> ||",
+   "old": "t > 0 && ",
+   "new": "t > 0 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:85 20 -> 21",
+   "old": "t < 20",
+   "new": "t < 21"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:87 >= -> >",
+   "old": "st >= ",
+   "new": "st > "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:87 20 -> 21",
+   "old": "= 20",
+   "new": "= 21"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:88 === -> !==",
+   "old": "0 === ",
+   "new": "0 !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:94 === -> !==",
+   "old": "shWords(n) {\n    if (n === 0)",
+   "new": "shWords(n) {\n    if (n !== 0)"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:98 === -> !==",
+   "old": "> (group === ",
+   "new": "> (group !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:110 >= -> >",
+   "old": "n.v >= ",
+   "new": "n.v > "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:110 < -> <=",
+   "old": "| token.v < ",
+   "new": "| token.v <= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:110 || -> &&",
+   "old": "v) || ",
+   "new": "v) && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:110 || -> &&",
+   "old": "< 0 || ",
+   "new": "< 0 && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:112 === -> !==",
+   "old": "2.type === ",
+   "new": "2.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:115 === -> !==",
+   "old": "ch === ",
+   "new": "ch !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:120 || -> &&",
+   "old": "> 2 || ",
+   "new": "> 2 && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:120 2 -> 3",
+   "old": "> 2",
+   "new": "> 3"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:140 > -> >=",
+   "old": "?.length > ",
+   "new": "?.length >= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:141 === -> !==",
+   "old": "));\n    const words = tokens.filter(token => token.type === 'word');",
+   "new": "));\n    const words = tokens.filter(token => token.type !== 'word');"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:143 === -> !==",
+   "old": "s.some(token => token.type === ",
+   "new": "s.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:143 && -> ||",
+   "old": "p' && ",
+   "new": "p' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:143 || -> &&",
+   "old": ")) || ",
+   "new": ")) && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:145 - -> +",
+   "old": "a - ",
+   "new": "a + "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:148 + -> -",
+   "old": "e: values.reduce((sum, v) => sum + ",
+   "new": "e: values.reduce((sum, v) => sum - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:149 + -> -",
+   "old": "m: values.reduce((sum, v) => sum + ",
+   "new": "m: values.reduce((sum, v) => sum - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:150 === -> !==",
+   "old": "2 === ",
+   "new": "2 !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:150 + -> -",
+   "old": "] + ",
+   "new": "] - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:150 - -> +",
+   "old": "e - ",
+   "new": "e + "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:152 - -> +",
+   "old": "h - ",
+   "new": "h + "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:168 >= -> >",
+   "old": "ft >= ",
+   "new": "ft > "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 === -> !==",
+   "old": " rest === ",
+   "new": " rest !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 === -> !==",
+   "old": ") === ",
+   "new": ") !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 >= -> >",
+   "old": "e >= ",
+   "new": "e > "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 <= -> <",
+   "old": "e <= ",
+   "new": "e < "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 && -> ||",
+   "old": "'' && ",
+   "new": "'' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 && -> ||",
+   "old": ">= 1 && ",
+   "new": ">= 1 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 && -> ||",
+   "old": "9 && ",
+   "new": "9 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 3999 -> 4000",
+   "old": "= 3999",
+   "new": "= 4000"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:188 3999 -> 3998",
+   "old": "= 3999",
+   "new": "= 3998"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:199 === -> !==",
+   "old": "    if (raw.length === 0",
+   "new": "    if (raw.length !== 0"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:203 === -> !==",
+   "old": "    if (raw.length === 1",
+   "new": "    if (raw.length !== 1"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:204 4 -> 3",
+   "old": "= 4",
+   "new": "= 3"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:205 === -> !==",
+   "old": "ue === ",
+   "new": "ue !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:209 !== -> ===",
+   "old": "d) !== ",
+   "new": "d) === "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:209 && -> ||",
+   "old": "d) && ",
+   "new": "d) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:210 !== -> ===",
+   "old": ")) !== ",
+   "new": ")) === "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:210 && -> ||",
+   "old": "t(folded[i]) && ",
+   "new": "t(folded[i]) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:210 && -> ||",
+   "old": "s(folded[i]) && ",
+   "new": "s(folded[i]) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:212 && -> ||",
+   "old": "l.includes(raw[i]) && ",
+   "new": "l.includes(raw[i]) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:212 && -> ||",
+   "old": "s.includes(raw[i]) && ",
+   "new": "s.includes(raw[i]) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:215 === -> !==",
+   "old": "e && digits.length === ",
+   "new": "e && digits.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:215 === -> !==",
+   "old": "(numeral.length === ",
+   "new": "(numeral.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:215 === -> !==",
+   "old": "| numeral.length === ",
+   "new": "| numeral.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:215 === -> !==",
+   "old": "Numeral.length === ",
+   "new": "Numeral.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:215 || -> &&",
+   "old": "=== 1 || ",
+   "new": "=== 1 && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:221 === -> !==",
+   "old": "d && digits.length === ",
+   "new": "d && digits.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:221 === -> !==",
+   "old": "& numeral.length === ",
+   "new": "& numeral.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:221 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:221 && -> ||",
+   "old": "its.length === 1 && ",
+   "new": "its.length === 1 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:221 && -> ||",
+   "old": "& numeral.length === 0 && ",
+   "new": "& numeral.length === 0 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:223 > -> >=",
+   "old": "| value > ",
+   "new": "| value >= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:223 || -> &&",
+   "old": "< 1 || ",
+   "new": "< 1 && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:223 3999 -> 4000",
+   "old": "> 3999",
+   "new": "> 4000"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:223 3999 -> 3998",
+   "old": "> 3999",
+   "new": "> 3998"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:232 === -> !==",
+   "old": "b === ",
+   "new": "b !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:242 === -> !==",
+   "old": "os = tokens.filter(token => token.type === ",
+   "new": "os = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:243 === -> !==",
+   "old": "');\n    const words = tokens.filter(token => token.type === 'word');",
+   "new": "');\n    const words = tokens.filter(token => token.type !== 'word');"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:245 === -> !==",
+   "old": "d(token => token.type === ",
+   "new": "d(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:246 === -> !==",
+   "old": ").length === ",
+   "new": ").length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:246 2 -> 3",
+   "old": "== 2",
+   "new": "== 3"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:246 2 -> 1",
+   "old": "== 2",
+   "new": "== 1"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:248 > -> >=",
+   "old": "& value > ",
+   "new": "& value >= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:248 && -> ||",
+   "old": "e) && ",
+   "new": "e) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 === -> !==",
+   "old": "    if (ratios.length === 1",
+   "new": "    if (ratios.length !== 1"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 === -> !==",
+   "old": "rs.length === ",
+   "new": "rs.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 > -> >=",
+   "old": "a > ",
+   "new": "a >= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 > -> >=",
+   "old": "b > ",
+   "new": "b >= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 && -> ||",
+   "old": "os.length === 1 && ",
+   "new": "os.length === 1 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 && -> ||",
+   "old": "rs.length === 1 && ",
+   "new": "rs.length === 1 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 && -> ||",
+   "old": "1 && onlyWords(words, RATIO_WORDS) && ",
+   "new": "1 && onlyWords(words, RATIO_WORDS) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:255 && -> ||",
+   "old": "a > 0 && ",
+   "new": "a > 0 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:260 === -> !==",
+   "old": ").filter(token => token.type === ",
+   "new": ").filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:260 !== -> ===",
+   "old": "w !== ",
+   "new": "w === "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:260 && -> ||",
+   "old": "d' && ",
+   "new": "d' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:260 + -> -",
+   "old": "t + ",
+   "new": "t - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:263 === -> !==",
+   "old": "(given === ",
+   "new": "(given !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:266 === -> !==",
+   "old": "d = given === ",
+   "new": "d = given !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:267 === -> !==",
+   "old": "e = given === ",
+   "new": "e = given !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:267 * -> /",
+   "old": "? numbers[0].v * ",
+   "new": "? numbers[0].v / "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:267 * -> /",
+   "old": ": numbers[0].v * ",
+   "new": ": numbers[0].v / "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:285 < -> <=",
+   "old": " i < ",
+   "new": " i <= "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:287 && -> ||",
+   "old": "f(token) && ",
+   "new": "f(token) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:289 + -> -",
+   "old": ") + ",
+   "new": ") - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 === -> !==",
+   "old": "(token.type === ",
+   "new": "(token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 === -> !==",
+   "old": "(token.type === 'qty' && token.unit.kind === ",
+   "new": "(token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 === -> !==",
+   "old": ".name === ",
+   "new": ".name !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "(token.type === 'qty' && ",
+   "new": "(token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "(token.type === 'qty' && token.unit.kind === 'length' && ",
+   "new": "(token.type === 'qty' && token.unit.kind === 'length' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "m' && ",
+   "new": "m' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "3 && ",
+   "new": "3 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "1]) && ",
+   "new": "1]) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 && -> ||",
+   "old": "v >= 10 && ",
+   "new": "v >= 10 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 + -> -",
+   "old": "ber(tokens[i + ",
+   "new": "ber(tokens[i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 + -> -",
+   "old": ") && tokens[i + ",
+   "new": ") && tokens[i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:290 + -> -",
+   "old": "0 && tokens[i + ",
+   "new": "0 && tokens[i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:291 + -> -",
+   "old": "ger(tokens[i + ",
+   "new": "ger(tokens[i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:292 + -> -",
+   "old": "v + ",
+   "new": "v - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:292 + -> -",
+   "old": "+ tokens[i + ",
+   "new": "+ tokens[i - "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:298 === -> !==",
+   "old": "weights = split.filter(token => token.type === ",
+   "new": "weights = split.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:298 === -> !==",
+   "old": "weights = split.filter(token => token.type === 'qty' && token.unit.kind === ",
+   "new": "weights = split.filter(token => token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:298 === -> !==",
+   "old": "ze === ",
+   "new": "ze !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:298 && -> ||",
+   "old": "weights = split.filter(token => token.type === 'qty' && ",
+   "new": "weights = split.filter(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:298 && -> ||",
+   "old": "s' && ",
+   "new": "s' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:299 === -> !==",
+   "old": "heights = split.filter(token => token.type === ",
+   "new": "heights = split.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:299 === -> !==",
+   "old": "heights = split.filter(token => token.type === 'qty' && token.unit.kind === ",
+   "new": "heights = split.filter(token => token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:299 && -> ||",
+   "old": "heights = split.filter(token => token.type === 'qty' && ",
+   "new": "heights = split.filter(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:299 && -> ||",
+   "old": " token.type === 'qty' && token.unit.kind === 'length' && ",
+   "new": " token.type === 'qty' && token.unit.kind === 'length' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:302 === -> !==",
+   "old": "  if (heights.length === ",
+   "new": "  if (heights.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:302 === -> !==",
+   "old": "1 && bare.length === ",
+   "new": "1 && bare.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:302 && -> ||",
+   "old": "hts.length === 1 && ",
+   "new": "hts.length === 1 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:303 * -> /",
+   "old": "ts[0].v * ",
+   "new": "ts[0].v / "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:304 === -> !==",
+   "old": "e if (heights.length === ",
+   "new": "e if (heights.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:304 === -> !==",
+   "old": "0 && bare.length === ",
+   "new": "0 && bare.length !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:306 === -> !==",
+   "old": "ds = split.filter(token => token.type === ",
+   "new": "ds = split.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:307 === -> !==",
+   "old": "rs === ",
+   "new": "rs !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:307 !== -> ===",
+   "old": "ts.length !== ",
+   "new": "ts.length === "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:307 && -> ||",
+   "old": "s >= 0.8 && ",
+   "new": "s >= 0.8 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 === -> !==",
+   "old": "t.some(token => token.type === ",
+   "new": "t.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 && -> ||",
+   "old": "e(token => token.type === 'qty' && ",
+   "new": "e(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 && -> ||",
+   "old": "weights.includes(token) && ",
+   "new": "weights.includes(token) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 && -> ||",
+   "old": "heights.includes(token) && ",
+   "new": "heights.includes(token) || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:308 || -> &&",
+   "old": "h') || ",
+   "new": "h') && "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:311 && -> ||",
+   "old": "s >= 10 && ",
+   "new": "s >= 10 || "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:311 10 -> 9",
+   "old": "s >= 10",
+   "new": "s >= 9"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:311 500 -> 501",
+   "old": " 500",
+   "new": " 501"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:313 * -> /",
+   "old": "s * ",
+   "new": "s / "
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:314 25 -> 26",
+   "old": "25",
+   "new": "26"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:314 25 -> 24",
+   "old": "25",
+   "new": "24"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:314 30 -> 31",
+   "old": "30",
+   "new": "31"
+  },
+  {
+   "file": "src/core/numbers.js",
+   "label": "numbers.js:314 30 -> 29",
+   "old": "30",
+   "new": "29"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 === -> !==",
+   "old": "?.type === ",
+   "new": "?.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 === -> !==",
+   "old": "].op === ",
+   "new": "].op !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 && -> ||",
+   "old": "?.type === 'op' && ",
+   "new": "?.type === 'op' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": "= tokens[i + ",
+   "new": "= tokens[i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": "& tokens[i + ",
+   "new": "& tokens[i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": " wordOf(tokens[i + ",
+   "new": " wordOf(tokens[i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": "        if (kind === 'speed' && u",
+   "new": "        if (kind !== 'speed' && u"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": " unit?.kind === ",
+   "new": " unit?.kind !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": "Unit?.kind === ",
+   "new": "Unit?.kind !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 <= -> <",
+   "old": " <= ",
+   "new": " < "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "        if (kind === 'speed' && u",
+   "new": "        if (kind === 'speed' || u"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "h' && ",
+   "new": "h' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "e' && ",
+   "new": "e' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 3600 -> 3599",
+   "old": "= 3600",
+   "new": "= 3599"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:40 + -> -",
+   "old": "`, indices: [i, i + ",
+   "new": "`, indices: [i, i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:40 + -> -",
+   "old": "`, indices: [i, i + 1, i + ",
+   "new": "`, indices: [i, i + 1, i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:43 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:43 && -> ||",
+   "old": "!(kind === 'speed' && ",
+   "new": "!(kind === 'speed' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:56 === -> !==",
+   "old": "s.filter(token => token.type === ",
+   "new": "s.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:56 && -> ||",
+   "old": "r(token => token.type === 'qty' && ",
+   "new": "r(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 === -> !==",
+   "old": "e(token => token.type === ",
+   "new": "e(token => token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 !== -> ===",
+   "old": "h !== ",
+   "new": "h === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 !== -> ===",
+   "old": "& token !== ",
+   "new": "& token === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 && -> ||",
+   "old": "e(token => token.type === 'qty' && ",
+   "new": "e(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:63 !== -> ===",
+   "old": "> token !== ",
+   "new": "> token === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:63 && -> ||",
+   "old": "e && ",
+   "new": "e || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:64 === -> !==",
+   "old": "t.filter(token => token.type === ",
+   "new": "t.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:64 === -> !==",
+   "old": "(token.type === ",
+   "new": "(token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:64 === -> !==",
+   "old": "n.op === ",
+   "new": "n.op !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:64 !== -> ===",
+   "old": "e !== ",
+   "new": "e === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:64 || -> &&",
+   "old": ") || ",
+   "new": ") && "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:66 * -> /",
+   "old": "v * ",
+   "new": "v / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:17 86400000 -> 86400001",
+   "old": "86400000",
+   "new": "86400001"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:24 * -> /",
+   "old": "n(degrees * ",
+   "new": "n(degrees / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:35 * -> /",
+   "old": "C * ",
+   "new": "C / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:35 * -> /",
+   "old": "37 * ",
+   "new": "37 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:35 * -> /",
+   "old": "015 * ",
+   "new": "015 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:35 * -> /",
+   "old": "73 * ",
+   "new": "73 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:36 * -> /",
+   "old": "16 * ",
+   "new": "16 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:36 * -> /",
+   "old": "74 * ",
+   "new": "74 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:37 + -> -",
+   "old": "4 + ",
+   "new": "4 - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:37 * -> /",
+   "old": "67 * ",
+   "new": "67 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:37 * -> /",
+   "old": "14 * ",
+   "new": "14 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:37 * -> /",
+   "old": ".00000011 * ",
+   "new": ".00000011 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:38 * -> /",
+   "old": "528 * ",
+   "new": "528 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:38 * -> /",
+   "old": "82 * ",
+   "new": "82 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:38 * -> /",
+   "old": "238 * ",
+   "new": "238 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:38 * -> /",
+   "old": "58 * ",
+   "new": "58 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:39 * -> /",
+   "old": "84 * ",
+   "new": "84 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:39 * -> /",
+   "old": "118 * ",
+   "new": "118 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:39 * -> /",
+   "old": "227 * ",
+   "new": "227 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:39 * -> /",
+   "old": "000000011 * ",
+   "new": "000000011 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:40 - -> +",
+   "old": "46 - ",
+   "new": "46 + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:40 * -> /",
+   "old": "88 * ",
+   "new": "88 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:40 * -> /",
+   "old": "672 * ",
+   "new": "672 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:40 * -> /",
+   "old": "215 * ",
+   "new": "215 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:41 + -> -",
+   "old": "1 + ",
+   "new": "1 - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:41 * -> /",
+   "old": " 1 * ",
+   "new": " 1 / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:43 === -> !==",
+   "old": "(quarter === ",
+   "new": "(quarter !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:43 === -> !==",
+   "old": "| quarter === ",
+   "new": "| quarter !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:43 || -> &&",
+   "old": "0 || ",
+   "new": "0 && "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:43 2 -> 3",
+   "old": "r === 2",
+   "new": "r === 3"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:43 2 -> 1",
+   "old": "r === 2",
+   "new": "r === 1"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:44 === -> !==",
+   "old": "h] = quarter === ",
+   "new": "h] = quarter !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "a * sin(mm) + ",
+   "new": "a * sin(mm) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "n(m) + ",
+   "new": "n(m) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "c * sin(2 * mm) + ",
+   "new": "c * sin(2 * mm) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "(2 * f) + ",
+   "new": "(2 * f) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "g * e * sin(mm - m) + ",
+   "new": "g * e * sin(mm - m) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "h * e * sin(mm + ",
+   "new": "h * e * sin(mm - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 + -> -",
+   "old": "h * e * sin(mm + m) + ",
+   "new": "h * e * sin(mm + m) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:46 - -> +",
+   "old": "g * e * sin(mm - ",
+   "new": "g * e * sin(mm + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:50 + -> -",
+   "old": "1 * sin(mm) + ",
+   "new": "1 * sin(mm) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:50 + -> -",
+   "old": "3 * e * sin(mm + ",
+   "new": "3 * e * sin(mm - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:50 + -> -",
+   "old": "3 * e * sin(mm + m) + ",
+   "new": "3 * e * sin(mm + m) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:50 + -> -",
+   "old": "2 * sin(2 * mm) + ",
+   "new": "2 * sin(2 * mm) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:50 - -> +",
+   "old": "(m) - ",
+   "new": "(m) + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:58 - -> +",
+   "old": "e - ",
+   "new": "e + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:58 - -> +",
+   "old": "S - ",
+   "new": "S + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:58 * -> /",
+   "old": "X) * ",
+   "new": "X) / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:62 + -> -",
+   "old": "S + ",
+   "new": "S - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:62 - -> +",
+   "old": "X - ",
+   "new": "X + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:66 + -> -",
+   "old": "< lunationAt(ms) + ",
+   "new": "< lunationAt(ms) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:66 - -> +",
+   "old": "= lunationAt(ms) - ",
+   "new": "= lunationAt(ms) + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:67 + -> -",
+   "old": "        const time = phaseTime(k + p",
+   "new": "        const time = phaseTime(k - p"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:68 >= -> >",
+   "old": "        if (time >= m",
+   "new": "        if (time > m"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:76 + -> -",
+   "old": "= lunationAt(ms) + ",
+   "new": "= lunationAt(ms) - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:76 - -> +",
+   "old": "> lunationAt(ms) - ",
+   "new": "> lunationAt(ms) + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:79 + -> -",
+   "old": ": phaseTime(k + ",
+   "new": ": phaseTime(k - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:87 + -> -",
+   "old": "l = phaseTime(k + ",
+   "new": "l = phaseTime(k - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 - -> +",
+   "old": "? Math.PI * (ms - ",
+   "new": "? Math.PI * (ms + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 - -> +",
+   "old": "l - ",
+   "new": "l + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 - -> +",
+   "old": "+ Math.PI * (ms - ",
+   "new": "+ Math.PI * (ms + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 - -> +",
+   "old": "l) / (end - ",
+   "new": "l) / (end + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 * -> /",
+   "old": "? Math.PI * ",
+   "new": "? Math.PI / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:88 * -> /",
+   "old": "+ Math.PI * ",
+   "new": "+ Math.PI / "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:89 - -> +",
+   "old": "(1 - ",
+   "new": "(1 + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:97 + -> -",
+   "old": "        const time = phaseTime(k + s",
+   "new": "        const time = phaseTime(k - s"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:98 && -> ||",
+   "old": "rt && ",
+   "new": "rt || "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:101 > -> >=",
+   "old": "ts.length > ",
+   "new": "ts.length >= "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:104 + -> -",
+   "old": "Start + ",
+   "new": "Start - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:106 - -> +",
+   "old": "n - ",
+   "new": "n + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:106 - -> +",
+   "old": "t) / (end - ",
+   "new": "t) / (end + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:132 === -> !==",
+   "old": "ds = tokens.filter(token => token.type === ",
+   "new": "ds = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:133 === -> !==",
+   "old": "es = tokens.filter(token => token.type === ",
+   "new": "es = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:134 !== -> ===",
+   "old": "> token.type !== ",
+   "new": "> token.type === "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:134 !== -> ===",
+   "old": "& token.type !== ",
+   "new": "& token.type === "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:134 && -> ||",
+   "old": "' && ",
+   "new": "' || "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:135 > -> >=",
+   "old": "es.length > ",
+   "new": "es.length >= "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:135 > -> >=",
+   "old": "rs.length > ",
+   "new": "rs.length >= "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:138 === -> !==",
+   "old": "d === ",
+   "new": "d !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:138 === -> !==",
+   "old": "] === ",
+   "new": "] !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:138 && -> ||",
+   "old": "st && ",
+   "new": "st || "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:138 + -> -",
+   "old": "i + ",
+   "new": "i - "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:139 === -> !==",
+   "old": "m.length === ",
+   "new": "m.length !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:139 2 -> 1",
+   "old": "h === 2",
+   "new": "h === 1"
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:140 === -> !==",
+   "old": " dates.length === ",
+   "new": " dates.length !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:140 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:140 && -> ||",
+   "old": "0 && ",
+   "new": "0 || "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:145 - -> +",
+   "old": ")) - ",
+   "new": ")) + "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:151 === -> !==",
+   "old": "(dates.length === ",
+   "new": "(dates.length !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:151 || -> &&",
+   "old": "d || ",
+   "new": "d && "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:151 || -> &&",
+   "old": "= 1 || ",
+   "new": "= 1 && "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:155 === -> !==",
+   "old": "y === ",
+   "new": "y !== "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:155 || -> &&",
+   "old": "l || ",
+   "new": "l && "
+  },
+  {
+   "file": "src/core/moon.js",
+   "label": "moon.js:155 * -> /",
+   "old": "0 * ",
+   "new": "0 / "
+  },
+  {
+   "file": "src/core/query-history.js",
+   "label": "a body mass index is remembered",
+   "old": "if (text === '' || isHealthQuery(text))",
+   "new": "if (text === '')"
+  },
+  {
+   "file": "src/core/query-history.js",
+   "label": "a search with the word imc and no number is not remembered",
+   "old": "HEALTH_WORDS.test(fold(text)) && /\\d/.test(text)",
+   "new": "HEALTH_WORDS.test(fold(text))"
+  },
+  {
+   "file": "src/core/query-history.js",
+   "label": "a number alone is a body mass index",
+   "old": "HEALTH_WORDS.test(fold(text)) && /\\d/.test(text)",
+   "new": "/\\d/.test(text)"
+  },
+  {
+   "file": "src/core/query-history.js",
+   "label": "the English name of the index is remembered",
+   "old": "|body mass index)",
+   "new": ")"
+  }
+ ]
+}
