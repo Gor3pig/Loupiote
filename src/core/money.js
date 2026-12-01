@@ -1,0 +1,398 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Money asked in a sentence, worked out here (no currency is converted):
+//   "120 TTC en HT", "50 HT à 5,5 %"              tax added or taken off (20 % by default)
+//   "89 moins 15 %", "20% off 59.99"               a price after a discount
+//   "45 sur 60 en %", "de 80 à 95"                 a part in percent, a change in percent
+//   "87,50 à 4", "pourboire 15 % sur 64"           a bill shared, a tip
+//   "prêt 200000 à 3,5 % sur 20 ans"               the monthly payment of a loan (before insurance)
+//   "1000 à 3 % pendant 10 ans"                    savings with compound interest
+//   "2,49 les 750 g au kg", "3 pour 12, 7 pour ?"  a price per kilo or litre, a rule of three
+// The whole sentence must be understood: a word that is not one of these calculations' leaves it to
+// the search. Pure: the language is given.
+
+import {hasWord, onlyWords} from './phrase.js';
+import {formatMoney, plainNumber, unitOf} from './quantity.js';
+
+const set = (...words) => new Set(words);
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));
+const answer = (calc, fields, result, detail) => ({kind: 'calc', calc, answer: {calc, ...fields}, result, detail, full: `${detail} = ${result}`});
+
+const isNumber = token => token?.type === 'num';
+const isAmount = token => token?.type === 'num' || token?.type === 'pct';
+const valueOf = token => token.v;
+const wordOf = token => (token?.type === 'word' ? token.w : null);
+const signOf = tokens => (tokens.some(token => token.type === 'cur') ? '€' : '');
+
+// The numbers of a sentence, with where they stand.
+const numbers = tokens => tokens.map((token, index) => ({token, index})).filter(({token}) => isNumber(token));
+
+// The word after a token, the currency signs left out ("80 € HT": "ht").
+function wordAfter(tokens, index) {
+    for (let i = index + 1; i < tokens.length; i++) {
+        if (tokens[i].type !== 'cur')
+            return wordOf(tokens[i]);
+    }
+    return null;
+}
+
+const wordBefore = (tokens, index) => (index > 0 ? wordOf(tokens[index - 1]) : null);
+
+// --- Tax -------------------------------------------------------------------------------------
+
+const VAT_WORDS = set('tva', 'vat', 'ht', 'ttc', 'hors', 'taxe', 'taxes', 'toutes', 'prix', 'montant', 'fait', 'excl', 'incl',
+    'including', 'excluding', 'without', 'with', 'before', 'after', 'price', 'to', 'sur', 'on', 'taux', 'avant', 'sans', 'avec',
+    'pour', 'tax', 'net', 'gross', 'brut', 'at', 'a', 'euros', 'taxable', 'convertir', 'convert', 'calcul', 'calculer', 'plus', 'is', 'what', 'quoi');
+const VAT_CUES = set('tva', 'vat', 'ht', 'ttc');
+const EXCLUDING = set('ht', 'excl', 'excluding', 'hors');
+const INCLUDING = set('ttc', 'incl', 'including');
+const WITHOUT = set('sans', 'without', 'before', 'hors', 'excl', 'excluding', 'avant');
+
+function tax(tokens, ctx) {
+    if (!hasWord(tokens, VAT_CUES) || !onlyWords(tokens, VAT_WORDS))
+        return null;
+    const percents = tokens.filter(token => token.type === 'pct');
+    const list = numbers(tokens);
+    // The rate: a percentage, or the number after "tva", "vat", "taux".
+    let rate = percents.length === 1 ? percents[0].v : null;
+    let amounts = list;
+    if (rate === null) {
+        const mark = list.find(({index}) => ['tva', 'vat', 'taux'].includes(wordBefore(tokens, index)));
+        if (mark) {
+            rate = mark.token.v;
+            amounts = list.filter(item => item !== mark);
+        }
+    }
+    if (percents.length > 1 || amounts.length !== 1)
+        return null;
+    rate ??= 20;
+    if (!(rate >= 0 && rate <= 100))
+        return null;
+    const {token, index} = amounts[0];
+    const after = wordAfter(tokens, index);
+    const before = wordBefore(tokens, index);
+    let tag;
+    if (EXCLUDING.has(after))
+        tag = 'ht';
+    else if (INCLUDING.has(after))
+        tag = 'ttc';
+    else if (before === 'ht')
+        tag = 'ht';
+    else if (before === 'ttc')
+        tag = 'ttc';
+    else if (hasWord(tokens, WITHOUT))
+        tag = 'ttc';
+    else
+        tag = 'ht';
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    const [ht, ttc] = tag === 'ht' ? [token.v, token.v * (1 + rate / 100)] : [token.v / (1 + rate / 100), token.v];
+    const detail = fill(_('{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT'), {ht: formatMoney(ht, locale, sign), rate: plainNumber(rate, locale), ttc: formatMoney(ttc, locale, sign)});
+    const result = tag === 'ht' ? fill(_('{amount} incl. VAT'), {amount: formatMoney(ttc, locale, sign)}) : fill(_('{amount} excl. VAT'), {amount: formatMoney(ht, locale, sign)});
+    return answer('tva', {ht, ttc}, result, detail);
+}
+
+// --- A discount ------------------------------------------------------------------------------
+
+const DISCOUNT_WORDS = set('remise', 'reduction', 'solde', 'soldee', 'soldes', 'off', 'discount', 'less', 'apres', 'after', 'prix', 'price',
+    'avec', 'sur', 'on', 'a', 'de', 'of', 'minus', 'moins', 'sale', 'rabais', 'promo', 'promotion', 'deduit', 'deduct', 'with', 'for', 'at',
+    'get', 'take', 'taken', 'after', 'apres', 'soit', 'cest', 'combien', 'coute', 'cost', 'costs', 'now', 'maintenant');
+const DISCOUNT_CUES = set('remise', 'reduction', 'solde', 'soldee', 'soldes', 'off', 'discount', 'less', 'minus', 'moins', 'sale', 'rabais', 'promo');
+
+function discount(tokens, ctx) {
+    const list = tokens.filter(token => token.type === 'num');
+    const percents = tokens.filter(token => token.type === 'pct');
+    if (list.length !== 1 || percents.length !== 1 || !onlyWords(tokens, DISCOUNT_WORDS))
+        return null;
+    // The sign before the percentage ("120 - 30 %", "-15 % sur 200") or a word that says it.
+    const at = tokens.indexOf(percents[0]);
+    const signed = tokens[at - 1]?.type === 'op' && tokens[at - 1].op === '-';
+    if (!signed && !hasWord(tokens, DISCOUNT_CUES))
+        return null;
+    const amount = list[0].v;
+    const value = amount * (1 - percents[0].v / 100);
+    if (percents[0].v > 100)
+        return null;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    const detail = fill(_('{amount} − {rate} %'), {amount: formatMoney(amount, locale, sign), rate: plainNumber(percents[0].v, locale)});
+    return answer('remise', {value}, formatMoney(value, locale, sign), detail);
+}
+
+// --- A part in percent, a change in percent --------------------------------------------------
+
+// The numbers of a sentence; a percentage that is the second one is one too ("from 60 to 48 percent").
+function numbersOrLastPercent(tokens) {
+    const list = tokens.filter(token => token.type === 'num');
+    const percents = tokens.filter(token => token.type === 'pct');
+    return percents.length === 1 && list.length === 1 && tokens.indexOf(percents[0]) > tokens.indexOf(list[0]) ? [list[0], percents[0]] : list;
+}
+
+const PERCENT_ASKED = set('%', 'pourcentage', 'pourcent', 'percent', 'percentage', 'pct', 'part', 'proportion');
+const PART_WORDS = set('sur', 'de', 'dans', 'of', 'out', 'quel', 'quelle', 'what', 'is', 'as', 'en', 'in', 'combien', 'fait', 'part', 'proportion',
+    '%', 'pourcentage', 'pourcent', 'percent', 'percentage', 'pct', 'pourcents', 'cent', 'pour', 'represente', 'represent');
+
+function part(tokens, ctx) {
+    // "18 out of 24 percent": the last number is followed by the word, which the cutting made a percentage.
+    const list = numbersOrLastPercent(tokens);
+    const asked = hasWord(tokens, PERCENT_ASKED) || tokens.some(token => token.type === 'pct');
+    if (list.length !== 2 || !asked || !onlyWords(tokens, PART_WORDS) || tokens.filter(token => token.type === 'pct').length > 1)
+        return null;
+    // The word that joins the two numbers: "45 sur 60", "30 of 120", "12 est quel pourcentage de 80" ("de 80 à 95" is a change).
+    const between = tokens.slice(tokens.indexOf(list[0]) + 1, tokens.indexOf(list[1])).filter(token => token.type === 'word').map(token => token.w);
+    if (!between.some(word => ['sur', 'dans', 'of', 'out', 'de'].includes(word)) || between.some(word => ['a', 'to', 'et', 'and'].includes(word)) || list[1].v === 0)
+        return null;
+    const percent = list[0].v / list[1].v * 100;
+    const {locale, _} = ctx;
+    const detail = fill(_('{part} of {whole}'), {part: plainNumber(list[0].v, locale), whole: plainNumber(list[1].v, locale)});
+    return answer('part-pourcentage', {percent}, `${plainNumber(percent, locale)} %`, detail);
+}
+
+const CHANGE_WORDS = set('in', 'evolution', 'variation', 'hausse', 'baisse', 'augmentation', 'diminution', 'increase', 'decrease', 'change',
+    'percent', 'percentage', 'pourcentage', '%', 'taux', 'entre', 'between', 'from', 'to', 'et', 'and', 'combien', 'en', 'de', 'a',
+    'pct', 'pourcent', 'rise', 'drop', 'growth', 'croissance', 'reduction');
+const CHANGE_ASKED = set('evolution', 'variation', 'hausse', 'baisse', 'augmentation', 'diminution', 'increase', 'decrease', 'change',
+    'percent', 'percentage', 'pourcentage', '%', 'taux', 'rise', 'drop', 'growth', 'croissance', 'pct', 'pourcent');
+
+function change(tokens, ctx) {
+    const list = numbersOrLastPercent(tokens);
+    if (list.length !== 2 || !onlyWords(tokens.filter(token => !(token.type === 'op' && ['-', '>'].includes(token.op))), CHANGE_WORDS))
+        return null;
+    const first = tokens.find(token => token.type !== 'cur');
+    const opening = first?.type === 'word' && ['de', 'from', 'entre', 'between'].includes(first.w);
+    const arrow = tokens.some(token => token.type === 'op' && token.op === '>');
+    if (!(opening || arrow || hasWord(tokens, CHANGE_ASKED)) || list[0].v === 0)
+        return null;
+    // Percent signs of the last number only: "from 60 to 48 percent".
+    if (tokens.some(token => token.type === 'pct' && token !== list[1]))
+        return null;
+    const percent = (list[1].v - list[0].v) / list[0].v * 100;
+    const {locale, _} = ctx;
+    const detail = fill(_('from {from} to {to}'), {from: plainNumber(list[0].v, locale), to: plainNumber(list[1].v, locale)});
+    return answer('evolution', {percent}, `${percent > 0 ? '+' : ''}${plainNumber(percent, locale)} %`, detail);
+}
+
+// --- A bill shared, a tip --------------------------------------------------------------------
+
+const SHARE_WORDS = set('partager', 'partage', 'diviser', 'divise', 'divisee', 'par', 'entre', 'pour', 'a', 'en', 'between', 'among', 'split',
+    'divide', 'share', 'bill', 'addition', 'of', 'ways', 'personnes', 'personne', 'people', 'persons', 'each', 'chacun', 'pers', 'for',
+    'facture', 'note', 'total', 'per', 'person', 'partageons', 'diviser', 'divided', 'by', 'repartir', 'groupe');
+// What is shared when nothing else says so: "loyer 1350 à 3". An amount with decimals or a currency sign needs none.
+const MONEY_LABELS = set('loyer', 'cadeau', 'addition', 'note', 'facture', 'courses', 'resto', 'restaurant', 'repas', 'voyage', 'location', 'gift',
+    'rent', 'bill', 'dinner', 'lunch', 'trip', 'pizza', 'taxi', 'essence', 'hotel', 'vacances', 'soiree', 'anniversaire', 'mariage', 'budget', 'depense',
+    'depenses', 'charges', 'cout', 'cost', 'total', 'montant', 'sejour', 'weekend', 'cagnotte', 'apero', 'barbecue', 'gateau', 'cadeaux', 'billets',
+    'tickets', 'petit-dejeuner', 'breakfast', 'cafe', 'courses');
+const SHARE_CUES = set('partager', 'partage', 'diviser', 'divise', 'divisee', 'split', 'divide', 'share', 'bill', 'addition', 'personnes',
+    'personne', 'people', 'persons', 'ways', 'divided', 'repartir', 'pers', 'person', 'among', 'between', 'entre', 'facture');
+
+function shareBill(tokens, ctx) {
+    const list = tokens.filter(token => token.type === 'num');
+    if (list.length !== 2 || tokens.some(token => token.type === 'pct' || token.type === 'qty' || token.type === 'dur'))
+        return null;
+    const [amount, people] = list.map(token => token.v);
+    if (!Number.isInteger(people) || people < 2 || people > 1000 || !(amount > 0))
+        return null;
+    const cued = hasWord(tokens, SHARE_CUES);
+    const words = tokens.filter(token => token.type === 'word').map(token => token.w);
+    // Without a word that says it: "87,50 à 4" or "<one word> 180 à 9", the amount being the larger.
+    const plain = tokens.filter(token => token.type !== 'cur');
+    const labelled = words.length >= 1 && MONEY_LABELS.has(words[0]) || tokens.some(token => token.type === 'cur') || !Number.isInteger(amount);
+    const bare = plain.length >= 3 && plain.length <= 4 && wordOf(plain[plain.length - 2]) === 'a' && plain[plain.length - 1] === list[1] &&
+        plain[plain.length - 3] === list[0] && amount >= people * 2 && labelled;
+    const open = onlyWords(tokens, cued ? SHARE_WORDS : new Set([...words.slice(0, 1), 'a']));
+    if (!(cued && onlyWords(tokens, SHARE_WORDS) || bare && open && (words.length === 1 && words[0] === 'a' || words.length === 2 && words[1] === 'a' || words.length === 1)))
+        return null;
+    const value = amount / people;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    return answer('partage', {value}, fill(_('{amount} each'), {amount: formatMoney(value, locale, sign)}),
+        fill(_('{amount} for {people} people'), {amount: formatMoney(amount, locale, sign), people}));
+}
+
+const TIP_WORDS = set('pourboire', 'tip', 'gratuity', 'laisser', 'de', 'sur', 'pour', 'addition', 'avec', 'on', 'of', 'with', 'how', 'much', 'is',
+    'a', 'combien', 'restaurant', 'bill', 'note', 'resto', 'total', 'montant', 'facture', 'leave', 'cent', 'percent', 'check', 'meal', 'repas');
+const TIP_CUES = set('pourboire', 'tip', 'gratuity', 'laisser', 'leave');
+
+function tip(tokens, ctx) {
+    const list = tokens.filter(token => token.type === 'num');
+    const percents = tokens.filter(token => token.type === 'pct');
+    if (list.length !== 1 || percents.length !== 1 || !hasWord(tokens, TIP_CUES) || !onlyWords(tokens, TIP_WORDS))
+        return null;
+    const amount = list[0].v;
+    const rate = percents[0].v;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    const tipValue = amount * rate / 100;
+    return answer('pourboire', {tip: tipValue, total: amount + tipValue}, formatMoney(tipValue, locale, sign),
+        fill(_('tip {rate} % on {amount} · total {total}'), {rate: plainNumber(rate, locale), amount: formatMoney(amount, locale, sign), total: formatMoney(amount + tipValue, locale, sign)}));
+}
+
+// --- A loan, savings -------------------------------------------------------------------------
+
+const LOAN_WORDS = set('pret', 'mensualite', 'mensualites', 'emprunt', 'emprunter', 'credit', 'loan', 'mortgage', 'borrow', 'monthly', 'payment',
+    'payments', 'taux', 'duree', 'par', 'mois', 'combien', 'a', 'sur', 'pour', 'de', 'over', 'for', 'at', 'rate', 'term', 'of', 'month', 'per',
+    'immobilier', 'conso', 'auto', 'rembourser', 'pay', 'much', 'how', 'interest', 'interets', 'euros', 'montant', 'capital', 'k');
+const LOAN_CUES = set('pret', 'mensualite', 'mensualites', 'emprunt', 'emprunter', 'credit', 'loan', 'mortgage', 'borrow', 'monthly', 'payment',
+    'payments', 'rembourser');
+// "combien par mois pour 10000 à 0 % sur 2 ans".
+const askedPerMonth = tokens => tokens.some((token, i) => token.w === 'combien' && tokens[i + 1]?.w === 'par' && tokens[i + 2]?.w === 'mois');
+
+// The term of a loan or of savings, in months: a quantity of years or months.
+function termOf(tokens) {
+    // (A deposit "300 a month" is a quantity of one month right after a number: not the term.)
+    const found = tokens.filter((token, index) => token.type === 'qty' && token.unit.kind === 'time' && [31536000, 2592000].includes(token.unit.size) &&
+        !(token.v === 1 && token.unit.size === 2592000 && isNumber(tokens[index - 1])));
+    return found.length === 1 ? found[0].v * (found[0].unit.size === 31536000 ? 12 : 1) : null;
+}
+
+// The rate: a percentage, or the number after "taux", "rate", "at".
+function rateOf(tokens) {
+    const percents = tokens.filter(token => token.type === 'pct');
+    if (percents.length === 1)
+        return percents[0].v;
+    const at = tokens.findIndex(token => token.type === 'word' && ['taux', 'rate'].includes(token.w));
+    return at >= 0 && isNumber(tokens[at + 1]) ? tokens[at + 1].v : null;
+}
+
+function loan(tokens, ctx) {
+    if (!(hasWord(tokens, LOAN_CUES) || askedPerMonth(tokens)) || !onlyWords(tokens, LOAN_WORDS))
+        return null;
+    const months = termOf(tokens);
+    const rate = rateOf(tokens);
+    const rateAt = tokens.findIndex(token => token.type === 'word' && ['taux', 'rate'].includes(token.w));
+    const amounts = tokens.filter((token, index) => token.type === 'num' && !(rateAt >= 0 && index === rateAt + 1));
+    if (months === null || rate === null || amounts.length !== 1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100) || amounts[0].v <= 0)
+        return null;
+    const principal = amounts[0].v;
+    const monthlyRate = rate / 1200;
+    const monthly = monthlyRate === 0 ? principal / months : principal * monthlyRate / (1 - (1 + monthlyRate) ** -months);
+    const interest = monthly * months - principal;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    return answer('pret', {monthly, interest_total: interest}, fill(_('{amount} a month'), {amount: formatMoney(monthly, locale, sign)}),
+        fill(_('interest {interest} over {months} months, before insurance'), {interest: formatMoney(interest, locale, sign), months: plainNumber(months, locale, 1)}));
+}
+
+const SAVINGS_WORDS = set('epargne', 'epargner', 'placer', 'place', 'places', 'placement', 'livret', 'capital', 'interets', 'composes', 'savings',
+    'save', 'invest', 'compound', 'interest', 'pendant', 'sur', 'for', 'over', 'a', 'par', 'mois', 'month', 'per', 'avec', 'with', 'de', 'at',
+    'combien', 'vaut', 'worth', 'become', 'devient', 'apres', 'after', 'ans', 'years', 'monthly', 'mensuel', 'mensuels', 'versements', 'versement',
+    'deposit', 'deposits', 'taux', 'rate', 'and', 'plus', 'en', 'euros', 'investissement', 'investi', 'investis', 'investir', 'an', 'year', 'sans',
+    'chaque', 'each', 'every', 'sera', 'will', 'mensuelle', 'mensuelles', 'rapporte', 'earn', 'earns', 'gain', 'gagne', 'bank', 'banque');
+
+function savings(tokens, ctx) {
+    if (!onlyWords(tokens, SAVINGS_WORDS) || hasWord(tokens, LOAN_CUES) || askedPerMonth(tokens))
+        return null;
+    const months = termOf(tokens);
+    const rate = rateOf(tokens);
+    if (months === null || rate === null || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100))
+        return null;
+    // The numbers that are not the term, not the rate: a deposit "par mois" or "a month", or the capital.
+    let capital = 0;
+    let monthly = 0;
+    let capitals = 0;
+    let deposits = 0;
+    tokens.forEach((token, index) => {
+        if (token.type !== 'num')
+            return;
+        // (A currency sign after the number does not count.)
+        const rest = tokens.slice(index + 1).filter(other => other.type !== 'cur');
+        const next = rest[0];
+        const monthWord = wordOf(next) === 'par' && wordOf(rest[1]) === 'mois' || wordOf(next) === 'per' && wordOf(rest[1]) === 'month' ||
+            next?.type === 'qty' && next.v === 1 && next.unit.size === 2592000 || wordOf(next) === 'a' && wordOf(rest[1]) === 'month' ||
+            wordOf(next) === 'chaque' && wordOf(rest[1]) === 'mois';
+        if (monthWord) {
+            monthly = token.v;
+            deposits++;
+        } else {
+            capital = token.v;
+            capitals++;
+        }
+    });
+    // "épargne mensuelle 150 €": the only number is what is put aside each month.
+    if (deposits === 0 && capitals === 1 && hasWord(tokens, set('mensuelle', 'mensuel', 'mensuels', 'monthly', 'mensuelles'))) {
+        monthly = capital;
+        capital = 0;
+        capitals = 0;
+        deposits = 1;
+    }
+    if (capitals > 1 || deposits > 1 || capitals + deposits === 0)
+        return null;
+    // Deposits at the end of each month, at the monthly rate equivalent to the yearly one.
+    const years = months / 12;
+    const monthlyRate = (1 + rate / 100) ** (1 / 12) - 1;
+    const grown = capital * (1 + rate / 100) ** years;
+    const deposited = monthly === 0 ? 0 : monthlyRate === 0 ? monthly * months : monthly * (((1 + monthlyRate) ** months - 1) / monthlyRate);
+    const final = grown + deposited;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    const paid = capital + monthly * months;
+    return answer('epargne', {final}, formatMoney(final, locale, sign),
+        fill(_('{paid} paid in, {interest} of interest, at {rate} % over {years} years'), {paid: formatMoney(paid, locale, sign), interest: formatMoney(final - paid, locale, sign),
+            rate: plainNumber(rate, locale), years: plainNumber(years, locale, 1)}));
+}
+
+// --- A price per kilo or litre, a rule of three ----------------------------------------------
+
+const UNIT_PRICE_WORDS = set('les', 'pour', 'au', 'le', 'prix', 'du', 'per', 'for', 'price', 'kilo', 'kilos', 'kg', 'litre', 'litres', 'l', 'liter',
+    'liters', 'de', 'la', 'the', 'a', 'combien', 'coute', 'cost', 'costs', 'unitaire', 'unit', 'each', 'chaque', 'one', 'un', 'une', 'is', 'what');
+const UNIT_PRICE_ASKED = set('au', 'le', 'per', 'prix', 'price', 'du', 'unitaire', 'unit');
+
+function unitPrice(tokens, ctx) {
+    const list = tokens.filter(token => token.type === 'num');
+    const sizes = tokens.filter(token => token.type === 'qty' && ['mass', 'volume'].includes(token.unit.kind));
+    if (list.length !== 1 || sizes.length !== 1 || tokens.some(token => token.type === 'pct' || token.type === 'dur') || !onlyWords(tokens, UNIT_PRICE_WORDS) ||
+        !hasWord(tokens, UNIT_PRICE_ASKED))
+        return null;
+    const quantity = sizes[0].v * sizes[0].unit.size;
+    // What it is counted per: the unit named by a word ("au kg", "per litre"), of the same kind as the quantity.
+    const named = tokens.map(token => (token.type === 'word' ? unitOf(token.w) : null)).find(unit => unit?.kind === sizes[0].unit.kind);
+    if (!named || !(quantity > 0))
+        return null;
+    const value = list[0].v / quantity * named.size;
+    const {locale, _} = ctx;
+    const sign = signOf(tokens);
+    const per = sizes[0].unit.kind === 'mass' ? _('kg') : _('litre');
+    return answer('prix-unitaire', {value}, fill(_('{amount} per {unit}'), {amount: formatMoney(value, locale, sign), unit: per}),
+        fill(_('{price} for {quantity}'), {price: formatMoney(list[0].v, locale, sign), quantity: `${plainNumber(sizes[0].v, locale)} ${sizes[0].unit.name}`}));
+}
+
+function ruleOfThree(tokens, ctx) {
+    // Three numbers (what they are measured in does not matter) and the unknown, "?" or "combien".
+    const list = tokens.filter(token => token.type === 'num' || token.type === 'qty' || token.type === 'dur');
+    if (list.length !== 3 || tokens.some(token => token.type === 'pct' || token.type === 'ratio' || token.type === 'dims' || token.type === 'date'))
+        return null;
+    const connectors = tokens.filter(token => token.type === 'word' && ['pour', 'for', 'coutent', 'coute', 'cost', 'costs'].includes(token.w) ||
+        token.type === 'op' && ['=', '>'].includes(token.op)).length;
+    const asked = hasWord(tokens, set('inconnue', 'combien', 'how', 'regledetrois'));
+    if (connectors < 2 && !(connectors >= 1 && asked) || tokens.length > 14)
+        return null;
+    const [a, b, c] = list.map(token => (token.type === 'dur' ? token.seconds : token.v));
+    // "3 pour 12, 7 pour ?": the third number starts a pair, whose other half is asked. "250 g pour 4
+    // personnes, pour 6": the third follows its own "pour", and the asked one goes with the first.
+    const before = tokens[tokens.indexOf(list[2]) - 1];
+    const joined = before?.type === 'word' && ['pour', 'for'].includes(before.w) || before?.type === 'op' && ['=', '>'].includes(before.op);
+    const costs = hasWord(tokens, set('coutent', 'coute', 'cost', 'costs'));
+    const withThird = costs || !joined;
+    const value = withThird ? b * c / a : a * c / b;
+    if (!Number.isFinite(value) || a === 0 && withThird || b === 0 && !withThird)
+        return null;
+    const {locale, _} = ctx;
+    return answer('regle-de-trois', {value}, plainNumber(value, locale, 4),
+        withThird ? fill(_('{a} for {b}, {c} for ?'), {a: plainNumber(a, locale), b: plainNumber(b, locale), c: plainNumber(c, locale)})
+            : fill(_('? for {c}, {a} for {b}'), {a: plainNumber(a, locale), b: plainNumber(b, locale), c: plainNumber(c, locale)}));
+}
+
+/**
+ * Reads tokens (quantity.js) as one of the calculations on money, or null.
+ *
+ * @param {object[]} tokens
+ * @param {object} ctx - {locale, _}
+ */
+export function evaluateMoney(tokens, ctx) {
+    // A "?" or a pause says nothing, except to a rule of three.
+    const bare = tokens.filter(token => !(token.type === 'word' && ['inconnue', 'virgule'].includes(token.w)));
+    return tax(bare, ctx) ?? loan(bare, ctx) ?? tip(bare, ctx) ?? discount(bare, ctx) ?? savings(bare, ctx) ??
+        unitPrice(bare, ctx) ?? ruleOfThree(tokens, ctx) ?? shareBill(bare, ctx) ?? part(bare, ctx) ?? change(bare, ctx);
+}
+
+export {isAmount, valueOf};

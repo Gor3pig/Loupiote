@@ -7,7 +7,9 @@
 import {bareDate, evaluateCalendar} from './calendar.js';
 import {formatDay} from './datetime.js';
 import {evaluateDurations} from './durations.js';
+import {evaluateMoney} from './money.js';
 import {tokenize} from './phrase.js';
+import {quantify} from './quantity.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -61,6 +63,12 @@ function context({now, zone, locale, gettext}) {
     };
 }
 
+// The sentences about amounts: money, trips, transfers, hardware, numbers.
+function evaluateAmounts(text, ctx) {
+    const tokens = quantify(text);
+    return tokens ? evaluateMoney(tokens, ctx) : null;
+}
+
 /**
  * Reads a search text as a calculation on hours or dates.
  *
@@ -81,7 +89,7 @@ export function evaluateSentence(text, {now, zone, locale, gettext = t => t}) {
         if (!tokens)
             return null;
         const ctx = context({now, zone, locale, gettext});
-        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx);
+        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx) ?? evaluateAmounts(text.trim(), ctx);
         return found ? {...found, text: text.trim().replace(/\s+/g, ' ')} : null;
     } catch {
         // A date out of range, a time zone Intl does not know: not one of these.

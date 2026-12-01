@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:36+0100\n"
+"POT-Creation-Date: 2026-12-01 21:53+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -328,6 +328,78 @@ msgstr "Last address"
 #: src/core/ipcalc.js
 msgid "Number of addresses"
 msgstr "Number of addresses"
+
+#: src/core/money.js
+msgid "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
+msgstr "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
+
+#: src/core/money.js
+msgid "{amount} incl. VAT"
+msgstr "{amount} incl. VAT"
+
+#: src/core/money.js
+msgid "{amount} excl. VAT"
+msgstr "{amount} excl. VAT"
+
+#: src/core/money.js
+msgid "{amount} − {rate} %"
+msgstr "{amount} − {rate} %"
+
+#: src/core/money.js
+msgid "{part} of {whole}"
+msgstr "{part} of {whole}"
+
+#: src/core/money.js
+msgid "from {from} to {to}"
+msgstr "from {from} to {to}"
+
+#: src/core/money.js
+msgid "{amount} each"
+msgstr "{amount} each"
+
+#: src/core/money.js
+msgid "{amount} for {people} people"
+msgstr "{amount} for {people} people"
+
+#: src/core/money.js
+msgid "tip {rate} % on {amount} · total {total}"
+msgstr "tip {rate} % on {amount} · total {total}"
+
+#: src/core/money.js
+msgid "{amount} a month"
+msgstr "{amount} a month"
+
+#: src/core/money.js
+msgid "interest {interest} over {months} months, before insurance"
+msgstr "interest {interest} over {months} months, before insurance"
+
+#: src/core/money.js
+msgid "{paid} paid in, {interest} of interest, at {rate} % over {years} years"
+msgstr "{paid} paid in, {interest} of interest, at {rate} % over {years} years"
+
+#: src/core/money.js
+msgid "kg"
+msgstr "kg"
+
+#: src/core/money.js
+msgid "litre"
+msgstr "litre"
+
+#: src/core/money.js
+msgid "{amount} per {unit}"
+msgstr "{amount} per {unit}"
+
+#: src/core/money.js
+msgid "{price} for {quantity}"
+msgstr "{price} for {quantity}"
+
+#: src/core/money.js
+msgid "{a} for {b}, {c} for ?"
+msgstr "{a} for {b}, {c} for ?"
+
+#: src/core/money.js
+msgid "? for {c}, {a} for {b}"
+msgstr "? for {c}, {a} for {b}"
 
 #: src/core/quick-settings.js
 msgid "Dark Style"

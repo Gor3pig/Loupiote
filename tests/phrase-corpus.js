@@ -14,6 +14,7 @@ import {CalcProvider} from '../src/providers/calc.js';
 export const READY = Object.freeze([
     'ecart-heures', 'ecart-dates', 'heure-plus-duree', 'somme-durees', 'jour-semaine', 'numero-semaine', 'date-plus-duree',
     'anciennete', 'heures-decimales', 'temps-restant', 'jours-ouvres', 'feries', 'pourcentage-durees',
+    'tva', 'remise', 'part-pourcentage', 'evolution', 'partage', 'pourboire', 'pret', 'epargne', 'prix-unitaire', 'regle-de-trois',
 ]);
 
 /** "Now" for every corpus: Tuesday 9 March 2027, 14:20 in Paris. */

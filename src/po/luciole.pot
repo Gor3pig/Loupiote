@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 20:59+0100\n"
+"POT-Creation-Date: 2026-12-01 21:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -328,6 +328,78 @@ msgstr ""
 
 #: src/core/ipcalc.js
 msgid "Number of addresses"
+msgstr ""
+
+#: src/core/money.js
+msgid "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} incl. VAT"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} excl. VAT"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} − {rate} %"
+msgstr ""
+
+#: src/core/money.js
+msgid "{part} of {whole}"
+msgstr ""
+
+#: src/core/money.js
+msgid "from {from} to {to}"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} each"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} for {people} people"
+msgstr ""
+
+#: src/core/money.js
+msgid "tip {rate} % on {amount} · total {total}"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} a month"
+msgstr ""
+
+#: src/core/money.js
+msgid "interest {interest} over {months} months, before insurance"
+msgstr ""
+
+#: src/core/money.js
+msgid "{paid} paid in, {interest} of interest, at {rate} % over {years} years"
+msgstr ""
+
+#: src/core/money.js
+msgid "kg"
+msgstr ""
+
+#: src/core/money.js
+msgid "litre"
+msgstr ""
+
+#: src/core/money.js
+msgid "{amount} per {unit}"
+msgstr ""
+
+#: src/core/money.js
+msgid "{price} for {quantity}"
+msgstr ""
+
+#: src/core/money.js
+msgid "{a} for {b}, {c} for ?"
+msgstr ""
+
+#: src/core/money.js
+msgid "? for {c}, {a} for {b}"
 msgstr ""
 
 #: src/core/quick-settings.js
