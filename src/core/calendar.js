@@ -220,13 +220,14 @@ function daysBetween(allTokens, ctx) {
 
 // --- The day of the week, the week of a day ---------------------------------------------------
 
-const WEEKDAY_WORDS = set('ne', 'nee', 'un', 'born', 'jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
+const WEEKDAY_WORDS = set('quoi', 'un', 'ne', 'nee', 'un', 'born', 'jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
     'nom', 'name', 'sommes-nous', 'sera-t-on');
 const WEEKDAY_ASKED = set('jour', 'day', 'weekday');
+const askedDayAsWhat = tokens => tokens.some((token, i) => token.w === 'un' && tokens[i + 1]?.w === 'quoi');
 
 function dayOfWeek(tokens, ctx) {
     const kept = meaningful(tokens);
-    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, WEEKDAY_WORDS) || !hasWord(tokens, WEEKDAY_ASKED))
+    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, WEEKDAY_WORDS) || !(hasWord(tokens, WEEKDAY_ASKED) || askedDayAsWhat(tokens)))
         return null;
     return weekdayAnswer(kept[0], ctx);
 }
@@ -314,7 +315,7 @@ function shifted(tokens, ctx) {
         rest = kept.slice(1);
         if (rest.length < 2 || rest[0].type !== 'op')
             return null;
-    } else if (hasWord(tokens, set('dans', 'in')) && kept.every(token => token.type === 'cal' || token.type === 'op')) {
+    } else if ((hasWord(tokens, set('dans', 'in')) || hasWord(tokens, set('from')) && hasWord(tokens, set('now'))) && kept.every(token => token.type === 'cal' || token.type === 'op')) {
         base = ctx.today;
         rest = [{type: 'op', op: '+'}, ...kept];
     } else {
@@ -347,7 +348,7 @@ function shifted(tokens, ctx) {
 
 // --- Age and time since a date ----------------------------------------------------------------
 
-const SINCE_WORDS = set('suis', 'maries', 'marie', 'mariage', 'married', 'pacse', 'pacses', 'embauche', 'arrive', 'arrivee', 'depuis', 'depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
+const SINCE_WORDS = set('pour', 'quelqu\'', 'un', 'tenure', 'quelquun', 'someone', 'suis', 'maries', 'marie', 'mariage', 'married', 'pacse', 'pacses', 'embauche', 'arrive', 'arrivee', 'depuis', 'depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
     'time', 'if', 'am', 'i', 'mon', 'my', 'seniority', 'le', 'annees', 'years', 'ans', 'mois', 'months', 'jours', 'days', 'embauche',
     'hired', 'debut', 'started', 'naissance', 'birth', 'date', 'passe', 'passed', 'elapsed', 'ai-je', 'have', 'has', 'been',
     'il', 'today', 'aujourd\'', 'hui', 'aurais', 'mariage', 'married', 'personne', 'someone', 'quelqu\'', 'un', 'person', 'you', 'je');
@@ -382,7 +383,7 @@ function sinceDate(tokens, ctx) {
 
 // --- Working days -----------------------------------------------------------------------------
 
-const WORKING_WORDS = set('date', 'vers', 'jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
+const WORKING_WORDS = set('depuis', 'add', 'to', 'from', 'dans', 'ajoute', 'ajouter', 'date', 'vers', 'jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
     'working', 'business', 'work', 'days', 'day', 'between', 'from', 'to', 'after', 'apres', 'partir', 'jusqu\'', 'until',
     'date', 'dans', 'in', 'mois', 'month', 'le', 'starting', 'annee', 'year', 'restants', 'remaining', 'travailles', 'worked',
     'compris', 'inclus', 'included', 'semaine', 'week');

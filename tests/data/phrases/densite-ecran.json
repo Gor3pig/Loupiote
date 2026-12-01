@@ -310,5 +310,101 @@
   "expected": {
    "ppi": 102.4608
   }
+ },
+ {
+  "id": "h3-densite-ecran-1",
+  "lang": "fr",
+  "phrase": "ppi 27 pouces 2560x1440",
+  "expected": {
+   "ppi": 108.7855
+  }
+ },
+ {
+  "id": "h3-densite-ecran-2",
+  "lang": "fr",
+  "phrase": "densité écran 15,6 pouces 1920×1080",
+  "expected": {
+   "ppi": 141.212
+  }
+ },
+ {
+  "id": "h3-densite-ecran-3",
+  "lang": "fr",
+  "phrase": "13,3\" 2560x1600 ppi",
+  "expected": {
+   "ppi": 226.983
+  }
+ },
+ {
+  "id": "h3-densite-ecran-4",
+  "lang": "fr",
+  "phrase": "24 pouces en 1920 x 1200 pixels par pouce",
+  "expected": {
+   "ppi": 94.3398
+  }
+ },
+ {
+  "id": "h3-densite-ecran-5",
+  "lang": "fr",
+  "phrase": "téléphone 6,1 pouces 2532×1170 ppi",
+  "expected": {
+   "ppi": 457.2543
+  }
+ },
+ {
+  "id": "h3-densite-ecran-6",
+  "lang": "fr",
+  "phrase": "dalle 32\" 3840x2160 densité",
+  "expected": {
+   "ppi": 137.6817
+  }
+ },
+ {
+  "id": "h3-densite-ecran-7",
+  "lang": "fr",
+  "phrase": "28 pouces 3840 × 2160 ppi",
+  "expected": {
+   "ppi": 157.3505
+  }
+ },
+ {
+  "id": "h3-densite-ecran-8",
+  "lang": "fr",
+  "phrase": "ppi 5,5 pouces 1080 x 1920",
+  "expected": {
+   "ppi": 400.5286
+  }
+ },
+ {
+  "id": "h3-densite-ecran-9",
+  "lang": "en",
+  "phrase": "pixel density 14 inch 2880x1800",
+  "expected": {
+   "ppi": 242.5881
+  }
+ },
+ {
+  "id": "h3-densite-ecran-10",
+  "lang": "en",
+  "phrase": "ppi of 21.5 inch 1920x1080",
+  "expected": {
+   "ppi": 102.4608
+  }
+ },
+ {
+  "id": "h3-densite-ecran-11",
+  "lang": "en",
+  "phrase": "34 inch 3440×1440 ppi",
+  "expected": {
+   "ppi": 109.6834
+  }
+ },
+ {
+  "id": "h3-densite-ecran-12",
+  "lang": "en",
+  "phrase": "11 inch 2388x1668 pixels per inch",
+  "expected": {
+   "ppi": 264.8057
+  }
  }
 ]

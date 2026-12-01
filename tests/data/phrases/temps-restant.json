@@ -310,5 +310,101 @@
   "expected": {
    "minutes": 580
   }
+ },
+ {
+  "id": "h3-temps-restant-1",
+  "lang": "fr",
+  "phrase": "combien de temps avant 18h",
+  "expected": {
+   "minutes": 220
+  }
+ },
+ {
+  "id": "h3-temps-restant-2",
+  "lang": "fr",
+  "phrase": "il reste combien jusqu'à 17h45",
+  "expected": {
+   "minutes": 205
+  }
+ },
+ {
+  "id": "h3-temps-restant-3",
+  "lang": "fr",
+  "phrase": "temps restant avant 9h",
+  "expected": {
+   "minutes": 1120
+  }
+ },
+ {
+  "id": "h3-temps-restant-4",
+  "lang": "fr",
+  "phrase": "avant 14h il me reste combien",
+  "expected": {
+   "minutes": 1420
+  }
+ },
+ {
+  "id": "h3-temps-restant-5",
+  "lang": "fr",
+  "phrase": "jusqu'à midi",
+  "expected": {
+   "minutes": 1300
+  }
+ },
+ {
+  "id": "h3-temps-restant-6",
+  "lang": "fr",
+  "phrase": "reste combien avant minuit",
+  "expected": {
+   "minutes": 580
+  }
+ },
+ {
+  "id": "h3-temps-restant-7",
+  "lang": "fr",
+  "phrase": "compte à rebours 20h30",
+  "expected": {
+   "minutes": 370
+  }
+ },
+ {
+  "id": "h3-temps-restant-8",
+  "lang": "fr",
+  "phrase": "avant 15h05 il me reste quoi",
+  "expected": {
+   "minutes": 45
+  }
+ },
+ {
+  "id": "h3-temps-restant-9",
+  "lang": "en",
+  "phrase": "time left until 5pm",
+  "expected": {
+   "minutes": 160
+  }
+ },
+ {
+  "id": "h3-temps-restant-10",
+  "lang": "en",
+  "phrase": "how long until 8am",
+  "expected": {
+   "minutes": 1060
+  }
+ },
+ {
+  "id": "h3-temps-restant-11",
+  "lang": "en",
+  "phrase": "minutes until 23:15",
+  "expected": {
+   "minutes": 535
+  }
+ },
+ {
+  "id": "h3-temps-restant-12",
+  "lang": "en",
+  "phrase": "countdown to 6:45pm",
+  "expected": {
+   "minutes": 265
+  }
  }
 ]

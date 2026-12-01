@@ -388,5 +388,125 @@
    "months": 0,
    "days": 1
   }
+ },
+ {
+  "id": "h3-anciennete-1",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 15/09/2019",
+  "expected": {
+   "years": 7,
+   "months": 5,
+   "days": 22
+  }
+ },
+ {
+  "id": "h3-anciennete-2",
+  "lang": "fr",
+  "phrase": "j'ai quel âge si je suis né le 3 mai 1990",
+  "expected": {
+   "years": 36,
+   "months": 10,
+   "days": 6
+  }
+ },
+ {
+  "id": "h3-anciennete-3",
+  "lang": "fr",
+  "phrase": "depuis le 1er janvier 2020 ça fait combien de temps",
+  "expected": {
+   "years": 7,
+   "months": 2,
+   "days": 8
+  }
+ },
+ {
+  "id": "h3-anciennete-4",
+  "lang": "fr",
+  "phrase": "âge né le 09/03/2000",
+  "expected": {
+   "years": 27,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "h3-anciennete-5",
+  "lang": "fr",
+  "phrase": "depuis le 27/12/2015 combien de temps",
+  "expected": {
+   "years": 11,
+   "months": 2,
+   "days": 10
+  }
+ },
+ {
+  "id": "h3-anciennete-6",
+  "lang": "fr",
+  "phrase": "embauché le 01/10/2021 ancienneté ?",
+  "expected": {
+   "years": 5,
+   "months": 5,
+   "days": 8
+  }
+ },
+ {
+  "id": "h3-anciennete-7",
+  "lang": "fr",
+  "phrase": "âge pour quelqu'un né le 20 février 2012",
+  "expected": {
+   "years": 15,
+   "months": 0,
+   "days": 17
+  }
+ },
+ {
+  "id": "h3-anciennete-8",
+  "lang": "fr",
+  "phrase": "temps écoulé depuis le 12 août 2024",
+  "expected": {
+   "years": 2,
+   "months": 6,
+   "days": 25
+  }
+ },
+ {
+  "id": "h3-anciennete-9",
+  "lang": "en",
+  "phrase": "age if born 22 November 1988",
+  "expected": {
+   "years": 38,
+   "months": 3,
+   "days": 15
+  }
+ },
+ {
+  "id": "h3-anciennete-10",
+  "lang": "en",
+  "phrase": "how long since 17 January 2022",
+  "expected": {
+   "years": 5,
+   "months": 1,
+   "days": 20
+  }
+ },
+ {
+  "id": "h3-anciennete-11",
+  "lang": "en",
+  "phrase": "tenure since 25 June 2018",
+  "expected": {
+   "years": 8,
+   "months": 8,
+   "days": 12
+  }
+ },
+ {
+  "id": "h3-anciennete-12",
+  "lang": "en",
+  "phrase": "years since 1 April 2010",
+  "expected": {
+   "years": 16,
+   "months": 11,
+   "days": 8
+  }
  }
 ]

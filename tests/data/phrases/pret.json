@@ -349,5 +349,113 @@
    "monthly": 541.7312,
    "interest_total": 2503.8699
   }
+ },
+ {
+  "id": "h3-pret-1",
+  "lang": "fr",
+  "phrase": "prêt 200 000 € sur 20 ans à 3,5 %",
+  "expected": {
+   "monthly": 1159.9194,
+   "interest_total": 78380.6646
+  }
+ },
+ {
+  "id": "h3-pret-2",
+  "lang": "fr",
+  "phrase": "mensualité emprunt 150000 15 ans 4%",
+  "expected": {
+   "monthly": 1109.5319,
+   "interest_total": 49715.7399
+  }
+ },
+ {
+  "id": "h3-pret-3",
+  "lang": "fr",
+  "phrase": "crédit conso 12 000 euros 48 mois taux 5,9 %",
+  "expected": {
+   "monthly": 281.2705,
+   "interest_total": 1500.9842
+  }
+ },
+ {
+  "id": "h3-pret-4",
+  "lang": "fr",
+  "phrase": "je veux emprunter 280 000 € sur 25 ans à 3,2 % ça fait combien par mois",
+  "expected": {
+   "monthly": 1357.1011,
+   "interest_total": 127130.3448
+  }
+ },
+ {
+  "id": "h3-pret-5",
+  "lang": "fr",
+  "phrase": "mensualités pour 35 000 € à 2,9 % pendant 5 ans",
+  "expected": {
+   "monthly": 627.35,
+   "interest_total": 2641.0022
+  }
+ },
+ {
+  "id": "h3-pret-6",
+  "lang": "fr",
+  "phrase": "pret immo 320000 / 300 mois / 3.85%",
+  "expected": {
+   "monthly": 1662.6874,
+   "interest_total": 178806.2328
+  }
+ },
+ {
+  "id": "h3-pret-7",
+  "lang": "fr",
+  "phrase": "emprunt de 90 000 sur 10 ans, taux 4,25 %",
+  "expected": {
+   "monthly": 921.9378,
+   "interest_total": 20632.536
+  }
+ },
+ {
+  "id": "h3-pret-8",
+  "lang": "fr",
+  "phrase": "crédit auto 18 500 € à 6 % sur 60 mois",
+  "expected": {
+   "monthly": 357.6568,
+   "interest_total": 2959.4097
+  }
+ },
+ {
+  "id": "h3-pret-9",
+  "lang": "en",
+  "phrase": "loan 25000 at 7% for 5 years monthly payment",
+  "expected": {
+   "monthly": 495.03,
+   "interest_total": 4701.7978
+  }
+ },
+ {
+  "id": "h3-pret-10",
+  "lang": "en",
+  "phrase": "mortgage of 400,000 at 6.5% over 30 years",
+  "expected": {
+   "monthly": 2528.2721,
+   "interest_total": 510177.9538
+  }
+ },
+ {
+  "id": "h3-pret-11",
+  "lang": "en",
+  "phrase": "monthly payment 15,000 loan 3 years 4.5%",
+  "expected": {
+   "monthly": 446.2039,
+   "interest_total": 1063.3392
+  }
+ },
+ {
+  "id": "h3-pret-12",
+  "lang": "en",
+  "phrase": "borrow 60000 at 3.1 percent for 12 years",
+  "expected": {
+   "monthly": 499.4924,
+   "interest_total": 11926.91
+  }
  }
 ]

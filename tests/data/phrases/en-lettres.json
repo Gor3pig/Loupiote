@@ -310,5 +310,101 @@
   "expected": {
    "words": "one million"
   }
+ },
+ {
+  "id": "h3-en-lettres-1",
+  "lang": "fr",
+  "phrase": "42 en toutes lettres",
+  "expected": {
+   "words": "quarante-deux"
+  }
+ },
+ {
+  "id": "h3-en-lettres-2",
+  "lang": "fr",
+  "phrase": "écris 1990 en lettres",
+  "expected": {
+   "words": "mille neuf cent quatre-vingt-dix"
+  }
+ },
+ {
+  "id": "h3-en-lettres-3",
+  "lang": "fr",
+  "phrase": "80 en lettres",
+  "expected": {
+   "words": "quatre-vingts"
+  }
+ },
+ {
+  "id": "h3-en-lettres-4",
+  "lang": "fr",
+  "phrase": "371 écrit en toutes lettres",
+  "expected": {
+   "words": "trois cent soixante et onze"
+  }
+ },
+ {
+  "id": "h3-en-lettres-5",
+  "lang": "fr",
+  "phrase": "chèque de 2 500 en lettres",
+  "expected": {
+   "words": "deux mille cinq cents"
+  }
+ },
+ {
+  "id": "h3-en-lettres-6",
+  "lang": "fr",
+  "phrase": "1 000 000 en lettres",
+  "expected": {
+   "words": "un million"
+  }
+ },
+ {
+  "id": "h3-en-lettres-7",
+  "lang": "fr",
+  "phrase": "comment écrire 96 en toutes lettres ?",
+  "expected": {
+   "words": "quatre-vingt-seize"
+  }
+ },
+ {
+  "id": "h3-en-lettres-8",
+  "lang": "fr",
+  "phrase": "15400 en lettres",
+  "expected": {
+   "words": "quinze mille quatre cents"
+  }
+ },
+ {
+  "id": "h3-en-lettres-9",
+  "lang": "en",
+  "phrase": "write 1,234 in words",
+  "expected": {
+   "words": "one thousand two hundred thirty-four"
+  }
+ },
+ {
+  "id": "h3-en-lettres-10",
+  "lang": "en",
+  "phrase": "spell out 5000",
+  "expected": {
+   "words": "five thousand"
+  }
+ },
+ {
+  "id": "h3-en-lettres-11",
+  "lang": "en",
+  "phrase": "90210 in words",
+  "expected": {
+   "words": "ninety thousand two hundred ten"
+  }
+ },
+ {
+  "id": "h3-en-lettres-12",
+  "lang": "en",
+  "phrase": "2,000,000,000 in words",
+  "expected": {
+   "words": "two billion"
+  }
  }
 ]

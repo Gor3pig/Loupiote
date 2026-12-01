@@ -310,5 +310,101 @@
   "expected": {
    "date": "2027-01-12"
   }
+ },
+ {
+  "id": "h3-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "dans 45 jours",
+  "expected": {
+   "date": "2027-04-23"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "15/03/2027 + 3 semaines",
+  "expected": {
+   "date": "2027-04-05"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "31/01/2027 + 1 mois",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "il y a 100 jours",
+  "expected": {
+   "date": "2026-11-29"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "29/02/2028 + 1 an",
+  "expected": {
+   "date": "2029-02-28"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "dans 6 mois",
+  "expected": {
+   "date": "2027-09-09"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "20 mars 2027 moins 10 jours",
+  "expected": {
+   "date": "2027-03-10"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "dans 3 semaines",
+  "expected": {
+   "date": "2027-03-30"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-9",
+  "lang": "en",
+  "phrase": "30 days from now",
+  "expected": {
+   "date": "2027-04-08"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-10",
+  "lang": "en",
+  "phrase": "date 90 days after 1 June 2027",
+  "expected": {
+   "date": "2027-08-30"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-11",
+  "lang": "en",
+  "phrase": "2 months before 15 May 2027",
+  "expected": {
+   "date": "2027-03-15"
+  }
+ },
+ {
+  "id": "h3-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "in 18 months",
+  "expected": {
+   "date": "2028-09-09"
+  }
  }
 ]

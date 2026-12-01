@@ -310,5 +310,101 @@
   "expected": {
    "kmh": 84.0
   }
+ },
+ {
+  "id": "h3-trajet-1",
+  "lang": "fr",
+  "phrase": "120 km à 80 km/h combien de temps",
+  "expected": {
+   "minutes": 90.0
+  }
+ },
+ {
+  "id": "h3-trajet-2",
+  "lang": "fr",
+  "phrase": "vitesse moyenne 45 km en 30 min",
+  "expected": {
+   "kmh": 90.0
+  }
+ },
+ {
+  "id": "h3-trajet-3",
+  "lang": "fr",
+  "phrase": "à 110 km/h pendant 2h30 quelle distance",
+  "expected": {
+   "km": 275.0
+  }
+ },
+ {
+  "id": "h3-trajet-4",
+  "lang": "fr",
+  "phrase": "310 km parcourus en 3h20, vitesse moyenne ?",
+  "expected": {
+   "kmh": 93.0
+  }
+ },
+ {
+  "id": "h3-trajet-5",
+  "lang": "fr",
+  "phrase": "temps de trajet 450 km à 90 km/h",
+  "expected": {
+   "minutes": 300.0
+  }
+ },
+ {
+  "id": "h3-trajet-6",
+  "lang": "fr",
+  "phrase": "je roule à 50 km/h pendant 45 minutes, j'ai fait combien de km",
+  "expected": {
+   "km": 37.5
+  }
+ },
+ {
+  "id": "h3-trajet-7",
+  "lang": "fr",
+  "phrase": "distance à 130 km/h en 1h10",
+  "expected": {
+   "km": 151.6667
+  }
+ },
+ {
+  "id": "h3-trajet-8",
+  "lang": "fr",
+  "phrase": "25 km à 15 km/h durée",
+  "expected": {
+   "minutes": 100.0
+  }
+ },
+ {
+  "id": "h3-trajet-9",
+  "lang": "en",
+  "phrase": "how far in 3 hours at 85 km/h",
+  "expected": {
+   "km": 255.0
+  }
+ },
+ {
+  "id": "h3-trajet-10",
+  "lang": "en",
+  "phrase": "time to drive 260 km at 100 km/h",
+  "expected": {
+   "minutes": 156.0
+  }
+ },
+ {
+  "id": "h3-trajet-11",
+  "lang": "en",
+  "phrase": "average speed 180 km in 2h15",
+  "expected": {
+   "kmh": 80.0
+  }
+ },
+ {
+  "id": "h3-trajet-12",
+  "lang": "en",
+  "phrase": "100 km at 75 km/h how long",
+  "expected": {
+   "minutes": 80.0
+  }
  }
 ]

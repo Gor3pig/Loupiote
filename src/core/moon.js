@@ -108,7 +108,7 @@ export function phaseOfDay(dayStart, dayEnd) {
     return [key, null];
 }
 
-const MOON_WORDS = set('ce', 'soir', 'tonight', 'this', 'evening', 'cette', 'nuit', 'night', 'lune', 'moon', 'prochaine', 'prochain', 'next', 'phase', 'phases', 'quand', 'est', 'c', 'de', 'la', 'le', 'du', 'when', 'is', 'the', 'on',
+const MOON_WORDS = set('elle', 'comment', 'est', 'how', 'looks', 'look', 'ce', 'soir', 'tonight', 'this', 'evening', 'cette', 'nuit', 'night', 'lune', 'moon', 'prochaine', 'prochain', 'next', 'phase', 'phases', 'quand', 'est', 'c', 'de', 'la', 'le', 'du', 'when', 'is', 'the', 'on',
     'pleine', 'full', 'nouvelle', 'new', 'premier', 'dernier', 'first', 'last', 'quartier', 'quarter', 'a', 'of', 'what', 'quelle', 'sera',
     'will', 'be', 'that', 'day', 'ce', 'jour', 'en', 'in', 'l', 'lunaire', 'lunar', 'cycle', 'croissant', 'gibbeuse', 'crescent', 'gibbous', 'waxing', 'waning');
 

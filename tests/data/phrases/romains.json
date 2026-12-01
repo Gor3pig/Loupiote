@@ -310,5 +310,101 @@
   "expected": {
    "value": "XIII"
   }
+ },
+ {
+  "id": "h3-romains-1",
+  "lang": "fr",
+  "phrase": "XIV en nombre",
+  "expected": {
+   "value": 14
+  }
+ },
+ {
+  "id": "h3-romains-2",
+  "lang": "fr",
+  "phrase": "1994 en chiffres romains",
+  "expected": {
+   "value": "MCMXCIV"
+  }
+ },
+ {
+  "id": "h3-romains-3",
+  "lang": "fr",
+  "phrase": "MMXXVII en chiffres arabes",
+  "expected": {
+   "value": 2027
+  }
+ },
+ {
+  "id": "h3-romains-4",
+  "lang": "fr",
+  "phrase": "convertir 49 en romain",
+  "expected": {
+   "value": "XLIX"
+  }
+ },
+ {
+  "id": "h3-romains-5",
+  "lang": "fr",
+  "phrase": "CDXLIV c'est combien",
+  "expected": {
+   "value": 444
+  }
+ },
+ {
+  "id": "h3-romains-6",
+  "lang": "fr",
+  "phrase": "chiffres romains de 2024",
+  "expected": {
+   "value": "MMXXIV"
+  }
+ },
+ {
+  "id": "h3-romains-7",
+  "lang": "fr",
+  "phrase": "MCMLXXXIV vaut quoi en nombre",
+  "expected": {
+   "value": 1984
+  }
+ },
+ {
+  "id": "h3-romains-8",
+  "lang": "fr",
+  "phrase": "3999 en romain",
+  "expected": {
+   "value": "MMMCMXCIX"
+  }
+ },
+ {
+  "id": "h3-romains-9",
+  "lang": "en",
+  "phrase": "roman numeral XLII",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "h3-romains-10",
+  "lang": "en",
+  "phrase": "convert 2000 to roman numerals",
+  "expected": {
+   "value": "MM"
+  }
+ },
+ {
+  "id": "h3-romains-11",
+  "lang": "en",
+  "phrase": "what is DCCLXXVI in decimal",
+  "expected": {
+   "value": 776
+  }
+ },
+ {
+  "id": "h3-romains-12",
+  "lang": "en",
+  "phrase": "888 in roman numerals",
+  "expected": {
+   "value": "DCCCLXXXVIII"
+  }
  }
 ]

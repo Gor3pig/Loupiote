@@ -310,5 +310,101 @@
   "expected": {
    "percent": 37.5
   }
+ },
+ {
+  "id": "h3-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 60 en pourcentage",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "12 représente quel pourcentage de 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "quel % de 250 est 40",
+  "expected": {
+   "percent": 16.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "7/28 en %",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "3,5 sur 20 ça fait quel pourcentage",
+  "expected": {
+   "percent": 17.5
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "part de 330 dans 1 200 en %",
+  "expected": {
+   "percent": 27.5
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "j'ai eu 14 sur 20 combien en %",
+  "expected": {
+   "percent": 70.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "420 sur 1500 en %",
+  "expected": {
+   "percent": 28.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-9",
+  "lang": "en",
+  "phrase": "what percent of 80 is 20",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-10",
+  "lang": "en",
+  "phrase": "15 out of 40 as a percentage",
+  "expected": {
+   "percent": 37.5
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "what % is 9 of 150",
+  "expected": {
+   "percent": 6.0
+  }
+ },
+ {
+  "id": "h3-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "56 is what percentage of 140",
+  "expected": {
+   "percent": 40.0
+  }
  }
 ]

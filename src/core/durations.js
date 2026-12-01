@@ -62,7 +62,7 @@ const answer = (calc, fields, result, detail, extra = {}) => ({kind: 'time', cal
 
 // --- The time between two times ---------------------------------------------------------------
 
-const GAP_WORDS = set('duration', 'entre', 'between', 'from', 'to', 'jusqu\'', 'heures', 'heure', 'minutes', 'minute', 'temps', 'duree',
+const GAP_WORDS = set('bosse', 'quoi', 'tout', 'travaille', 'boulot', 'worked', 'boss', 'duration', 'entre', 'between', 'from', 'to', 'jusqu\'', 'heures', 'heure', 'minutes', 'minute', 'temps', 'duree',
     'ecart', 'difference', 'long', 'hours', 'time', 'until', 'till', 'le', 'on', 'travaillees', 'travaille', 'travail', 'worked',
     'work', 'lendemain', 'next', 'day', 'il', 'passe', 'passes', 'total', 'elapsed', 'ecoule', 'ecoulees', 'shift', 'journee');
 // The words that join two times: "9h à 17h", "13:45 to 18:30".
@@ -110,7 +110,7 @@ const isClockOrSaid = token => token.type === 'hm' && token.h <= 24 && token.m <
 
 // --- Times and durations added up -------------------------------------------------------------
 
-const SUM_WORDS = set('arrivee', 'arrive', 'arrival', 'arrives', 'pars', 'partir', 'leave', 'leaving', 'roule', 'drive', 'mets', 'total', 'somme', 'add', 'additionne', 'additionner', 'additionnes', 'sum', 'travail', 'work', 'of', 'heures',
+const SUM_WORDS = set('duree', 'totale', 'total', 'durees', 'arrivee', 'arrive', 'arrival', 'arrives', 'pars', 'partir', 'leave', 'leaving', 'roule', 'drive', 'mets', 'total', 'somme', 'add', 'additionne', 'additionner', 'additionnes', 'sum', 'travail', 'work', 'of', 'heures',
     'hours', 'minutes', 'temps', 'duree', 'durees', 'durations', 'pause', 'break', 'dejeuner', 'lunch', 'repas', 'trajet', 'route',
     'vol', 'flight', 'drive', 'depart', 'departure', 'debut', 'start', 'reunion', 'meeting', 'up', 'cumul', 'cumule');
 const SUM_ASKED = set('total', 'somme', 'add', 'additionne', 'additionner', 'sum');
@@ -239,9 +239,9 @@ function timeIn(tokens, ctx) {
 
 // --- The time left until a time ---------------------------------------------------------------
 
-const LEFT_WORDS = set('compte', 'rebours', 'countdown', 'encore', 'still', 'left', 'remaining', 'remains', 'jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left', 'temps', 'minutes',
+const LEFT_WORDS = set('countdown', 'to', 'quoi', 'il', 'me', 'reste', 'avant', 'compte', 'rebours', 'countdown', 'encore', 'still', 'left', 'remaining', 'remains', 'jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left', 'temps', 'minutes',
     'heures', 'long', 'dans', 'time', 'hours');
-const LEFT_ASKED = set('rebours', 'jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left');
+const LEFT_ASKED = set('countdown', 'quoi', 'rebours', 'jusqu\'', 'jusqua', 'avant', 'until', 'till', 'before', 'reste', 'restant', 'left');
 
 function timeLeft(tokens, ctx) {
     const kept = meaningful(tokens);
@@ -262,7 +262,7 @@ function timeLeft(tokens, ctx) {
 
 // --- Decimal hours ----------------------------------------------------------------------------
 
-const DECIMAL_WORDS = set('vers', 'heures', 'heure', 'minutes', 'h', 'min', 'hours', 'hour', 'in', 'as', 'c\'', 'decimal', 'decimale',
+const DECIMAL_WORDS = set('convertis', 'transforme', 'passe', 'convertit', 'mets', 'vers', 'heures', 'heure', 'minutes', 'h', 'min', 'hours', 'hour', 'in', 'as', 'c\'', 'decimal', 'decimale',
     'decimales', 'decimaux', 'centiemes', 'centieme', 'decimals', 'convertir', 'convert', 'conversion', 'to', 'into', 'mn', 'hh',
     'mm', 'format', 'sexagesimal', 'sexagesimales');
 const DECIMAL_ASKED = set('decimal', 'decimale', 'decimales', 'decimaux', 'centiemes', 'centieme', 'decimals');
@@ -286,13 +286,18 @@ function decimalHours(tokens, ctx) {
 
 // --- A part or a multiple of a duration -------------------------------------------------------
 
-const SHARE_WORDS = set('temps', 'quel', 'font', 'quelle', 'combien', 'fait', 'vaut', 'ca', 'par', 'by', 'of', 'moitie', 'half', 'tiers', 'third', 'quart', 'quarter', 'deux', 'trois', 'two',
+const SHARE_WORDS = set('divise', 'divisez', 'divide', 'multiplier', 'multiplie', 'multiply', 'by', 'temps', 'quel', 'font', 'quelle', 'combien', 'fait', 'vaut', 'ca', 'par', 'by', 'of', 'moitie', 'half', 'tiers', 'third', 'quart', 'quarter', 'deux', 'trois', 'two',
     'three', 'tiers', 'thirds', 'quarts', 'quarters', 'pourcent', 'percent', 'pour', 'cent');
 // "la moitié de 3 h", "two thirds of 9 h": the part said in words.
 const FRACTIONS = [[['trois', 'quarts'], 0.75], [['three', 'quarters'], 0.75], [['deux', 'tiers'], 2 / 3], [['two', 'thirds'], 2 / 3],
     [['moitie'], 0.5], [['half'], 0.5], [['tiers'], 1 / 3], [['third'], 1 / 3], [['quart'], 0.25], [['quarter'], 0.25]];
 
-function partOf(tokens, ctx) {
+function partOf(allTokens, ctx) {
+    // The verb first: "divise 5h par 4", "multiplier 0h50 par 6".
+    const verb = ['divise', 'divisez', 'divide', 'multiplier', 'multiplie', 'multiply'].find(word => hasWord(allTokens, set(word)));
+    const sign = verb && ['divise', 'divisez', 'divide'].includes(verb) ? '/' : 'x';
+    const tokens = verb && meaningful(allTokens).length === 2 && isDuration(meaningful(allTokens)[0]) && meaningful(allTokens)[1].type === 'num'
+        ? [meaningful(allTokens)[0], {type: 'op', op: sign}, meaningful(allTokens)[1]] : allTokens;
     const kept = meaningful(tokens);
     if (kept.length < 1 || kept.length > 3 || !onlyWords(tokens, SHARE_WORDS))
         return null;

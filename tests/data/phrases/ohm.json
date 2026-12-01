@@ -427,5 +427,137 @@
    "ohms": 2.0,
    "watts": 50
   }
+ },
+ {
+  "id": "h3-ohm-1",
+  "lang": "fr",
+  "phrase": "12 V 2 A",
+  "expected": {
+   "volts": 12,
+   "amps": 2,
+   "ohms": 6.0,
+   "watts": 24
+  }
+ },
+ {
+  "id": "h3-ohm-2",
+  "lang": "fr",
+  "phrase": "résistance 230 V 10 A",
+  "expected": {
+   "volts": 230,
+   "amps": 10,
+   "ohms": 23.0,
+   "watts": 2300
+  }
+ },
+ {
+  "id": "h3-ohm-3",
+  "lang": "fr",
+  "phrase": "R = 100 Ω, I = 0,2 A",
+  "expected": {
+   "volts": 20.0,
+   "amps": 0.2,
+   "ohms": 100,
+   "watts": 4.0
+  }
+ },
+ {
+  "id": "h3-ohm-4",
+  "lang": "fr",
+  "phrase": "puissance 60 W sous 12 V",
+  "expected": {
+   "volts": 12,
+   "amps": 5.0,
+   "ohms": 2.4,
+   "watts": 60
+  }
+ },
+ {
+  "id": "h3-ohm-5",
+  "lang": "fr",
+  "phrase": "tension aux bornes de 470 ohms avec 0,015 A",
+  "expected": {
+   "volts": 7.05,
+   "amps": 0.015,
+   "ohms": 470,
+   "watts": 0.1057
+  }
+ },
+ {
+  "id": "h3-ohm-6",
+  "lang": "fr",
+  "phrase": "1000 Ω et 9 V",
+  "expected": {
+   "volts": 9,
+   "amps": 0.009,
+   "ohms": 1000,
+   "watts": 0.081
+  }
+ },
+ {
+  "id": "h3-ohm-7",
+  "lang": "fr",
+  "phrase": "100 W et 5 A",
+  "expected": {
+   "volts": 20.0,
+   "amps": 5,
+   "ohms": 4.0,
+   "watts": 100
+  }
+ },
+ {
+  "id": "h3-ohm-8",
+  "lang": "fr",
+  "phrase": "R 22 ohm P 50 W",
+  "expected": {
+   "volts": 33.1662,
+   "amps": 1.5076,
+   "ohms": 22,
+   "watts": 50
+  }
+ },
+ {
+  "id": "h3-ohm-9",
+  "lang": "en",
+  "phrase": "ohm's law 9 V 3 A",
+  "expected": {
+   "volts": 9,
+   "amps": 3,
+   "ohms": 3.0,
+   "watts": 27
+  }
+ },
+ {
+  "id": "h3-ohm-10",
+  "lang": "en",
+  "phrase": "current for 48 V and 12 ohms",
+  "expected": {
+   "volts": 48,
+   "amps": 4.0,
+   "ohms": 12,
+   "watts": 192.0
+  }
+ },
+ {
+  "id": "h3-ohm-11",
+  "lang": "en",
+  "phrase": "resistor 330 ohm 0.05 A voltage",
+  "expected": {
+   "volts": 16.5,
+   "amps": 0.05,
+   "ohms": 330,
+   "watts": 0.825
+  }
+ },
+ {
+  "id": "h3-ohm-12",
+  "lang": "en",
+  "phrase": "250 W at 230 V amps",
+  "expected": {
+   "volts": 230,
+   "amps": 1.087,
+   "ohms": 211.6,
+   "watts": 250
+  }
  }
 ]

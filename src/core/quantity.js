@@ -106,7 +106,7 @@ function sayDataUnits(raw) {
 function sayWord(text) {
     return sayDataUnits(text)
         // Squared units said in words or with the sign: "m²", "pieds carrés", "square feet", "sq ft", "mile carré".
-        .replace(/(?<![A-Za-z])(mm|cm|km|m|ft|mi)(?:\s*²|2(?!\d))/gi, (whole, unit) => ` ${unit.toLowerCase()}2 `)
+        .replace(/(?<![A-Za-z])(mm|cm|km|m|ft|mi|mile|miles)(?:\s*²|2(?!\d))/gi, (whole, unit) => ` ${['mile', 'miles'].includes(unit.toLowerCase()) ? 'mi' : unit.toLowerCase()}2 `)
         .replace(/m[eè]tres?\s+carr[eé]s?|square\s+met(?:er|re)s?/gi, ' m2 ')
         .replace(/pieds?\s+carr[eé]s?|square\s+f(?:ee|oo)t|sq\.?\s*f(?:ee|oo)?t/gi, ' ft2 ')
         .replace(/miles?\s+carr[eé]s?|square\s+miles?|sq\.?\s*mi(?:les?)?/gi, ' mi2 ')
@@ -125,7 +125,7 @@ function sayWord(text) {
         .replace(/,\s+/g, ' virgule ');
 }
 
-const ENGLISH_HINTS = new Set(['in', 'for', 'at', 'of', 'spell', 'words', 'letters', 'years', 'year', 'months', 'month', 'loan', 'over', 'per', 'trip', 'the', 'and', 'with',
+const ENGLISH_HINTS = new Set(['divide', 'among', 'off', 'take', 'between', 'split', 'share', 'each', 'tip', 'is', 'are', 'what', 'from', 'if', 'add', 'remove', 'bulb', 'cups', 'servings', 'ex', 'inc', 'in', 'for', 'at', 'of', 'spell', 'words', 'letters', 'years', 'year', 'months', 'month', 'loan', 'over', 'per', 'trip', 'the', 'and', 'with',
     'how', 'much', 'mortgage', 'rate', 'tax', 'vat', 'pace', 'miles', 'weeks', 'days', 'hours', 'to', 'out', 'savings', 'invest', 'invested', 'monthly']);
 const NUMBER = /^\d+(?:[.,]\d+)?$/;
 const toNumber = word => Number(word.replace(',', '.'));

@@ -310,5 +310,101 @@
   "expected": {
    "date": "2027-05-20"
   }
+ },
+ {
+  "id": "h3-jours-ouvres-1",
+  "lang": "fr",
+  "phrase": "jours ouvrés entre le 01/04/2027 et le 30/04/2027",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-2",
+  "lang": "fr",
+  "phrase": "10 jours ouvrés après le 9 mars 2027",
+  "expected": {
+   "date": "2027-03-23"
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-3",
+  "lang": "fr",
+  "phrase": "combien de jours ouvrés du 3 mai 2027 au 28 mai 2027",
+  "expected": {
+   "days": 18
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-4",
+  "lang": "fr",
+  "phrase": "20 jours ouvrés à partir du 15/07/2027",
+  "expected": {
+   "date": "2027-08-12"
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-5",
+  "lang": "fr",
+  "phrase": "jours ouvrés 2027-12-20 2028-01-05",
+  "expected": {
+   "days": 13
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-6",
+  "lang": "fr",
+  "phrase": "nb jours ouvrés entre le 1er novembre 2027 et le 30 novembre 2027",
+  "expected": {
+   "days": 20
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-7",
+  "lang": "fr",
+  "phrase": "5 jours ouvrés après le 06/05/2027",
+  "expected": {
+   "date": "2027-05-13"
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-8",
+  "lang": "fr",
+  "phrase": "date dans 30 jours ouvrés depuis le 01/12/2027",
+  "expected": {
+   "date": "2028-01-12"
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-9",
+  "lang": "en",
+  "phrase": "working days between 1 June 2027 and 30 June 2027",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-10",
+  "lang": "en",
+  "phrase": "business days from 14 July 2027 to 20 July 2027",
+  "expected": {
+   "days": 4
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-11",
+  "lang": "en",
+  "phrase": "15 working days after 2 August 2027",
+  "expected": {
+   "date": "2027-08-23"
+  }
+ },
+ {
+  "id": "h3-jours-ouvres-12",
+  "lang": "en",
+  "phrase": "add 7 business days to 22 December 2027",
+  "expected": {
+   "date": "2027-12-31"
+  }
  }
 ]

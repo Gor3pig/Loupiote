@@ -310,5 +310,101 @@
   "expected": {
    "minutes": 60
   }
+ },
+ {
+  "id": "h3-pourcentage-durees-1",
+  "lang": "fr",
+  "phrase": "20% de 2h30",
+  "expected": {
+   "minutes": 30.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-2",
+  "lang": "fr",
+  "phrase": "3h20 x 4",
+  "expected": {
+   "minutes": 800
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-3",
+  "lang": "fr",
+  "phrase": "1h45 / 3",
+  "expected": {
+   "minutes": 35.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-4",
+  "lang": "fr",
+  "phrase": "15 % de 8h",
+  "expected": {
+   "minutes": 72.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-5",
+  "lang": "fr",
+  "phrase": "2h10 × 2,5",
+  "expected": {
+   "minutes": 325.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-6",
+  "lang": "fr",
+  "phrase": "divise 5h par 4",
+  "expected": {
+   "minutes": 75.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-7",
+  "lang": "fr",
+  "phrase": "75% de 1h20",
+  "expected": {
+   "minutes": 60.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-8",
+  "lang": "fr",
+  "phrase": "multiplier 0h50 par 6",
+  "expected": {
+   "minutes": 300
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-9",
+  "lang": "en",
+  "phrase": "30% of 4h",
+  "expected": {
+   "minutes": 72.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-10",
+  "lang": "en",
+  "phrase": "2h15 times 3",
+  "expected": {
+   "minutes": 405
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-11",
+  "lang": "en",
+  "phrase": "7h30 divided by 5",
+  "expected": {
+   "minutes": 90.0
+  }
+ },
+ {
+  "id": "h3-pourcentage-durees-12",
+  "lang": "en",
+  "phrase": "12.5 percent of 6h40",
+  "expected": {
+   "minutes": 50.0
+  }
  }
 ]

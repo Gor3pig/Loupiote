@@ -310,5 +310,101 @@
   "expected": {
    "value": 99
   }
+ },
+ {
+  "id": "h3-stats-1",
+  "lang": "fr",
+  "phrase": "moyenne de 12, 15, 9, 18",
+  "expected": {
+   "value": 13.5
+  }
+ },
+ {
+  "id": "h3-stats-2",
+  "lang": "fr",
+  "phrase": "somme 4 8 15 16 23 42",
+  "expected": {
+   "value": 108
+  }
+ },
+ {
+  "id": "h3-stats-3",
+  "lang": "fr",
+  "phrase": "médiane 3 9 1 7 5",
+  "expected": {
+   "value": 5
+  }
+ },
+ {
+  "id": "h3-stats-4",
+  "lang": "fr",
+  "phrase": "minimum de 14 6 22 9",
+  "expected": {
+   "value": 6
+  }
+ },
+ {
+  "id": "h3-stats-5",
+  "lang": "fr",
+  "phrase": "max 3,5 ; 7,25 ; 1",
+  "expected": {
+   "value": 7.25
+  }
+ },
+ {
+  "id": "h3-stats-6",
+  "lang": "fr",
+  "phrase": "moyenne 10 12 11 15 8 14",
+  "expected": {
+   "value": 11.6667
+  }
+ },
+ {
+  "id": "h3-stats-7",
+  "lang": "fr",
+  "phrase": "mediane de 2, 4, 6, 8",
+  "expected": {
+   "value": 5.0
+  }
+ },
+ {
+  "id": "h3-stats-8",
+  "lang": "fr",
+  "phrase": "additionne 120 85 40 15",
+  "expected": {
+   "value": 260
+  }
+ },
+ {
+  "id": "h3-stats-9",
+  "lang": "en",
+  "phrase": "average of 4, 8, 15",
+  "expected": {
+   "value": 9.0
+  }
+ },
+ {
+  "id": "h3-stats-10",
+  "lang": "en",
+  "phrase": "sum 1.5 2.5 3",
+  "expected": {
+   "value": 7.0
+  }
+ },
+ {
+  "id": "h3-stats-11",
+  "lang": "en",
+  "phrase": "median 10 3 8 5 1",
+  "expected": {
+   "value": 5
+  }
+ },
+ {
+  "id": "h3-stats-12",
+  "lang": "en",
+  "phrase": "maximum of 7 12 3 9",
+  "expected": {
+   "value": 12
+  }
  }
 ]

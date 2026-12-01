@@ -20,7 +20,7 @@ const HOURS_IN_YEAR = 8760;
 
 // --- Electricity -----------------------------------------------------------------------------
 
-const POWER_WORDS = set('tout', 'temps', 'allume', 'allumee', 'toujours', 'jour', 'pendant', 'un', 'an', 'par', 'sur', 'pendant', 'a', 'le', 'par', 'per', 'for', 'at', 'toute', 'all', 'year', 'annee', 'an', 'sur', 'over', 'jour', 'day', 'kwh', 'prix',
+const POWER_WORDS = set('in', 'by', 'used', 'bulb', 'lamp', 'heater', 'ampoule', 'radiateur', 'tout', 'temps', 'allume', 'allumee', 'toujours', 'jour', 'pendant', 'un', 'an', 'par', 'sur', 'pendant', 'a', 'le', 'par', 'per', 'for', 'at', 'toute', 'all', 'year', 'annee', 'an', 'sur', 'over', 'jour', 'day', 'kwh', 'prix',
     'price', 'cout', 'coute', 'combien', 'consommation', 'energie', 'energy', 'cost', 'of', 'running', 'how', 'much', 'consume', 'consomme', 'consumes',
     'de', 'un', 'une', 'appareil', 'device', 'electrique', 'electricity', 'electricite', 'facture', 'bill', 'euros', 'tarif', 'rate', 'heure', 'heures',
     'mois', 'month', 'semaine', 'week', 'allume', 'on', 'tous', 'les', 'chaque', 'each', 'every', 'toujours', 'always', 'continuously', 'en', 'continu',
@@ -61,7 +61,7 @@ function electricity(tokens, ctx) {
 
 // --- Ohm's law -------------------------------------------------------------------------------
 
-const OHM_WORDS = set('resistance', 'tension', 'intensite', 'courant', 'dans', 'through', 'sur', 'across', 'd', 'un', 'une', 'appareil', 'intensite', 'tension', 'power', 'current', 'loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
+const OHM_WORDS = set('r', 'i', 'u', 'v', 'p', 'aux', 'bornes', 'resistor', 'resistance', 'amps', 'volts', 'ohms', 'watts', 'voltage', 'current', 'at', 'avec', 'resistance', 'tension', 'intensite', 'courant', 'dans', 'through', 'sur', 'across', 'd', 'un', 'une', 'appareil', 'intensite', 'tension', 'power', 'current', 'loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
     'pour', 'en', 'at', 'de', 'calcul', 'calculer', 'watts', 'amperes', 'volts', 'ohms', 'for', 'and', 'et', 'with', 'avec', 'sous', 'under', 'a',
     'combien', 'how', 'much', 'quelle', 'quel', 'quelles', 'what', 'electrique', 'electrical', 'circuit', 'appareil', 'device');
 
@@ -86,7 +86,7 @@ function ohm(tokens, ctx) {
             rest.push(token);
         }
     }
-    rest = rest.filter(token => token.type !== 'cur');
+    rest = rest.filter(token => token.type !== 'cur' && !(token.type === 'op' && token.op === '='));
     if (items.length !== 2 || items[0].kind === items[1].kind || !onlyWords(rest, OHM_WORDS) || rest.some(token => token.type !== 'word') || items.some(item => !(item.v > 0)))
         return null;
     const known = Object.fromEntries(items.map(item => [item.kind, item.v]));
@@ -162,7 +162,7 @@ function screenDensity(tokens, ctx) {
 
 // --- RAID ------------------------------------------------------------------------------------
 
-const RAID_WORDS = set('raid', 'capacite', 'utile', 'usable', 'avec', 'with', 'disques', 'disks', 'drives', 'disk', 'disque', 'drive', 'de', 'of',
+const RAID_WORDS = set('each', 'chacun', 'baies', 'bays', 'slots', 'nas', 'baie', 'raid', 'capacite', 'utile', 'usable', 'avec', 'with', 'disques', 'disks', 'drives', 'disk', 'disque', 'drive', 'de', 'of',
     'capacity', 'effective', 'effectifs', 'x', 'combien', 'how', 'much', 'space', 'espace', 'total', 'pour', 'for', 'on', 'sur', 'tolerance',
     'panne', 'failure', 'failures', 'tolerance', 'lecteurs', 'ssd', 'hdd', 'nas');
 
@@ -210,7 +210,7 @@ function raid(tokens, ctx) {
         }
     }
     if (count === null) {
-        const at = tokens.findIndex((token, i) => isNumber(token) && !used.has(i) && ['disques', 'disks', 'drives', 'disk', 'disque', 'drive', 'lecteurs'].includes(wordOf(tokens[i + 1])));
+        const at = tokens.findIndex((token, i) => isNumber(token) && !used.has(i) && ['disques', 'disks', 'drives', 'disk', 'disque', 'drive', 'lecteurs', 'baies', 'bays', 'slots'].includes(wordOf(tokens[i + 1])));
         if (at >= 0) {
             count = tokens[at].v;
             used.add(at);

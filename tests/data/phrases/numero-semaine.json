@@ -310,5 +310,101 @@
   "expected": {
    "week": 34
   }
+ },
+ {
+  "id": "h3-numero-semaine-1",
+  "lang": "fr",
+  "phrase": "numéro de semaine du 15/06/2027",
+  "expected": {
+   "week": 24
+  }
+ },
+ {
+  "id": "h3-numero-semaine-2",
+  "lang": "fr",
+  "phrase": "quelle semaine sommes-nous",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h3-numero-semaine-3",
+  "lang": "fr",
+  "phrase": "semaine 33",
+  "expected": {
+   "monday": "2027-08-16"
+  }
+ },
+ {
+  "id": "h3-numero-semaine-4",
+  "lang": "fr",
+  "phrase": "n° semaine 25 décembre 2026",
+  "expected": {
+   "week": 52
+  }
+ },
+ {
+  "id": "h3-numero-semaine-5",
+  "lang": "fr",
+  "phrase": "lundi de la semaine 12",
+  "expected": {
+   "monday": "2027-03-22"
+  }
+ },
+ {
+  "id": "h3-numero-semaine-6",
+  "lang": "fr",
+  "phrase": "semaine du 1er janvier 2027",
+  "expected": {
+   "week": 53
+  }
+ },
+ {
+  "id": "h3-numero-semaine-7",
+  "lang": "fr",
+  "phrase": "sem 40",
+  "expected": {
+   "monday": "2027-10-04"
+  }
+ },
+ {
+  "id": "h3-numero-semaine-8",
+  "lang": "fr",
+  "phrase": "c'est la semaine combien le 30/09/2027",
+  "expected": {
+   "week": 39
+  }
+ },
+ {
+  "id": "h3-numero-semaine-9",
+  "lang": "en",
+  "phrase": "week number of 15 August 2027",
+  "expected": {
+   "week": 32
+  }
+ },
+ {
+  "id": "h3-numero-semaine-10",
+  "lang": "en",
+  "phrase": "what week is it",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h3-numero-semaine-11",
+  "lang": "en",
+  "phrase": "monday of week 20",
+  "expected": {
+   "monday": "2027-05-17"
+  }
+ },
+ {
+  "id": "h3-numero-semaine-12",
+  "lang": "en",
+  "phrase": "iso week for December 29 2025",
+  "expected": {
+   "week": 1
+  }
  }
 ]

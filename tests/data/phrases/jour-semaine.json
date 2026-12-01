@@ -302,5 +302,101 @@
   "expected": {
    "weekday": 3
   }
+ },
+ {
+  "id": "h3-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour tombe le 25/12/2027",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h3-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "jour de la semaine du 17/08/2027",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h3-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "le 1er janvier 2030 c'est quel jour ?",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h3-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "c'était un quoi le 6 juin 1944",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h3-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "29 février 2028 jour",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h3-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "le 14 juillet 2027 tombe un quel jour",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h3-jour-semaine-7",
+  "lang": "fr",
+  "phrase": "quel jour de la semaine le 31/10/2026",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h3-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "né le 12 mai 1985 c'était quel jour ?",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h3-jour-semaine-9",
+  "lang": "en",
+  "phrase": "what day of the week is 4 July 2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h3-jour-semaine-10",
+  "lang": "en",
+  "phrase": "weekday of 2028-02-14",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h3-jour-semaine-11",
+  "lang": "en",
+  "phrase": "what day was 20 July 1969",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h3-jour-semaine-12",
+  "lang": "en",
+  "phrase": "day of week December 31 2027",
+  "expected": {
+   "weekday": 5
+  }
  }
 ]

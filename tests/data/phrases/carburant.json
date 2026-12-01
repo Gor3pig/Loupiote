@@ -329,5 +329,107 @@
    "liters": 24.0,
    "cost": 40.8
   }
+ },
+ {
+  "id": "h3-carburant-1",
+  "lang": "fr",
+  "phrase": "6,5 L/100 pour 450 km",
+  "expected": {
+   "liters": 29.25
+  }
+ },
+ {
+  "id": "h3-carburant-2",
+  "lang": "fr",
+  "phrase": "combien d'essence pour 120 km à 7 l/100",
+  "expected": {
+   "liters": 8.4
+  }
+ },
+ {
+  "id": "h3-carburant-3",
+  "lang": "fr",
+  "phrase": "trajet 800 km conso 5,8 l/100 km prix 1,85 €/L",
+  "expected": {
+   "liters": 46.4,
+   "cost": 85.84
+  }
+ },
+ {
+  "id": "h3-carburant-4",
+  "lang": "fr",
+  "phrase": "plein pour 300 km, 8,2 L aux 100, gasoil 1,72",
+  "expected": {
+   "liters": 24.6,
+   "cost": 42.312
+  }
+ },
+ {
+  "id": "h3-carburant-5",
+  "lang": "fr",
+  "phrase": "coût carburant 65 km à 4,9 L/100 à 1,95 € le litre",
+  "expected": {
+   "liters": 3.185,
+   "cost": 6.2107
+  }
+ },
+ {
+  "id": "h3-carburant-6",
+  "lang": "fr",
+  "phrase": "consommation 9 l/100, 1 200 km",
+  "expected": {
+   "liters": 108.0
+  }
+ },
+ {
+  "id": "h3-carburant-7",
+  "lang": "fr",
+  "phrase": "litres pour 55 km 6 L/100km",
+  "expected": {
+   "liters": 3.3
+  }
+ },
+ {
+  "id": "h3-carburant-8",
+  "lang": "fr",
+  "phrase": "carburant 250 km 7,5 l/100 1,799 €",
+  "expected": {
+   "liters": 18.75,
+   "cost": 33.7313
+  }
+ },
+ {
+  "id": "h3-carburant-9",
+  "lang": "en",
+  "phrase": "fuel for 500 km at 6 L/100km",
+  "expected": {
+   "liters": 30.0
+  }
+ },
+ {
+  "id": "h3-carburant-10",
+  "lang": "en",
+  "phrase": "cost of 340 km at 7.2 l/100 km, fuel 1.80 per litre",
+  "expected": {
+   "liters": 24.48,
+   "cost": 44.064
+  }
+ },
+ {
+  "id": "h3-carburant-11",
+  "lang": "en",
+  "phrase": "litres needed 90 km 5.5 L/100 km",
+  "expected": {
+   "liters": 4.95
+  }
+ },
+ {
+  "id": "h3-carburant-12",
+  "lang": "en",
+  "phrase": "trip 1,000 km 8 L/100km at 1.65 per litre",
+  "expected": {
+   "liters": 80.0,
+   "cost": 132.0
+  }
  }
 ]

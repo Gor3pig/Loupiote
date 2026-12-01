@@ -58,7 +58,7 @@ const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 // The names a unit goes by, one key each: a unit read as "nœuds" or as "kn" is the same.
 const UNIT_ALIASES = {noeuds: 'kn', 'nœuds': 'kn', 'nœud': 'kn', noeud: 'kn', knots: 'kn', knot: 'kn', kt: 'kn', hectare: 'ha', hectares: 'ha', ares: 'a', are: 'a', acres: 'acre', pascals: 'pa', pascal: 'pa',
     joules: 'j', joule: 'j', kilojoules: 'kj', kilojoule: 'kj', calories: 'cal', calorie: 'cal', kilocalories: 'kcal', kilocalorie: 'kcal', milesparheure: 'mph', kmh: 'km/h',
-    kph: 'km/h', 'm/s': 'm/s', bars: 'bar', atmospheres: 'atm', atmosphere: 'atm', m2: 'm2', km2: 'km2', ft2: 'ft2', piedscarres: 'ft2', sqft: 'ft2'};
+    kph: 'km/h', 'm/s': 'm/s', bars: 'bar', atmospheres: 'atm', atmosphere: 'atm', m2: 'm2', km2: 'km2', ft2: 'ft2', piedscarres: 'ft2', pied2: 'ft2', pieds2: 'ft2', mile2: 'mi2', miles2: 'mi2', sqft: 'ft2'};
 const unitKey = text => {
     const key = plain(text);
     return UNIT_ALIASES[key] ?? key;

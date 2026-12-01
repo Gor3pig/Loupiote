@@ -310,5 +310,101 @@
   "expected": {
    "bits_per_second": 9259259.2593
   }
+ },
+ {
+  "id": "h3-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "100 Mb/s pendant 1 heure combien de Go",
+  "expected": {
+   "bytes": 45000000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "5 Go par mois en débit",
+  "expected": {
+   "bits_per_second": 15432.0988
+  }
+ },
+ {
+  "id": "h3-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "2 Mo/s pendant 10 minutes",
+  "expected": {
+   "bytes": 1200000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "débit moyen pour 300 Go par jour",
+  "expected": {
+   "bits_per_second": 27777777.7778
+  }
+ },
+ {
+  "id": "h3-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "1 Gb/s pendant 24 h volume",
+  "expected": {
+   "bytes": 10800000000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "flux de 8 Mbit/s pendant 90 minutes",
+  "expected": {
+   "bytes": 5400000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "1 To par mois c'est quel débit",
+  "expected": {
+   "bits_per_second": 3086419.7531
+  }
+ },
+ {
+  "id": "h3-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "50 Ko/s pendant 2 h",
+  "expected": {
+   "bytes": 360000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-9",
+  "lang": "en",
+  "phrase": "20 Mb/s for 30 minutes data used",
+  "expected": {
+   "bytes": 4500000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-10",
+  "lang": "en",
+  "phrase": "bandwidth for 100 GB per month",
+  "expected": {
+   "bits_per_second": 308641.9753
+  }
+ },
+ {
+  "id": "h3-volume-donnees-11",
+  "lang": "en",
+  "phrase": "10 MB/s for 1 hour",
+  "expected": {
+   "bytes": 36000000000.0
+  }
+ },
+ {
+  "id": "h3-volume-donnees-12",
+  "lang": "en",
+  "phrase": "bitrate of 4 GB per day",
+  "expected": {
+   "bits_per_second": 370370.3704
+  }
  }
 ]

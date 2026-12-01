@@ -310,5 +310,101 @@
   "expected": {
    "value": 6.0
   }
+ },
+ {
+  "id": "h3-prix-unitaire-1",
+  "lang": "fr",
+  "phrase": "3,50 € les 500 g prix au kilo",
+  "expected": {
+   "value": 7.0
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-2",
+  "lang": "fr",
+  "phrase": "6 € pour 75 cl au litre",
+  "expected": {
+   "value": 8.0
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-3",
+  "lang": "fr",
+  "phrase": "prix au kg 12,90 pour 250 g",
+  "expected": {
+   "value": 51.6
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-4",
+  "lang": "fr",
+  "phrase": "2,40 les 1,5 L",
+  "expected": {
+   "value": 1.6
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-5",
+  "lang": "fr",
+  "phrase": "paquet 800g 4,99 prix au kilo",
+  "expected": {
+   "value": 6.2375
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-6",
+  "lang": "fr",
+  "phrase": "lessive 20 L 38 € combien le litre",
+  "expected": {
+   "value": 1.9
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-7",
+  "lang": "fr",
+  "phrase": "850 g à 9,35 € ça fait combien du kg",
+  "expected": {
+   "value": 11.0
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-8",
+  "lang": "fr",
+  "phrase": "bouteille 33 cl 1,20 € au litre",
+  "expected": {
+   "value": 3.6364
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-9",
+  "lang": "en",
+  "phrase": "price per kg 2.5 kg for 7.45",
+  "expected": {
+   "value": 2.98
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-10",
+  "lang": "en",
+  "phrase": "cost per litre 1.5 L at 2.10",
+  "expected": {
+   "value": 1.4
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-11",
+  "lang": "en",
+  "phrase": "400 g for 3.20, price per kg",
+  "expected": {
+   "value": 8.0
+  }
+ },
+ {
+  "id": "h3-prix-unitaire-12",
+  "lang": "en",
+  "phrase": "price per liter of a 75 cl bottle at 9",
+  "expected": {
+   "value": 12.0
+  }
  }
 ]

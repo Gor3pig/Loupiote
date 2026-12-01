@@ -349,5 +349,113 @@
    "bmi": 25.4694,
    "category": "surpoids"
   }
+ },
+ {
+  "id": "h3-imc-1",
+  "lang": "fr",
+  "phrase": "imc 70 kg 1,75 m",
+  "expected": {
+   "bmi": 22.8571,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h3-imc-2",
+  "lang": "fr",
+  "phrase": "indice de masse corporelle 95 kg 178 cm",
+  "expected": {
+   "bmi": 29.9836,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h3-imc-3",
+  "lang": "fr",
+  "phrase": "je fais 52 kg pour 1m68 mon imc",
+  "expected": {
+   "bmi": 18.424,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h3-imc-4",
+  "lang": "fr",
+  "phrase": "imc 110 kg 1.80",
+  "expected": {
+   "bmi": 33.9506,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h3-imc-5",
+  "lang": "fr",
+  "phrase": "62 kg 170 cm imc",
+  "expected": {
+   "bmi": 21.4533,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h3-imc-6",
+  "lang": "fr",
+  "phrase": "calculer imc poids 85 taille 1,83",
+  "expected": {
+   "bmi": 25.3815,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h3-imc-7",
+  "lang": "fr",
+  "phrase": "1,60 m 41 kg imc",
+  "expected": {
+   "bmi": 16.0156,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h3-imc-8",
+  "lang": "fr",
+  "phrase": "imc de 100kg 190cm",
+  "expected": {
+   "bmi": 27.7008,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h3-imc-9",
+  "lang": "en",
+  "phrase": "bmi 80 kg 1.80 m",
+  "expected": {
+   "bmi": 24.6914,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h3-imc-10",
+  "lang": "en",
+  "phrase": "bmi 65 kg 160 cm",
+  "expected": {
+   "bmi": 25.3906,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h3-imc-11",
+  "lang": "en",
+  "phrase": "body mass index 120 kg 175 cm",
+  "expected": {
+   "bmi": 39.1837,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h3-imc-12",
+  "lang": "en",
+  "phrase": "my bmi at 48 kg and 1.70 m",
+  "expected": {
+   "bmi": 16.609,
+   "category": "maigreur"
+  }
  }
 ]

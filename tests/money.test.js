@@ -286,7 +286,7 @@ test('money: a price per kilo or litre, and the rule of three', () => {
     near(ask('1,85 les 330 ml au litre').answer.value, 5.6061);
     near(ask('prix au litre 4,50 les 1,5 L').answer.value, 3);
     assertEquals(ask('2 les 500 g au litre'), null, 'mass counted per litre');
-    assertEquals(ask('2 les 500 g'), null, 'per what?');
+    near(ask('2 les 500 g').answer.value, 4, 'nothing else said: a kilo');
     assertEquals(ask('2,49 les 750 g 800 g au kg'), null);
     assertEquals(ask('2,49 3 les 750 g au kg'), null);
     assertEquals(ask('0 les 0 g au kg'), null);
@@ -395,7 +395,8 @@ test('money: sharing, savings words and the tip, the details', () => {
     assertEquals(ask('87,50 à 4 h'), null);
     near(ask('loyer 1350 € à 3').answer.value, 450);
     assertEquals(ask('loyer 1350 à'), null);
-    assertEquals(ask('le loyer 1350 à 3'), null, 'two words before the amount');
+    near(ask('le loyer 1350 à 3').answer.value, 450);
+    assertEquals(ask('un deux trois quatre cinq six loyer 1350 à 3'), null, 'too many words around');
     near(ask('cadeau 6 à 3').answer.value, 2);
     assertEquals(ask('cadeau 5 à 3'), null, 'the amount must be twice the people at least');
     near(ask('split 90 6 ways').answer.value, 15);

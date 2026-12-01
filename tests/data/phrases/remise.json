@@ -310,5 +310,101 @@
   "expected": {
    "value": 130.0
   }
+ },
+ {
+  "id": "h3-remise-1",
+  "lang": "fr",
+  "phrase": "89 € moins 20 %",
+  "expected": {
+   "value": 71.2
+  }
+ },
+ {
+  "id": "h3-remise-2",
+  "lang": "fr",
+  "phrase": "c'est combien si je retire 15 % de 64 ?",
+  "expected": {
+   "value": 54.4
+  }
+ },
+ {
+  "id": "h3-remise-3",
+  "lang": "fr",
+  "phrase": "soldes -30% sur 149,90",
+  "expected": {
+   "value": 104.93
+  }
+ },
+ {
+  "id": "h3-remise-4",
+  "lang": "fr",
+  "phrase": "remise de 15 % sur 2 400",
+  "expected": {
+   "value": 2040.0
+  }
+ },
+ {
+  "id": "h3-remise-5",
+  "lang": "fr",
+  "phrase": "prix 65 € réduction 12,5%",
+  "expected": {
+   "value": 56.875
+  }
+ },
+ {
+  "id": "h3-remise-6",
+  "lang": "fr",
+  "phrase": "50 % de réduc sur 79,99",
+  "expected": {
+   "value": 39.995
+  }
+ },
+ {
+  "id": "h3-remise-7",
+  "lang": "fr",
+  "phrase": "-25% 36€",
+  "expected": {
+   "value": 27.0
+  }
+ },
+ {
+  "id": "h3-remise-8",
+  "lang": "fr",
+  "phrase": "un truc à 120 euros avec 8 % de moins",
+  "expected": {
+   "value": 110.4
+  }
+ },
+ {
+  "id": "h3-remise-9",
+  "lang": "en",
+  "phrase": "30% off 85",
+  "expected": {
+   "value": 59.5
+  }
+ },
+ {
+  "id": "h3-remise-10",
+  "lang": "en",
+  "phrase": "$200 with a 35 percent discount",
+  "expected": {
+   "value": 130.0
+  }
+ },
+ {
+  "id": "h3-remise-11",
+  "lang": "en",
+  "phrase": "price after 15% discount on 49.99",
+  "expected": {
+   "value": 42.4915
+  }
+ },
+ {
+  "id": "h3-remise-12",
+  "lang": "en",
+  "phrase": "take 40% off 1,250",
+  "expected": {
+   "value": 750.0
+  }
  }
 ]

@@ -310,5 +310,101 @@
   "expected": {
    "value": 15.0
   }
+ },
+ {
+  "id": "h3-partage-1",
+  "lang": "fr",
+  "phrase": "156 € à partager entre 4",
+  "expected": {
+   "value": 39.0
+  }
+ },
+ {
+  "id": "h3-partage-2",
+  "lang": "fr",
+  "phrase": "addition 230,50 divisée par 3",
+  "expected": {
+   "value": 76.8333
+  }
+ },
+ {
+  "id": "h3-partage-3",
+  "lang": "fr",
+  "phrase": "on est 6 pour 1 080",
+  "expected": {
+   "value": 180.0
+  }
+ },
+ {
+  "id": "h3-partage-4",
+  "lang": "fr",
+  "phrase": "partage 99 en 7",
+  "expected": {
+   "value": 14.1429
+  }
+ },
+ {
+  "id": "h3-partage-5",
+  "lang": "fr",
+  "phrase": "875 / 5 personnes",
+  "expected": {
+   "value": 175.0
+  }
+ },
+ {
+  "id": "h3-partage-6",
+  "lang": "fr",
+  "phrase": "diviser 2 500 € entre 12 personnes",
+  "expected": {
+   "value": 208.3333
+  }
+ },
+ {
+  "id": "h3-partage-7",
+  "lang": "fr",
+  "phrase": "78,40 pour 8 ça fait combien chacun",
+  "expected": {
+   "value": 9.8
+  }
+ },
+ {
+  "id": "h3-partage-8",
+  "lang": "fr",
+  "phrase": "coloc 1 450 de loyer à 3",
+  "expected": {
+   "value": 483.3333
+  }
+ },
+ {
+  "id": "h3-partage-9",
+  "lang": "en",
+  "phrase": "split 120 between 5 people",
+  "expected": {
+   "value": 24.0
+  }
+ },
+ {
+  "id": "h3-partage-10",
+  "lang": "en",
+  "phrase": "bill 87.60 for 4 people each",
+  "expected": {
+   "value": 21.9
+  }
+ },
+ {
+  "id": "h3-partage-11",
+  "lang": "en",
+  "phrase": "divide 1,000 among 8",
+  "expected": {
+   "value": 125.0
+  }
+ },
+ {
+  "id": "h3-partage-12",
+  "lang": "en",
+  "phrase": "split 59.97 by 3",
+  "expected": {
+   "value": 19.99
+  }
  }
 ]

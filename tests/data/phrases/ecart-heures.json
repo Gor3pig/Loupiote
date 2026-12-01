@@ -326,5 +326,101 @@
   "expected": {
    "minutes": 690
   }
+ },
+ {
+  "id": "h3-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "de 8h15 à 12h40 ça fait combien",
+  "expected": {
+   "minutes": 265
+  }
+ },
+ {
+  "id": "h3-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "durée entre 13 h 45 et 17 h 10",
+  "expected": {
+   "minutes": 205
+  }
+ },
+ {
+  "id": "h3-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "22:30 → 06:00",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "h3-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "combien de temps entre 9h et 17h30 ?",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h3-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "j'ai bossé de 7h50 jusqu'à 16h25, ça fait quoi en tout",
+  "expected": {
+   "minutes": 515
+  }
+ },
+ {
+  "id": "h3-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "ecart 23h10 00h45",
+  "expected": {
+   "minutes": 95
+  }
+ },
+ {
+  "id": "h3-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "entre midi et 15h20",
+  "expected": {
+   "minutes": 200
+  }
+ },
+ {
+  "id": "h3-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "temps écoulé de 10h05 à 10h50",
+  "expected": {
+   "minutes": 45
+  }
+ },
+ {
+  "id": "h3-ecart-heures-9",
+  "lang": "en",
+  "phrase": "how long from 8:30 to 14:05",
+  "expected": {
+   "minutes": 335
+  }
+ },
+ {
+  "id": "h3-ecart-heures-10",
+  "lang": "en",
+  "phrase": "difference between 11pm and 6:30am",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "h3-ecart-heures-11",
+  "lang": "en",
+  "phrase": "time between 2:15pm and 4:50pm",
+  "expected": {
+   "minutes": 155
+  }
+ },
+ {
+  "id": "h3-ecart-heures-12",
+  "lang": "en",
+  "phrase": "from 06:45 to 09:10 how many minutes",
+  "expected": {
+   "minutes": 145
+  }
  }
 ]

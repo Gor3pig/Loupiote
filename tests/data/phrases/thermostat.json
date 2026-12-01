@@ -310,5 +310,101 @@
   "expected": {
    "thermostat": 4
   }
+ },
+ {
+  "id": "h3-thermostat-1",
+  "lang": "fr",
+  "phrase": "thermostat 6 en degrés",
+  "expected": {
+   "celsius": 180
+  }
+ },
+ {
+  "id": "h3-thermostat-2",
+  "lang": "fr",
+  "phrase": "180 °C c'est quel thermostat",
+  "expected": {
+   "thermostat": 6.0
+  }
+ },
+ {
+  "id": "h3-thermostat-3",
+  "lang": "fr",
+  "phrase": "four th 7",
+  "expected": {
+   "celsius": 210
+  }
+ },
+ {
+  "id": "h3-thermostat-4",
+  "lang": "fr",
+  "phrase": "th 4 en °C",
+  "expected": {
+   "celsius": 120
+  }
+ },
+ {
+  "id": "h3-thermostat-5",
+  "lang": "fr",
+  "phrase": "150 degrés thermostat",
+  "expected": {
+   "thermostat": 5.0
+  }
+ },
+ {
+  "id": "h3-thermostat-6",
+  "lang": "fr",
+  "phrase": "thermostat 8 combien de degrés",
+  "expected": {
+   "celsius": 240
+  }
+ },
+ {
+  "id": "h3-thermostat-7",
+  "lang": "fr",
+  "phrase": "th. 3,5 en celsius",
+  "expected": {
+   "celsius": 105.0
+  }
+ },
+ {
+  "id": "h3-thermostat-8",
+  "lang": "fr",
+  "phrase": "225 °C four thermostat",
+  "expected": {
+   "thermostat": 7.5
+  }
+ },
+ {
+  "id": "h3-thermostat-9",
+  "lang": "en",
+  "phrase": "oven thermostat 5 to celsius",
+  "expected": {
+   "celsius": 150
+  }
+ },
+ {
+  "id": "h3-thermostat-10",
+  "lang": "en",
+  "phrase": "240 C to thermostat",
+  "expected": {
+   "thermostat": 8.0
+  }
+ },
+ {
+  "id": "h3-thermostat-11",
+  "lang": "en",
+  "phrase": "convert th 6.5 to °C",
+  "expected": {
+   "celsius": 195.0
+  }
+ },
+ {
+  "id": "h3-thermostat-12",
+  "lang": "en",
+  "phrase": "90 °C oven setting thermostat",
+  "expected": {
+   "thermostat": 3.0
+  }
  }
 ]

@@ -126,10 +126,10 @@ function spelled(tokens, ctx) {
 // --- Statistics ------------------------------------------------------------------------------
 
 const STATS = {
-    average: ['moyenne', 'average', 'mean', 'moyen'], sum: ['somme', 'sum', 'total'], median: ['mediane', 'median'],
+    average: ['moyenne', 'average', 'mean', 'moyen'], sum: ['somme', 'sum', 'total', 'additionne', 'additionner', 'totalise'], median: ['mediane', 'median'],
     min: ['min', 'minimum', 'plus-petit'], max: ['max', 'maximum', 'plus-grand'],
 };
-const STATS_WORDS = set('plus', 'petit', 'grand', 'petite', 'grande', 'smallest', 'largest', 'highest', 'lowest', 'biggest', 'de', 'des', 'notes', 'calcule', 'la', 'of', 'le', 'les', 'valeurs', 'values', 'numbers', 'nombres', 'et', 'and', 'virgule', 'liste', 'list',
+const STATS_WORDS = set('additionne', 'additionner', 'totalise', 'plus', 'petit', 'grand', 'petite', 'grande', 'smallest', 'largest', 'highest', 'lowest', 'biggest', 'de', 'des', 'notes', 'calcule', 'la', 'of', 'le', 'les', 'valeurs', 'values', 'numbers', 'nombres', 'et', 'and', 'virgule', 'liste', 'list',
     'ces', 'these', 'the', 'pour', 'for', 'temperatures', 'prix', 'prices', 'montants', 'depenses', 'ventes', 'scores', 'age', 'ages', 'poids');
 
 function statistics(tokens, ctx) {
@@ -210,7 +210,7 @@ function roman(text, ctx) {
         const value = raw[0].length >= 4 ? fromRoman(raw[0]) : null;
         return value === null ? null : answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: raw[0]}));
     }
-    const cue = folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'decimal', 'decimale'].includes(word)) ||
+    const cue = folded.includes('combien') && folded.includes("c'est") || folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'decimal', 'decimale'].includes(word)) ||
         folded.join(' ').startsWith('what is');
     const numeral = raw.filter(word => /^[MDCLXVI]+$/.test(word) && fromRoman(word) !== null);
     const lowerNumeral = raw.filter((word, i) => /^[mdclxvi]+$/.test(folded[i]) && !ROMAN_CUES.has(folded[i]) && fromRoman(folded[i].toUpperCase()) !== null);
@@ -239,12 +239,18 @@ function roman(text, ctx) {
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const RATIO_CUES = set('ratio', 'format', 'rapport', 'proportion', 'aspect', 'proportions');
-const RATIO_WORDS = set('quel', 'format', 'pour', 'avec', 'with', 'width', 'height', 'hauteur', 'largeur', 'de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
+const RATIO_WORDS = set('redimensionner', 'donne', 'donnes', 'quelle', 'combien', 'pour', 'une', 'un', 'quel', 'format', 'pour', 'avec', 'with', 'width', 'height', 'hauteur', 'largeur', 'de', 'du', 'la', 'le', 'of', 'an', 'aspect', 'ratio', 'format', 'rapport', 'proportion', 'proportions', 'ecran', 'screen', 'image', 'photo',
     'resolution', 'video', 'quel', 'quelle', 'what', 'is', 'pour', 'for', 'at', 'a', 'en', 'in', 'large', 'wide', 'width', 'largeur', 'haut', 'high', 'tall',
     'height', 'hauteur', 'de', 'avec', 'with', 'donne', 'give', 'calcule', 'trouve', 'find', 'les', 'dimensions');
 
-function aspectRatio(tokens, ctx) {
+function aspectRatio(allTokens, ctx) {
     const {locale, _} = ctx;
+    // "16/9" is a ratio when sides are asked for.
+    const sides = hasWord(allTokens, set('largeur', 'hauteur', 'width', 'height', 'large', 'haut', 'wide'));
+    const tokens = allTokens.map(token => {
+        const slash = sides && token.type === 'word' ? /^(\d+)\/(\d+)$/.exec(token.w) : null;
+        return slash ? {type: 'ratio', a: Number(slash[1]), b: Number(slash[2])} : token;
+    });
     if (tokens.length > 10)
         return null;
     const ratios = tokens.filter(token => token.type === 'ratio');
@@ -265,7 +271,11 @@ function aspectRatio(tokens, ctx) {
         // set apart by a "pour" or a "for" ("hauteur pour 3440") is the one asked, and the other is given.
         const sideOf = word => (['large', 'wide', 'width', 'largeur'].includes(word) ? 'width' : ['haut', 'high', 'tall', 'height', 'hauteur'].includes(word) ? 'height' : null);
         const at = tokens.indexOf(numbers[0]);
-        const before = sideOf(wordOf(tokens[at - 1]));
+        // ("largeur de 2560": a "de" or an "at" between the side and the number changes nothing.)
+        let back = at - 1;
+        while (back > 0 && ['de', 'of', 'at', 'a', 'est', 'is', 'd', 'l'].includes(wordOf(tokens[back]) ?? '') )
+            back--;
+        const before = sideOf(wordOf(tokens[back]));
         const after = sideOf(tokens.slice(at + 1).filter(token => token.type === 'word' && !['de', 'of'].includes(token.w)).map(token => token.w)[0]);
         const named = words.map(word => sideOf(word.w)).find(side => side !== null) ?? null;
         const given = before ?? after ?? (named === null ? null : named === 'width' ? 'height' : 'width');
@@ -281,7 +291,7 @@ function aspectRatio(tokens, ctx) {
 
 // --- Body mass index -------------------------------------------------------------------------
 
-const BMI_WORDS = set('pese', 'mesure', 'pesant', 'tall', 'weigh', 'weighs', 'je', 'et', 'suis', 'ma', 'mon', 'pour', 'vers', 'imc', 'bmi', 'indice', 'de', 'masse', 'corporelle', 'body', 'mass', 'index', 'mon', 'my', 'pour', 'for', 'calcul', 'calcule', 'et', 'and',
+const BMI_WORDS = set('fais', 'calculer', 'at', 'and', 'poids', 'taille', 'weighs', 'height', 'weight', 'kilos', 'mesure', 'pour', 'pese', 'mesure', 'pesant', 'tall', 'weigh', 'weighs', 'je', 'et', 'suis', 'ma', 'mon', 'pour', 'vers', 'imc', 'bmi', 'indice', 'de', 'masse', 'corporelle', 'body', 'mass', 'index', 'mon', 'my', 'pour', 'for', 'calcul', 'calcule', 'et', 'and',
     'kilos', 'kilo', 'mesure', 'taille', 'poids', 'weight', 'height', 'avec', 'with', 'suis', 'am', 'i', 'je', 'quel', 'what', 'is', 'est', 'm', 'cm', 'normal', 'un',
     'une', 'a', 'of', 'the');
 const BMI_CUES = set('imc', 'bmi', 'indice', 'index');
@@ -296,7 +306,14 @@ function bodyMassIndex(allTokens, ctx) {
     for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i];
         const glued = wordOf(token) && /^(\d)m(\d{2})$/.exec(token.w);
-        if (glued) {
+        // "poids 85 taille 1,83": the word says which is which.
+        if (['poids', 'weight'].includes(wordOf(token)) && isNumber(tokens[i + 1]) && tokens[i + 1].v >= 10) {
+            split.push({type: 'qty', v: tokens[i + 1].v, unit: {kind: 'mass', size: 1, name: 'kg'}});
+            i++;
+        } else if (['taille', 'height'].includes(wordOf(token)) && isNumber(tokens[i + 1]) && (tokens[i + 1].v < 3 || tokens[i + 1].v >= 80)) {
+            split.push(tokens[i + 1].v < 3 ? {type: 'qty', v: tokens[i + 1].v, unit: {kind: 'length', size: 1, name: 'm'}} : {type: 'qty', v: tokens[i + 1].v, unit: {kind: 'length', size: 0.01, name: 'cm'}});
+            i++;
+        } else if (glued) {
             split.push({type: 'qty', v: Number(glued[1]) + Number(glued[2]) / 100, unit: {kind: 'length', size: 1, name: 'm'}});
         } else if (token.type === 'qty' && token.unit.kind === 'length' && token.unit.name === 'm' && token.v < 3 && isNumber(tokens[i + 1]) && tokens[i + 1].v >= 10 && tokens[i + 1].v <= 99 &&
             Number.isInteger(tokens[i + 1].v)) {
@@ -335,6 +352,7 @@ function bodyMassIndex(allTokens, ctx) {
  * @param {object} ctx - {locale, _}
  */
 export function evaluateNumbers(text, ctx) {
-    const tokens = quantify(text);
+    // (A "?" or a pause says nothing here.)
+    const tokens = quantify(text)?.filter(token => !(token.type === 'word' && ['inconnue', 'virgule'].includes(token.w)));
     return roman(text, ctx) ?? (tokens ? spelled(tokens, ctx) ?? bodyMassIndex(tokens, ctx) ?? aspectRatio(tokens, ctx) ?? statistics(tokens, ctx) : null);
 }

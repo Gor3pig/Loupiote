@@ -310,5 +310,101 @@
   "expected": {
    "days": 27
   }
+ },
+ {
+  "id": "h3-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 12/03/2027 et le 30/04/2027",
+  "expected": {
+   "days": 49
+  }
+ },
+ {
+  "id": "h3-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "du 1er juin 2027 au 15 septembre 2027 nb de jours",
+  "expected": {
+   "days": 106
+  }
+ },
+ {
+  "id": "h3-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "ecart 25/12/2026 14/02/2027",
+  "expected": {
+   "days": 51
+  }
+ },
+ {
+  "id": "h3-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "jours entre le 3 janvier 2025 et le 9 mars 2027",
+  "expected": {
+   "days": 795
+  }
+ },
+ {
+  "id": "h3-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "combien de jours séparent le 14 juillet du 15 août ?",
+  "expected": {
+   "days": 32
+  }
+ },
+ {
+  "id": "h3-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "entre 20/11/2026 et 02/01/2027 en jours",
+  "expected": {
+   "days": 43
+  }
+ },
+ {
+  "id": "h3-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "il y a combien de jours entre le 8 mai 2026 et le 11 novembre 2026",
+  "expected": {
+   "days": 187
+  }
+ },
+ {
+  "id": "h3-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "28/02/2028 → 01/03/2028 combien de jours",
+  "expected": {
+   "days": 2
+  }
+ },
+ {
+  "id": "h3-ecart-dates-9",
+  "lang": "en",
+  "phrase": "days between 14 March 2027 and 25 December 2027",
+  "expected": {
+   "days": 286
+  }
+ },
+ {
+  "id": "h3-ecart-dates-10",
+  "lang": "en",
+  "phrase": "how many days from 2026-10-15 to 2027-01-20",
+  "expected": {
+   "days": 97
+  }
+ },
+ {
+  "id": "h3-ecart-dates-11",
+  "lang": "en",
+  "phrase": "days between 31 July 2027 and 13 September 2027",
+  "expected": {
+   "days": 44
+  }
+ },
+ {
+  "id": "h3-ecart-dates-12",
+  "lang": "en",
+  "phrase": "days between March 20 2027 and June 30 2027",
+  "expected": {
+   "days": 102
+  }
  }
 ]

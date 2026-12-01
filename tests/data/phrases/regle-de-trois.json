@@ -310,5 +310,101 @@
   "expected": {
    "value": 50.0
   }
+ },
+ {
+  "id": "h3-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "si 3 kg coûtent 12 € alors 5 kg",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "4 est à 6 comme 10 est à ?",
+  "expected": {
+   "value": 15.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "6 œufs pour 4 personnes, combien pour 10",
+  "expected": {
+   "value": 15.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "pour 250 g de farine on fait 20 crêpes, avec 600 g ?",
+  "expected": {
+   "value": 48.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "12 -> 30 donc 18 -> ?",
+  "expected": {
+   "value": 45.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "7 stylos pour 9,80 €, pour 12 stylos",
+  "expected": {
+   "value": 16.8
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "produit en croix 15 est à 60 comme 22 est à x",
+  "expected": {
+   "value": 88.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "100 € = 1 250 points alors 60 € = ?",
+  "expected": {
+   "value": 750.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-9",
+  "lang": "en",
+  "phrase": "if 5 apples cost 3 then 15 apples cost",
+  "expected": {
+   "value": 9.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-10",
+  "lang": "en",
+  "phrase": "3 is to 8 as 12 is to what",
+  "expected": {
+   "value": 32.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "7 pages in 14 minutes, how long for 30 pages",
+  "expected": {
+   "value": 60.0
+  }
+ },
+ {
+  "id": "h3-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "4 cups for 6 servings; how many cups for 9",
+  "expected": {
+   "value": 6.0
+  }
  }
 ]

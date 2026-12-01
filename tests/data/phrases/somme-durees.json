@@ -310,5 +310,101 @@
   "expected": {
    "minutes": 140
   }
+ },
+ {
+  "id": "h3-somme-durees-1",
+  "lang": "fr",
+  "phrase": "2h30 + 1h45",
+  "expected": {
+   "minutes": 255
+  }
+ },
+ {
+  "id": "h3-somme-durees-2",
+  "lang": "fr",
+  "phrase": "3 h 10 + 4 h 50 + 25 min",
+  "expected": {
+   "minutes": 505
+  }
+ },
+ {
+  "id": "h3-somme-durees-3",
+  "lang": "fr",
+  "phrase": "5h15 - 2h40",
+  "expected": {
+   "minutes": 155
+  }
+ },
+ {
+  "id": "h3-somme-durees-4",
+  "lang": "fr",
+  "phrase": "45 min + 50 min",
+  "expected": {
+   "minutes": 95
+  }
+ },
+ {
+  "id": "h3-somme-durees-5",
+  "lang": "fr",
+  "phrase": "somme de 1h05, 2h15 et 0h50",
+  "expected": {
+   "minutes": 250
+  }
+ },
+ {
+  "id": "h3-somme-durees-6",
+  "lang": "fr",
+  "phrase": "2h - 35 min",
+  "expected": {
+   "minutes": 85
+  }
+ },
+ {
+  "id": "h3-somme-durees-7",
+  "lang": "fr",
+  "phrase": "1 h 59 + 1 h 59",
+  "expected": {
+   "minutes": 238
+  }
+ },
+ {
+  "id": "h3-somme-durees-8",
+  "lang": "fr",
+  "phrase": "durée totale 12min + 7min + 33min",
+  "expected": {
+   "minutes": 52
+  }
+ },
+ {
+  "id": "h3-somme-durees-9",
+  "lang": "en",
+  "phrase": "1h30 plus 2h40",
+  "expected": {
+   "minutes": 250
+  }
+ },
+ {
+  "id": "h3-somme-durees-10",
+  "lang": "en",
+  "phrase": "6h minus 1h25",
+  "expected": {
+   "minutes": 275
+  }
+ },
+ {
+  "id": "h3-somme-durees-11",
+  "lang": "en",
+  "phrase": "add 3h15 and 45min",
+  "expected": {
+   "minutes": 240
+  }
+ },
+ {
+  "id": "h3-somme-durees-12",
+  "lang": "en",
+  "phrase": "2h10 + 3h50 + 1h",
+  "expected": {
+   "minutes": 420
+  }
  }
 ]

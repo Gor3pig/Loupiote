@@ -349,5 +349,113 @@
    "tip": 5.4,
    "total": 59.4
   }
+ },
+ {
+  "id": "h3-pourboire-1",
+  "lang": "fr",
+  "phrase": "pourboire 10 % sur 48 €",
+  "expected": {
+   "tip": 4.8,
+   "total": 52.8
+  }
+ },
+ {
+  "id": "h3-pourboire-2",
+  "lang": "fr",
+  "phrase": "addition 85,50 pourboire 15%",
+  "expected": {
+   "tip": 12.825,
+   "total": 98.325
+  }
+ },
+ {
+  "id": "h3-pourboire-3",
+  "lang": "fr",
+  "phrase": "30 euros plus 12 % de pourboire",
+  "expected": {
+   "tip": 3.6,
+   "total": 33.6
+  }
+ },
+ {
+  "id": "h3-pourboire-4",
+  "lang": "fr",
+  "phrase": "pourboire de 18% pour 64",
+  "expected": {
+   "tip": 11.52,
+   "total": 75.52
+  }
+ },
+ {
+  "id": "h3-pourboire-5",
+  "lang": "fr",
+  "phrase": "pourboire 5 % de 120",
+  "expected": {
+   "tip": 6.0,
+   "total": 126.0
+  }
+ },
+ {
+  "id": "h3-pourboire-6",
+  "lang": "fr",
+  "phrase": "combien laisser en pourboire pour 39,90 à 10 %",
+  "expected": {
+   "tip": 3.99,
+   "total": 43.89
+  }
+ },
+ {
+  "id": "h3-pourboire-7",
+  "lang": "fr",
+  "phrase": "total avec pourboire 20% sur 250",
+  "expected": {
+   "tip": 50.0,
+   "total": 300.0
+  }
+ },
+ {
+  "id": "h3-pourboire-8",
+  "lang": "fr",
+  "phrase": "pourboire 8 % 17,50",
+  "expected": {
+   "tip": 1.4,
+   "total": 18.9
+  }
+ },
+ {
+  "id": "h3-pourboire-9",
+  "lang": "en",
+  "phrase": "tip 15% on 62",
+  "expected": {
+   "tip": 9.3,
+   "total": 71.3
+  }
+ },
+ {
+  "id": "h3-pourboire-10",
+  "lang": "en",
+  "phrase": "20 percent tip on $45.80",
+  "expected": {
+   "tip": 9.16,
+   "total": 54.96
+  }
+ },
+ {
+  "id": "h3-pourboire-11",
+  "lang": "en",
+  "phrase": "what's an 18% tip on 130",
+  "expected": {
+   "tip": 23.4,
+   "total": 153.4
+  }
+ },
+ {
+  "id": "h3-pourboire-12",
+  "lang": "en",
+  "phrase": "tip for 72.50 at 10%",
+  "expected": {
+   "tip": 7.25,
+   "total": 79.75
+  }
  }
 ]
