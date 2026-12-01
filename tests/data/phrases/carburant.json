@@ -1,0 +1,128 @@
+[
+ {
+  "id": "d-carburant-1",
+  "lang": "fr",
+  "phrase": "450 km à 6,5 L/100",
+  "expected": {
+   "liters": 29.25
+  }
+ },
+ {
+  "id": "d-carburant-2",
+  "lang": "fr",
+  "phrase": "450 km à 6,5 L/100 à 1,85 le litre",
+  "expected": {
+   "liters": 29.25,
+   "cost": 54.11
+  }
+ },
+ {
+  "id": "d-carburant-3",
+  "lang": "fr",
+  "phrase": "consommation 800 km à 5,2 l/100km",
+  "expected": {
+   "liters": 41.6
+  }
+ },
+ {
+  "id": "d-carburant-4",
+  "lang": "fr",
+  "phrase": "coût essence 120 km 7 l/100 1,92 €/l",
+  "expected": {
+   "liters": 8.4,
+   "cost": 16.13
+  }
+ },
+ {
+  "id": "d-carburant-5",
+  "lang": "fr",
+  "phrase": "carburant pour 1000 km à 4,8 L aux 100",
+  "expected": {
+   "liters": 48.0
+  }
+ },
+ {
+  "id": "d-carburant-6",
+  "lang": "fr",
+  "phrase": "combien de litres pour 350 km à 8 L/100",
+  "expected": {
+   "liters": 28.0
+  }
+ },
+ {
+  "id": "d-carburant-7",
+  "lang": "fr",
+  "phrase": "prix du trajet 600 km 6 L/100 km gazole 1,75",
+  "expected": {
+   "liters": 36.0,
+   "cost": 63.0
+  }
+ },
+ {
+  "id": "d-carburant-8",
+  "lang": "fr",
+  "phrase": "70 km à 5,5 l/100",
+  "expected": {
+   "liters": 3.85
+  }
+ },
+ {
+  "id": "d-carburant-9",
+  "lang": "fr",
+  "phrase": "budget carburant 2500 km 6,8 l/100 à 1,89 le litre",
+  "expected": {
+   "liters": 170.0,
+   "cost": 321.3
+  }
+ },
+ {
+  "id": "d-carburant-10",
+  "lang": "fr",
+  "phrase": "300 km conso 9 L/100",
+  "expected": {
+   "liters": 27.0
+  }
+ },
+ {
+  "id": "d-carburant-11",
+  "lang": "en",
+  "phrase": "450 km at 6.5 L/100km",
+  "expected": {
+   "liters": 29.25
+  }
+ },
+ {
+  "id": "d-carburant-12",
+  "lang": "en",
+  "phrase": "fuel cost 300 km 7 L/100 at 1.80 per litre",
+  "expected": {
+   "liters": 21.0,
+   "cost": 37.8
+  }
+ },
+ {
+  "id": "d-carburant-13",
+  "lang": "en",
+  "phrase": "liters for 900 km at 5.5 l/100",
+  "expected": {
+   "liters": 49.5
+  }
+ },
+ {
+  "id": "d-carburant-14",
+  "lang": "en",
+  "phrase": "trip cost 200 km 8 l/100km 1.95 a liter",
+  "expected": {
+   "liters": 16.0,
+   "cost": 31.2
+  }
+ },
+ {
+  "id": "d-carburant-15",
+  "lang": "en",
+  "phrase": "fuel for 120 km at 6 L per 100 km",
+  "expected": {
+   "liters": 7.2
+  }
+ }
+]

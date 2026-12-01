@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-transfert-1",
+  "lang": "fr",
+  "phrase": "4 Go à 100 Mb/s",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "d-transfert-2",
+  "lang": "fr",
+  "phrase": "1 To en 2 h",
+  "expected": {
+   "bits_per_second": 1111111111.111
+  }
+ },
+ {
+  "id": "d-transfert-3",
+  "lang": "fr",
+  "phrase": "temps pour 700 Mo à 20 Mbit/s",
+  "expected": {
+   "seconds": 280.0
+  }
+ },
+ {
+  "id": "d-transfert-4",
+  "lang": "fr",
+  "phrase": "combien de temps pour télécharger 50 Go à 1 Gb/s",
+  "expected": {
+   "seconds": 400.0
+  }
+ },
+ {
+  "id": "d-transfert-5",
+  "lang": "fr",
+  "phrase": "copier 120 Go à 150 Mo/s",
+  "expected": {
+   "seconds": 800.0
+  }
+ },
+ {
+  "id": "d-transfert-6",
+  "lang": "fr",
+  "phrase": "débit pour 10 Go en 15 min",
+  "expected": {
+   "bits_per_second": 88888888.889
+  }
+ },
+ {
+  "id": "d-transfert-7",
+  "lang": "fr",
+  "phrase": "2,5 Go à 8 Mb/s",
+  "expected": {
+   "seconds": 2500.0
+  }
+ },
+ {
+  "id": "d-transfert-8",
+  "lang": "fr",
+  "phrase": "temps de transfert 500 Go à 2 Gbit/s",
+  "expected": {
+   "seconds": 2000.0
+  }
+ },
+ {
+  "id": "d-transfert-9",
+  "lang": "fr",
+  "phrase": "quel débit pour 4 Go en 10 minutes",
+  "expected": {
+   "bits_per_second": 53333333.333
+  }
+ },
+ {
+  "id": "d-transfert-10",
+  "lang": "fr",
+  "phrase": "envoyer 300 Mo en 1 Mb/s",
+  "expected": {
+   "seconds": 2400.0
+  }
+ },
+ {
+  "id": "d-transfert-11",
+  "lang": "en",
+  "phrase": "4 GB at 100 Mbps",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "d-transfert-12",
+  "lang": "en",
+  "phrase": "how long to download 60 GB at 500 Mb/s",
+  "expected": {
+   "seconds": 960.0
+  }
+ },
+ {
+  "id": "d-transfert-13",
+  "lang": "en",
+  "phrase": "1 TB in 3 hours",
+  "expected": {
+   "bits_per_second": 740740740.741
+  }
+ },
+ {
+  "id": "d-transfert-14",
+  "lang": "en",
+  "phrase": "transfer time 20 GB at 80 MB/s",
+  "expected": {
+   "seconds": 250.0
+  }
+ },
+ {
+  "id": "d-transfert-15",
+  "lang": "en",
+  "phrase": "speed needed for 8 GB in 20 minutes",
+  "expected": {
+   "bits_per_second": 53333333.333
+  }
+ }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "id": "d-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "combien d'heures entre 13h45 et 18h30",
+  "expected": {
+   "minutes": 285
+  }
+ },
+ {
+  "id": "d-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "il y a combien de temps entre 8h15 et 12h",
+  "expected": {
+   "minutes": 225
+  }
+ },
+ {
+  "id": "d-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "de 22h à 6h",
+  "expected": {
+   "minutes": 480
+  }
+ },
+ {
+  "id": "d-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "13h45 - 18h30 combien d'heures ?",
+  "expected": {
+   "minutes": 285
+  }
+ },
+ {
+  "id": "d-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "combien de minutes entre 9:40 et 11:05",
+  "expected": {
+   "minutes": 85
+  }
+ },
+ {
+  "id": "d-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "entre 8h30 et midi",
+  "expected": {
+   "minutes": 210
+  }
+ },
+ {
+  "id": "d-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "de 21 h 15 à minuit",
+  "expected": {
+   "minutes": 165
+  }
+ },
+ {
+  "id": "d-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "durée entre 7h et 15h45",
+  "expected": {
+   "minutes": 525
+  }
+ },
+ {
+  "id": "d-ecart-heures-9",
+  "lang": "fr",
+  "phrase": "ça fait combien de temps de 13h à 17h et demie",
+  "expected": {
+   "minutes": 270
+  }
+ },
+ {
+  "id": "d-ecart-heures-10",
+  "lang": "fr",
+  "phrase": "nombre d'heures de 9h moins le quart à 17h",
+  "expected": {
+   "minutes": 495
+  }
+ },
+ {
+  "id": "d-ecart-heures-11",
+  "lang": "fr",
+  "phrase": "temps entre 6h et 14h et quart",
+  "expected": {
+   "minutes": 495
+  }
+ },
+ {
+  "id": "d-ecart-heures-12",
+  "lang": "fr",
+  "phrase": "combien d heures entre 23h30 et 7h",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "d-ecart-heures-13",
+  "lang": "en",
+  "phrase": "how many hours between 9am and 5:30pm",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "d-ecart-heures-14",
+  "lang": "en",
+  "phrase": "hours from 10:15 to 14:45",
+  "expected": {
+   "minutes": 270
+  }
+ },
+ {
+  "id": "d-ecart-heures-15",
+  "lang": "en",
+  "phrase": "time between 11pm and 6am",
+  "expected": {
+   "minutes": 420
+  }
+ },
+ {
+  "id": "d-ecart-heures-16",
+  "lang": "en",
+  "phrase": "how long from noon to 3:20 pm",
+  "expected": {
+   "minutes": 200
+  }
+ },
+ {
+  "id": "d-ecart-heures-17",
+  "lang": "en",
+  "phrase": "minutes between 8:50 and 9:35",
+  "expected": {
+   "minutes": 45
+  }
+ }
+]

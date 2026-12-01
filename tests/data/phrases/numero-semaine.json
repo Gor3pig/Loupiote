@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-numero-semaine-1",
+  "lang": "fr",
+  "phrase": "semaine",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-2",
+  "lang": "fr",
+  "phrase": "numéro de semaine",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-3",
+  "lang": "fr",
+  "phrase": "on est quelle semaine",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-4",
+  "lang": "fr",
+  "phrase": "semaine du 14/07/2027",
+  "expected": {
+   "week": 28
+  }
+ },
+ {
+  "id": "d-numero-semaine-5",
+  "lang": "fr",
+  "phrase": "numéro de semaine du 25 décembre 2027",
+  "expected": {
+   "week": 51
+  }
+ },
+ {
+  "id": "d-numero-semaine-6",
+  "lang": "fr",
+  "phrase": "quelle semaine le 1/01/2027",
+  "expected": {
+   "week": 53
+  }
+ },
+ {
+  "id": "d-numero-semaine-7",
+  "lang": "fr",
+  "phrase": "semaine 12",
+  "expected": {
+   "monday": "2027-03-22"
+  }
+ },
+ {
+  "id": "d-numero-semaine-8",
+  "lang": "fr",
+  "phrase": "semaine 1 c'est quand",
+  "expected": {
+   "monday": "2027-01-04"
+  }
+ },
+ {
+  "id": "d-numero-semaine-9",
+  "lang": "fr",
+  "phrase": "semaine 52",
+  "expected": {
+   "monday": "2027-12-27"
+  }
+ },
+ {
+  "id": "d-numero-semaine-10",
+  "lang": "fr",
+  "phrase": "n° de semaine aujourd'hui",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-11",
+  "lang": "fr",
+  "phrase": "sem 33",
+  "expected": {
+   "monday": "2027-08-16"
+  }
+ },
+ {
+  "id": "d-numero-semaine-12",
+  "lang": "en",
+  "phrase": "week number",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-13",
+  "lang": "en",
+  "phrase": "what week is it",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "d-numero-semaine-14",
+  "lang": "en",
+  "phrase": "week number of 31 December 2027",
+  "expected": {
+   "week": 52
+  }
+ },
+ {
+  "id": "d-numero-semaine-15",
+  "lang": "en",
+  "phrase": "week 20",
+  "expected": {
+   "monday": "2027-05-17"
+  }
+ }
+]

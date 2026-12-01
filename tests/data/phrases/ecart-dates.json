@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 3/12 et le 25/12",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "d-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "jours entre le 1/11 et le 15/12",
+  "expected": {
+   "days": 44
+  }
+ },
+ {
+  "id": "d-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "du 14 juillet au 15 août combien de jours",
+  "expected": {
+   "days": 32
+  }
+ },
+ {
+  "id": "d-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "nombre de jours du 01/04/2027 au 30/09/2027",
+  "expected": {
+   "days": 182
+  }
+ },
+ {
+  "id": "d-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 20 décembre et le 5 janvier",
+  "expected": {
+   "days": 16
+  }
+ },
+ {
+  "id": "d-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "il y a combien de jours entre le 1er mai et le 8 mai",
+  "expected": {
+   "days": 7
+  }
+ },
+ {
+  "id": "d-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "jours du 15/03 au 15/06",
+  "expected": {
+   "days": 92
+  }
+ },
+ {
+  "id": "d-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "écart entre le 10/02/2027 et le 10/03/2027",
+  "expected": {
+   "days": 28
+  }
+ },
+ {
+  "id": "d-ecart-dates-9",
+  "lang": "fr",
+  "phrase": "combien de jours du 1 janvier 2027 au 31 décembre 2027",
+  "expected": {
+   "days": 364
+  }
+ },
+ {
+  "id": "d-ecart-dates-10",
+  "lang": "fr",
+  "phrase": "nb de jours entre 12/03 et 2/04",
+  "expected": {
+   "days": 21
+  }
+ },
+ {
+  "id": "d-ecart-dates-11",
+  "lang": "fr",
+  "phrase": "du 28/02/2028 au 01/03/2028",
+  "expected": {
+   "days": 2
+  }
+ },
+ {
+  "id": "d-ecart-dates-12",
+  "lang": "en",
+  "phrase": "days between March 15 and June 1",
+  "expected": {
+   "days": 78
+  }
+ },
+ {
+  "id": "d-ecart-dates-13",
+  "lang": "en",
+  "phrase": "how many days from 1 May 2027 to 31 August 2027",
+  "expected": {
+   "days": 122
+  }
+ },
+ {
+  "id": "d-ecart-dates-14",
+  "lang": "en",
+  "phrase": "days from 20 December to 3 January",
+  "expected": {
+   "days": 14
+  }
+ },
+ {
+  "id": "d-ecart-dates-15",
+  "lang": "en",
+  "phrase": "number of days between 25/03/2027 and 14/07/2027",
+  "expected": {
+   "days": 111
+  }
+ }
+]

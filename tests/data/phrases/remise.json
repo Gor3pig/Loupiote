@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-remise-1",
+  "lang": "fr",
+  "phrase": "89 moins 15 %",
+  "expected": {
+   "value": 75.65
+  }
+ },
+ {
+  "id": "d-remise-2",
+  "lang": "fr",
+  "phrase": "120 € - 30 %",
+  "expected": {
+   "value": 84.0
+  }
+ },
+ {
+  "id": "d-remise-3",
+  "lang": "fr",
+  "phrase": "remise de 20% sur 49,90",
+  "expected": {
+   "value": 39.92
+  }
+ },
+ {
+  "id": "d-remise-4",
+  "lang": "fr",
+  "phrase": "prix soldé 250 à -40%",
+  "expected": {
+   "value": 150.0
+  }
+ },
+ {
+  "id": "d-remise-5",
+  "lang": "fr",
+  "phrase": "79,99 -10%",
+  "expected": {
+   "value": 71.99
+  }
+ },
+ {
+  "id": "d-remise-6",
+  "lang": "fr",
+  "phrase": "réduction 25 % sur 64 €",
+  "expected": {
+   "value": 48.0
+  }
+ },
+ {
+  "id": "d-remise-7",
+  "lang": "fr",
+  "phrase": "1299 moins 12 pour cent",
+  "expected": {
+   "value": 1143.12
+  }
+ },
+ {
+  "id": "d-remise-8",
+  "lang": "fr",
+  "phrase": "45 avec 5% de remise",
+  "expected": {
+   "value": 42.75
+  }
+ },
+ {
+  "id": "d-remise-9",
+  "lang": "fr",
+  "phrase": "-15% sur 200",
+  "expected": {
+   "value": 170.0
+  }
+ },
+ {
+  "id": "d-remise-10",
+  "lang": "fr",
+  "phrase": "prix après remise 30% de 39",
+  "expected": {
+   "value": 27.3
+  }
+ },
+ {
+  "id": "d-remise-11",
+  "lang": "en",
+  "phrase": "89 minus 15%",
+  "expected": {
+   "value": 75.65
+  }
+ },
+ {
+  "id": "d-remise-12",
+  "lang": "en",
+  "phrase": "20% off 59.99",
+  "expected": {
+   "value": 47.99
+  }
+ },
+ {
+  "id": "d-remise-13",
+  "lang": "en",
+  "phrase": "120 less 25 percent",
+  "expected": {
+   "value": 90.0
+  }
+ },
+ {
+  "id": "d-remise-14",
+  "lang": "en",
+  "phrase": "discount 10% on 450",
+  "expected": {
+   "value": 405.0
+  }
+ },
+ {
+  "id": "d-remise-15",
+  "lang": "en",
+  "phrase": "price after 35% off 80",
+  "expected": {
+   "value": 52.0
+  }
+ }
+]

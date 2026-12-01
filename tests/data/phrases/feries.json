@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-feries-1",
+  "lang": "fr",
+  "phrase": "pâques 2027",
+  "expected": {
+   "date": "2027-03-28"
+  }
+ },
+ {
+  "id": "d-feries-2",
+  "lang": "fr",
+  "phrase": "date de pâques 2028",
+  "expected": {
+   "date": "2028-04-16"
+  }
+ },
+ {
+  "id": "d-feries-3",
+  "lang": "fr",
+  "phrase": "lundi de pentecôte 2027",
+  "expected": {
+   "date": "2027-05-17"
+  }
+ },
+ {
+  "id": "d-feries-4",
+  "lang": "fr",
+  "phrase": "ascension 2027",
+  "expected": {
+   "date": "2027-05-06"
+  }
+ },
+ {
+  "id": "d-feries-5",
+  "lang": "fr",
+  "phrase": "quand tombe l'ascension en 2028",
+  "expected": {
+   "date": "2028-05-25"
+  }
+ },
+ {
+  "id": "d-feries-6",
+  "lang": "fr",
+  "phrase": "combien de jours fériés en semaine en 2027",
+  "expected": {
+   "count": 7
+  }
+ },
+ {
+  "id": "d-feries-7",
+  "lang": "fr",
+  "phrase": "fériés 2028",
+  "expected": {
+   "count": 9
+  }
+ },
+ {
+  "id": "d-feries-8",
+  "lang": "fr",
+  "phrase": "lundi de pâques 2029",
+  "expected": {
+   "date": "2029-04-02"
+  }
+ },
+ {
+  "id": "d-feries-9",
+  "lang": "fr",
+  "phrase": "jours fériés 2027",
+  "expected": {
+   "count": 7
+  }
+ },
+ {
+  "id": "d-feries-10",
+  "lang": "fr",
+  "phrase": "pâques",
+  "expected": {
+   "date": "2027-03-28"
+  }
+ },
+ {
+  "id": "d-feries-11",
+  "lang": "en",
+  "phrase": "easter 2027",
+  "expected": {
+   "date": "2027-03-28"
+  }
+ },
+ {
+  "id": "d-feries-12",
+  "lang": "en",
+  "phrase": "when is easter 2030",
+  "expected": {
+   "date": "2030-04-21"
+  }
+ },
+ {
+  "id": "d-feries-13",
+  "lang": "en",
+  "phrase": "french public holidays 2028",
+  "expected": {
+   "count": 9
+  }
+ },
+ {
+  "id": "d-feries-14",
+  "lang": "en",
+  "phrase": "whit monday 2028",
+  "expected": {
+   "date": "2028-06-05"
+  }
+ },
+ {
+  "id": "d-feries-15",
+  "lang": "en",
+  "phrase": "ascension day 2027",
+  "expected": {
+   "date": "2027-05-06"
+  }
+ }
+]

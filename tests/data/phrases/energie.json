@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-energie-1",
+  "lang": "fr",
+  "phrase": "2000 kcal en kJ",
+  "expected": {
+   "value": 8368.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "d-energie-2",
+  "lang": "fr",
+  "phrase": "1 kWh en joules",
+  "expected": {
+   "value": 3600000.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "d-energie-3",
+  "lang": "fr",
+  "phrase": "500 kJ en kcal",
+  "expected": {
+   "value": 119.502868,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-4",
+  "lang": "fr",
+  "phrase": "250 kcal en Wh",
+  "expected": {
+   "value": 290.555556,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "d-energie-5",
+  "lang": "fr",
+  "phrase": "1000 J en cal",
+  "expected": {
+   "value": 239.005736,
+   "unit": "cal"
+  }
+ },
+ {
+  "id": "d-energie-6",
+  "lang": "fr",
+  "phrase": "3,5 kWh en kcal",
+  "expected": {
+   "value": 3011.472275,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-7",
+  "lang": "fr",
+  "phrase": "combien de kcal dans 1 kWh",
+  "expected": {
+   "value": 860.42065,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-8",
+  "lang": "fr",
+  "phrase": "50 Wh en kJ",
+  "expected": {
+   "value": 180.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "d-energie-9",
+  "lang": "fr",
+  "phrase": "2 000 kJ en kcal",
+  "expected": {
+   "value": 478.011472,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-10",
+  "lang": "fr",
+  "phrase": "100 kcal en joules",
+  "expected": {
+   "value": 418400.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "d-energie-11",
+  "lang": "en",
+  "phrase": "2000 kcal to kJ",
+  "expected": {
+   "value": 8368.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "d-energie-12",
+  "lang": "en",
+  "phrase": "1 kWh in kcal",
+  "expected": {
+   "value": 860.42065,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-13",
+  "lang": "en",
+  "phrase": "500 calories in joules",
+  "expected": {
+   "value": 2092.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "d-energie-14",
+  "lang": "en",
+  "phrase": "300 kJ to kcal",
+  "expected": {
+   "value": 71.701721,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "d-energie-15",
+  "lang": "en",
+  "phrase": "10 Wh in joules",
+  "expected": {
+   "value": 36000,
+   "unit": "J"
+  }
+ }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-pret-1",
+  "lang": "fr",
+  "phrase": "prêt 200000 à 3,5 % sur 20 ans",
+  "expected": {
+   "monthly": 1159.92,
+   "interest_total": 78380.66
+  }
+ },
+ {
+  "id": "d-pret-2",
+  "lang": "fr",
+  "phrase": "mensualité 150 000 € à 4% sur 25 ans",
+  "expected": {
+   "monthly": 791.76,
+   "interest_total": 87526.58
+  }
+ },
+ {
+  "id": "d-pret-3",
+  "lang": "fr",
+  "phrase": "emprunt 15000 à 5,9% sur 5 ans",
+  "expected": {
+   "monthly": 289.3,
+   "interest_total": 2357.7
+  }
+ },
+ {
+  "id": "d-pret-4",
+  "lang": "fr",
+  "phrase": "crédit 250 000 à 3,2 % 15 ans",
+  "expected": {
+   "monthly": 1750.6,
+   "interest_total": 65108.54
+  }
+ },
+ {
+  "id": "d-pret-5",
+  "lang": "fr",
+  "phrase": "prêt de 8000 € à 4,5% sur 48 mois",
+  "expected": {
+   "monthly": 182.43,
+   "interest_total": 756.54
+  }
+ },
+ {
+  "id": "d-pret-6",
+  "lang": "fr",
+  "phrase": "mensualités pour 300k à 3,85% sur 25 ans",
+  "expected": {
+   "monthly": 1558.77,
+   "interest_total": 167630.84
+  }
+ },
+ {
+  "id": "d-pret-7",
+  "lang": "fr",
+  "phrase": "emprunter 20000 sur 6 ans à 6 %",
+  "expected": {
+   "monthly": 331.46,
+   "interest_total": 3864.96
+  }
+ },
+ {
+  "id": "d-pret-8",
+  "lang": "fr",
+  "phrase": "pret 120000 taux 2,9 duree 20 ans",
+  "expected": {
+   "monthly": 659.53,
+   "interest_total": 38286.24
+  }
+ },
+ {
+  "id": "d-pret-9",
+  "lang": "fr",
+  "phrase": "prêt 180 000 € 3,1 % 22 ans",
+  "expected": {
+   "monthly": 941.39,
+   "interest_total": 68526.98
+  }
+ },
+ {
+  "id": "d-pret-10",
+  "lang": "fr",
+  "phrase": "combien par mois pour 10000 à 0% sur 2 ans",
+  "expected": {
+   "monthly": 416.67,
+   "interest_total": 0.0
+  }
+ },
+ {
+  "id": "d-pret-11",
+  "lang": "en",
+  "phrase": "loan 200000 at 3.5% over 20 years",
+  "expected": {
+   "monthly": 1159.92,
+   "interest_total": 78380.66
+  }
+ },
+ {
+  "id": "d-pret-12",
+  "lang": "en",
+  "phrase": "mortgage 350k 4.2% 30 years",
+  "expected": {
+   "monthly": 1711.56,
+   "interest_total": 266161.64
+  }
+ },
+ {
+  "id": "d-pret-13",
+  "lang": "en",
+  "phrase": "monthly payment 25000 at 7% for 5 years",
+  "expected": {
+   "monthly": 495.03,
+   "interest_total": 4701.8
+  }
+ },
+ {
+  "id": "d-pret-14",
+  "lang": "en",
+  "phrase": "borrow 12000 at 5% over 36 months",
+  "expected": {
+   "monthly": 359.65,
+   "interest_total": 947.43
+  }
+ },
+ {
+  "id": "d-pret-15",
+  "lang": "en",
+  "phrase": "loan of 150,000 at 3% for 15 years",
+  "expected": {
+   "monthly": 1035.87,
+   "interest_total": 36457.04
+  }
+ }
+]

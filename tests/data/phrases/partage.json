@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-partage-1",
+  "lang": "fr",
+  "phrase": "87,50 à 4",
+  "expected": {
+   "value": 21.88
+  }
+ },
+ {
+  "id": "d-partage-2",
+  "lang": "fr",
+  "phrase": "partager 120 entre 3",
+  "expected": {
+   "value": 40.0
+  }
+ },
+ {
+  "id": "d-partage-3",
+  "lang": "fr",
+  "phrase": "250 € divisé par 6 personnes",
+  "expected": {
+   "value": 41.67
+  }
+ },
+ {
+  "id": "d-partage-4",
+  "lang": "fr",
+  "phrase": "addition de 143,60 pour 4",
+  "expected": {
+   "value": 35.9
+  }
+ },
+ {
+  "id": "d-partage-5",
+  "lang": "fr",
+  "phrase": "1000 à partager en 7",
+  "expected": {
+   "value": 142.86
+  }
+ },
+ {
+  "id": "d-partage-6",
+  "lang": "fr",
+  "phrase": "64 € à 5",
+  "expected": {
+   "value": 12.8
+  }
+ },
+ {
+  "id": "d-partage-7",
+  "lang": "fr",
+  "phrase": "diviser 99,90 entre 2 personnes",
+  "expected": {
+   "value": 49.95
+  }
+ },
+ {
+  "id": "d-partage-8",
+  "lang": "fr",
+  "phrase": "cadeau 180 à 9",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "d-partage-9",
+  "lang": "fr",
+  "phrase": "loyer 1350 à 3",
+  "expected": {
+   "value": 450.0
+  }
+ },
+ {
+  "id": "d-partage-10",
+  "lang": "fr",
+  "phrase": "315 pour 4 personnes",
+  "expected": {
+   "value": 78.75
+  }
+ },
+ {
+  "id": "d-partage-11",
+  "lang": "en",
+  "phrase": "split 87.50 between 4",
+  "expected": {
+   "value": 21.88
+  }
+ },
+ {
+  "id": "d-partage-12",
+  "lang": "en",
+  "phrase": "120 split 3 ways",
+  "expected": {
+   "value": 40.0
+  }
+ },
+ {
+  "id": "d-partage-13",
+  "lang": "en",
+  "phrase": "divide 250 among 6 people",
+  "expected": {
+   "value": 41.67
+  }
+ },
+ {
+  "id": "d-partage-14",
+  "lang": "en",
+  "phrase": "bill of 143.60 for 4",
+  "expected": {
+   "value": 35.9
+  }
+ },
+ {
+  "id": "d-partage-15",
+  "lang": "en",
+  "phrase": "share 75 between 2",
+  "expected": {
+   "value": 37.5
+  }
+ }
+]

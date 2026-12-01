@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-raid-1",
+  "lang": "fr",
+  "phrase": "raid 5 4 disques de 4 To",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-2",
+  "lang": "fr",
+  "phrase": "RAID 1 2 x 2 To",
+  "expected": {
+   "usable_tb": 2,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-3",
+  "lang": "fr",
+  "phrase": "raid 6 avec 6 disques 8 To",
+  "expected": {
+   "usable_tb": 32,
+   "failures": 2
+  }
+ },
+ {
+  "id": "d-raid-4",
+  "lang": "fr",
+  "phrase": "capacité raid 10 4 x 1 To",
+  "expected": {
+   "usable_tb": 2.0,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-5",
+  "lang": "fr",
+  "phrase": "raid0 3 disques 500 Go",
+  "expected": {
+   "usable_tb": 1.5,
+   "failures": 0
+  }
+ },
+ {
+  "id": "d-raid-6",
+  "lang": "fr",
+  "phrase": "raid 5 de 3 disques de 2 To",
+  "expected": {
+   "usable_tb": 4,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-7",
+  "lang": "fr",
+  "phrase": "RAID 6 8x12 To capacité utile",
+  "expected": {
+   "usable_tb": 72,
+   "failures": 2
+  }
+ },
+ {
+  "id": "d-raid-8",
+  "lang": "fr",
+  "phrase": "raid 10 avec 6 disques de 4 To",
+  "expected": {
+   "usable_tb": 12.0,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-9",
+  "lang": "fr",
+  "phrase": "raid1 2 disques 1 To",
+  "expected": {
+   "usable_tb": 1,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-10",
+  "lang": "fr",
+  "phrase": "raid 5 5 x 10 To",
+  "expected": {
+   "usable_tb": 40,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-11",
+  "lang": "en",
+  "phrase": "raid 5 4 disks of 4 TB",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-12",
+  "lang": "en",
+  "phrase": "RAID 6 6 x 8TB usable",
+  "expected": {
+   "usable_tb": 32,
+   "failures": 2
+  }
+ },
+ {
+  "id": "d-raid-13",
+  "lang": "en",
+  "phrase": "raid 10 8 drives 2 TB",
+  "expected": {
+   "usable_tb": 8.0,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-14",
+  "lang": "en",
+  "phrase": "raid 1 2 x 4 TB",
+  "expected": {
+   "usable_tb": 4,
+   "failures": 1
+  }
+ },
+ {
+  "id": "d-raid-15",
+  "lang": "en",
+  "phrase": "raid 0 2 disks 1TB",
+  "expected": {
+   "usable_tb": 2,
+   "failures": 0
+  }
+ }
+]

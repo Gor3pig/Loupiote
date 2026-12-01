@@ -1,0 +1,152 @@
+[
+ {
+  "id": "d-anciennete-1",
+  "lang": "fr",
+  "phrase": "depuis le 1/09/2020",
+  "expected": {
+   "years": 6,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "d-anciennete-2",
+  "lang": "fr",
+  "phrase": "âge 12/03/1980",
+  "expected": {
+   "years": 46,
+   "months": 11,
+   "days": 25
+  }
+ },
+ {
+  "id": "d-anciennete-3",
+  "lang": "fr",
+  "phrase": "quel âge si né le 5 mai 1990",
+  "expected": {
+   "years": 36,
+   "months": 10,
+   "days": 4
+  }
+ },
+ {
+  "id": "d-anciennete-4",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 15/01/2015",
+  "expected": {
+   "years": 12,
+   "months": 1,
+   "days": 22
+  }
+ },
+ {
+  "id": "d-anciennete-5",
+  "lang": "fr",
+  "phrase": "j'ai quel âge né le 23/11/1975",
+  "expected": {
+   "years": 51,
+   "months": 3,
+   "days": 14
+  }
+ },
+ {
+  "id": "d-anciennete-6",
+  "lang": "fr",
+  "phrase": "temps écoulé depuis le 1er janvier 2000",
+  "expected": {
+   "years": 27,
+   "months": 2,
+   "days": 8
+  }
+ },
+ {
+  "id": "d-anciennete-7",
+  "lang": "fr",
+  "phrase": "âge né le 9/03/2000",
+  "expected": {
+   "years": 27,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "d-anciennete-8",
+  "lang": "fr",
+  "phrase": "depuis combien de temps le 14/02/2019",
+  "expected": {
+   "years": 8,
+   "months": 0,
+   "days": 23
+  }
+ },
+ {
+  "id": "d-anciennete-9",
+  "lang": "fr",
+  "phrase": "age 31/12/1999",
+  "expected": {
+   "years": 27,
+   "months": 2,
+   "days": 6
+  }
+ },
+ {
+  "id": "d-anciennete-10",
+  "lang": "fr",
+  "phrase": "ça fait combien de temps depuis le 20 juin 2010",
+  "expected": {
+   "years": 16,
+   "months": 8,
+   "days": 17
+  }
+ },
+ {
+  "id": "d-anciennete-11",
+  "lang": "en",
+  "phrase": "age born 4 July 1985",
+  "expected": {
+   "years": 41,
+   "months": 8,
+   "days": 5
+  }
+ },
+ {
+  "id": "d-anciennete-12",
+  "lang": "en",
+  "phrase": "how old if born on 29 February 2000",
+  "expected": {
+   "years": 27,
+   "months": 0,
+   "days": 8
+  }
+ },
+ {
+  "id": "d-anciennete-13",
+  "lang": "en",
+  "phrase": "time since 1 September 2021",
+  "expected": {
+   "years": 5,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "d-anciennete-14",
+  "lang": "en",
+  "phrase": "how long since 15 August 2012",
+  "expected": {
+   "years": 14,
+   "months": 6,
+   "days": 22
+  }
+ },
+ {
+  "id": "d-anciennete-15",
+  "lang": "en",
+  "phrase": "age 23/03/1992",
+  "expected": {
+   "years": 34,
+   "months": 11,
+   "days": 14
+  }
+ }
+]

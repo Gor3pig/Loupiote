@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "10 Mb/s pendant un mois",
+  "expected": {
+   "bytes": 3240000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "2 To par mois en Mb/s",
+  "expected": {
+   "bits_per_second": 6172839.506
+  }
+ },
+ {
+  "id": "d-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "volume à 100 Mbit/s pendant 1 jour",
+  "expected": {
+   "bytes": 1080000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "1 Gb/s pendant 1 heure",
+  "expected": {
+   "bytes": 450000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "500 Go par mois quel débit",
+  "expected": {
+   "bits_per_second": 1543209.877
+  }
+ },
+ {
+  "id": "d-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "5 Mb/s pendant 8 h ça fait combien",
+  "expected": {
+   "bytes": 18000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "données 20 Mbit/s sur une semaine",
+  "expected": {
+   "bytes": 1512000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "100 Go par jour en Mb/s",
+  "expected": {
+   "bits_per_second": 9259259.259
+  }
+ },
+ {
+  "id": "d-volume-donnees-9",
+  "lang": "fr",
+  "phrase": "flux 4 Mb/s pendant 2 heures",
+  "expected": {
+   "bytes": 3600000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-10",
+  "lang": "fr",
+  "phrase": "débit moyen pour 1 To par semaine",
+  "expected": {
+   "bits_per_second": 13227513.228
+  }
+ },
+ {
+  "id": "d-volume-donnees-11",
+  "lang": "en",
+  "phrase": "10 Mbps for a month",
+  "expected": {
+   "bytes": 3240000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-12",
+  "lang": "en",
+  "phrase": "2 TB per month in Mbps",
+  "expected": {
+   "bits_per_second": 6172839.506
+  }
+ },
+ {
+  "id": "d-volume-donnees-13",
+  "lang": "en",
+  "phrase": "data at 50 Mb/s for 1 day",
+  "expected": {
+   "bytes": 540000000000.0
+  }
+ },
+ {
+  "id": "d-volume-donnees-14",
+  "lang": "en",
+  "phrase": "300 GB a month average bitrate",
+  "expected": {
+   "bits_per_second": 925925.926
+  }
+ },
+ {
+  "id": "d-volume-donnees-15",
+  "lang": "en",
+  "phrase": "8 Mbps for 3 hours",
+  "expected": {
+   "bytes": 10800000000.0
+  }
+ }
+]

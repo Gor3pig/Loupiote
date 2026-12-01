@@ -1,0 +1,167 @@
+[
+ {
+  "id": "d-ohm-1",
+  "lang": "fr",
+  "phrase": "12 V 2 A",
+  "expected": {
+   "volts": 12,
+   "amps": 2,
+   "ohms": 6.0,
+   "watts": 24
+  }
+ },
+ {
+  "id": "d-ohm-2",
+  "lang": "fr",
+  "phrase": "230 V 10 ohms",
+  "expected": {
+   "volts": 230,
+   "amps": 23.0,
+   "ohms": 10,
+   "watts": 5290.0
+  }
+ },
+ {
+  "id": "d-ohm-3",
+  "lang": "fr",
+  "phrase": "loi d'ohm 5 V 220 Ω",
+  "expected": {
+   "volts": 5,
+   "amps": 0.0227,
+   "ohms": 220,
+   "watts": 0.1136
+  }
+ },
+ {
+  "id": "d-ohm-4",
+  "lang": "fr",
+  "phrase": "puissance 230 V 16 A",
+  "expected": {
+   "volts": 230,
+   "amps": 16,
+   "ohms": 14.375,
+   "watts": 3680
+  }
+ },
+ {
+  "id": "d-ohm-5",
+  "lang": "fr",
+  "phrase": "intensité 2000 W en 230 V",
+  "expected": {
+   "volts": 230,
+   "amps": 8.6957,
+   "ohms": 26.45,
+   "watts": 2000
+  }
+ },
+ {
+  "id": "d-ohm-6",
+  "lang": "fr",
+  "phrase": "résistance 9 V 0,5 A",
+  "expected": {
+   "volts": 9,
+   "amps": 0.5,
+   "ohms": 18.0,
+   "watts": 4.5
+  }
+ },
+ {
+  "id": "d-ohm-7",
+  "lang": "fr",
+  "phrase": "0,02 A 470 ohms tension",
+  "expected": {
+   "volts": 9.4,
+   "amps": 0.02,
+   "ohms": 470,
+   "watts": 0.188
+  }
+ },
+ {
+  "id": "d-ohm-8",
+  "lang": "fr",
+  "phrase": "60 W 12 V courant",
+  "expected": {
+   "volts": 12,
+   "amps": 5.0,
+   "ohms": 2.4,
+   "watts": 60
+  }
+ },
+ {
+  "id": "d-ohm-9",
+  "lang": "fr",
+  "phrase": "100 W 50 Ω",
+  "expected": {
+   "volts": 70.7107,
+   "amps": 1.4142,
+   "ohms": 50,
+   "watts": 100
+  }
+ },
+ {
+  "id": "d-ohm-10",
+  "lang": "fr",
+  "phrase": "3,3 V 330 ohm",
+  "expected": {
+   "volts": 3.3,
+   "amps": 0.01,
+   "ohms": 330,
+   "watts": 0.033
+  }
+ },
+ {
+  "id": "d-ohm-11",
+  "lang": "en",
+  "phrase": "12 V 2 A",
+  "expected": {
+   "volts": 12,
+   "amps": 2,
+   "ohms": 6.0,
+   "watts": 24
+  }
+ },
+ {
+  "id": "d-ohm-12",
+  "lang": "en",
+  "phrase": "ohm's law 5 V 220 ohm",
+  "expected": {
+   "volts": 5,
+   "amps": 0.0227,
+   "ohms": 220,
+   "watts": 0.1136
+  }
+ },
+ {
+  "id": "d-ohm-13",
+  "lang": "en",
+  "phrase": "current for 1500 W at 120 V",
+  "expected": {
+   "volts": 120,
+   "amps": 12.5,
+   "ohms": 9.6,
+   "watts": 1500
+  }
+ },
+ {
+  "id": "d-ohm-14",
+  "lang": "en",
+  "phrase": "voltage 0.5 A 100 ohms",
+  "expected": {
+   "volts": 50.0,
+   "amps": 0.5,
+   "ohms": 100,
+   "watts": 25.0
+  }
+ },
+ {
+  "id": "d-ohm-15",
+  "lang": "en",
+  "phrase": "power 24 V 3 A",
+  "expected": {
+   "volts": 24,
+   "amps": 3,
+   "ohms": 8.0,
+   "watts": 72
+  }
+ }
+]

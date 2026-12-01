@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-pression-1",
+  "lang": "fr",
+  "phrase": "2,2 bar en psi",
+  "expected": {
+   "value": 31.908302,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "d-pression-2",
+  "lang": "fr",
+  "phrase": "32 psi en bar",
+  "expected": {
+   "value": 2.206322,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-3",
+  "lang": "fr",
+  "phrase": "1013 hPa en atm",
+  "expected": {
+   "value": 0.999753,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "d-pression-4",
+  "lang": "fr",
+  "phrase": "1 atm en bar",
+  "expected": {
+   "value": 1.01325,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-5",
+  "lang": "fr",
+  "phrase": "pression pneus 2,4 bars en psi",
+  "expected": {
+   "value": 34.809057,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "d-pression-6",
+  "lang": "fr",
+  "phrase": "100000 Pa en bar",
+  "expected": {
+   "value": 1,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-7",
+  "lang": "fr",
+  "phrase": "980 hPa en bar",
+  "expected": {
+   "value": 0.98,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-8",
+  "lang": "fr",
+  "phrase": "3 bar en hPa",
+  "expected": {
+   "value": 3000,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "d-pression-9",
+  "lang": "fr",
+  "phrase": "45 psi en bar",
+  "expected": {
+   "value": 3.102641,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-10",
+  "lang": "fr",
+  "phrase": "2 atm en psi",
+  "expected": {
+   "value": 29.391898,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "d-pression-11",
+  "lang": "en",
+  "phrase": "35 psi to bar",
+  "expected": {
+   "value": 2.413165,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "d-pression-12",
+  "lang": "en",
+  "phrase": "2.5 bar in psi",
+  "expected": {
+   "value": 36.259434,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "d-pression-13",
+  "lang": "en",
+  "phrase": "1013 hPa to psi",
+  "expected": {
+   "value": 14.692323,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "d-pression-14",
+  "lang": "en",
+  "phrase": "1 atm in pascals",
+  "expected": {
+   "value": 101325,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "d-pression-15",
+  "lang": "en",
+  "phrase": "tire pressure 32 psi in bar",
+  "expected": {
+   "value": 2.206322,
+   "unit": "bar"
+  }
+ }
+]

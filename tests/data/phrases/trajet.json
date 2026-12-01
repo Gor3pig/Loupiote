@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-trajet-1",
+  "lang": "fr",
+  "phrase": "120 km à 90 km/h",
+  "expected": {
+   "minutes": 80
+  }
+ },
+ {
+  "id": "d-trajet-2",
+  "lang": "fr",
+  "phrase": "250 km en 2h30",
+  "expected": {
+   "kmh": 100
+  }
+ },
+ {
+  "id": "d-trajet-3",
+  "lang": "fr",
+  "phrase": "combien de temps pour 450 km à 110 km/h",
+  "expected": {
+   "minutes": 245.455
+  }
+ },
+ {
+  "id": "d-trajet-4",
+  "lang": "fr",
+  "phrase": "vitesse moyenne 300 km en 3h20",
+  "expected": {
+   "kmh": 90
+  }
+ },
+ {
+  "id": "d-trajet-5",
+  "lang": "fr",
+  "phrase": "distance en 2h à 75 km/h",
+  "expected": {
+   "km": 150
+  }
+ },
+ {
+  "id": "d-trajet-6",
+  "lang": "fr",
+  "phrase": "temps de trajet 38 km à 50 km/h",
+  "expected": {
+   "minutes": 45.6
+  }
+ },
+ {
+  "id": "d-trajet-7",
+  "lang": "fr",
+  "phrase": "à 130 km/h pendant 1h45 combien de km",
+  "expected": {
+   "km": 227.5
+  }
+ },
+ {
+  "id": "d-trajet-8",
+  "lang": "fr",
+  "phrase": "15 km à 20 km/h",
+  "expected": {
+   "minutes": 45
+  }
+ },
+ {
+  "id": "d-trajet-9",
+  "lang": "fr",
+  "phrase": "moyenne pour 42 km en 50 min",
+  "expected": {
+   "kmh": 50.4
+  }
+ },
+ {
+  "id": "d-trajet-10",
+  "lang": "fr",
+  "phrase": "800 km à 120 km/h ça fait combien de temps",
+  "expected": {
+   "minutes": 400
+  }
+ },
+ {
+  "id": "d-trajet-11",
+  "lang": "en",
+  "phrase": "120 km at 90 km/h",
+  "expected": {
+   "minutes": 80
+  }
+ },
+ {
+  "id": "d-trajet-12",
+  "lang": "en",
+  "phrase": "average speed 250 km in 2h30",
+  "expected": {
+   "kmh": 100
+  }
+ },
+ {
+  "id": "d-trajet-13",
+  "lang": "en",
+  "phrase": "300 miles at 60 mph",
+  "expected": {
+   "minutes": 300
+  }
+ },
+ {
+  "id": "d-trajet-14",
+  "lang": "en",
+  "phrase": "distance at 80 km/h for 45 min",
+  "expected": {
+   "km": 60
+  }
+ },
+ {
+  "id": "d-trajet-15",
+  "lang": "en",
+  "phrase": "how long is 65 km at 100 km/h",
+  "expected": {
+   "minutes": 39
+  }
+ }
+]

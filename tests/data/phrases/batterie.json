@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-batterie-1",
+  "lang": "fr",
+  "phrase": "50 Wh à 10 W",
+  "expected": {
+   "hours": 5
+  }
+ },
+ {
+  "id": "d-batterie-2",
+  "lang": "fr",
+  "phrase": "20000 mAh 3,7 V",
+  "expected": {
+   "wh": 74
+  }
+ },
+ {
+  "id": "d-batterie-3",
+  "lang": "fr",
+  "phrase": "autonomie batterie 99 Wh à 15 W",
+  "expected": {
+   "hours": 6.6
+  }
+ },
+ {
+  "id": "d-batterie-4",
+  "lang": "fr",
+  "phrase": "batterie 5000 mAh 3,85 V en Wh",
+  "expected": {
+   "wh": 19.25
+  }
+ },
+ {
+  "id": "d-batterie-5",
+  "lang": "fr",
+  "phrase": "combien de temps 60 Wh pour 8 W",
+  "expected": {
+   "hours": 7.5
+  }
+ },
+ {
+  "id": "d-batterie-6",
+  "lang": "fr",
+  "phrase": "10000 mAh à 5 V",
+  "expected": {
+   "wh": 50
+  }
+ },
+ {
+  "id": "d-batterie-7",
+  "lang": "fr",
+  "phrase": "autonomie 74 Wh consommation 12 W",
+  "expected": {
+   "hours": 6.1667
+  }
+ },
+ {
+  "id": "d-batterie-8",
+  "lang": "fr",
+  "phrase": "batterie 100 Ah 12 V",
+  "expected": {
+   "wh": 1200
+  }
+ },
+ {
+  "id": "d-batterie-9",
+  "lang": "fr",
+  "phrase": "1,2 kWh à 300 W autonomie",
+  "expected": {
+   "hours": 4
+  }
+ },
+ {
+  "id": "d-batterie-10",
+  "lang": "fr",
+  "phrase": "3000 mAh 3,7 V",
+  "expected": {
+   "wh": 11.1
+  }
+ },
+ {
+  "id": "d-batterie-11",
+  "lang": "en",
+  "phrase": "50 Wh at 10 W",
+  "expected": {
+   "hours": 5
+  }
+ },
+ {
+  "id": "d-batterie-12",
+  "lang": "en",
+  "phrase": "20000 mAh 3.7 V in Wh",
+  "expected": {
+   "wh": 74
+  }
+ },
+ {
+  "id": "d-batterie-13",
+  "lang": "en",
+  "phrase": "battery life 99 Wh at 20 W",
+  "expected": {
+   "hours": 4.95
+  }
+ },
+ {
+  "id": "d-batterie-14",
+  "lang": "en",
+  "phrase": "runtime 500 Wh at 60 W",
+  "expected": {
+   "hours": 8.3333
+  }
+ },
+ {
+  "id": "d-batterie-15",
+  "lang": "en",
+  "phrase": "4500 mAh 3.85 V",
+  "expected": {
+   "wh": 17.325
+  }
+ }
+]

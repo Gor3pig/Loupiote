@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-stats-1",
+  "lang": "fr",
+  "phrase": "moyenne 12 15 9 18",
+  "expected": {
+   "value": 13.5
+  }
+ },
+ {
+  "id": "d-stats-2",
+  "lang": "fr",
+  "phrase": "moyenne de 14,5 ; 12 ; 16,5",
+  "expected": {
+   "value": 14.3333
+  }
+ },
+ {
+  "id": "d-stats-3",
+  "lang": "fr",
+  "phrase": "somme 120 45 67,5 230",
+  "expected": {
+   "value": 462.5
+  }
+ },
+ {
+  "id": "d-stats-4",
+  "lang": "fr",
+  "phrase": "médiane 3 9 4 12 7",
+  "expected": {
+   "value": 7
+  }
+ },
+ {
+  "id": "d-stats-5",
+  "lang": "fr",
+  "phrase": "mediane 10 2 8 6",
+  "expected": {
+   "value": 7
+  }
+ },
+ {
+  "id": "d-stats-6",
+  "lang": "fr",
+  "phrase": "max 45 12 78 33",
+  "expected": {
+   "value": 78
+  }
+ },
+ {
+  "id": "d-stats-7",
+  "lang": "fr",
+  "phrase": "min 5,2 3,8 7,1",
+  "expected": {
+   "value": 3.8
+  }
+ },
+ {
+  "id": "d-stats-8",
+  "lang": "fr",
+  "phrase": "moyenne des notes 12, 8, 15, 17, 10",
+  "expected": {
+   "value": 12.4
+  }
+ },
+ {
+  "id": "d-stats-9",
+  "lang": "fr",
+  "phrase": "total 19,99 + 5,50 + 12",
+  "expected": {
+   "value": 37.49
+  }
+ },
+ {
+  "id": "d-stats-10",
+  "lang": "fr",
+  "phrase": "calcule la moyenne de 1200 1350 980",
+  "expected": {
+   "value": 1176.6667
+  }
+ },
+ {
+  "id": "d-stats-11",
+  "lang": "en",
+  "phrase": "average 12 15 9 18",
+  "expected": {
+   "value": 13.5
+  }
+ },
+ {
+  "id": "d-stats-12",
+  "lang": "en",
+  "phrase": "mean of 4, 8, 15, 16, 23, 42",
+  "expected": {
+   "value": 18
+  }
+ },
+ {
+  "id": "d-stats-13",
+  "lang": "en",
+  "phrase": "sum 120 45 67.5 230",
+  "expected": {
+   "value": 462.5
+  }
+ },
+ {
+  "id": "d-stats-14",
+  "lang": "en",
+  "phrase": "median of 3 9 4 12 7",
+  "expected": {
+   "value": 7
+  }
+ },
+ {
+  "id": "d-stats-15",
+  "lang": "en",
+  "phrase": "max 45 12 78 33",
+  "expected": {
+   "value": 78
+  }
+ }
+]

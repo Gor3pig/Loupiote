@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-en-lettres-1",
+  "lang": "fr",
+  "phrase": "1990 en lettres",
+  "expected": {
+   "words": "mille-neuf-cent-quatre-vingt-dix"
+  }
+ },
+ {
+  "id": "d-en-lettres-2",
+  "lang": "fr",
+  "phrase": "écrire 2027 en toutes lettres",
+  "expected": {
+   "words": "deux-mille-vingt-sept"
+  }
+ },
+ {
+  "id": "d-en-lettres-3",
+  "lang": "fr",
+  "phrase": "71 en lettres",
+  "expected": {
+   "words": "soixante-et-onze"
+  }
+ },
+ {
+  "id": "d-en-lettres-4",
+  "lang": "fr",
+  "phrase": "80 en lettres",
+  "expected": {
+   "words": "quatre-vingts"
+  }
+ },
+ {
+  "id": "d-en-lettres-5",
+  "lang": "fr",
+  "phrase": "1 234 567 en lettres",
+  "expected": {
+   "words": "un-million-deux-cent-trente-quatre-mille-cinq-cent-soixante-sept"
+  }
+ },
+ {
+  "id": "d-en-lettres-6",
+  "lang": "fr",
+  "phrase": "comment écrire 4521 en lettres",
+  "expected": {
+   "words": "quatre-mille-cinq-cent-vingt-et-un"
+  }
+ },
+ {
+  "id": "d-en-lettres-7",
+  "lang": "fr",
+  "phrase": "200 en lettres",
+  "expected": {
+   "words": "deux-cents"
+  }
+ },
+ {
+  "id": "d-en-lettres-8",
+  "lang": "fr",
+  "phrase": "91 en toutes lettres",
+  "expected": {
+   "words": "quatre-vingt-onze"
+  }
+ },
+ {
+  "id": "d-en-lettres-9",
+  "lang": "fr",
+  "phrase": "3 000 000 000 en lettres",
+  "expected": {
+   "words": "trois-milliards"
+  }
+ },
+ {
+  "id": "d-en-lettres-10",
+  "lang": "fr",
+  "phrase": "chèque 1580 en lettres",
+  "expected": {
+   "words": "mille-cinq-cent-quatre-vingts"
+  }
+ },
+ {
+  "id": "d-en-lettres-11",
+  "lang": "en",
+  "phrase": "1990 in words",
+  "expected": {
+   "words": "one thousand nine hundred ninety"
+  }
+ },
+ {
+  "id": "d-en-lettres-12",
+  "lang": "en",
+  "phrase": "write 2027 in words",
+  "expected": {
+   "words": "two thousand twenty-seven"
+  }
+ },
+ {
+  "id": "d-en-lettres-13",
+  "lang": "en",
+  "phrase": "115 in letters",
+  "expected": {
+   "words": "one hundred fifteen"
+  }
+ },
+ {
+  "id": "d-en-lettres-14",
+  "lang": "en",
+  "phrase": "spell 45000",
+  "expected": {
+   "words": "forty-five thousand"
+  }
+ },
+ {
+  "id": "d-en-lettres-15",
+  "lang": "en",
+  "phrase": "1234567 in words",
+  "expected": {
+   "words": "one million two hundred thirty-four thousand five hundred sixty-seven"
+  }
+ }
+]

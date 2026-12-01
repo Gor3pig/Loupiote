@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-imc-1",
+  "lang": "fr",
+  "phrase": "imc 75 kg 1,80 m",
+  "expected": {
+   "bmi": 23.15,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-2",
+  "lang": "fr",
+  "phrase": "IMC 62 kg 1m65",
+  "expected": {
+   "bmi": 22.77,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-3",
+  "lang": "fr",
+  "phrase": "indice de masse corporelle 90 kg 1,75",
+  "expected": {
+   "bmi": 29.39,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "d-imc-4",
+  "lang": "fr",
+  "phrase": "imc 1m72 68kg",
+  "expected": {
+   "bmi": 22.99,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-5",
+  "lang": "fr",
+  "phrase": "mon imc 105 kg 1,82 m",
+  "expected": {
+   "bmi": 31.7,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "d-imc-6",
+  "lang": "fr",
+  "phrase": "imc 48 kg 1,70",
+  "expected": {
+   "bmi": 16.61,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "d-imc-7",
+  "lang": "fr",
+  "phrase": "imc pour 80 kilos et 1 m 78",
+  "expected": {
+   "bmi": 25.25,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "d-imc-8",
+  "lang": "fr",
+  "phrase": "calcul imc 55 kg 160 cm",
+  "expected": {
+   "bmi": 21.48,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-9",
+  "lang": "fr",
+  "phrase": "imc 71,5 kg 1,69 m",
+  "expected": {
+   "bmi": 25.03,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "d-imc-10",
+  "lang": "fr",
+  "phrase": "imc 120 kg 1,90",
+  "expected": {
+   "bmi": 33.24,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "d-imc-11",
+  "lang": "en",
+  "phrase": "bmi 75 kg 1.80 m",
+  "expected": {
+   "bmi": 23.15,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-12",
+  "lang": "en",
+  "phrase": "BMI 62 kg 165 cm",
+  "expected": {
+   "bmi": 22.77,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-13",
+  "lang": "en",
+  "phrase": "body mass index 90 kg 1.75 m",
+  "expected": {
+   "bmi": 29.39,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "d-imc-14",
+  "lang": "en",
+  "phrase": "my bmi 58 kg 1.73",
+  "expected": {
+   "bmi": 19.38,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "d-imc-15",
+  "lang": "en",
+  "phrase": "bmi 100kg 1.85m",
+  "expected": {
+   "bmi": 29.22,
+   "category": "surpoids"
+  }
+ }
+]

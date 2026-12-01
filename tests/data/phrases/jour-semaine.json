@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour le 14/07/2027",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "d-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "le 25 décembre 2027 c'est quel jour",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "d-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "quel jour de la semaine le 1er janvier 2028",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "d-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "jour du 15/08/2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "d-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "c'est quel jour le 3 avril",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "d-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "le 29/02/2028 tombe quel jour",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "d-jour-semaine-7",
+  "lang": "fr",
+  "phrase": "quel jour était le 11/09/2001",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "d-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "jour de la semaine 20/06/1995",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "d-jour-semaine-9",
+  "lang": "fr",
+  "phrase": "quel jour sera le 31 décembre",
+  "expected": {
+   "weekday": 5
+  }
+ },
+ {
+  "id": "d-jour-semaine-10",
+  "lang": "fr",
+  "phrase": "1/05/2027 quel jour",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "d-jour-semaine-11",
+  "lang": "en",
+  "phrase": "what day is 25 December 2027",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "d-jour-semaine-12",
+  "lang": "en",
+  "phrase": "day of the week for 4 July 2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "d-jour-semaine-13",
+  "lang": "en",
+  "phrase": "what day was 20 July 1969",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "d-jour-semaine-14",
+  "lang": "en",
+  "phrase": "which day is 14/02/2028",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "d-jour-semaine-15",
+  "lang": "en",
+  "phrase": "weekday of March 31",
+  "expected": {
+   "weekday": 3
+  }
+ }
+]

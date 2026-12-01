@@ -1,0 +1,155 @@
+[
+ {
+  "id": "d-heure-plus-duree-1",
+  "lang": "fr",
+  "phrase": "13h45 + 2h30",
+  "expected": {
+   "time": "16:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-2",
+  "lang": "fr",
+  "phrase": "18h30 - 45 min",
+  "expected": {
+   "time": "17:45",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-3",
+  "lang": "fr",
+  "phrase": "quelle heure sera-t-il dans 3 h",
+  "expected": {
+   "time": "17:20",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-4",
+  "lang": "fr",
+  "phrase": "dans 45 minutes il sera quelle heure",
+  "expected": {
+   "time": "15:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-5",
+  "lang": "fr",
+  "phrase": "22h + 4h30",
+  "expected": {
+   "time": "02:30",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-6",
+  "lang": "fr",
+  "phrase": "9h15 plus 1h50",
+  "expected": {
+   "time": "11:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-7",
+  "lang": "fr",
+  "phrase": "midi moins 20 minutes",
+  "expected": {
+   "time": "11:40",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-8",
+  "lang": "fr",
+  "phrase": "8h30 + 7h45 de travail",
+  "expected": {
+   "time": "16:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-9",
+  "lang": "fr",
+  "phrase": "1h10 - 2h",
+  "expected": {
+   "time": "23:10",
+   "day_offset": -1
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-10",
+  "lang": "fr",
+  "phrase": "quelle heure dans 1h30",
+  "expected": {
+   "time": "15:50",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-11",
+  "lang": "fr",
+  "phrase": "il sera quelle heure dans 10 heures",
+  "expected": {
+   "time": "00:20",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-12",
+  "lang": "fr",
+  "phrase": "17:40 + 35 min",
+  "expected": {
+   "time": "18:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-13",
+  "lang": "en",
+  "phrase": "what time is it in 2 hours",
+  "expected": {
+   "time": "16:20",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-14",
+  "lang": "en",
+  "phrase": "3:15 pm + 50 minutes",
+  "expected": {
+   "time": "16:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-15",
+  "lang": "en",
+  "phrase": "9am plus 8 hours 30",
+  "expected": {
+   "time": "17:30",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-16",
+  "lang": "en",
+  "phrase": "11:30 pm + 2h",
+  "expected": {
+   "time": "01:30",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "d-heure-plus-duree-17",
+  "lang": "en",
+  "phrase": "time in 90 minutes",
+  "expected": {
+   "time": "15:50",
+   "day_offset": 0
+  }
+ }
+]

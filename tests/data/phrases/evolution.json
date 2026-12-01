@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-evolution-1",
+  "lang": "fr",
+  "phrase": "de 80 à 95",
+  "expected": {
+   "percent": 18.75
+  }
+ },
+ {
+  "id": "d-evolution-2",
+  "lang": "fr",
+  "phrase": "évolution de 1200 à 900",
+  "expected": {
+   "percent": -25.0
+  }
+ },
+ {
+  "id": "d-evolution-3",
+  "lang": "fr",
+  "phrase": "variation de 45 à 54 en %",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "d-evolution-4",
+  "lang": "fr",
+  "phrase": "hausse de 2,10 à 2,35",
+  "expected": {
+   "percent": 11.9
+  }
+ },
+ {
+  "id": "d-evolution-5",
+  "lang": "fr",
+  "phrase": "de 150 à 120 en pourcentage",
+  "expected": {
+   "percent": -20.0
+  }
+ },
+ {
+  "id": "d-evolution-6",
+  "lang": "fr",
+  "phrase": "augmentation de 1800 à 1950",
+  "expected": {
+   "percent": 8.33
+  }
+ },
+ {
+  "id": "d-evolution-7",
+  "lang": "fr",
+  "phrase": "baisse de 60 à 48",
+  "expected": {
+   "percent": -20.0
+  }
+ },
+ {
+  "id": "d-evolution-8",
+  "lang": "fr",
+  "phrase": "pourcentage d'évolution 300 -> 345",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "d-evolution-9",
+  "lang": "fr",
+  "phrase": "de 2500 à 2600 combien de %",
+  "expected": {
+   "percent": 4.0
+  }
+ },
+ {
+  "id": "d-evolution-10",
+  "lang": "fr",
+  "phrase": "taux de variation entre 40 et 50",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "d-evolution-11",
+  "lang": "en",
+  "phrase": "from 80 to 95",
+  "expected": {
+   "percent": 18.75
+  }
+ },
+ {
+  "id": "d-evolution-12",
+  "lang": "en",
+  "phrase": "percent change from 1200 to 900",
+  "expected": {
+   "percent": -25.0
+  }
+ },
+ {
+  "id": "d-evolution-13",
+  "lang": "en",
+  "phrase": "increase from 45 to 54",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "d-evolution-14",
+  "lang": "en",
+  "phrase": "change 2.10 to 2.35 in %",
+  "expected": {
+   "percent": 11.9
+  }
+ },
+ {
+  "id": "d-evolution-15",
+  "lang": "en",
+  "phrase": "decrease from 60 to 48 percent",
+  "expected": {
+   "percent": -20.0
+  }
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-epargne-1",
+  "lang": "fr",
+  "phrase": "1000 à 3 % pendant 10 ans",
+  "expected": {
+   "final": 1343.92
+  }
+ },
+ {
+  "id": "d-epargne-2",
+  "lang": "fr",
+  "phrase": "épargne 5000 € à 2,5% sur 8 ans",
+  "expected": {
+   "final": 6092.01
+  }
+ },
+ {
+  "id": "d-epargne-3",
+  "lang": "fr",
+  "phrase": "10000 placés à 4% pendant 20 ans",
+  "expected": {
+   "final": 21911.23
+  }
+ },
+ {
+  "id": "d-epargne-4",
+  "lang": "fr",
+  "phrase": "intérêts composés 2000 à 5 % 15 ans",
+  "expected": {
+   "final": 4157.86
+  }
+ },
+ {
+  "id": "d-epargne-5",
+  "lang": "fr",
+  "phrase": "1000 à 3 % pendant 10 ans avec 100 par mois",
+  "expected": {
+   "final": 15288.72
+  }
+ },
+ {
+  "id": "d-epargne-6",
+  "lang": "fr",
+  "phrase": "placer 200 € par mois à 2% pendant 5 ans",
+  "expected": {
+   "final": 12603.78
+  }
+ },
+ {
+  "id": "d-epargne-7",
+  "lang": "fr",
+  "phrase": "livret 3000 à 1,5% sur 4 ans",
+  "expected": {
+   "final": 3184.09
+  }
+ },
+ {
+  "id": "d-epargne-8",
+  "lang": "fr",
+  "phrase": "épargne 50 par mois à 3% pendant 18 ans",
+  "expected": {
+   "final": 14240.8
+  }
+ },
+ {
+  "id": "d-epargne-9",
+  "lang": "fr",
+  "phrase": "capital 25000 à 6% pendant 30 ans",
+  "expected": {
+   "final": 143587.28
+  }
+ },
+ {
+  "id": "d-epargne-10",
+  "lang": "fr",
+  "phrase": "500 € à 2 % pendant 3 ans + 50 € par mois",
+  "expected": {
+   "final": 2383.62
+  }
+ },
+ {
+  "id": "d-epargne-11",
+  "lang": "en",
+  "phrase": "1000 at 3% for 10 years",
+  "expected": {
+   "final": 1343.92
+  }
+ },
+ {
+  "id": "d-epargne-12",
+  "lang": "en",
+  "phrase": "savings 5000 at 4% over 12 years",
+  "expected": {
+   "final": 8005.16
+  }
+ },
+ {
+  "id": "d-epargne-13",
+  "lang": "en",
+  "phrase": "compound interest 2000 at 5% for 15 years",
+  "expected": {
+   "final": 4157.86
+  }
+ },
+ {
+  "id": "d-epargne-14",
+  "lang": "en",
+  "phrase": "save 300 a month at 5% for 10 years",
+  "expected": {
+   "final": 46308.95
+  }
+ },
+ {
+  "id": "d-epargne-15",
+  "lang": "en",
+  "phrase": "invest 10000 at 7% for 25 years",
+  "expected": {
+   "final": 54274.33
+  }
+ }
+]

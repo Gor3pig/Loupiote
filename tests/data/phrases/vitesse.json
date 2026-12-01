@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-vitesse-1",
+  "lang": "fr",
+  "phrase": "90 km/h en m/s",
+  "expected": {
+   "value": 25.0,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "d-vitesse-2",
+  "lang": "fr",
+  "phrase": "30 m/s en km/h",
+  "expected": {
+   "value": 108,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-3",
+  "lang": "fr",
+  "phrase": "60 mph en km/h",
+  "expected": {
+   "value": 96.56064,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-4",
+  "lang": "fr",
+  "phrase": "20 nœuds en km/h",
+  "expected": {
+   "value": 37.04,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-5",
+  "lang": "fr",
+  "phrase": "130 km/h en miles par heure",
+  "expected": {
+   "value": 80.778255,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "d-vitesse-6",
+  "lang": "fr",
+  "phrase": "combien font 100 km/h en m/s",
+  "expected": {
+   "value": 27.777778,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "d-vitesse-7",
+  "lang": "fr",
+  "phrase": "343 m/s en km/h",
+  "expected": {
+   "value": 1234.8,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-8",
+  "lang": "fr",
+  "phrase": "15 noeuds en m/s",
+  "expected": {
+   "value": 7.716667,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "d-vitesse-9",
+  "lang": "fr",
+  "phrase": "50 km/h = ? mph",
+  "expected": {
+   "value": 31.06856,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "d-vitesse-10",
+  "lang": "fr",
+  "phrase": "vitesse 1 m/s en km/h",
+  "expected": {
+   "value": 3.6,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-11",
+  "lang": "en",
+  "phrase": "60 mph to km/h",
+  "expected": {
+   "value": 96.56064,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-12",
+  "lang": "en",
+  "phrase": "100 km/h in mph",
+  "expected": {
+   "value": 62.137119,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "d-vitesse-13",
+  "lang": "en",
+  "phrase": "30 knots in km/h",
+  "expected": {
+   "value": 55.56,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "d-vitesse-14",
+  "lang": "en",
+  "phrase": "10 m/s to mph",
+  "expected": {
+   "value": 22.369363,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "d-vitesse-15",
+  "lang": "en",
+  "phrase": "convert 70 mph to m/s",
+  "expected": {
+   "value": 31.2928,
+   "unit": "m/s"
+  }
+ }
+]

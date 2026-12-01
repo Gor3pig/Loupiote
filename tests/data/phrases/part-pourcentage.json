@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 60 en %",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "15 sur 20 en pourcentage",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "combien de % fait 30 sur 120",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "12 c'est quel pourcentage de 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "pourcentage de 7 sur 25",
+  "expected": {
+   "percent": 28.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "250 sur 1000 en pourcent",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "38 sur 45 en %",
+  "expected": {
+   "percent": 84.44
+  }
+ },
+ {
+  "id": "d-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "3 sur 8 en %",
+  "expected": {
+   "percent": 37.5
+  }
+ },
+ {
+  "id": "d-part-pourcentage-9",
+  "lang": "fr",
+  "phrase": "part de 450 dans 1800 en %",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-10",
+  "lang": "fr",
+  "phrase": "17,5 sur 20 en %",
+  "expected": {
+   "percent": 87.5
+  }
+ },
+ {
+  "id": "d-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "45 out of 60 in %",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "what percent is 30 of 120",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-13",
+  "lang": "en",
+  "phrase": "12 is what percentage of 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-14",
+  "lang": "en",
+  "phrase": "7 of 25 as a percentage",
+  "expected": {
+   "percent": 28.0
+  }
+ },
+ {
+  "id": "d-part-pourcentage-15",
+  "lang": "en",
+  "phrase": "18 out of 24 percent",
+  "expected": {
+   "percent": 75.0
+  }
+ }
+]

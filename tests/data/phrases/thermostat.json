@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-thermostat-1",
+  "lang": "fr",
+  "phrase": "180 °C en thermostat",
+  "expected": {
+   "thermostat": 6
+  }
+ },
+ {
+  "id": "d-thermostat-2",
+  "lang": "fr",
+  "phrase": "th 7",
+  "expected": {
+   "celsius": 210
+  }
+ },
+ {
+  "id": "d-thermostat-3",
+  "lang": "fr",
+  "phrase": "thermostat 6 en degrés",
+  "expected": {
+   "celsius": 180
+  }
+ },
+ {
+  "id": "d-thermostat-4",
+  "lang": "fr",
+  "phrase": "210 degrés thermostat",
+  "expected": {
+   "thermostat": 7
+  }
+ },
+ {
+  "id": "d-thermostat-5",
+  "lang": "fr",
+  "phrase": "four th 8",
+  "expected": {
+   "celsius": 240
+  }
+ },
+ {
+  "id": "d-thermostat-6",
+  "lang": "fr",
+  "phrase": "thermostat 5",
+  "expected": {
+   "celsius": 150
+  }
+ },
+ {
+  "id": "d-thermostat-7",
+  "lang": "fr",
+  "phrase": "240°C thermostat four",
+  "expected": {
+   "thermostat": 8
+  }
+ },
+ {
+  "id": "d-thermostat-8",
+  "lang": "fr",
+  "phrase": "th6 en °C",
+  "expected": {
+   "celsius": 180
+  }
+ },
+ {
+  "id": "d-thermostat-9",
+  "lang": "fr",
+  "phrase": "150 degrés en th",
+  "expected": {
+   "thermostat": 5
+  }
+ },
+ {
+  "id": "d-thermostat-10",
+  "lang": "fr",
+  "phrase": "thermostat 6/7",
+  "expected": {
+   "celsius": 195
+  }
+ },
+ {
+  "id": "d-thermostat-11",
+  "lang": "en",
+  "phrase": "180 C to gas mark",
+  "expected": {
+   "thermostat": 6
+  }
+ },
+ {
+  "id": "d-thermostat-12",
+  "lang": "en",
+  "phrase": "thermostat 7 in celsius",
+  "expected": {
+   "celsius": 210
+  }
+ },
+ {
+  "id": "d-thermostat-13",
+  "lang": "en",
+  "phrase": "th 6 oven temperature",
+  "expected": {
+   "celsius": 180
+  }
+ },
+ {
+  "id": "d-thermostat-14",
+  "lang": "en",
+  "phrase": "210 °C thermostat",
+  "expected": {
+   "thermostat": 7
+  }
+ },
+ {
+  "id": "d-thermostat-15",
+  "lang": "en",
+  "phrase": "oven thermostat 4",
+  "expected": {
+   "celsius": 120
+  }
+ }
+]

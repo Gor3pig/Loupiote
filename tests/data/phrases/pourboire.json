@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-pourboire-1",
+  "lang": "fr",
+  "phrase": "pourboire 15 % sur 64",
+  "expected": {
+   "tip": 9.6,
+   "total": 73.6
+  }
+ },
+ {
+  "id": "d-pourboire-2",
+  "lang": "fr",
+  "phrase": "pourboire de 10% sur 85 €",
+  "expected": {
+   "tip": 8.5,
+   "total": 93.5
+  }
+ },
+ {
+  "id": "d-pourboire-3",
+  "lang": "fr",
+  "phrase": "tip 20 % sur 47,50",
+  "expected": {
+   "tip": 9.5,
+   "total": 57.0
+  }
+ },
+ {
+  "id": "d-pourboire-4",
+  "lang": "fr",
+  "phrase": "pourboire 12% de 120",
+  "expected": {
+   "tip": 14.4,
+   "total": 134.4
+  }
+ },
+ {
+  "id": "d-pourboire-5",
+  "lang": "fr",
+  "phrase": "combien de pourboire 15% pour 230",
+  "expected": {
+   "tip": 34.5,
+   "total": 264.5
+  }
+ },
+ {
+  "id": "d-pourboire-6",
+  "lang": "fr",
+  "phrase": "pourboire 5 % sur 36,80",
+  "expected": {
+   "tip": 1.84,
+   "total": 38.64
+  }
+ },
+ {
+  "id": "d-pourboire-7",
+  "lang": "fr",
+  "phrase": "laisser 18% sur 92",
+  "expected": {
+   "tip": 16.56,
+   "total": 108.56
+  }
+ },
+ {
+  "id": "d-pourboire-8",
+  "lang": "fr",
+  "phrase": "pourboire 10 pour cent sur 150",
+  "expected": {
+   "tip": 15.0,
+   "total": 165.0
+  }
+ },
+ {
+  "id": "d-pourboire-9",
+  "lang": "fr",
+  "phrase": "64 € avec 15% de pourboire",
+  "expected": {
+   "tip": 9.6,
+   "total": 73.6
+  }
+ },
+ {
+  "id": "d-pourboire-10",
+  "lang": "fr",
+  "phrase": "pourboire 20% addition 58",
+  "expected": {
+   "tip": 11.6,
+   "total": 69.6
+  }
+ },
+ {
+  "id": "d-pourboire-11",
+  "lang": "en",
+  "phrase": "15% tip on 64",
+  "expected": {
+   "tip": 9.6,
+   "total": 73.6
+  }
+ },
+ {
+  "id": "d-pourboire-12",
+  "lang": "en",
+  "phrase": "tip 20% of 47.50",
+  "expected": {
+   "tip": 9.5,
+   "total": 57.0
+  }
+ },
+ {
+  "id": "d-pourboire-13",
+  "lang": "en",
+  "phrase": "18 percent tip on 92",
+  "expected": {
+   "tip": 16.56,
+   "total": 108.56
+  }
+ },
+ {
+  "id": "d-pourboire-14",
+  "lang": "en",
+  "phrase": "how much is a 10% tip on 85",
+  "expected": {
+   "tip": 8.5,
+   "total": 93.5
+  }
+ },
+ {
+  "id": "d-pourboire-15",
+  "lang": "en",
+  "phrase": "64 with 15% tip",
+  "expected": {
+   "tip": 9.6,
+   "total": 73.6
+  }
+ }
+]

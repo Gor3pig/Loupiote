@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-romains-1",
+  "lang": "fr",
+  "phrase": "MCMXC",
+  "expected": {
+   "value": 1990
+  }
+ },
+ {
+  "id": "d-romains-2",
+  "lang": "fr",
+  "phrase": "2027 en chiffres romains",
+  "expected": {
+   "value": "MMXXVII"
+  }
+ },
+ {
+  "id": "d-romains-3",
+  "lang": "fr",
+  "phrase": "XIV en chiffres arabes",
+  "expected": {
+   "value": 14
+  }
+ },
+ {
+  "id": "d-romains-4",
+  "lang": "fr",
+  "phrase": "chiffre romain 49",
+  "expected": {
+   "value": "XLIX"
+  }
+ },
+ {
+  "id": "d-romains-5",
+  "lang": "fr",
+  "phrase": "MMXXVII",
+  "expected": {
+   "value": 2027
+  }
+ },
+ {
+  "id": "d-romains-6",
+  "lang": "fr",
+  "phrase": "romain 3999",
+  "expected": {
+   "value": "MMMCMXCIX"
+  }
+ },
+ {
+  "id": "d-romains-7",
+  "lang": "fr",
+  "phrase": "convertir XLII",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "d-romains-8",
+  "lang": "fr",
+  "phrase": "1515 en romain",
+  "expected": {
+   "value": "MDXV"
+  }
+ },
+ {
+  "id": "d-romains-9",
+  "lang": "fr",
+  "phrase": "que vaut DCCCLXXXVIII",
+  "expected": {
+   "value": 888
+  }
+ },
+ {
+  "id": "d-romains-10",
+  "lang": "fr",
+  "phrase": "XVI en chiffres",
+  "expected": {
+   "value": 16
+  }
+ },
+ {
+  "id": "d-romains-11",
+  "lang": "en",
+  "phrase": "MCMXC",
+  "expected": {
+   "value": 1990
+  }
+ },
+ {
+  "id": "d-romains-12",
+  "lang": "en",
+  "phrase": "2027 in roman numerals",
+  "expected": {
+   "value": "MMXXVII"
+  }
+ },
+ {
+  "id": "d-romains-13",
+  "lang": "en",
+  "phrase": "roman numeral 44",
+  "expected": {
+   "value": "XLIV"
+  }
+ },
+ {
+  "id": "d-romains-14",
+  "lang": "en",
+  "phrase": "what is XLIX",
+  "expected": {
+   "value": 49
+  }
+ },
+ {
+  "id": "d-romains-15",
+  "lang": "en",
+  "phrase": "1666 to roman",
+  "expected": {
+   "value": "MDCLXVI"
+  }
+ }
+]

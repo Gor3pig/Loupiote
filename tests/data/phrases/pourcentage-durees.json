@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-pourcentage-durees-1",
+  "lang": "fr",
+  "phrase": "25 % de 8 h",
+  "expected": {
+   "minutes": 120
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-2",
+  "lang": "fr",
+  "phrase": "7h30 × 5",
+  "expected": {
+   "minutes": 2250
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-3",
+  "lang": "fr",
+  "phrase": "37h30 / 5",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-4",
+  "lang": "fr",
+  "phrase": "10% de 35h",
+  "expected": {
+   "minutes": 210
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-5",
+  "lang": "fr",
+  "phrase": "1h45 x 4",
+  "expected": {
+   "minutes": 420
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-6",
+  "lang": "fr",
+  "phrase": "8h20 * 3",
+  "expected": {
+   "minutes": 1500
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-7",
+  "lang": "fr",
+  "phrase": "35h / 5",
+  "expected": {
+   "minutes": 420
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-8",
+  "lang": "fr",
+  "phrase": "50 % de 2h30",
+  "expected": {
+   "minutes": 75
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-9",
+  "lang": "fr",
+  "phrase": "3h divisé par 4",
+  "expected": {
+   "minutes": 45
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-10",
+  "lang": "fr",
+  "phrase": "75% de 1h20",
+  "expected": {
+   "minutes": 60
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-11",
+  "lang": "en",
+  "phrase": "25% of 8 hours",
+  "expected": {
+   "minutes": 120
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-12",
+  "lang": "en",
+  "phrase": "7h30 x 5",
+  "expected": {
+   "minutes": 2250
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-13",
+  "lang": "en",
+  "phrase": "40h / 6",
+  "expected": {
+   "minutes": 400
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-14",
+  "lang": "en",
+  "phrase": "15% of 3h20",
+  "expected": {
+   "minutes": 30
+  }
+ },
+ {
+  "id": "d-pourcentage-durees-15",
+  "lang": "en",
+  "phrase": "1h15 times 3",
+  "expected": {
+   "minutes": 225
+  }
+ }
+]

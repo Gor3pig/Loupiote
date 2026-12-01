@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-surface-1",
+  "lang": "fr",
+  "phrase": "2 hectares en m²",
+  "expected": {
+   "value": 20000.0,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-2",
+  "lang": "fr",
+  "phrase": "5000 m² en ha",
+  "expected": {
+   "value": 0.5,
+   "unit": "ha"
+  }
+ },
+ {
+  "id": "d-surface-3",
+  "lang": "fr",
+  "phrase": "1 acre en m²",
+  "expected": {
+   "value": 4046.856422,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-4",
+  "lang": "fr",
+  "phrase": "300 pieds carrés en m²",
+  "expected": {
+   "value": 27.870912,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-5",
+  "lang": "fr",
+  "phrase": "1,5 km² en hectares",
+  "expected": {
+   "value": 150.0,
+   "unit": "ha"
+  }
+ },
+ {
+  "id": "d-surface-6",
+  "lang": "fr",
+  "phrase": "12 ares en m²",
+  "expected": {
+   "value": 1200.0,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-7",
+  "lang": "fr",
+  "phrase": "80 m² en pieds carrés",
+  "expected": {
+   "value": 861.112833,
+   "unit": "ft²"
+  }
+ },
+ {
+  "id": "d-surface-8",
+  "lang": "fr",
+  "phrase": "250 cm² en m²",
+  "expected": {
+   "value": 0.025,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-9",
+  "lang": "fr",
+  "phrase": "10 acres en hectares",
+  "expected": {
+   "value": 4.046856,
+   "unit": "ha"
+  }
+ },
+ {
+  "id": "d-surface-10",
+  "lang": "fr",
+  "phrase": "surface 1 mile carré en km²",
+  "expected": {
+   "value": 2.589988,
+   "unit": "km²"
+  }
+ },
+ {
+  "id": "d-surface-11",
+  "lang": "en",
+  "phrase": "2 hectares to acres",
+  "expected": {
+   "value": 4.942108,
+   "unit": "acre"
+  }
+ },
+ {
+  "id": "d-surface-12",
+  "lang": "en",
+  "phrase": "1000 sq ft in m2",
+  "expected": {
+   "value": 92.90304,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-13",
+  "lang": "en",
+  "phrase": "5 acres in m²",
+  "expected": {
+   "value": 20234.282112,
+   "unit": "m²"
+  }
+ },
+ {
+  "id": "d-surface-14",
+  "lang": "en",
+  "phrase": "50 m2 to square feet",
+  "expected": {
+   "value": 538.195521,
+   "unit": "ft²"
+  }
+ },
+ {
+  "id": "d-surface-15",
+  "lang": "en",
+  "phrase": "3 square miles in km2",
+  "expected": {
+   "value": 7.769964,
+   "unit": "km²"
+  }
+ }
+]

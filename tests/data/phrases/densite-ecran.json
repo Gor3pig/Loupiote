@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-densite-ecran-1",
+  "lang": "fr",
+  "phrase": "27 pouces 2560x1440",
+  "expected": {
+   "ppi": 108.79
+  }
+ },
+ {
+  "id": "d-densite-ecran-2",
+  "lang": "fr",
+  "phrase": "ppp 24\" 1920x1080",
+  "expected": {
+   "ppi": 91.79
+  }
+ },
+ {
+  "id": "d-densite-ecran-3",
+  "lang": "fr",
+  "phrase": "densité écran 15,6 pouces 1920 x 1080",
+  "expected": {
+   "ppi": 141.21
+  }
+ },
+ {
+  "id": "d-densite-ecran-4",
+  "lang": "fr",
+  "phrase": "32 pouces 4K",
+  "expected": {
+   "ppi": 137.68
+  }
+ },
+ {
+  "id": "d-densite-ecran-5",
+  "lang": "fr",
+  "phrase": "dpi 13,3 pouces 2560×1600",
+  "expected": {
+   "ppi": 226.98
+  }
+ },
+ {
+  "id": "d-densite-ecran-6",
+  "lang": "fr",
+  "phrase": "pixels par pouce 6,1 pouces 2532x1170",
+  "expected": {
+   "ppi": 457.25
+  }
+ },
+ {
+  "id": "d-densite-ecran-7",
+  "lang": "fr",
+  "phrase": "écran 34 pouces 3440x1440 ppp",
+  "expected": {
+   "ppi": 109.68
+  }
+ },
+ {
+  "id": "d-densite-ecran-8",
+  "lang": "fr",
+  "phrase": "27\" 3840x2160",
+  "expected": {
+   "ppi": 163.18
+  }
+ },
+ {
+  "id": "d-densite-ecran-9",
+  "lang": "fr",
+  "phrase": "résolution 1366x768 14 pouces densité",
+  "expected": {
+   "ppi": 111.94
+  }
+ },
+ {
+  "id": "d-densite-ecran-10",
+  "lang": "fr",
+  "phrase": "ppi 21,5 pouces full hd",
+  "expected": {
+   "ppi": 102.46
+  }
+ },
+ {
+  "id": "d-densite-ecran-11",
+  "lang": "en",
+  "phrase": "27 inch 2560x1440",
+  "expected": {
+   "ppi": 108.79
+  }
+ },
+ {
+  "id": "d-densite-ecran-12",
+  "lang": "en",
+  "phrase": "ppi 24\" 1920x1080",
+  "expected": {
+   "ppi": 91.79
+  }
+ },
+ {
+  "id": "d-densite-ecran-13",
+  "lang": "en",
+  "phrase": "pixel density 13.3 inch 2560x1600",
+  "expected": {
+   "ppi": 226.98
+  }
+ },
+ {
+  "id": "d-densite-ecran-14",
+  "lang": "en",
+  "phrase": "32 inch 4k ppi",
+  "expected": {
+   "ppi": 137.68
+  }
+ },
+ {
+  "id": "d-densite-ecran-15",
+  "lang": "en",
+  "phrase": "dpi of a 15.6\" 1920x1080 screen",
+  "expected": {
+   "ppi": 141.21
+  }
+ }
+]

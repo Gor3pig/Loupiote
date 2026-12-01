@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-jours-ouvres-1",
+  "lang": "fr",
+  "phrase": "jours ouvrés entre le 1/12 et le 31/12",
+  "expected": {
+   "days": 23
+  }
+ },
+ {
+  "id": "d-jours-ouvres-2",
+  "lang": "fr",
+  "phrase": "10 jours ouvrés après le 3/12",
+  "expected": {
+   "date": "2027-12-17"
+  }
+ },
+ {
+  "id": "d-jours-ouvres-3",
+  "lang": "fr",
+  "phrase": "combien de jours ouvrés en mai 2027",
+  "expected": {
+   "days": 19
+  }
+ },
+ {
+  "id": "d-jours-ouvres-4",
+  "lang": "fr",
+  "phrase": "jours ouvrables du 1/04/2027 au 30/04/2027",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "d-jours-ouvres-5",
+  "lang": "fr",
+  "phrase": "nombre de jours ouvrés entre le 15/03 et le 15/04",
+  "expected": {
+   "days": 23
+  }
+ },
+ {
+  "id": "d-jours-ouvres-6",
+  "lang": "fr",
+  "phrase": "5 jours ouvrés après le 30/04/2027",
+  "expected": {
+   "date": "2027-05-10"
+  }
+ },
+ {
+  "id": "d-jours-ouvres-7",
+  "lang": "fr",
+  "phrase": "date dans 20 jours ouvrés",
+  "expected": {
+   "date": "2027-04-07"
+  }
+ },
+ {
+  "id": "d-jours-ouvres-8",
+  "lang": "fr",
+  "phrase": "jours de travail entre le 1er juillet et le 31 août",
+  "expected": {
+   "days": 43
+  }
+ },
+ {
+  "id": "d-jours-ouvres-9",
+  "lang": "fr",
+  "phrase": "combien de jours ouvrés jusqu'au 30/06",
+  "expected": {
+   "days": 79
+  }
+ },
+ {
+  "id": "d-jours-ouvres-10",
+  "lang": "fr",
+  "phrase": "15 jours ouvrés à partir du 10/11/2027",
+  "expected": {
+   "date": "2027-12-02"
+  }
+ },
+ {
+  "id": "d-jours-ouvres-11",
+  "lang": "en",
+  "phrase": "working days between 1 June and 30 June",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "d-jours-ouvres-12",
+  "lang": "en",
+  "phrase": "business days from 1 March 2027 to 31 March 2027",
+  "expected": {
+   "days": 22
+  }
+ },
+ {
+  "id": "d-jours-ouvres-13",
+  "lang": "en",
+  "phrase": "10 working days after 20 December 2027",
+  "expected": {
+   "date": "2028-01-03"
+  }
+ },
+ {
+  "id": "d-jours-ouvres-14",
+  "lang": "en",
+  "phrase": "how many working days in November 2027",
+  "expected": {
+   "days": 20
+  }
+ },
+ {
+  "id": "d-jours-ouvres-15",
+  "lang": "en",
+  "phrase": "date in 5 business days",
+  "expected": {
+   "date": "2027-03-16"
+  }
+ }
+]

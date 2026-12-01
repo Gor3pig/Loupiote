@@ -1,0 +1,137 @@
+[
+ {
+  "id": "d-tva-1",
+  "lang": "fr",
+  "phrase": "120 TTC en HT",
+  "expected": {
+   "ht": 100.0,
+   "ttc": 120.0
+  }
+ },
+ {
+  "id": "d-tva-2",
+  "lang": "fr",
+  "phrase": "100 HT TTC",
+  "expected": {
+   "ht": 100.0,
+   "ttc": 120.0
+  }
+ },
+ {
+  "id": "d-tva-3",
+  "lang": "fr",
+  "phrase": "50 HT à 5,5 %",
+  "expected": {
+   "ht": 50.0,
+   "ttc": 52.75
+  }
+ },
+ {
+  "id": "d-tva-4",
+  "lang": "fr",
+  "phrase": "prix HT de 59,90 TTC",
+  "expected": {
+   "ht": 49.92,
+   "ttc": 59.9
+  }
+ },
+ {
+  "id": "d-tva-5",
+  "lang": "fr",
+  "phrase": "1500 € HT en TTC",
+  "expected": {
+   "ht": 1500.0,
+   "ttc": 1800.0
+  }
+ },
+ {
+  "id": "d-tva-6",
+  "lang": "fr",
+  "phrase": "tva 20 % sur 250 HT",
+  "expected": {
+   "ht": 250.0,
+   "ttc": 300.0
+  }
+ },
+ {
+  "id": "d-tva-7",
+  "lang": "fr",
+  "phrase": "combien fait 80 euros HT TTC",
+  "expected": {
+   "ht": 80.0,
+   "ttc": 96.0
+  }
+ },
+ {
+  "id": "d-tva-8",
+  "lang": "fr",
+  "phrase": "349 TTC hors taxe",
+  "expected": {
+   "ht": 290.83,
+   "ttc": 349.0
+  }
+ },
+ {
+  "id": "d-tva-9",
+  "lang": "fr",
+  "phrase": "1000 ht tva 10%",
+  "expected": {
+   "ht": 1000.0,
+   "ttc": 1100.0
+  }
+ },
+ {
+  "id": "d-tva-10",
+  "lang": "fr",
+  "phrase": "24,99 ttc tva 5,5 en ht",
+  "expected": {
+   "ht": 23.69,
+   "ttc": 24.99
+  }
+ },
+ {
+  "id": "d-tva-11",
+  "lang": "fr",
+  "phrase": "montant HT de 1 200 TTC",
+  "expected": {
+   "ht": 1000.0,
+   "ttc": 1200.0
+  }
+ },
+ {
+  "id": "d-tva-12",
+  "lang": "en",
+  "phrase": "100 excl. VAT to incl. VAT",
+  "expected": {
+   "ht": 100.0,
+   "ttc": 120.0
+  }
+ },
+ {
+  "id": "d-tva-13",
+  "lang": "en",
+  "phrase": "120 including VAT without VAT",
+  "expected": {
+   "ht": 100.0,
+   "ttc": 120.0
+  }
+ },
+ {
+  "id": "d-tva-14",
+  "lang": "en",
+  "phrase": "VAT 20% on 75",
+  "expected": {
+   "ht": 75.0,
+   "ttc": 90.0
+  }
+ },
+ {
+  "id": "d-tva-15",
+  "lang": "en",
+  "phrase": "price before VAT of 59.99",
+  "expected": {
+   "ht": 49.99,
+   "ttc": 59.99
+  }
+ }
+]

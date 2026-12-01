@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "3 pour 12, 7 pour ?",
+  "expected": {
+   "value": 28
+  }
+ },
+ {
+  "id": "d-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "250 g pour 4 personnes, pour 6",
+  "expected": {
+   "value": 375
+  }
+ },
+ {
+  "id": "d-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "si 5 kg coûtent 12 €, 8 kg ?",
+  "expected": {
+   "value": 19.2
+  }
+ },
+ {
+  "id": "d-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "règle de trois 4 -> 10, 6 -> ?",
+  "expected": {
+   "value": 15
+  }
+ },
+ {
+  "id": "d-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "200 g de farine pour 6 personnes combien pour 9",
+  "expected": {
+   "value": 300
+  }
+ },
+ {
+  "id": "d-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "3 = 45, 10 = ?",
+  "expected": {
+   "value": 150
+  }
+ },
+ {
+  "id": "d-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "12 litres pour 150 km, pour 400 km",
+  "expected": {
+   "value": 32
+  }
+ },
+ {
+  "id": "d-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "8 pour 20 alors 14 pour combien",
+  "expected": {
+   "value": 35
+  }
+ },
+ {
+  "id": "d-regle-de-trois-9",
+  "lang": "fr",
+  "phrase": "1,5 kg pour 8 personnes pour 3 personnes",
+  "expected": {
+   "value": 0.5625
+  }
+ },
+ {
+  "id": "d-regle-de-trois-10",
+  "lang": "fr",
+  "phrase": "règle de 3 : 100 = 35, 260 = ?",
+  "expected": {
+   "value": 91
+  }
+ },
+ {
+  "id": "d-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "3 for 12, 7 for ?",
+  "expected": {
+   "value": 28
+  }
+ },
+ {
+  "id": "d-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "250 g for 4 people, for 6",
+  "expected": {
+   "value": 375
+  }
+ },
+ {
+  "id": "d-regle-de-trois-13",
+  "lang": "en",
+  "phrase": "if 5 cost 12 how much for 8",
+  "expected": {
+   "value": 19.2
+  }
+ },
+ {
+  "id": "d-regle-de-trois-14",
+  "lang": "en",
+  "phrase": "rule of three 4 -> 10, 6 -> ?",
+  "expected": {
+   "value": 15
+  }
+ },
+ {
+  "id": "d-regle-de-trois-15",
+  "lang": "en",
+  "phrase": "12 liters for 150 km, for 400 km",
+  "expected": {
+   "value": 32
+  }
+ }
+]

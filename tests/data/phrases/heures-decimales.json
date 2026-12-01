@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-heures-decimales-1",
+  "lang": "fr",
+  "phrase": "1,75 h",
+  "expected": {
+   "minutes": 105
+  }
+ },
+ {
+  "id": "d-heures-decimales-2",
+  "lang": "fr",
+  "phrase": "4h45 en décimal",
+  "expected": {
+   "minutes": 285
+  }
+ },
+ {
+  "id": "d-heures-decimales-3",
+  "lang": "fr",
+  "phrase": "7,8 heures en heures et minutes",
+  "expected": {
+   "minutes": 468
+  }
+ },
+ {
+  "id": "d-heures-decimales-4",
+  "lang": "fr",
+  "phrase": "0,4 h en minutes",
+  "expected": {
+   "minutes": 24
+  }
+ },
+ {
+  "id": "d-heures-decimales-5",
+  "lang": "fr",
+  "phrase": "2.25 h",
+  "expected": {
+   "minutes": 135
+  }
+ },
+ {
+  "id": "d-heures-decimales-6",
+  "lang": "fr",
+  "phrase": "8h20 en heures décimales",
+  "expected": {
+   "minutes": 500
+  }
+ },
+ {
+  "id": "d-heures-decimales-7",
+  "lang": "fr",
+  "phrase": "combien font 3,3 heures",
+  "expected": {
+   "minutes": 198
+  }
+ },
+ {
+  "id": "d-heures-decimales-8",
+  "lang": "fr",
+  "phrase": "1h06 en centièmes",
+  "expected": {
+   "minutes": 66
+  }
+ },
+ {
+  "id": "d-heures-decimales-9",
+  "lang": "fr",
+  "phrase": "6,15 h c'est combien",
+  "expected": {
+   "minutes": 369
+  }
+ },
+ {
+  "id": "d-heures-decimales-10",
+  "lang": "fr",
+  "phrase": "37,5 h en h min",
+  "expected": {
+   "minutes": 2250
+  }
+ },
+ {
+  "id": "d-heures-decimales-11",
+  "lang": "en",
+  "phrase": "1.75 hours",
+  "expected": {
+   "minutes": 105
+  }
+ },
+ {
+  "id": "d-heures-decimales-12",
+  "lang": "en",
+  "phrase": "4h45 in decimal",
+  "expected": {
+   "minutes": 285
+  }
+ },
+ {
+  "id": "d-heures-decimales-13",
+  "lang": "en",
+  "phrase": "7.2 hours in hours and minutes",
+  "expected": {
+   "minutes": 432
+  }
+ },
+ {
+  "id": "d-heures-decimales-14",
+  "lang": "en",
+  "phrase": "2h50 as decimal hours",
+  "expected": {
+   "minutes": 170
+  }
+ },
+ {
+  "id": "d-heures-decimales-15",
+  "lang": "en",
+  "phrase": "0.6 h in minutes",
+  "expected": {
+   "minutes": 36
+  }
+ }
+]

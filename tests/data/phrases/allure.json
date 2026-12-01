@@ -1,0 +1,131 @@
+[
+ {
+  "id": "d-allure-1",
+  "lang": "fr",
+  "phrase": "10 km en 52 min",
+  "expected": {
+   "seconds_per_km": 312.0,
+   "kmh": 11.538
+  }
+ },
+ {
+  "id": "d-allure-2",
+  "lang": "fr",
+  "phrase": "allure 21 km en 1h55",
+  "expected": {
+   "seconds_per_km": 328.57,
+   "kmh": 10.957
+  }
+ },
+ {
+  "id": "d-allure-3",
+  "lang": "fr",
+  "phrase": "semi à 5:30",
+  "expected": {
+   "seconds": 6962.175
+  }
+ },
+ {
+  "id": "d-allure-4",
+  "lang": "fr",
+  "phrase": "marathon à 5:00",
+  "expected": {
+   "seconds": 12658.5
+  }
+ },
+ {
+  "id": "d-allure-5",
+  "lang": "fr",
+  "phrase": "5 km en 27 min 30 allure",
+  "expected": {
+   "seconds_per_km": 330.0,
+   "kmh": 10.909
+  }
+ },
+ {
+  "id": "d-allure-6",
+  "lang": "fr",
+  "phrase": "temps marathon à 4min45 au km",
+  "expected": {
+   "seconds": 12025.575
+  }
+ },
+ {
+  "id": "d-allure-7",
+  "lang": "fr",
+  "phrase": "allure pour 15 km en 1h20",
+  "expected": {
+   "seconds_per_km": 320.0,
+   "kmh": 11.25
+  }
+ },
+ {
+  "id": "d-allure-8",
+  "lang": "fr",
+  "phrase": "10 km à 6'15 au km",
+  "expected": {
+   "seconds": 3750
+  }
+ },
+ {
+  "id": "d-allure-9",
+  "lang": "fr",
+  "phrase": "semi-marathon en 1h45 allure",
+  "expected": {
+   "seconds_per_km": 298.61,
+   "kmh": 12.056
+  }
+ },
+ {
+  "id": "d-allure-10",
+  "lang": "fr",
+  "phrase": "8 km en 40 min quelle allure",
+  "expected": {
+   "seconds_per_km": 300.0,
+   "kmh": 12.0
+  }
+ },
+ {
+  "id": "d-allure-11",
+  "lang": "en",
+  "phrase": "10 km in 52 min",
+  "expected": {
+   "seconds_per_km": 312.0,
+   "kmh": 11.538
+  }
+ },
+ {
+  "id": "d-allure-12",
+  "lang": "en",
+  "phrase": "marathon at 5:00 per km",
+  "expected": {
+   "seconds": 12658.5
+  }
+ },
+ {
+  "id": "d-allure-13",
+  "lang": "en",
+  "phrase": "pace for half marathon in 1:50",
+  "expected": {
+   "seconds_per_km": 312.83,
+   "kmh": 11.508
+  }
+ },
+ {
+  "id": "d-allure-14",
+  "lang": "en",
+  "phrase": "5k at 4:30 pace",
+  "expected": {
+   "seconds": 1350
+  }
+ },
+ {
+  "id": "d-allure-15",
+  "lang": "en",
+  "phrase": "running pace 12 km in 1 hour",
+  "expected": {
+   "seconds_per_km": 300.0,
+   "kmh": 12.0
+  }
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "id": "d-lune-1",
+  "lang": "fr",
+  "phrase": "prochaine pleine lune",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "d-lune-2",
+  "lang": "fr",
+  "phrase": "quand est la prochaine nouvelle lune",
+  "expected": {
+   "kind": "next-new"
+  }
+ },
+ {
+  "id": "d-lune-3",
+  "lang": "fr",
+  "phrase": "lune le 24/12",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-12-24"
+  }
+ },
+ {
+  "id": "d-lune-4",
+  "lang": "fr",
+  "phrase": "pleine lune",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "d-lune-5",
+  "lang": "fr",
+  "phrase": "phase de la lune le 14 juillet 2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-07-14"
+  }
+ },
+ {
+  "id": "d-lune-6",
+  "lang": "fr",
+  "phrase": "prochain premier quartier",
+  "expected": {
+   "kind": "next-first-quarter"
+  }
+ },
+ {
+  "id": "d-lune-7",
+  "lang": "fr",
+  "phrase": "dernier quartier de lune",
+  "expected": {
+   "kind": "next-last-quarter"
+  }
+ },
+ {
+  "id": "d-lune-8",
+  "lang": "fr",
+  "phrase": "nouvelle lune",
+  "expected": {
+   "kind": "next-new"
+  }
+ },
+ {
+  "id": "d-lune-9",
+  "lang": "fr",
+  "phrase": "lune aujourd'hui",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-03-09"
+  }
+ },
+ {
+  "id": "d-lune-10",
+  "lang": "fr",
+  "phrase": "c'est quand la pleine lune",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "d-lune-11",
+  "lang": "en",
+  "phrase": "next full moon",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "d-lune-12",
+  "lang": "en",
+  "phrase": "new moon",
+  "expected": {
+   "kind": "next-new"
+  }
+ },
+ {
+  "id": "d-lune-13",
+  "lang": "en",
+  "phrase": "moon phase on 31 October 2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-10-31"
+  }
+ },
+ {
+  "id": "d-lune-14",
+  "lang": "en",
+  "phrase": "moon today",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-03-09"
+  }
+ },
+ {
+  "id": "d-lune-15",
+  "lang": "en",
+  "phrase": "when is the next first quarter moon",
+  "expected": {
+   "kind": "next-first-quarter"
+  }
+ }
+]

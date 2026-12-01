@@ -1,0 +1,131 @@
+[
+ {
+  "id": "d-electricite-1",
+  "lang": "fr",
+  "phrase": "2000 W pendant 3 h à 0,25 le kWh",
+  "expected": {
+   "kwh": 6.0,
+   "cost": 1.5
+  }
+ },
+ {
+  "id": "d-electricite-2",
+  "lang": "fr",
+  "phrase": "15 W toute l'année",
+  "expected": {
+   "kwh": 131.4
+  }
+ },
+ {
+  "id": "d-electricite-3",
+  "lang": "fr",
+  "phrase": "radiateur 1500 W 8 h par jour coût à 0,2516 €",
+  "expected": {
+   "kwh": 12.0,
+   "cost": 3.02
+  }
+ },
+ {
+  "id": "d-electricite-4",
+  "lang": "fr",
+  "phrase": "consommation 60 W pendant 5 h",
+  "expected": {
+   "kwh": 0.3
+  }
+ },
+ {
+  "id": "d-electricite-5",
+  "lang": "fr",
+  "phrase": "coût d'un appareil 800 W 2h à 0,27",
+  "expected": {
+   "kwh": 1.6,
+   "cost": 0.43
+  }
+ },
+ {
+  "id": "d-electricite-6",
+  "lang": "fr",
+  "phrase": "box 10 W toute l'année à 0,25 le kWh",
+  "expected": {
+   "kwh": 87.6,
+   "cost": 21.9
+  }
+ },
+ {
+  "id": "d-electricite-7",
+  "lang": "fr",
+  "phrase": "énergie 3,5 kW pendant 45 min",
+  "expected": {
+   "kwh": 2.625
+  }
+ },
+ {
+  "id": "d-electricite-8",
+  "lang": "fr",
+  "phrase": "combien coûte 100 W pendant 10 h à 0,2 €/kWh",
+  "expected": {
+   "kwh": 1.0,
+   "cost": 0.2
+  }
+ },
+ {
+  "id": "d-electricite-9",
+  "lang": "fr",
+  "phrase": "PC 250 W 4 h",
+  "expected": {
+   "kwh": 1.0
+  }
+ },
+ {
+  "id": "d-electricite-10",
+  "lang": "fr",
+  "phrase": "frigo 120 W toute l année prix 0,25",
+  "expected": {
+   "kwh": 1051.2,
+   "cost": 262.8
+  }
+ },
+ {
+  "id": "d-electricite-11",
+  "lang": "en",
+  "phrase": "2000 W for 3 h at 0.25 per kWh",
+  "expected": {
+   "kwh": 6.0,
+   "cost": 1.5
+  }
+ },
+ {
+  "id": "d-electricite-12",
+  "lang": "en",
+  "phrase": "15 W all year",
+  "expected": {
+   "kwh": 131.4
+  }
+ },
+ {
+  "id": "d-electricite-13",
+  "lang": "en",
+  "phrase": "cost of 1500 W for 2 hours at 0.30",
+  "expected": {
+   "kwh": 3.0,
+   "cost": 0.9
+  }
+ },
+ {
+  "id": "d-electricite-14",
+  "lang": "en",
+  "phrase": "energy 60 W for 8 hours",
+  "expected": {
+   "kwh": 0.48
+  }
+ },
+ {
+  "id": "d-electricite-15",
+  "lang": "en",
+  "phrase": "running a 5 W device all year at 0.20 per kWh",
+  "expected": {
+   "kwh": 43.8,
+   "cost": 8.76
+  }
+ }
+]

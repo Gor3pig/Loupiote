@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-temps-restant-1",
+  "lang": "fr",
+  "phrase": "jusqu'à 18h",
+  "expected": {
+   "minutes": 220
+  }
+ },
+ {
+  "id": "d-temps-restant-2",
+  "lang": "fr",
+  "phrase": "combien de temps jusqu'à 17h30",
+  "expected": {
+   "minutes": 190
+  }
+ },
+ {
+  "id": "d-temps-restant-3",
+  "lang": "fr",
+  "phrase": "temps restant avant 16h45",
+  "expected": {
+   "minutes": 145
+  }
+ },
+ {
+  "id": "d-temps-restant-4",
+  "lang": "fr",
+  "phrase": "il reste combien avant midi",
+  "expected": {
+   "minutes": 1300
+  }
+ },
+ {
+  "id": "d-temps-restant-5",
+  "lang": "fr",
+  "phrase": "jusqu'à minuit",
+  "expected": {
+   "minutes": 580
+  }
+ },
+ {
+  "id": "d-temps-restant-6",
+  "lang": "fr",
+  "phrase": "combien de minutes avant 15h",
+  "expected": {
+   "minutes": 40
+  }
+ },
+ {
+  "id": "d-temps-restant-7",
+  "lang": "fr",
+  "phrase": "reste avant 19 h 10",
+  "expected": {
+   "minutes": 290
+  }
+ },
+ {
+  "id": "d-temps-restant-8",
+  "lang": "fr",
+  "phrase": "dans combien de temps 8h",
+  "expected": {
+   "minutes": 1060
+  }
+ },
+ {
+  "id": "d-temps-restant-9",
+  "lang": "fr",
+  "phrase": "jusqu'a 14h50",
+  "expected": {
+   "minutes": 30
+  }
+ },
+ {
+  "id": "d-temps-restant-10",
+  "lang": "fr",
+  "phrase": "temps avant 23h59",
+  "expected": {
+   "minutes": 579
+  }
+ },
+ {
+  "id": "d-temps-restant-11",
+  "lang": "en",
+  "phrase": "until 6pm",
+  "expected": {
+   "minutes": 220
+  }
+ },
+ {
+  "id": "d-temps-restant-12",
+  "lang": "en",
+  "phrase": "how long until 5:30 pm",
+  "expected": {
+   "minutes": 190
+  }
+ },
+ {
+  "id": "d-temps-restant-13",
+  "lang": "en",
+  "phrase": "time left until midnight",
+  "expected": {
+   "minutes": 580
+  }
+ },
+ {
+  "id": "d-temps-restant-14",
+  "lang": "en",
+  "phrase": "minutes until 3pm",
+  "expected": {
+   "minutes": 40
+  }
+ },
+ {
+  "id": "d-temps-restant-15",
+  "lang": "en",
+  "phrase": "how long till 9am",
+  "expected": {
+   "minutes": 1120
+  }
+ }
+]

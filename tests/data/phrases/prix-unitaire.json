@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-prix-unitaire-1",
+  "lang": "fr",
+  "phrase": "2,49 les 750 g au kg",
+  "expected": {
+   "value": 3.32
+  }
+ },
+ {
+  "id": "d-prix-unitaire-2",
+  "lang": "fr",
+  "phrase": "prix au kilo 3,99 les 500g",
+  "expected": {
+   "value": 7.98
+  }
+ },
+ {
+  "id": "d-prix-unitaire-3",
+  "lang": "fr",
+  "phrase": "1,85 les 330 ml au litre",
+  "expected": {
+   "value": 5.61
+  }
+ },
+ {
+  "id": "d-prix-unitaire-4",
+  "lang": "fr",
+  "phrase": "prix au litre 4,50 les 1,5 L",
+  "expected": {
+   "value": 3.0
+  }
+ },
+ {
+  "id": "d-prix-unitaire-5",
+  "lang": "fr",
+  "phrase": "12,90 les 2 kg prix au kilo",
+  "expected": {
+   "value": 6.45
+  }
+ },
+ {
+  "id": "d-prix-unitaire-6",
+  "lang": "fr",
+  "phrase": "0,89 les 250 g le kilo",
+  "expected": {
+   "value": 3.56
+  }
+ },
+ {
+  "id": "d-prix-unitaire-7",
+  "lang": "fr",
+  "phrase": "5,40 € les 75 cl prix au litre",
+  "expected": {
+   "value": 7.2
+  }
+ },
+ {
+  "id": "d-prix-unitaire-8",
+  "lang": "fr",
+  "phrase": "prix du kg 1,29 pour 400 g",
+  "expected": {
+   "value": 3.23
+  }
+ },
+ {
+  "id": "d-prix-unitaire-9",
+  "lang": "fr",
+  "phrase": "2,10 € les 200 g au kg",
+  "expected": {
+   "value": 10.5
+  }
+ },
+ {
+  "id": "d-prix-unitaire-10",
+  "lang": "fr",
+  "phrase": "prix au litre de 6,99 les 3 litres",
+  "expected": {
+   "value": 2.33
+  }
+ },
+ {
+  "id": "d-prix-unitaire-11",
+  "lang": "en",
+  "phrase": "2.49 for 750 g per kg",
+  "expected": {
+   "value": 3.32
+  }
+ },
+ {
+  "id": "d-prix-unitaire-12",
+  "lang": "en",
+  "phrase": "price per kg 3.99 for 500g",
+  "expected": {
+   "value": 7.98
+  }
+ },
+ {
+  "id": "d-prix-unitaire-13",
+  "lang": "en",
+  "phrase": "1.85 for 330 ml per litre",
+  "expected": {
+   "value": 5.61
+  }
+ },
+ {
+  "id": "d-prix-unitaire-14",
+  "lang": "en",
+  "phrase": "4.50 for 1.5 L price per liter",
+  "expected": {
+   "value": 3.0
+  }
+ },
+ {
+  "id": "d-prix-unitaire-15",
+  "lang": "en",
+  "phrase": "price per kilo 0.89 for 250 g",
+  "expected": {
+   "value": 3.56
+  }
+ }
+]

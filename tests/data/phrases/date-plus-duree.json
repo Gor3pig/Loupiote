@@ -1,0 +1,122 @@
+[
+ {
+  "id": "d-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "25/12 + 45 jours",
+  "expected": {
+   "date": "2028-02-08"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "15/01/2028 + 2 mois",
+  "expected": {
+   "date": "2028-03-15"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "31/01/2028 + 1 mois",
+  "expected": {
+   "date": "2028-02-29"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "1er mars 2027 - 3 semaines",
+  "expected": {
+   "date": "2027-02-08"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "10/04/2027 plus 90 jours",
+  "expected": {
+   "date": "2027-07-09"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "date dans 100 jours",
+  "expected": {
+   "date": "2027-06-17"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "quelle date dans 6 semaines",
+  "expected": {
+   "date": "2027-04-20"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "1/09/2027 + 1 an",
+  "expected": {
+   "date": "2028-09-01"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-9",
+  "lang": "fr",
+  "phrase": "30 juin 2027 moins 10 jours",
+  "expected": {
+   "date": "2027-06-20"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-10",
+  "lang": "fr",
+  "phrase": "29/02/2028 + 1 an",
+  "expected": {
+   "date": "2029-02-28"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-11",
+  "lang": "fr",
+  "phrase": "aujourd'hui + 3 mois",
+  "expected": {
+   "date": "2027-06-09"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "December 25 + 45 days",
+  "expected": {
+   "date": "2028-02-08"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-13",
+  "lang": "en",
+  "phrase": "15 May 2027 plus 2 weeks",
+  "expected": {
+   "date": "2027-05-29"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-14",
+  "lang": "en",
+  "phrase": "date in 30 days",
+  "expected": {
+   "date": "2027-04-08"
+  }
+ },
+ {
+  "id": "d-date-plus-duree-15",
+  "lang": "en",
+  "phrase": "31 March 2027 minus 1 month",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ }
+]
