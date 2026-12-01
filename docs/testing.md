@@ -37,6 +37,18 @@ stops at the first failure. A test that neither reaches the file nor reads anyth
 the change, so the verdict is the same as with the whole suite, only sooner. `make gate-full`
 still judges every breakage with the whole suite (`--exhaustive`), as a check.
 
+## Sentences
+
+The calculations in the Calculator section read whole sentences, in French and in English.
+`tests/data/phrases/` holds a corpus of such sentences, one file per calculation, each with the
+answer it must give, and `_negatives.json` holds what must give no answer (file names, ordinary
+searches, words that look like numerals). The unit tests put every one of them through the
+calculator source and compare the answer with the expected one (numbers to 0.5 %).
+
+`gjs -m tests/tools/measure-phrases.js <corpus> [<negatives>]` prints the share of sentences
+understood for each calculation, and how many answers were wrong, without printing a sentence:
+a corpus kept apart can be measured without being read.
+
 ## GNOME Shell 50
 
 The development machine runs GNOME Shell 51. `make test-gnome50` (`tests/container/run.sh`)
