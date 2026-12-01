@@ -502,5 +502,101 @@
   "expected": {
    "wh": 50.0
   }
+ },
+ {
+  "id": "h5-batterie-1",
+  "lang": "fr",
+  "phrase": "batterie 50 Wh appareil 10 W autonomie",
+  "expected": {
+   "hours": 5.0
+  }
+ },
+ {
+  "id": "h5-batterie-2",
+  "lang": "fr",
+  "phrase": "5000 mAh 3,7 V en Wh",
+  "expected": {
+   "wh": 18.5
+  }
+ },
+ {
+  "id": "h5-batterie-3",
+  "lang": "fr",
+  "phrase": "autonomie 74 Wh 15 W",
+  "expected": {
+   "hours": 4.9333
+  }
+ },
+ {
+  "id": "h5-batterie-4",
+  "lang": "fr",
+  "phrase": "10000 mAh 3.7V combien de Wh",
+  "expected": {
+   "wh": 37.0
+  }
+ },
+ {
+  "id": "h5-batterie-5",
+  "lang": "fr",
+  "phrase": "60 Wh sur 25 W durée",
+  "expected": {
+   "hours": 2.4
+  }
+ },
+ {
+  "id": "h5-batterie-6",
+  "lang": "fr",
+  "phrase": "3000 mAh à 3,85 V",
+  "expected": {
+   "wh": 11.55
+  }
+ },
+ {
+  "id": "h5-batterie-7",
+  "lang": "fr",
+  "phrase": "ma batterie 99 Wh tient combien avec 40 W",
+  "expected": {
+   "hours": 2.475
+  }
+ },
+ {
+  "id": "h5-batterie-8",
+  "lang": "fr",
+  "phrase": "2200 mAh 11,1 V en Wh",
+  "expected": {
+   "wh": 24.42
+  }
+ },
+ {
+  "id": "h5-batterie-9",
+  "lang": "en",
+  "phrase": "battery life 45 Wh 9 W",
+  "expected": {
+   "hours": 5.0
+  }
+ },
+ {
+  "id": "h5-batterie-10",
+  "lang": "en",
+  "phrase": "4000 mAh 3.8 V to Wh",
+  "expected": {
+   "wh": 15.2
+  }
+ },
+ {
+  "id": "h5-batterie-11",
+  "lang": "en",
+  "phrase": "how long will 100 Wh last at 30 W",
+  "expected": {
+   "hours": 3.3333
+  }
+ },
+ {
+  "id": "h5-batterie-12",
+  "lang": "en",
+  "phrase": "20000 mAh 3.7 V watt hours",
+  "expected": {
+   "wh": 74.0
+  }
  }
 ]

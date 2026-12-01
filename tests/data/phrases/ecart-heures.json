@@ -518,5 +518,101 @@
   "expected": {
    "minutes": 465
   }
+ },
+ {
+  "id": "h5-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "de 9h15 à 17h40",
+  "expected": {
+   "minutes": 505
+  }
+ },
+ {
+  "id": "h5-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "entre 22h et 6h30 ça fait combien de temps",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h5-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "il y a combien d'heures entre 8:45 et 12:10 ?",
+  "expected": {
+   "minutes": 205
+  }
+ },
+ {
+  "id": "h5-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "garde de nuit 21h30 -> 5h45 durée",
+  "expected": {
+   "minutes": 495
+  }
+ },
+ {
+  "id": "h5-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "durée 13h-17h50",
+  "expected": {
+   "minutes": 290
+  }
+ },
+ {
+  "id": "h5-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "j'ai commencé à 7h05 et fini à 15h50, ça fait combien",
+  "expected": {
+   "minutes": 525
+  }
+ },
+ {
+  "id": "h5-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "ecart entre midi et 18h15",
+  "expected": {
+   "minutes": 375
+  }
+ },
+ {
+  "id": "h5-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "de 23h45 à 0h20 combien de minutes",
+  "expected": {
+   "minutes": 35
+  }
+ },
+ {
+  "id": "h5-ecart-heures-9",
+  "lang": "en",
+  "phrase": "how long from 9am to 5:30pm",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h5-ecart-heures-10",
+  "lang": "en",
+  "phrase": "time between 10:15pm and 6:00am",
+  "expected": {
+   "minutes": 465
+  }
+ },
+ {
+  "id": "h5-ecart-heures-11",
+  "lang": "en",
+  "phrase": "from 11:30 to 14:05 duration",
+  "expected": {
+   "minutes": 155
+  }
+ },
+ {
+  "id": "h5-ecart-heures-12",
+  "lang": "en",
+  "phrase": "7am until 3:45pm hours worked",
+  "expected": {
+   "minutes": 525
+  }
  }
 ]

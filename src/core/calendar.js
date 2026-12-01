@@ -177,10 +177,10 @@ function weeksAndDays(days, ctx) {
 
 // --- Days between two dates -------------------------------------------------------------------
 
-const BETWEEN_WORDS = set('vers', 'en', 'nb', 'nombre', 'entre', 'between', 'du', 'from', 'to', 'jusqu\'', 'jours', 'jour', 'days', 'day', 'ecart',
+const BETWEEN_WORDS = set('depuis', 'jusqu\'', 'jusqua', 'vers', 'en', 'nb', 'nombre', 'entre', 'between', 'du', 'from', 'to', 'jusqu\'', 'jours', 'jour', 'days', 'day', 'ecart',
     'difference', 'until', 'duree', 'temps', 'time', 'long', 'semaines', 'weeks', 'avant', 'before', 'reste', 'restant', 'left',
     'till', 'separent', 'between', 'il', 'compris', 'inclus');
-const BETWEEN_ASKED = set('vers', 'entre', 'between', 'du', 'from', 'jours', 'days', 'ecart', 'difference', 'semaines', 'weeks');
+const BETWEEN_ASKED = set('depuis', 'vers', 'entre', 'between', 'du', 'from', 'jours', 'days', 'ecart', 'difference', 'semaines', 'weeks');
 const UNTIL_ASKED = set('jusqu\'', 'until', 'till', 'avant', 'before');
 
 // Two dates in order: the first one to come, then the second from the first on.
@@ -247,7 +247,7 @@ function weekdayAnswer(token, ctx) {
     return answer('jour-semaine', {weekday: weekday(day)}, longDate(day, ctx), detail);
 }
 
-const WEEK_WORDS = set('pour', 'date', 'semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
+const WEEK_WORDS = set('num', 'pour', 'date', 'semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
     'actuelle', 'courante', 'cours', 'cette', 'current', 'this', 'we', 'are', 'in', 'lundi', 'monday', 'debut', 'start', 'iso',
     'commence', 'starts', 'begins', 'today');
 const WEEK_ASKED = set('semaine', 'sem', 'week');
@@ -383,7 +383,7 @@ function sinceDate(tokens, ctx) {
 
 // --- Working days -----------------------------------------------------------------------------
 
-const WORKING_WORDS = set('depuis', 'add', 'to', 'from', 'dans', 'ajoute', 'ajouter', 'date', 'vers', 'jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
+const WORKING_WORDS = set('j', 'depuis', 'depuis', 'add', 'to', 'from', 'dans', 'ajoute', 'ajouter', 'date', 'vers', 'jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
     'working', 'business', 'work', 'days', 'day', 'between', 'from', 'to', 'after', 'apres', 'partir', 'jusqu\'', 'until',
     'date', 'dans', 'in', 'mois', 'month', 'le', 'starting', 'annee', 'year', 'restants', 'remaining', 'travailles', 'worked',
     'compris', 'inclus', 'included', 'semaine', 'week');
@@ -391,7 +391,8 @@ const WORKING_ASKED = set('ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail',
 
 function workingDays(allTokens, ctx) {
     // ("date + 45 jours ouvrés": the plus says nothing.)
-    const tokens = allTokens.some(token => token.type === 'biz') ? allTokens.filter(token => !(token.type === 'op' && token.op === '+')) : allTokens;
+    const tokens = allTokens.some(token => token.type === 'biz') ? allTokens.filter(token => !(token.type === 'op' && token.op === '+')) :
+        allTokens.filter(token => !(token.type === 'op' && ['-', '/', '>'].includes(token.op)));
     const kept = meaningful(tokens);
     const business = ofType(kept, 'biz');
     if (!onlyWords(tokens, WORKING_WORDS) || !(business.length === 1 || hasWord(tokens, WORKING_ASKED)))

@@ -502,5 +502,101 @@
   "expected": {
    "value": 17
   }
+ },
+ {
+  "id": "h5-stats-1",
+  "lang": "fr",
+  "phrase": "moyenne de 12, 15, 9, 18",
+  "expected": {
+   "value": 13.5
+  }
+ },
+ {
+  "id": "h5-stats-2",
+  "lang": "fr",
+  "phrase": "médiane 3 8 1 9 4",
+  "expected": {
+   "value": 4
+  }
+ },
+ {
+  "id": "h5-stats-3",
+  "lang": "fr",
+  "phrase": "somme 120 45,5 30",
+  "expected": {
+   "value": 195.5
+  }
+ },
+ {
+  "id": "h5-stats-4",
+  "lang": "fr",
+  "phrase": "max de 4 17 9 22 3",
+  "expected": {
+   "value": 22
+  }
+ },
+ {
+  "id": "h5-stats-5",
+  "lang": "fr",
+  "phrase": "min 7;3;12;5",
+  "expected": {
+   "value": 3
+  }
+ },
+ {
+  "id": "h5-stats-6",
+  "lang": "fr",
+  "phrase": "moyenne 14 / 16 / 11 / 19 / 10",
+  "expected": {
+   "value": 14
+  }
+ },
+ {
+  "id": "h5-stats-7",
+  "lang": "fr",
+  "phrase": "somme des nombres 1 2 3 4 5 6 7 8 9 10",
+  "expected": {
+   "value": 55
+  }
+ },
+ {
+  "id": "h5-stats-8",
+  "lang": "fr",
+  "phrase": "médiane de 2, 4, 6, 8",
+  "expected": {
+   "value": 5.0
+  }
+ },
+ {
+  "id": "h5-stats-9",
+  "lang": "en",
+  "phrase": "average of 10, 20, 35",
+  "expected": {
+   "value": 21.6667
+  }
+ },
+ {
+  "id": "h5-stats-10",
+  "lang": "en",
+  "phrase": "median 5 3 9 1",
+  "expected": {
+   "value": 4.0
+  }
+ },
+ {
+  "id": "h5-stats-11",
+  "lang": "en",
+  "phrase": "sum 1.5 2.5 3",
+  "expected": {
+   "value": 7.0
+  }
+ },
+ {
+  "id": "h5-stats-12",
+  "lang": "en",
+  "phrase": "maximum of 12 7 30 22",
+  "expected": {
+   "value": 30
+  }
  }
 ]

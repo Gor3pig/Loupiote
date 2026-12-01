@@ -565,5 +565,113 @@
    "value": 29.3919,
    "unit": "psi"
   }
+ },
+ {
+  "id": "h5-pression-1",
+  "lang": "fr",
+  "phrase": "2,2 bar en psi",
+  "expected": {
+   "value": 31.9083,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h5-pression-2",
+  "lang": "fr",
+  "phrase": "1 atm en hPa",
+  "expected": {
+   "value": 1013.25,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "h5-pression-3",
+  "lang": "fr",
+  "phrase": "35 psi en bar",
+  "expected": {
+   "value": 2.4132,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h5-pression-4",
+  "lang": "fr",
+  "phrase": "1013 hPa en atm",
+  "expected": {
+   "value": 0.9998,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h5-pression-5",
+  "lang": "fr",
+  "phrase": "300000 Pa en bar",
+  "expected": {
+   "value": 3.0,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h5-pression-6",
+  "lang": "fr",
+  "phrase": "pression pneus 32 psi → bar",
+  "expected": {
+   "value": 2.2063,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h5-pression-7",
+  "lang": "fr",
+  "phrase": "5 bar en Pa",
+  "expected": {
+   "value": 500000.0,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "h5-pression-8",
+  "lang": "fr",
+  "phrase": "980 hPa en bar",
+  "expected": {
+   "value": 0.98,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h5-pression-9",
+  "lang": "en",
+  "phrase": "14.7 psi to atm",
+  "expected": {
+   "value": 1.0003,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h5-pression-10",
+  "lang": "en",
+  "phrase": "3 bar in psi",
+  "expected": {
+   "value": 43.5113,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h5-pression-11",
+  "lang": "en",
+  "phrase": "2 atm to bar",
+  "expected": {
+   "value": 2.0265,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h5-pression-12",
+  "lang": "en",
+  "phrase": "101325 Pa to hPa",
+  "expected": {
+   "value": 1013.25,
+   "unit": "hPa"
+  }
  }
 ]

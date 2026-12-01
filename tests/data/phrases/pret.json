@@ -565,5 +565,113 @@
    "monthly": 458.4995,
    "interest_total": 3011.9632
   }
+ },
+ {
+  "id": "h5-pret-1",
+  "lang": "fr",
+  "phrase": "prêt 200000 € sur 20 ans à 3,5%",
+  "expected": {
+   "monthly": 1159.9194,
+   "interest_total": 78380.6646
+  }
+ },
+ {
+  "id": "h5-pret-2",
+  "lang": "fr",
+  "phrase": "mensualité pour 15 000 euros sur 48 mois à 4,2 %",
+  "expected": {
+   "monthly": 340.0299,
+   "interest_total": 1321.4366
+  }
+ },
+ {
+  "id": "h5-pret-3",
+  "lang": "fr",
+  "phrase": "emprunt de 150 000 sur 25 ans taux 2.9",
+  "expected": {
+   "monthly": 703.5397,
+   "interest_total": 61061.9194
+  }
+ },
+ {
+  "id": "h5-pret-4",
+  "lang": "fr",
+  "phrase": "crédit auto 22 000 € 60 mois 5%",
+  "expected": {
+   "monthly": 415.1671,
+   "interest_total": 2910.0284
+  }
+ },
+ {
+  "id": "h5-pret-5",
+  "lang": "fr",
+  "phrase": "je veux emprunter 80 000 sur 10 ans à 3%",
+  "expected": {
+   "monthly": 772.486,
+   "interest_total": 12698.3149
+  }
+ },
+ {
+  "id": "h5-pret-6",
+  "lang": "fr",
+  "phrase": "taux 3,8% 300 000€ 30 ans mensualité",
+  "expected": {
+   "monthly": 1397.8721,
+   "interest_total": 203233.9391
+  }
+ },
+ {
+  "id": "h5-pret-7",
+  "lang": "fr",
+  "phrase": "crédit conso 5000 sur 24 mois à 6,5 %",
+  "expected": {
+   "monthly": 222.7313,
+   "interest_total": 345.5502
+  }
+ },
+ {
+  "id": "h5-pret-8",
+  "lang": "fr",
+  "phrase": "quelle mensualité pour 120000 à 4% sur 15 ans",
+  "expected": {
+   "monthly": 887.6255,
+   "interest_total": 39772.5919
+  }
+ },
+ {
+  "id": "h5-pret-9",
+  "lang": "en",
+  "phrase": "loan 250,000 over 30 years at 6.5%",
+  "expected": {
+   "monthly": 1580.1701,
+   "interest_total": 318861.2211
+  }
+ },
+ {
+  "id": "h5-pret-10",
+  "lang": "en",
+  "phrase": "mortgage payment 180000 25 years 4.25%",
+  "expected": {
+   "monthly": 975.1286,
+   "interest_total": 112538.5745
+  }
+ },
+ {
+  "id": "h5-pret-11",
+  "lang": "en",
+  "phrase": "car loan $18,000 at 7% for 5 years",
+  "expected": {
+   "monthly": 356.4216,
+   "interest_total": 3385.2944
+  }
+ },
+ {
+  "id": "h5-pret-12",
+  "lang": "en",
+  "phrase": "monthly payment on 12000 over 36 months at 9.9%",
+  "expected": {
+   "monthly": 386.6431,
+   "interest_total": 1919.1515
+  }
  }
 ]

@@ -502,5 +502,101 @@
   "expected": {
    "ppi": 257.1986
   }
+ },
+ {
+  "id": "h5-densite-ecran-1",
+  "lang": "fr",
+  "phrase": "ppi 27 pouces 2560x1440",
+  "expected": {
+   "ppi": 108.7855
+  }
+ },
+ {
+  "id": "h5-densite-ecran-2",
+  "lang": "fr",
+  "phrase": "écran 15,6 pouces 1920x1080 densité",
+  "expected": {
+   "ppi": 141.212
+  }
+ },
+ {
+  "id": "h5-densite-ecran-3",
+  "lang": "fr",
+  "phrase": "13.3 pouces 2560×1600 ppi",
+  "expected": {
+   "ppi": 226.983
+  }
+ },
+ {
+  "id": "h5-densite-ecran-4",
+  "lang": "fr",
+  "phrase": "24 pouces 1920x1080 pixels par pouce",
+  "expected": {
+   "ppi": 91.7878
+  }
+ },
+ {
+  "id": "h5-densite-ecran-5",
+  "lang": "fr",
+  "phrase": "densité de pixels 6,1\" 2532 x 1170",
+  "expected": {
+   "ppi": 457.2543
+  }
+ },
+ {
+  "id": "h5-densite-ecran-6",
+  "lang": "fr",
+  "phrase": "32'' 3840x2160 ppi",
+  "expected": {
+   "ppi": 137.6817
+  }
+ },
+ {
+  "id": "h5-densite-ecran-7",
+  "lang": "fr",
+  "phrase": "ppi 5,5 pouces 1080x1920",
+  "expected": {
+   "ppi": 400.5286
+  }
+ },
+ {
+  "id": "h5-densite-ecran-8",
+  "lang": "fr",
+  "phrase": "tablette 10,9 pouces 2360 x 1640 densité",
+  "expected": {
+   "ppi": 263.6589
+  }
+ },
+ {
+  "id": "h5-densite-ecran-9",
+  "lang": "en",
+  "phrase": "ppi of 14 inch 2880x1800",
+  "expected": {
+   "ppi": 242.5881
+  }
+ },
+ {
+  "id": "h5-densite-ecran-10",
+  "lang": "en",
+  "phrase": "pixel density 21.5 inch 1920x1080",
+  "expected": {
+   "ppi": 102.4608
+  }
+ },
+ {
+  "id": "h5-densite-ecran-11",
+  "lang": "en",
+  "phrase": "34 inch 3440x1440 pixels per inch",
+  "expected": {
+   "ppi": 109.6834
+  }
+ },
+ {
+  "id": "h5-densite-ecran-12",
+  "lang": "en",
+  "phrase": "6.7 inch 2796 x 1290 ppi",
+  "expected": {
+   "ppi": 459.588
+  }
  }
 ]

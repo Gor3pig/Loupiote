@@ -502,5 +502,101 @@
   "expected": {
    "bits_per_second": 1543209.8765
   }
+ },
+ {
+  "id": "h5-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "20 Mb/s pendant 1 heure combien de Go",
+  "expected": {
+   "bytes": 9000000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "débit 100 Mbit/s pendant 10 min volume",
+  "expected": {
+   "bytes": 7500000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "5 Mo/s pendant 2 h",
+  "expected": {
+   "bytes": 36000000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "1 Gb/s sur 1 jour ça fait quel volume",
+  "expected": {
+   "bytes": 10800000000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "50 Go par heure ça fait quel débit",
+  "expected": {
+   "bits_per_second": 111111111.1111111
+  }
+ },
+ {
+  "id": "h5-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "300 Go par mois en débit moyen",
+  "expected": {
+   "bits_per_second": 925925.9259
+  }
+ },
+ {
+  "id": "h5-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "10 Mo/s pendant 30 secondes",
+  "expected": {
+   "bytes": 300000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "2 To par jour débit",
+  "expected": {
+   "bits_per_second": 185185185.1851852
+  }
+ },
+ {
+  "id": "h5-volume-donnees-9",
+  "lang": "en",
+  "phrase": "50 Mb/s for 2 hours how much data",
+  "expected": {
+   "bytes": 45000000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-10",
+  "lang": "en",
+  "phrase": "5 MB/s for 1 hour",
+  "expected": {
+   "bytes": 18000000000.0
+  }
+ },
+ {
+  "id": "h5-volume-donnees-11",
+  "lang": "en",
+  "phrase": "10 GB per hour average bitrate",
+  "expected": {
+   "bits_per_second": 22222222.222222224
+  }
+ },
+ {
+  "id": "h5-volume-donnees-12",
+  "lang": "en",
+  "phrase": "1.5 TB per month in bits per second",
+  "expected": {
+   "bits_per_second": 4629629.62962963
+  }
  }
 ]

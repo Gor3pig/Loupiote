@@ -502,5 +502,101 @@
   "expected": {
    "minutes": 110
   }
+ },
+ {
+  "id": "h5-heures-decimales-1",
+  "lang": "fr",
+  "phrase": "2,75 h en heures et minutes",
+  "expected": {
+   "minutes": 165
+  }
+ },
+ {
+  "id": "h5-heures-decimales-2",
+  "lang": "fr",
+  "phrase": "1h45 en décimal",
+  "expected": {
+   "minutes": 105
+  }
+ },
+ {
+  "id": "h5-heures-decimales-3",
+  "lang": "fr",
+  "phrase": "3.5 heures = ?",
+  "expected": {
+   "minutes": 210
+  }
+ },
+ {
+  "id": "h5-heures-decimales-4",
+  "lang": "fr",
+  "phrase": "0,2 h c'est combien",
+  "expected": {
+   "minutes": 12
+  }
+ },
+ {
+  "id": "h5-heures-decimales-5",
+  "lang": "fr",
+  "phrase": "7h30 en heures décimales",
+  "expected": {
+   "minutes": 450
+  }
+ },
+ {
+  "id": "h5-heures-decimales-6",
+  "lang": "fr",
+  "phrase": "convertir 8,25 heures",
+  "expected": {
+   "minutes": 495
+  }
+ },
+ {
+  "id": "h5-heures-decimales-7",
+  "lang": "fr",
+  "phrase": "12h15 → décimal",
+  "expected": {
+   "minutes": 735
+  }
+ },
+ {
+  "id": "h5-heures-decimales-8",
+  "lang": "fr",
+  "phrase": "1,1 heure en min",
+  "expected": {
+   "minutes": 66
+  }
+ },
+ {
+  "id": "h5-heures-decimales-9",
+  "lang": "en",
+  "phrase": "1.5 hours to hours and minutes",
+  "expected": {
+   "minutes": 90
+  }
+ },
+ {
+  "id": "h5-heures-decimales-10",
+  "lang": "en",
+  "phrase": "6h20 in decimal hours",
+  "expected": {
+   "minutes": 380
+  }
+ },
+ {
+  "id": "h5-heures-decimales-11",
+  "lang": "en",
+  "phrase": "decimal 2.4 hrs",
+  "expected": {
+   "minutes": 144
+  }
+ },
+ {
+  "id": "h5-heures-decimales-12",
+  "lang": "en",
+  "phrase": "4:45 as decimal hours",
+  "expected": {
+   "minutes": 285
+  }
  }
 ]

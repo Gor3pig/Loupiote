@@ -565,5 +565,113 @@
    "value": 7200000.0,
    "unit": "J"
   }
+ },
+ {
+  "id": "h5-energie-1",
+  "lang": "fr",
+  "phrase": "2000 kcal en kJ",
+  "expected": {
+   "value": 8368.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h5-energie-2",
+  "lang": "fr",
+  "phrase": "1 kWh en kJ",
+  "expected": {
+   "value": 3600.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h5-energie-3",
+  "lang": "fr",
+  "phrase": "500 kJ en kcal",
+  "expected": {
+   "value": 119.5029,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h5-energie-4",
+  "lang": "fr",
+  "phrase": "100 Wh en J",
+  "expected": {
+   "value": 360000.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "h5-energie-5",
+  "lang": "fr",
+  "phrase": "9000 J en Wh",
+  "expected": {
+   "value": 2.5,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h5-energie-6",
+  "lang": "fr",
+  "phrase": "250 kcal en Wh",
+  "expected": {
+   "value": 290.5556,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h5-energie-7",
+  "lang": "fr",
+  "phrase": "3 kWh en kcal",
+  "expected": {
+   "value": 2581.262,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h5-energie-8",
+  "lang": "fr",
+  "phrase": "42 kJ en cal",
+  "expected": {
+   "value": 10038.2409,
+   "unit": "cal"
+  }
+ },
+ {
+  "id": "h5-energie-9",
+  "lang": "en",
+  "phrase": "800 kcal to kJ",
+  "expected": {
+   "value": 3347.2,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h5-energie-10",
+  "lang": "en",
+  "phrase": "50 kJ in Wh",
+  "expected": {
+   "value": 13.8889,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h5-energie-11",
+  "lang": "en",
+  "phrase": "1 kWh in kcal",
+  "expected": {
+   "value": 860.4207,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h5-energie-12",
+  "lang": "en",
+  "phrase": "12000 J to kcal",
+  "expected": {
+   "value": 2.8681,
+   "unit": "kcal"
+  }
  }
 ]

@@ -502,5 +502,101 @@
   "expected": {
    "value": 167.5
   }
+ },
+ {
+  "id": "h5-remise-1",
+  "lang": "fr",
+  "phrase": "80 € -25%",
+  "expected": {
+   "value": 60.0
+  }
+ },
+ {
+  "id": "h5-remise-2",
+  "lang": "fr",
+  "phrase": "prix 149,90 remise 30%",
+  "expected": {
+   "value": 104.93
+  }
+ },
+ {
+  "id": "h5-remise-3",
+  "lang": "fr",
+  "phrase": "soldes -40% sur 65 euros",
+  "expected": {
+   "value": 39.0
+  }
+ },
+ {
+  "id": "h5-remise-4",
+  "lang": "fr",
+  "phrase": "350 moins 15 pour cent",
+  "expected": {
+   "value": 297.5
+  }
+ },
+ {
+  "id": "h5-remise-5",
+  "lang": "fr",
+  "phrase": "120 euros avec 12,5 % de réduction",
+  "expected": {
+   "value": 105.0
+  }
+ },
+ {
+  "id": "h5-remise-6",
+  "lang": "fr",
+  "phrase": "-50% 89",
+  "expected": {
+   "value": 44.5
+  }
+ },
+ {
+  "id": "h5-remise-7",
+  "lang": "fr",
+  "phrase": "1 299 € moins 20 %",
+  "expected": {
+   "value": 1039.2
+  }
+ },
+ {
+  "id": "h5-remise-8",
+  "lang": "fr",
+  "phrase": "quel prix final avec 5% de remise sur 2000",
+  "expected": {
+   "value": 1900.0
+  }
+ },
+ {
+  "id": "h5-remise-9",
+  "lang": "en",
+  "phrase": "£60 with 15% off",
+  "expected": {
+   "value": 51.0
+  }
+ },
+ {
+  "id": "h5-remise-10",
+  "lang": "en",
+  "phrase": "30% discount on 85",
+  "expected": {
+   "value": 59.5
+  }
+ },
+ {
+  "id": "h5-remise-11",
+  "lang": "en",
+  "phrase": "199.99 minus 10 percent",
+  "expected": {
+   "value": 179.991
+  }
+ },
+ {
+  "id": "h5-remise-12",
+  "lang": "en",
+  "phrase": "take 20% off $1,450",
+  "expected": {
+   "value": 1160.0
+  }
  }
 ]

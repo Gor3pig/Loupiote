@@ -207,7 +207,7 @@ test('durations: decimal hours and parts of a duration', () => {
     assertEquals(ask('1,75 h').answer.minutes, 105);
     assertEquals(ask('4h45 en décimal').answer.minutes, 285);
     assertEquals(ask('4h45'), null, 'without a word that asks for it, a time is not converted');
-    assertEquals(ask('1,75 h en décimal'), null, 'already decimal');
+    assertEquals(ask('1,75 h en décimal').answer.minutes, 105, 'already decimal: said as hours and minutes');
     assertEquals(ask('5 x 7h30').answer.minutes, 2250);
     assertEquals(ask('5 / 7h30'), null);
     assertEquals(ask('9999999 h x 9'), null, 'too long a duration');

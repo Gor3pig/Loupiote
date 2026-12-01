@@ -502,5 +502,101 @@
   "expected": {
    "days": 51
   }
+ },
+ {
+  "id": "h5-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 3 janvier 2027 et le 17 mars 2027",
+  "expected": {
+   "days": 73
+  }
+ },
+ {
+  "id": "h5-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "nb jours du 12/04/2026 au 25/12/2026",
+  "expected": {
+   "days": 257
+  }
+ },
+ {
+  "id": "h5-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "écart 1er mai 2027 15 août 2027",
+  "expected": {
+   "days": 106
+  }
+ },
+ {
+  "id": "h5-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "jours entre le 14 juillet et le 25 décembre",
+  "expected": {
+   "days": 164
+  }
+ },
+ {
+  "id": "h5-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "combien de jours entre le 20 février 2024 et le 1er mars 2024 ?",
+  "expected": {
+   "days": 10
+  }
+ },
+ {
+  "id": "h5-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "du 1/9/2026 au 9/3/2027 ça fait combien de jours",
+  "expected": {
+   "days": 189
+  }
+ },
+ {
+  "id": "h5-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "jours depuis le 2 janvier 2027 jusqu'au 15 mars 2027",
+  "expected": {
+   "days": 72
+  }
+ },
+ {
+  "id": "h5-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "ecart en jours 31/12/2025 → 01/01/2027",
+  "expected": {
+   "days": 366
+  }
+ },
+ {
+  "id": "h5-ecart-dates-9",
+  "lang": "en",
+  "phrase": "days between 5 June 2026 and 20 September 2026",
+  "expected": {
+   "days": 107
+  }
+ },
+ {
+  "id": "h5-ecart-dates-10",
+  "lang": "en",
+  "phrase": "how many days from 25 December 2026 to 14 February 2027",
+  "expected": {
+   "days": 51
+  }
+ },
+ {
+  "id": "h5-ecart-dates-11",
+  "lang": "en",
+  "phrase": "days from March 20 2027 to April 30 2027",
+  "expected": {
+   "days": 41
+  }
+ },
+ {
+  "id": "h5-ecart-dates-12",
+  "lang": "en",
+  "phrase": "number of days 2026-10-15 to 2027-01-31",
+  "expected": {
+   "days": 108
+  }
  }
 ]

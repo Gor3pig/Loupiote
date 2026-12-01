@@ -502,5 +502,101 @@
   "expected": {
    "percent": 75.0
   }
+ },
+ {
+  "id": "h5-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 180 en pourcentage",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "12 c'est combien de % de 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "quel pourcentage de 120 représente 30",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "14 sur 20 ça donne quoi en %",
+  "expected": {
+   "percent": 70.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "350 € sur 1 400 € = quel %",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "part de 8 dans 64 en pour cent",
+  "expected": {
+   "percent": 12.5
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "9 sur 25 pourcentage",
+  "expected": {
+   "percent": 36.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "52 par rapport à 130 ça fait combien de pour cent",
+  "expected": {
+   "percent": 40.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-9",
+  "lang": "en",
+  "phrase": "what percent of 250 is 40",
+  "expected": {
+   "percent": 16.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-10",
+  "lang": "en",
+  "phrase": "18 out of 60 as a percentage",
+  "expected": {
+   "percent": 30.0
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "15 is what % of 200",
+  "expected": {
+   "percent": 7.5
+  }
+ },
+ {
+  "id": "h5-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "33 of 150 in percent",
+  "expected": {
+   "percent": 22.0
+  }
  }
 ]

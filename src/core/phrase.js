@@ -232,6 +232,9 @@ function readQuantity(words, i) {
         return [{type: 'pct', v: number(word)}, 2];
     if (next === 'pour' && words[i + 2] === 'cent')
         return [{type: 'pct', v: number(word)}, 3];
+    // "15 ouvrés": working days with no "jours".
+    if (isInteger(word) && BUSINESS.has(next))
+        return [{type: 'biz', n: Number(word)}, 2];
     if (isInteger(word) && ['jours', 'jour', 'j'].includes(next) && BUSINESS.has(words[i + 2]))
         return [{type: 'biz', n: Number(word)}, 3];
     if (isInteger(word) && ['jours', 'jour'].includes(next) && words[i + 2] === 'de' && words[i + 3] === 'travail')

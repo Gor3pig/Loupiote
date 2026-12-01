@@ -502,5 +502,101 @@
   "expected": {
    "value": 350.0
   }
+ },
+ {
+  "id": "h5-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "3 pommes coûtent 2,40 combien pour 7",
+  "expected": {
+   "value": 5.6
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "si 5 kg = 12 €, 8 kg = ?",
+  "expected": {
+   "value": 19.2
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "en 3 h je fais 45 km combien en 5 h",
+  "expected": {
+   "value": 75.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "12 est à 30 ce que 8 est à ?",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "pour 4 personnes 300 g de riz, pour 6 ?",
+  "expected": {
+   "value": 450.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "pour 2 gâteaux il faut 500 g de sucre, et pour 5 gâteaux",
+  "expected": {
+   "value": 1250.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "7 litres pour 100 km, donc pour 350 km ?",
+  "expected": {
+   "value": 24.5
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "15 sur 20 donc 12 sur ?",
+  "expected": {
+   "value": 16.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-9",
+  "lang": "en",
+  "phrase": "if 4 apples cost 3 how much for 10",
+  "expected": {
+   "value": 7.5
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-10",
+  "lang": "en",
+  "phrase": "3 is to 9 as 7 is to what",
+  "expected": {
+   "value": 21.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "rule of three: 8 -> 20, 12 -> ?",
+  "expected": {
+   "value": 30.0
+  }
+ },
+ {
+  "id": "h5-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "recipe uses 200 g flour for 6 people, how much for 9",
+  "expected": {
+   "value": 300.0
+  }
  }
 ]

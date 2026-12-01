@@ -534,5 +534,106 @@
   "expected": {
    "kwh": 0.6
   }
+ },
+ {
+  "id": "h5-electricite-1",
+  "lang": "fr",
+  "phrase": "radiateur 1500 W 8 h",
+  "expected": {
+   "kwh": 12.0
+  }
+ },
+ {
+  "id": "h5-electricite-2",
+  "lang": "fr",
+  "phrase": "frigo 150 W 24h par jour kWh à 0,25 €",
+  "expected": {
+   "kwh": 3.6,
+   "cost": 0.9
+  }
+ },
+ {
+  "id": "h5-electricite-3",
+  "lang": "fr",
+  "phrase": "ampoule 10 W allumée 5 h",
+  "expected": {
+   "kwh": 0.05
+  }
+ },
+ {
+  "id": "h5-electricite-4",
+  "lang": "fr",
+  "phrase": "PC 300 W 10 heures kWh 0,2 €",
+  "expected": {
+   "kwh": 3.0,
+   "cost": 0.6
+  }
+ },
+ {
+  "id": "h5-electricite-5",
+  "lang": "fr",
+  "phrase": "four 2 kW 1h30",
+  "expected": {
+   "kwh": 3.0
+  }
+ },
+ {
+  "id": "h5-electricite-6",
+  "lang": "fr",
+  "phrase": "conso d'un chauffage 2000W pendant 3 h à 0,18 €/kWh",
+  "expected": {
+   "kwh": 6.0,
+   "cost": 1.08
+  }
+ },
+ {
+  "id": "h5-electricite-7",
+  "lang": "fr",
+  "phrase": "sèche-linge 2500 W 45 min",
+  "expected": {
+   "kwh": 1.875
+  }
+ },
+ {
+  "id": "h5-electricite-8",
+  "lang": "fr",
+  "phrase": "box 12 W toute l'année",
+  "expected": {
+   "kwh": 105.12
+  }
+ },
+ {
+  "id": "h5-electricite-9",
+  "lang": "en",
+  "phrase": "heater 2 kW for 6 hours",
+  "expected": {
+   "kwh": 12.0
+  }
+ },
+ {
+  "id": "h5-electricite-10",
+  "lang": "en",
+  "phrase": "how much does a 100 W bulb cost over 30 hours at 0.30 per kWh",
+  "expected": {
+   "kwh": 3.0,
+   "cost": 0.9
+  }
+ },
+ {
+  "id": "h5-electricite-11",
+  "lang": "en",
+  "phrase": "kettle 3000 W 5 minutes",
+  "expected": {
+   "kwh": 0.25
+  }
+ },
+ {
+  "id": "h5-electricite-12",
+  "lang": "en",
+  "phrase": "fridge 120 W for a year at 0.15 per kWh",
+  "expected": {
+   "kwh": 1051.2,
+   "cost": 157.68
+  }
  }
 ]

@@ -502,5 +502,101 @@
   "expected": {
    "words": "one million"
   }
+ },
+ {
+  "id": "h5-en-lettres-1",
+  "lang": "fr",
+  "phrase": "écris 1990 en lettres",
+  "expected": {
+   "words": "mille neuf cent quatre-vingt-dix"
+  }
+ },
+ {
+  "id": "h5-en-lettres-2",
+  "lang": "fr",
+  "phrase": "71 en toutes lettres",
+  "expected": {
+   "words": "soixante et onze"
+  }
+ },
+ {
+  "id": "h5-en-lettres-3",
+  "lang": "fr",
+  "phrase": "chèque de 2 480 euros en lettres",
+  "expected": {
+   "words": "deux mille quatre cent quatre-vingts"
+  }
+ },
+ {
+  "id": "h5-en-lettres-4",
+  "lang": "fr",
+  "phrase": "280 en lettres",
+  "expected": {
+   "words": "deux cent quatre-vingts"
+  }
+ },
+ {
+  "id": "h5-en-lettres-5",
+  "lang": "fr",
+  "phrase": "1 000 000 en lettres",
+  "expected": {
+   "words": "un million"
+  }
+ },
+ {
+  "id": "h5-en-lettres-6",
+  "lang": "fr",
+  "phrase": "comment écrire 15 342 en toutes lettres",
+  "expected": {
+   "words": "quinze mille trois cent quarante-deux"
+  }
+ },
+ {
+  "id": "h5-en-lettres-7",
+  "lang": "fr",
+  "phrase": "3 000 000 000 en lettres",
+  "expected": {
+   "words": "trois milliards"
+  }
+ },
+ {
+  "id": "h5-en-lettres-8",
+  "lang": "fr",
+  "phrase": "écrire 81 en lettres",
+  "expected": {
+   "words": "quatre-vingt-un"
+  }
+ },
+ {
+  "id": "h5-en-lettres-9",
+  "lang": "en",
+  "phrase": "342 in words",
+  "expected": {
+   "words": "three hundred forty-two"
+  }
+ },
+ {
+  "id": "h5-en-lettres-10",
+  "lang": "en",
+  "phrase": "write 15,230 in words",
+  "expected": {
+   "words": "fifteen thousand two hundred thirty"
+  }
+ },
+ {
+  "id": "h5-en-lettres-11",
+  "lang": "en",
+  "phrase": "spell out 2027",
+  "expected": {
+   "words": "two thousand twenty-seven"
+  }
+ },
+ {
+  "id": "h5-en-lettres-12",
+  "lang": "en",
+  "phrase": "1,250,000,000 as words",
+  "expected": {
+   "words": "one billion two hundred fifty million"
+  }
  }
 ]

@@ -628,5 +628,125 @@
    "months": 3,
    "days": 10
   }
+ },
+ {
+  "id": "h5-anciennete-1",
+  "lang": "fr",
+  "phrase": "j'ai quel âge si je suis né le 12/05/1990",
+  "expected": {
+   "years": 36,
+   "months": 9,
+   "days": 25
+  }
+ },
+ {
+  "id": "h5-anciennete-2",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 1er septembre 2015",
+  "expected": {
+   "years": 11,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "h5-anciennete-3",
+  "lang": "fr",
+  "phrase": "depuis le 15 janvier 2020 ça fait combien de temps",
+  "expected": {
+   "years": 7,
+   "months": 1,
+   "days": 22
+  }
+ },
+ {
+  "id": "h5-anciennete-4",
+  "lang": "fr",
+  "phrase": "âge né le 3 décembre 2001",
+  "expected": {
+   "years": 25,
+   "months": 3,
+   "days": 6
+  }
+ },
+ {
+  "id": "h5-anciennete-5",
+  "lang": "fr",
+  "phrase": "depuis le 9 mars 2020",
+  "expected": {
+   "years": 7,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "h5-anciennete-6",
+  "lang": "fr",
+  "phrase": "ancienneté entrée le 3 novembre 2018",
+  "expected": {
+   "years": 8,
+   "months": 4,
+   "days": 6
+  }
+ },
+ {
+  "id": "h5-anciennete-7",
+  "lang": "fr",
+  "phrase": "quel âge a quelqu'un né le 23 juillet 1985 ?",
+  "expected": {
+   "years": 41,
+   "months": 7,
+   "days": 14
+  }
+ },
+ {
+  "id": "h5-anciennete-8",
+  "lang": "fr",
+  "phrase": "temps écoulé depuis le 20/12/2026",
+  "expected": {
+   "years": 0,
+   "months": 2,
+   "days": 17
+  }
+ },
+ {
+  "id": "h5-anciennete-9",
+  "lang": "en",
+  "phrase": "age if born 3 April 1978",
+  "expected": {
+   "years": 48,
+   "months": 11,
+   "days": 6
+  }
+ },
+ {
+  "id": "h5-anciennete-10",
+  "lang": "en",
+  "phrase": "how long since 1 January 2010",
+  "expected": {
+   "years": 17,
+   "months": 2,
+   "days": 8
+  }
+ },
+ {
+  "id": "h5-anciennete-11",
+  "lang": "en",
+  "phrase": "time since 15 August 2022",
+  "expected": {
+   "years": 4,
+   "months": 6,
+   "days": 22
+  }
+ },
+ {
+  "id": "h5-anciennete-12",
+  "lang": "en",
+  "phrase": "seniority since 18 February 2019",
+  "expected": {
+   "years": 8,
+   "months": 0,
+   "days": 19
+  }
  }
 ]

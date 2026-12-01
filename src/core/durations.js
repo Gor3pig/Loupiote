@@ -115,10 +115,10 @@ const isClockOrSaid = token => token.type === 'hm' && token.h <= 24 && token.m <
 
 // --- Times and durations added up -------------------------------------------------------------
 
-const SUM_WORDS = set('duree', 'totale', 'total', 'durees', 'arrivee', 'arrive', 'arrival', 'arrives', 'pars', 'partir', 'leave', 'leaving', 'roule', 'drive', 'mets', 'total', 'somme', 'add', 'additionne', 'additionner', 'additionnes', 'sum', 'travail', 'work', 'of', 'heures',
+const SUM_WORDS = set('ajoute', 'ajouter', 'duree', 'totale', 'total', 'durees', 'arrivee', 'arrive', 'arrival', 'arrives', 'pars', 'partir', 'leave', 'leaving', 'roule', 'drive', 'mets', 'total', 'somme', 'add', 'additionne', 'additionner', 'additionnes', 'sum', 'travail', 'work', 'of', 'heures',
     'hours', 'minutes', 'temps', 'duree', 'durees', 'durations', 'pause', 'break', 'dejeuner', 'lunch', 'repas', 'trajet', 'route',
     'vol', 'flight', 'drive', 'depart', 'departure', 'debut', 'start', 'reunion', 'meeting', 'up', 'cumul', 'cumule');
-const SUM_ASKED = set('total', 'somme', 'add', 'additionne', 'additionner', 'sum');
+const SUM_ASKED = set('ajoute', 'ajouter', 'total', 'somme', 'add', 'additionne', 'additionner', 'sum');
 const TIME_ASKED = set('heure', 'time');
 
 function addedUp(tokens, ctx) {
@@ -218,7 +218,7 @@ function departure(tokens, ctx) {
 
 // --- The time in a while ----------------------------------------------------------------------
 
-const IN_WORDS = set('dans', 'in', 'heure', 'time', 'sera-t-il', 'il', 'sera', 'from', 'now', 'today', 'partir', 'maintenant');
+const IN_WORDS = set('quoi', 'comme', 'dans', 'in', 'heure', 'time', 'sera-t-il', 'il', 'sera', 'from', 'now', 'today', 'partir', 'maintenant');
 
 function timeIn(tokens, ctx) {
     const kept = meaningful(tokens);
@@ -282,7 +282,7 @@ function decimalHours(tokens, ctx) {
         return null;
     const {locale} = ctx;
     const [token] = kept;
-    if (token.type === 'dec' && (!hasWord(tokens, DECIMAL_ASKED) || hasWord(tokens, set('hh', 'mm', 'hm')))) {
+    if (token.type === 'dec') {
         const minutes = Math.round(token.minutes);
         return answer('heures-decimales', {minutes}, formatDuration(minutes, locale), `${plainNumber(token.hours, locale)} h · ${minutesText(minutes, locale)}`);
     }

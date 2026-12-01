@@ -502,5 +502,101 @@
   "expected": {
    "monday": "2027-04-05"
   }
+ },
+ {
+  "id": "h5-numero-semaine-1",
+  "lang": "fr",
+  "phrase": "numéro de semaine du 15 mars 2027",
+  "expected": {
+   "week": 11
+  }
+ },
+ {
+  "id": "h5-numero-semaine-2",
+  "lang": "fr",
+  "phrase": "quelle semaine on est ?",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h5-numero-semaine-3",
+  "lang": "fr",
+  "phrase": "semaine du 31/12/2026 numéro",
+  "expected": {
+   "week": 53
+  }
+ },
+ {
+  "id": "h5-numero-semaine-4",
+  "lang": "fr",
+  "phrase": "semaine 20 ça commence quand",
+  "expected": {
+   "monday": "2027-05-17"
+  }
+ },
+ {
+  "id": "h5-numero-semaine-5",
+  "lang": "fr",
+  "phrase": "n° de semaine 1er janvier 2027",
+  "expected": {
+   "week": 53
+  }
+ },
+ {
+  "id": "h5-numero-semaine-6",
+  "lang": "fr",
+  "phrase": "lundi de la semaine 33",
+  "expected": {
+   "monday": "2027-08-16"
+  }
+ },
+ {
+  "id": "h5-numero-semaine-7",
+  "lang": "fr",
+  "phrase": "num semaine 14 juillet 2027",
+  "expected": {
+   "week": 28
+  }
+ },
+ {
+  "id": "h5-numero-semaine-8",
+  "lang": "fr",
+  "phrase": "date du lundi semaine 7",
+  "expected": {
+   "monday": "2027-02-15"
+  }
+ },
+ {
+  "id": "h5-numero-semaine-9",
+  "lang": "en",
+  "phrase": "week number of 25 December 2027",
+  "expected": {
+   "week": 51
+  }
+ },
+ {
+  "id": "h5-numero-semaine-10",
+  "lang": "en",
+  "phrase": "what week is it",
+  "expected": {
+   "week": 10
+  }
+ },
+ {
+  "id": "h5-numero-semaine-11",
+  "lang": "en",
+  "phrase": "monday of week 12",
+  "expected": {
+   "monday": "2027-03-22"
+  }
+ },
+ {
+  "id": "h5-numero-semaine-12",
+  "lang": "en",
+  "phrase": "which ISO week is 30 June 2027",
+  "expected": {
+   "week": 26
+  }
  }
 ]

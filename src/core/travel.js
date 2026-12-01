@@ -218,7 +218,11 @@ function race(tokens, ctx) {
     const given = total ? (plausible(hoursMinutes) || !plausible(minutesSeconds) ? hoursMinutes : minutesSeconds) : paceOf(tokens, index);
     // A race and a time: the pace. A race and a pace: the time.
     const durationGiven = tokens[index].type === 'dur';
-    const timeGiven = total || durationGiven && ['en', 'in'].includes(before) && !(tokens[index + 1]?.type === 'op' && tokens[index + 1].op === '/');
+    // (A duration with nothing to say which: the one that gives a pace a person can keep.)
+    const asPace = given >= 150 && given <= 900;
+    const asTotal = given / (meters / KM) >= 150 && given / (meters / KM) <= 900;
+    const perUnit = tokens[index + 1]?.type === 'op' && tokens[index + 1].op === '/';
+    const timeGiven = total || durationGiven && !perUnit && (['en', 'in'].includes(before) || !asPace && asTotal);
     if (timeGiven) {
         const perKm = given / (meters / KM);
         return answer('allure', {seconds_per_km: perKm, kmh: meters / given * 3.6}, `${formatSeconds(perKm, locale)}/km`,

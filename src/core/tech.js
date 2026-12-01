@@ -285,7 +285,10 @@ function thermostat(tokens, ctx) {
     if (tokens.length > 8)
         return null;
     // "th6", "thermostat6" are one word to the cutting.
-    const split = tokens.flatMap(token => {
+    const split = tokens.flatMap((token, at) => {
+        // "thermostat 8 celsius": the mark, and °C as what is asked.
+        if (token.type === 'qty' && token.unit.kind === 'temperature' && ['th', 'thermostat'].includes(wordOf(tokens[at - 1]) ?? ''))
+            return [{type: 'num', v: token.v}, {type: 'word', w: 'celsius'}];
         const glued = wordOf(token) && /^(th|thermostat)(\d{1,2})$/.exec(token.w);
         // "6/7": between two marks, as one number.
         const between = wordOf(token) && /^(\d{1,2})\/(\d{1,2})$/.exec(token.w);

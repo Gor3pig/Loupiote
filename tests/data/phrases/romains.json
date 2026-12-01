@@ -502,5 +502,101 @@
   "expected": {
    "value": "MMXIX"
   }
+ },
+ {
+  "id": "h5-romains-1",
+  "lang": "fr",
+  "phrase": "MCMXCIV en chiffres",
+  "expected": {
+   "value": 1994
+  }
+ },
+ {
+  "id": "h5-romains-2",
+  "lang": "fr",
+  "phrase": "XLII en nombre",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "h5-romains-3",
+  "lang": "fr",
+  "phrase": "convertir 1987 en chiffres romains",
+  "expected": {
+   "value": "MCMLXXXVII"
+  }
+ },
+ {
+  "id": "h5-romains-4",
+  "lang": "fr",
+  "phrase": "chiffre romain MMXXVI vaut combien",
+  "expected": {
+   "value": 2026
+  }
+ },
+ {
+  "id": "h5-romains-5",
+  "lang": "fr",
+  "phrase": "quel nombre est CDXLIV en romain",
+  "expected": {
+   "value": 444
+  }
+ },
+ {
+  "id": "h5-romains-6",
+  "lang": "fr",
+  "phrase": "49 en romain",
+  "expected": {
+   "value": "XLIX"
+  }
+ },
+ {
+  "id": "h5-romains-7",
+  "lang": "fr",
+  "phrase": "chiffre romain 3999",
+  "expected": {
+   "value": "MMMCMXCIX"
+  }
+ },
+ {
+  "id": "h5-romains-8",
+  "lang": "fr",
+  "phrase": "14 en chiffres romains",
+  "expected": {
+   "value": "XIV"
+  }
+ },
+ {
+  "id": "h5-romains-9",
+  "lang": "en",
+  "phrase": "roman numeral for 2024",
+  "expected": {
+   "value": "MMXXIV"
+  }
+ },
+ {
+  "id": "h5-romains-10",
+  "lang": "en",
+  "phrase": "XCIX to number",
+  "expected": {
+   "value": 99
+  }
+ },
+ {
+  "id": "h5-romains-11",
+  "lang": "en",
+  "phrase": "what is MMDCCCXLV in decimal",
+  "expected": {
+   "value": 2845
+  }
+ },
+ {
+  "id": "h5-romains-12",
+  "lang": "en",
+  "phrase": "convert 444 to roman numerals",
+  "expected": {
+   "value": "CDXLIV"
+  }
  }
 ]

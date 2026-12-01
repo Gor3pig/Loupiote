@@ -565,5 +565,113 @@
    "tip": 20.0,
    "total": 180.0
   }
+ },
+ {
+  "id": "h5-pourboire-1",
+  "lang": "fr",
+  "phrase": "pourboire 10% sur 45 €",
+  "expected": {
+   "tip": 4.5,
+   "total": 49.5
+  }
+ },
+ {
+  "id": "h5-pourboire-2",
+  "lang": "fr",
+  "phrase": "15 % de pourboire pour 82,40",
+  "expected": {
+   "tip": 12.36,
+   "total": 94.76
+  }
+ },
+ {
+  "id": "h5-pourboire-3",
+  "lang": "fr",
+  "phrase": "note 63 euros avec 12% de pourboire",
+  "expected": {
+   "tip": 7.56,
+   "total": 70.56
+  }
+ },
+ {
+  "id": "h5-pourboire-4",
+  "lang": "fr",
+  "phrase": "pourboire resto 38€ 8%",
+  "expected": {
+   "tip": 3.04,
+   "total": 41.04
+  }
+ },
+ {
+  "id": "h5-pourboire-5",
+  "lang": "fr",
+  "phrase": "pourboire 20% de 120 euros",
+  "expected": {
+   "tip": 24.0,
+   "total": 144.0
+  }
+ },
+ {
+  "id": "h5-pourboire-6",
+  "lang": "fr",
+  "phrase": "quel pourboire pour 55,50 à 10 pour cent",
+  "expected": {
+   "tip": 5.55,
+   "total": 61.05
+  }
+ },
+ {
+  "id": "h5-pourboire-7",
+  "lang": "fr",
+  "phrase": "addition 210 pourboire 5%",
+  "expected": {
+   "tip": 10.5,
+   "total": 220.5
+  }
+ },
+ {
+  "id": "h5-pourboire-8",
+  "lang": "fr",
+  "phrase": "pour le resto 96,40 pourboire de 7 %",
+  "expected": {
+   "tip": 6.748,
+   "total": 103.148
+  }
+ },
+ {
+  "id": "h5-pourboire-9",
+  "lang": "en",
+  "phrase": "18% tip on $64",
+  "expected": {
+   "tip": 11.52,
+   "total": 75.52
+  }
+ },
+ {
+  "id": "h5-pourboire-10",
+  "lang": "en",
+  "phrase": "tip 20 percent of 85.40",
+  "expected": {
+   "tip": 17.08,
+   "total": 102.48
+  }
+ },
+ {
+  "id": "h5-pourboire-11",
+  "lang": "en",
+  "phrase": "how much to tip 15% on 120",
+  "expected": {
+   "tip": 18.0,
+   "total": 138.0
+  }
+ },
+ {
+  "id": "h5-pourboire-12",
+  "lang": "en",
+  "phrase": "£32 bill, 10% tip",
+  "expected": {
+   "tip": 3.2,
+   "total": 35.2
+  }
  }
 ]

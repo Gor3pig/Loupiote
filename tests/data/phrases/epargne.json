@@ -502,5 +502,101 @@
   "expected": {
    "final": 5030.4912
   }
+ },
+ {
+  "id": "h5-epargne-1",
+  "lang": "fr",
+  "phrase": "10 000 € à 3% pendant 5 ans",
+  "expected": {
+   "final": 11592.7407
+  }
+ },
+ {
+  "id": "h5-epargne-2",
+  "lang": "fr",
+  "phrase": "placer 5000 euros à 2,5 % sur 10 ans",
+  "expected": {
+   "final": 6400.4227
+  }
+ },
+ {
+  "id": "h5-epargne-3",
+  "lang": "fr",
+  "phrase": "épargne 200 € par mois à 4 % pendant 15 ans",
+  "expected": {
+   "final": 48931.4093
+  }
+ },
+ {
+  "id": "h5-epargne-4",
+  "lang": "fr",
+  "phrase": "1000 au départ + 100/mois à 3% sur 8 ans",
+  "expected": {
+   "final": 12083.5138
+  }
+ },
+ {
+  "id": "h5-epargne-5",
+  "lang": "fr",
+  "phrase": "capital 25 000 livret 3 % 20 ans",
+  "expected": {
+   "final": 45152.7809
+  }
+ },
+ {
+  "id": "h5-epargne-6",
+  "lang": "fr",
+  "phrase": "que devient 8 000 € à 5% après 12 ans",
+  "expected": {
+   "final": 14366.8506
+  }
+ },
+ {
+  "id": "h5-epargne-7",
+  "lang": "fr",
+  "phrase": "je mets 150 euros chaque mois à 2% pendant 10 ans",
+  "expected": {
+   "final": 19889.5222
+  }
+ },
+ {
+  "id": "h5-epargne-8",
+  "lang": "fr",
+  "phrase": "assurance vie 30000 € 3,2 % 6 ans plus 250 par mois",
+  "expected": {
+   "final": 56028.2885
+  }
+ },
+ {
+  "id": "h5-epargne-9",
+  "lang": "en",
+  "phrase": "savings 5000 at 4% for 10 years",
+  "expected": {
+   "final": 7401.2214
+  }
+ },
+ {
+  "id": "h5-epargne-10",
+  "lang": "en",
+  "phrase": "invest $300 a month at 7% for 20 years",
+  "expected": {
+   "final": 152260.913
+  }
+ },
+ {
+  "id": "h5-epargne-11",
+  "lang": "en",
+  "phrase": "10,000 at 3.5% over 15 years",
+  "expected": {
+   "final": 16753.4883
+  }
+ },
+ {
+  "id": "h5-epargne-12",
+  "lang": "en",
+  "phrase": "2000 start plus 50 monthly at 5% for 6 years",
+  "expected": {
+   "final": 6854.0414
+  }
  }
 ]

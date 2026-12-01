@@ -565,5 +565,113 @@
    "ht": 125.0,
    "ttc": 150
   }
+ },
+ {
+  "id": "h5-tva-1",
+  "lang": "fr",
+  "phrase": "120 € HT en TTC",
+  "expected": {
+   "ht": 120,
+   "ttc": 144.0
+  }
+ },
+ {
+  "id": "h5-tva-2",
+  "lang": "fr",
+  "phrase": "TTC 99,90 -> HT",
+  "expected": {
+   "ttc": 99.9,
+   "ht": 83.25
+  }
+ },
+ {
+  "id": "h5-tva-3",
+  "lang": "fr",
+  "phrase": "450 ht tva 5,5%",
+  "expected": {
+   "ht": 450,
+   "ttc": 474.75
+  }
+ },
+ {
+  "id": "h5-tva-4",
+  "lang": "fr",
+  "phrase": "prix ttc 1 250 € quel est le ht",
+  "expected": {
+   "ttc": 1250,
+   "ht": 1041.6667
+  }
+ },
+ {
+  "id": "h5-tva-5",
+  "lang": "fr",
+  "phrase": "TVA 10% sur 80 euros HT",
+  "expected": {
+   "ht": 80,
+   "ttc": 88.0
+  }
+ },
+ {
+  "id": "h5-tva-6",
+  "lang": "fr",
+  "phrase": "1999 HT + tva",
+  "expected": {
+   "ht": 1999,
+   "ttc": 2398.8
+  }
+ },
+ {
+  "id": "h5-tva-7",
+  "lang": "fr",
+  "phrase": "ttc 21,10 tva à 5.5 combien en ht",
+  "expected": {
+   "ttc": 21.1,
+   "ht": 20.0
+  }
+ },
+ {
+  "id": "h5-tva-8",
+  "lang": "fr",
+  "phrase": "ajouter la tva à 64,50 €",
+  "expected": {
+   "ht": 64.5,
+   "ttc": 77.4
+  }
+ },
+ {
+  "id": "h5-tva-9",
+  "lang": "en",
+  "phrase": "add VAT to £250",
+  "expected": {
+   "ht": 250,
+   "ttc": 300.0
+  }
+ },
+ {
+  "id": "h5-tva-10",
+  "lang": "en",
+  "phrase": "price incl. VAT 360 remove vat",
+  "expected": {
+   "ttc": 360,
+   "ht": 300.0
+  }
+ },
+ {
+  "id": "h5-tva-11",
+  "lang": "en",
+  "phrase": "49.99 plus 10% VAT",
+  "expected": {
+   "ht": 49.99,
+   "ttc": 54.989
+  }
+ },
+ {
+  "id": "h5-tva-12",
+  "lang": "en",
+  "phrase": "remove 20% VAT from 1,200",
+  "expected": {
+   "ttc": 1200,
+   "ht": 1000.0
+  }
  }
 ]

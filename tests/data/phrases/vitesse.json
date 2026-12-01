@@ -565,5 +565,113 @@
    "value": 74.5645,
    "unit": "mph"
   }
+ },
+ {
+  "id": "h5-vitesse-1",
+  "lang": "fr",
+  "phrase": "100 km/h en m/s",
+  "expected": {
+   "value": 27.7778,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h5-vitesse-2",
+  "lang": "fr",
+  "phrase": "30 m/s en km/h",
+  "expected": {
+   "value": 108.0,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h5-vitesse-3",
+  "lang": "fr",
+  "phrase": "60 mph en km/h",
+  "expected": {
+   "value": 96.5606,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h5-vitesse-4",
+  "lang": "fr",
+  "phrase": "20 noeuds en km/h",
+  "expected": {
+   "value": 37.04,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h5-vitesse-5",
+  "lang": "fr",
+  "phrase": "130 km/h to mph",
+  "expected": {
+   "value": 80.7783,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h5-vitesse-6",
+  "lang": "fr",
+  "phrase": "5 m/s → mph",
+  "expected": {
+   "value": 11.1847,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h5-vitesse-7",
+  "lang": "fr",
+  "phrase": "convertir 90 km/h en m/s",
+  "expected": {
+   "value": 25.0,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h5-vitesse-8",
+  "lang": "fr",
+  "phrase": "45 nœuds en mph",
+  "expected": {
+   "value": 51.7851,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h5-vitesse-9",
+  "lang": "en",
+  "phrase": "70 mph to km/h",
+  "expected": {
+   "value": 112.6541,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h5-vitesse-10",
+  "lang": "en",
+  "phrase": "10 m/s in mph",
+  "expected": {
+   "value": 22.3694,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h5-vitesse-11",
+  "lang": "en",
+  "phrase": "15 knots to km/h",
+  "expected": {
+   "value": 27.78,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h5-vitesse-12",
+  "lang": "en",
+  "phrase": "120 km/h in m/s",
+  "expected": {
+   "value": 33.3333,
+   "unit": "m/s"
+  }
  }
 ]

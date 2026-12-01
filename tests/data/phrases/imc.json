@@ -565,5 +565,113 @@
    "bmi": 30.1194,
    "category": "obesite"
   }
+ },
+ {
+  "id": "h5-imc-1",
+  "lang": "fr",
+  "phrase": "imc 70 kg 1m75",
+  "expected": {
+   "bmi": 22.8571,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h5-imc-2",
+  "lang": "fr",
+  "phrase": "je fais 95 kg pour 1,80 m imc",
+  "expected": {
+   "bmi": 29.321,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h5-imc-3",
+  "lang": "fr",
+  "phrase": "indice de masse corporelle 52 kg 1.68 m",
+  "expected": {
+   "bmi": 18.424,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h5-imc-4",
+  "lang": "fr",
+  "phrase": "imc 110 kg 175 cm",
+  "expected": {
+   "bmi": 35.9184,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h5-imc-5",
+  "lang": "fr",
+  "phrase": "taille 162 cm poids 58 kg imc",
+  "expected": {
+   "bmi": 22.1003,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h5-imc-6",
+  "lang": "fr",
+  "phrase": "1,90 m 68 kg imc",
+  "expected": {
+   "bmi": 18.8366,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h5-imc-7",
+  "lang": "fr",
+  "phrase": "imc 85kg 1m72",
+  "expected": {
+   "bmi": 28.7317,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h5-imc-8",
+  "lang": "fr",
+  "phrase": "poids 120 kg taille 1,78 imc",
+  "expected": {
+   "bmi": 37.874,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h5-imc-9",
+  "lang": "en",
+  "phrase": "bmi 180 cm 75 kg",
+  "expected": {
+   "bmi": 23.1481,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h5-imc-10",
+  "lang": "en",
+  "phrase": "body mass index 58 kg 1.80 m",
+  "expected": {
+   "bmi": 17.9012,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h5-imc-11",
+  "lang": "en",
+  "phrase": "bmi 98 kg 1.75 m",
+  "expected": {
+   "bmi": 32.0,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h5-imc-12",
+  "lang": "en",
+  "phrase": "my bmi 82kg 1.78m",
+  "expected": {
+   "bmi": 25.8806,
+   "category": "surpoids"
+  }
  }
 ]

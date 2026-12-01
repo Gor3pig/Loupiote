@@ -524,5 +524,105 @@
   "expected": {
    "kind": "next-last-quarter"
   }
+ },
+ {
+  "id": "h5-lune-1",
+  "lang": "fr",
+  "phrase": "prochaine pleine lune",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "h5-lune-2",
+  "lang": "fr",
+  "phrase": "quand est la prochaine nouvelle lune",
+  "expected": {
+   "kind": "next-new"
+  }
+ },
+ {
+  "id": "h5-lune-3",
+  "lang": "fr",
+  "phrase": "premier quartier de lune prochain",
+  "expected": {
+   "kind": "next-first-quarter"
+  }
+ },
+ {
+  "id": "h5-lune-4",
+  "lang": "fr",
+  "phrase": "dernier quartier de lune c'est quand",
+  "expected": {
+   "kind": "next-last-quarter"
+  }
+ },
+ {
+  "id": "h5-lune-5",
+  "lang": "fr",
+  "phrase": "phase de la lune le 20 mars 2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-03-20"
+  }
+ },
+ {
+  "id": "h5-lune-6",
+  "lang": "fr",
+  "phrase": "lune du 14/07/2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-07-14"
+  }
+ },
+ {
+  "id": "h5-lune-7",
+  "lang": "fr",
+  "phrase": "pleine lune c'est quand ?",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "h5-lune-8",
+  "lang": "fr",
+  "phrase": "c'est quoi la lune le 1er avril 2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-04-01"
+  }
+ },
+ {
+  "id": "h5-lune-9",
+  "lang": "en",
+  "phrase": "when is the next full moon",
+  "expected": {
+   "kind": "next-full"
+  }
+ },
+ {
+  "id": "h5-lune-10",
+  "lang": "en",
+  "phrase": "next new moon",
+  "expected": {
+   "kind": "next-new"
+  }
+ },
+ {
+  "id": "h5-lune-11",
+  "lang": "en",
+  "phrase": "moon phase on 25 December 2027",
+  "expected": {
+   "kind": "phase-on",
+   "on": "2027-12-25"
+  }
+ },
+ {
+  "id": "h5-lune-12",
+  "lang": "en",
+  "phrase": "next last quarter moon date",
+  "expected": {
+   "kind": "next-last-quarter"
+  }
  }
 ]

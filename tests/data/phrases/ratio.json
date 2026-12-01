@@ -502,5 +502,101 @@
   "expected": {
    "value": 562.5
   }
+ },
+ {
+  "id": "h5-ratio-1",
+  "lang": "fr",
+  "phrase": "1920x1080 ratio",
+  "expected": {
+   "ratio": "16:9"
+  }
+ },
+ {
+  "id": "h5-ratio-2",
+  "lang": "fr",
+  "phrase": "format d'écran 2560×1600",
+  "expected": {
+   "ratio": "8:5"
+  }
+ },
+ {
+  "id": "h5-ratio-3",
+  "lang": "fr",
+  "phrase": "1024 x 768 quel format ?",
+  "expected": {
+   "ratio": "4:3"
+  }
+ },
+ {
+  "id": "h5-ratio-4",
+  "lang": "fr",
+  "phrase": "3440x1440 ratio",
+  "expected": {
+   "ratio": "43:18"
+  }
+ },
+ {
+  "id": "h5-ratio-5",
+  "lang": "fr",
+  "phrase": "format 16:9 largeur 1280 hauteur ?",
+  "expected": {
+   "value": 720.0
+  }
+ },
+ {
+  "id": "h5-ratio-6",
+  "lang": "fr",
+  "phrase": "16/10 de largeur 1440 quelle hauteur",
+  "expected": {
+   "value": 900.0
+  }
+ },
+ {
+  "id": "h5-ratio-7",
+  "lang": "fr",
+  "phrase": "4:3 hauteur 600 largeur ?",
+  "expected": {
+   "value": 800.0
+  }
+ },
+ {
+  "id": "h5-ratio-8",
+  "lang": "fr",
+  "phrase": "21:9 largeur 3360 donne quelle hauteur",
+  "expected": {
+   "value": 1440.0
+  }
+ },
+ {
+  "id": "h5-ratio-9",
+  "lang": "en",
+  "phrase": "aspect ratio of 1600x900",
+  "expected": {
+   "ratio": "16:9"
+  }
+ },
+ {
+  "id": "h5-ratio-10",
+  "lang": "en",
+  "phrase": "1280 x 1024 ratio",
+  "expected": {
+   "ratio": "5:4"
+  }
+ },
+ {
+  "id": "h5-ratio-11",
+  "lang": "en",
+  "phrase": "16:9 width 1920 height?",
+  "expected": {
+   "value": 1080.0
+  }
+ },
+ {
+  "id": "h5-ratio-12",
+  "lang": "en",
+  "phrase": "4:3 with height 1200 what width",
+  "expected": {
+   "value": 1600.0
+  }
  }
 ]

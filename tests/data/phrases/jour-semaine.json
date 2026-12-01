@@ -494,5 +494,101 @@
   "expected": {
    "weekday": 5
   }
+ },
+ {
+  "id": "h5-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour était le 14 juillet 1789",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h5-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "jour de la semaine du 25/12/2027",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h5-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "le 1er janvier 2030 c'est quel jour ?",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h5-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "11/11/2027 c'est un quoi",
+  "expected": {
+   "weekday": 4
+  }
+ },
+ {
+  "id": "h5-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "c'était un quel jour le 6 juin 1944",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h5-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "jour du 29 février 2028",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h5-jour-semaine-7",
+  "lang": "fr",
+  "phrase": "quel jour tombe le 24 décembre 2027",
+  "expected": {
+   "weekday": 5
+  }
+ },
+ {
+  "id": "h5-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "jour semaine 9 novembre 1989",
+  "expected": {
+   "weekday": 4
+  }
+ },
+ {
+  "id": "h5-jour-semaine-9",
+  "lang": "en",
+  "phrase": "what day of the week is 4 July 2027",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h5-jour-semaine-10",
+  "lang": "en",
+  "phrase": "day of week for 25 December 2028",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h5-jour-semaine-11",
+  "lang": "en",
+  "phrase": "weekday 30 Sep 2026",
+  "expected": {
+   "weekday": 3
+  }
+ },
+ {
+  "id": "h5-jour-semaine-12",
+  "lang": "en",
+  "phrase": "what day was 20 July 1969",
+  "expected": {
+   "weekday": 7
+  }
  }
 ]

@@ -112,6 +112,8 @@ function sayWord(text) {
         .replace(/miles?\s+carr[eé]s?|square\s+miles?|sq\.?\s*mi(?:les?)?/gi, ' mi2 ')
         .replace(/kilom[eè]tres?\s+carr[eé]s?|square\s+kilomet(?:er|re)s?/gi, ' km2 ')
         .replace(/(\d)\s*(?:"|'')/g, '$1 pouces ')
+        .replace(/\b(aux|au|per)\s+cent\b/gi, '$1 100')
+        .replace(/pieds?\s*²/gi, ' ft2 ')
         .replace(/(\d)\s*in(?![A-Za-z])(?=\s*\d|\s*$)/gi, '$1 pouces ')
         .replace(/24\s*h\s*\/\s*24/gi, ' continu ')
         .replace(/[ΩΩω]/g, ' ohm ')
@@ -215,6 +217,9 @@ export function quantify(text) {
         if (duration) {
             tokens.push({type: 'dur', seconds: duration[0]});
             i += duration[1];
+        } else if ((match = /^(\d+):(\d{2}):(\d{2})$/.exec(word))) {
+            tokens.push({type: 'dur', seconds: Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3])});
+            i++;
         } else if ((match = /^(\d+):(\d{1,2})$/.exec(word))) {
             tokens.push({type: 'ratio', a: Number(match[1]), b: Number(match[2])});
             i++;

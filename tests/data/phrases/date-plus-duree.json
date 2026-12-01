@@ -502,5 +502,101 @@
   "expected": {
    "date": "2027-01-10"
   }
+ },
+ {
+  "id": "h5-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "dans 45 jours",
+  "expected": {
+   "date": "2027-04-23"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "15 mars 2027 + 3 semaines",
+  "expected": {
+   "date": "2027-04-05"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "31 janvier 2027 + 1 mois",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "quelle date dans 6 mois ?",
+  "expected": {
+   "date": "2027-09-09"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "il y a 100 jours c'était quelle date",
+  "expected": {
+   "date": "2026-11-29"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "1er mars 2027 moins 2 mois",
+  "expected": {
+   "date": "2027-01-01"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "28/02/2027 plus 2 ans",
+  "expected": {
+   "date": "2029-02-28"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "date dans 2 semaines",
+  "expected": {
+   "date": "2027-03-23"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-9",
+  "lang": "en",
+  "phrase": "30 days from 1 June 2027",
+  "expected": {
+   "date": "2027-07-01"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-10",
+  "lang": "en",
+  "phrase": "date in 3 months",
+  "expected": {
+   "date": "2027-06-09"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-11",
+  "lang": "en",
+  "phrase": "10 weeks after 20 March 2027",
+  "expected": {
+   "date": "2027-05-29"
+  }
+ },
+ {
+  "id": "h5-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "6 months before 31 August 2027",
+  "expected": {
+   "date": "2027-02-28"
+  }
  }
 ]

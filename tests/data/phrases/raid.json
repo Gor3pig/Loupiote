@@ -565,5 +565,113 @@
    "usable_tb": 20,
    "failures": 0
   }
+ },
+ {
+  "id": "h5-raid-1",
+  "lang": "fr",
+  "phrase": "raid 5 avec 4 disques de 4 To",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-2",
+  "lang": "fr",
+  "phrase": "RAID 1 2x8 To",
+  "expected": {
+   "usable_tb": 8,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-3",
+  "lang": "fr",
+  "phrase": "raid 6 6 disques 10 To",
+  "expected": {
+   "usable_tb": 40,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h5-raid-4",
+  "lang": "fr",
+  "phrase": "raid 10 4 disques de 2 To capacité",
+  "expected": {
+   "usable_tb": 4,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-5",
+  "lang": "fr",
+  "phrase": "raid0 3 x 6 To",
+  "expected": {
+   "usable_tb": 18,
+   "failures": 0
+  }
+ },
+ {
+  "id": "h5-raid-6",
+  "lang": "fr",
+  "phrase": "capacité raid5 5 × 12 To",
+  "expected": {
+   "usable_tb": 48,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-7",
+  "lang": "fr",
+  "phrase": "NAS 8 disques 16 To en RAID 6",
+  "expected": {
+   "usable_tb": 96,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h5-raid-8",
+  "lang": "fr",
+  "phrase": "raid 1 avec 3 disques de 4 To",
+  "expected": {
+   "usable_tb": 4,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h5-raid-9",
+  "lang": "en",
+  "phrase": "raid 5 three 8TB drives",
+  "expected": {
+   "usable_tb": 16,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-10",
+  "lang": "en",
+  "phrase": "RAID 10 with 6 x 4 TB",
+  "expected": {
+   "usable_tb": 12,
+   "failures": 1
+  }
+ },
+ {
+  "id": "h5-raid-11",
+  "lang": "en",
+  "phrase": "raid 6 usable space 8 disks 20TB",
+  "expected": {
+   "usable_tb": 120,
+   "failures": 2
+  }
+ },
+ {
+  "id": "h5-raid-12",
+  "lang": "en",
+  "phrase": "raid 0 two 10 TB disks",
+  "expected": {
+   "usable_tb": 20,
+   "failures": 0
+  }
  }
 ]

@@ -502,5 +502,101 @@
   "expected": {
    "bits_per_second": 66666666.6667
   }
+ },
+ {
+  "id": "h5-transfert-1",
+  "lang": "fr",
+  "phrase": "télécharger 4,7 Go à 50 Mb/s",
+  "expected": {
+   "seconds": 752.0
+  }
+ },
+ {
+  "id": "h5-transfert-2",
+  "lang": "fr",
+  "phrase": "2 To en 8 h quel débit",
+  "expected": {
+   "bits_per_second": 555555555.5555556
+  }
+ },
+ {
+  "id": "h5-transfert-3",
+  "lang": "fr",
+  "phrase": "copier 700 Mo sur une clé à 20 Mo/s",
+  "expected": {
+   "seconds": 35.0
+  }
+ },
+ {
+  "id": "h5-transfert-4",
+  "lang": "fr",
+  "phrase": "1 Go à 100 Mbit/s",
+  "expected": {
+   "seconds": 80.0
+  }
+ },
+ {
+  "id": "h5-transfert-5",
+  "lang": "fr",
+  "phrase": "100 Go en 2 heures c'est quel débit",
+  "expected": {
+   "bits_per_second": 111111111.1111111
+  }
+ },
+ {
+  "id": "h5-transfert-6",
+  "lang": "fr",
+  "phrase": "temps pour 15 Go à 8 Mo/s",
+  "expected": {
+   "seconds": 1875.0
+  }
+ },
+ {
+  "id": "h5-transfert-7",
+  "lang": "fr",
+  "phrase": "fichier 350 Mo en 25 s débit ?",
+  "expected": {
+   "bits_per_second": 112000000.0
+  }
+ },
+ {
+  "id": "h5-transfert-8",
+  "lang": "fr",
+  "phrase": "sauvegarde 500 Go sur du 1 Gb/s combien de temps",
+  "expected": {
+   "seconds": 4000.0
+  }
+ },
+ {
+  "id": "h5-transfert-9",
+  "lang": "en",
+  "phrase": "download 25 GB at 200 Mb/s",
+  "expected": {
+   "seconds": 1000.0
+  }
+ },
+ {
+  "id": "h5-transfert-10",
+  "lang": "en",
+  "phrase": "how long to send 3 TB at 1 Gbit/s",
+  "expected": {
+   "seconds": 24000.0
+  }
+ },
+ {
+  "id": "h5-transfert-11",
+  "lang": "en",
+  "phrase": "transfer 800 MB in 40 seconds speed",
+  "expected": {
+   "bits_per_second": 160000000.0
+  }
+ },
+ {
+  "id": "h5-transfert-12",
+  "lang": "en",
+  "phrase": "9 GB over 15 MB/s",
+  "expected": {
+   "seconds": 600.0
+  }
  }
 ]

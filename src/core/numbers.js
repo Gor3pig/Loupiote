@@ -146,7 +146,7 @@ function statistics(tokens, ctx) {
     const values = tokens.filter(isNumber).flatMap(token => (token.parts?.length > 1 ? token.parts.map(part => Number(part.replace(',', '.'))) : [token.v]));
     const words = tokens.filter(token => token.type === 'word');
     if (values.length < 2 || values.length > 60 || tokens.some(token => ['qty', 'pct', 'dur', 'ratio', 'dims'].includes(token.type)) ||
-        tokens.some(token => token.type === 'op' && !['+'].includes(token.op)) || !onlyWords(words, new Set([...STATS_WORDS, ...Object.values(STATS).flat()])))
+        tokens.some(token => token.type === 'op' && !['+', '/'].includes(token.op)) || !onlyWords(words, new Set([...STATS_WORDS, ...Object.values(STATS).flat()])))
         return null;
     const sorted = [...values].sort((a, b) => a - b);
     const middle = Math.floor(sorted.length / 2);

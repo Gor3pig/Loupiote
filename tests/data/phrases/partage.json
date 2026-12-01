@@ -502,5 +502,101 @@
   "expected": {
    "value": 125.0
   }
+ },
+ {
+  "id": "h5-partage-1",
+  "lang": "fr",
+  "phrase": "240 € divisé entre 6",
+  "expected": {
+   "value": 40.0
+  }
+ },
+ {
+  "id": "h5-partage-2",
+  "lang": "fr",
+  "phrase": "addition 187,50 à 5",
+  "expected": {
+   "value": 37.5
+  }
+ },
+ {
+  "id": "h5-partage-3",
+  "lang": "fr",
+  "phrase": "partager 1 000 euros entre 3",
+  "expected": {
+   "value": 333.3333
+  }
+ },
+ {
+  "id": "h5-partage-4",
+  "lang": "fr",
+  "phrase": "150 / 4 personnes",
+  "expected": {
+   "value": 37.5
+  }
+ },
+ {
+  "id": "h5-partage-5",
+  "lang": "fr",
+  "phrase": "on est 8 pour 312 €, ça fait combien chacun",
+  "expected": {
+   "value": 39.0
+  }
+ },
+ {
+  "id": "h5-partage-6",
+  "lang": "fr",
+  "phrase": "montant 72,60 pour 3 personnes",
+  "expected": {
+   "value": 24.2
+  }
+ },
+ {
+  "id": "h5-partage-7",
+  "lang": "fr",
+  "phrase": "répartir 2 500 € sur 12",
+  "expected": {
+   "value": 208.3333
+  }
+ },
+ {
+  "id": "h5-partage-8",
+  "lang": "fr",
+  "phrase": "le resto 143,20 à 4",
+  "expected": {
+   "value": 35.8
+  }
+ },
+ {
+  "id": "h5-partage-9",
+  "lang": "en",
+  "phrase": "split 120 between 5 people",
+  "expected": {
+   "value": 24.0
+  }
+ },
+ {
+  "id": "h5-partage-10",
+  "lang": "en",
+  "phrase": "bill 245.50 among 4",
+  "expected": {
+   "value": 61.375
+  }
+ },
+ {
+  "id": "h5-partage-11",
+  "lang": "en",
+  "phrase": "divide £900 by 8 people",
+  "expected": {
+   "value": 112.5
+  }
+ },
+ {
+  "id": "h5-partage-12",
+  "lang": "en",
+  "phrase": "split the 66 dinner 3 ways",
+  "expected": {
+   "value": 22.0
+  }
  }
 ]
