@@ -109,7 +109,7 @@ function sayWord(text) {
         .replace(/[ΩΩω]/g, ' ohm ')
         .replace(/°\s*[cC]?/g, ' celsius ')
         .replace(/([€$£])/g, ' $1 ')
-        .replace(/(\d)\s*(?:×|x)\s*(\d)/g, '$1x$2')
+        .replace(/(\d)\s*(?:×|[xX])\s*(\d)/g, '$1x$2')
         // "règle de trois" is a name, not a number; "?" is the unknown asked for.
         .replace(/r[eéèÉÈ]gle\s+de\s+(?:3|trois)|rule\s+of\s+(?:3|three)/gi, ' regledetrois ')
         .replace(/\?/g, ' inconnue ')

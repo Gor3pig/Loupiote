@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:06+0100\n"
+"POT-Creation-Date: 2026-12-01 22:13+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -476,6 +476,38 @@ msgstr "demande confirmation"
 #: src/core/system-items.js
 msgid "Settings"
 msgstr "Paramètres"
+
+#: src/core/tech.js
+msgid "{power} W for {hours} h"
+msgstr "{power} W pendant {hours} h"
+
+#: src/core/tech.js
+msgid "{ppi} ppi"
+msgstr "{ppi} ppp"
+
+#: src/core/tech.js
+msgid "{inches} inches, {width} × {height}"
+msgstr "{inches} pouces, {width} × {height}"
+
+#: src/core/tech.js
+msgid "{capacity} TB usable"
+msgstr "{capacity} To utiles"
+
+#: src/core/tech.js
+msgid "RAID {level}, {count} disks of {size} TB · failures tolerated: {failures}"
+msgstr "RAID {level}, {count} disques de {size} To · pannes tolérées : {failures}"
+
+#: src/core/tech.js
+msgid "{charge} at {volts} V"
+msgstr "{charge} sous {volts} V"
+
+#: src/core/tech.js
+msgid "{energy} Wh at {power} W"
+msgstr "{energy} Wh à {power} W"
+
+#: src/core/tech.js
+msgid "thermostat {th}"
+msgstr "thermostat {th}"
 
 #: src/core/travel.js
 msgid "{size} at {rate}"

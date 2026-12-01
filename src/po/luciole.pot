@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:06+0100\n"
+"POT-Creation-Date: 2026-12-01 22:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -476,6 +476,39 @@ msgstr ""
 
 #: src/core/system-items.js
 msgid "Settings"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{power} W for {hours} h"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{ppi} ppi"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{inches} inches, {width} × {height}"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{capacity} TB usable"
+msgstr ""
+
+#: src/core/tech.js
+msgid ""
+"RAID {level}, {count} disks of {size} TB · failures tolerated: {failures}"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{charge} at {volts} V"
+msgstr ""
+
+#: src/core/tech.js
+msgid "{energy} Wh at {power} W"
+msgstr ""
+
+#: src/core/tech.js
+msgid "thermostat {th}"
 msgstr ""
 
 #: src/core/travel.js
