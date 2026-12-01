@@ -10,7 +10,8 @@
 #   GATE_PUSH=1 sh tests/gate.sh  before a push: every mutant of every file changed since the
 #                                 last push, shell tests one after the other (their timings hold)
 #   GATE_FULL=1 sh tests/gate.sh  end of a lot: the whole mutation set, cache ignored, longer
-#                                 cycle counts
+#                                 cycle counts, each mutant judged by the whole unit suite (the
+#                                 other runs only use the test files that can see its change)
 #   GATE_SOAK=1 sh tests/gate.sh  also the long endurance test
 #   GATE_KEEP_GOING=1 ...         do not stop at the first failure
 #
@@ -77,7 +78,7 @@ pushed_base() {
 # default); fewer on a machine short of memory, where a shell's measures of what it holds drift.
 mutation() {
     if [ -n "${GATE_FULL:-}" ]; then
-        gjs -m tests/mutation/run.js --no-cache ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
+        gjs -m tests/mutation/run.js --no-cache --exhaustive ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
     elif [ -n "${GATE_PUSH:-}" ]; then
         gjs -m tests/mutation/run.js --changed --with-slow --base "$(pushed_base)" ${MUTATION_JOBS:+--jobs "$MUTATION_JOBS"}
     else

@@ -18,6 +18,8 @@
 //   --spec       only tests/mutation/<name>.json
 //   --jobs       how many tests in a real shell run at the same time (default 3)
 //   --no-cache   run every chosen mutant, even one already noticed on the very same code
+//   --exhaustive the unit tests of a mutant are the whole suite, not only the files that can see
+//                its change (see testsToRun in select.js); the end of a lot uses it, as a check
 //
 // Mutants run in copies of the project, several at a time; the project itself is never
 // modified, so an interrupted run leaves nothing behind but temporary copies, removed on
@@ -33,7 +35,7 @@ import GLib from 'gi://GLib';
 import GLibUnix from 'gi://GLibUnix';
 import System from 'system';
 
-import {cacheKey, changedLineRanges, isNew, linesOf, sample, touches} from './select.js';
+import {cacheKey, changedLineRanges, isNew, linesOf, sample, testsToRun, touches} from './select.js';
 
 const ROOT = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_parent();
 const SPEC_DIR = ROOT.get_child('tests').get_child('mutation');
@@ -58,6 +60,7 @@ const base = option('--base') ?? 'HEAD';
 const slowJobs = Math.max(1, Number(option('--jobs') ?? 3) || 3);
 const share = Number(option('--sample') ?? 0.1);
 const useCache = !args.includes('--no-cache');
+const exhaustive = args.includes('--exhaustive');
 const seed = Number(GLib.getenv('LUCIOLE_MUTATION_SEED') ?? Math.floor(Date.now() / 1000) % 100000);
 
 const decoder = new TextDecoder();
@@ -333,6 +336,35 @@ if (reused > 0)
 // Slow mutants (a real shell each) and quick ones run in their own pools, side by side.
 const slowQueue = toRun.filter(entry => entry.spec.slow);
 const fastQueue = toRun.filter(entry => !entry.spec.slow);
+// The unit tests (tests/run.js, plain or --fuzz) of a mutant: only the files that can see the
+// change, stopping at the first failure. Same verdict as the whole suite (testsToRun), much sooner.
+const UNIT = JSON.stringify(['gjs', '-m', 'tests/run.js']);
+const FUZZ = JSON.stringify(['gjs', '-m', 'tests/run.js', '--fuzz']);
+const projectText = path => {
+    try {
+        return readText(ROOT.resolve_relative_path(path));
+    } catch {
+        return null;
+    }
+};
+const testFiles = folder => lines(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '--', folder])
+    .filter(path => path.endsWith('.test.js') && path.slice(folder.length + 1).indexOf('/') < 0);
+const selections = new Map();
+function commandFor(argv, target) {
+    const key = JSON.stringify(argv);
+    if (exhaustive || (key !== UNIT && key !== FUZZ))
+        return argv;
+    const id = `${key}\0${target}`;
+    if (!selections.has(id)) {
+        const folder = key === FUZZ ? 'tests/fuzz' : 'tests';
+        const chosenTests = testsToRun(testFiles(folder), target, projectText);
+        selections.set(id, chosenTests && chosenTests.length > 0
+            ? chosenTests.map(path => path.slice(folder.length + 1)).join(',') : null);
+    }
+    const only = selections.get(id);
+    return only ? [...argv, '--only', only, '--bail'] : argv;
+}
+
 let killed = 0;
 const survivors = [];
 
@@ -346,7 +378,7 @@ async function worker(queue, dir) {
         const log = GLib.build_filenamev([dir, 'mutant.log']);
         try {
             writeText(file, edits.reduce((text, edit) => text.replace(edit.old, () => edit.new), original));
-            status = await runCommand(mutant.command ?? spec.command, dir, spec.timeout ?? TIMEOUT_SECONDS, log);
+            status = await runCommand(commandFor(mutant.command ?? spec.command, mutant.file), dir, spec.timeout ?? TIMEOUT_SECONDS, log);
         } finally {
             writeText(file, original);
         }

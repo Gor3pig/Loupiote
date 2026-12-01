@@ -94,3 +94,102 @@ export function cacheKey({tree, mutant, command, versions}) {
         String(tree), mutant.file, mutant.old, mutant.new, mutant.also ?? null, command, versions ?? null,
     ]);
 }
+
+/**
+ * The relative modules a JavaScript text imports: `import … from`, `export … from`, a bare
+ * `import '…'` and `import('…')` with a plain string. Anything that only looks like one (a comment
+ * naming a type, say) counts too: an extra dependency only makes a test run when it need not.
+ *
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function importedPaths(text) {
+    const found = new Set();
+    const patterns = [
+        /\bfrom\s*(['"])([^'"\n]+)\1/g,
+        /\bimport\s*(['"])([^'"\n]+)\1/g,
+        /\bimport\s*\(\s*(['"])([^'"\n]+)\1\s*\)/g,
+    ];
+    for (const pattern of patterns) {
+        for (const match of String(text).matchAll(pattern)) {
+            if (match[2].startsWith('.'))
+                found.add(match[2]);
+        }
+    }
+    return [...found];
+}
+
+/** Where `specifier`, imported by the file `from` (both relative to the project), points to. */
+export function resolveImport(from, specifier) {
+    const parts = from.split('/').slice(0, -1);
+    for (const part of specifier.split('/')) {
+        if (part === '..')
+            parts.pop();
+        else if (part !== '.' && part !== '')
+            parts.push(part);
+    }
+    return parts.join('/');
+}
+
+// What test code does to look at a file other than by a plain import: such a test is always run.
+// An import() of a written path is followed like any import; one of a computed path is a read.
+const READS_FILES = /load_contents|enumerate_children|new_for_path|new_for_uri|\bimport\s*\(\s*[^'"\s]/;
+
+/**
+ * The test files that can notice a change to the file `target`, in the order worth running them:
+ * those that import it, then those that reach it through other modules, then those that read files
+ * themselves (they may look at it without importing it). A test that neither imports the file, even
+ * indirectly, nor reads files cannot see the change: leaving it out never lets a mutant go unnoticed
+ * that the whole suite would notice. A test whose imports cannot all be read is kept, to be safe.
+ *
+ * @param {string[]} tests - the test files, relative to the project ("tests/calc.test.js")
+ * @param {string} target - the file a mutant changes, relative to the project
+ * @param {(path: string) => string | null} readText - a file's text, or null when it cannot be read
+ * @returns {string[] | null} the tests to run, or null when every test must (a target that is not
+ *   a JavaScript module, such as a stylesheet, is only ever read)
+ */
+export function testsToRun(tests, target, readText) {
+    if (!String(target).endsWith('.js'))
+        return null;
+    const texts = new Map();
+    const textOf = path => {
+        if (!texts.has(path))
+            texts.set(path, readText(path));
+        return texts.get(path);
+    };
+    const direct = [];
+    const indirect = [];
+    const readers = [];
+    for (const test of tests) {
+        const seen = new Set([test]);
+        const queue = [test];
+        let reaches = false;
+        let reads = false;
+        while (queue.length > 0) {
+            const path = queue.shift();
+            const text = textOf(path);
+            if (text === null) {
+                reads = true;
+                continue;
+            }
+            if (path.startsWith('tests/') && READS_FILES.test(text))
+                reads = true;
+            for (const imported of importedPaths(text).map(specifier => resolveImport(path, specifier))) {
+                if (imported === target)
+                    reaches = true;
+                if (!seen.has(imported)) {
+                    seen.add(imported);
+                    queue.push(imported);
+                }
+            }
+        }
+        const importsDirectly = importedPaths(textOf(test) ?? '').some(specifier => resolveImport(test, specifier) === target);
+        if (importsDirectly)
+            direct.push(test);
+        else if (reaches)
+            indirect.push(test);
+        else if (reads)
+            readers.push(test);
+    }
+    return [...direct, ...indirect, ...readers];
+}

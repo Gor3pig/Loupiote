@@ -3389,6 +3389,54 @@
    "label": "menu setting not strictly true",
    "old": "    if (transparent === true && windowLook?.blur > 0)",
    "new": "    if (transparent && windowLook?.blur > 0)"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "the tests that only read files are left out",
+   "old": "return [...direct, ...indirect, ...readers];",
+   "new": "return [...direct, ...indirect];"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "a test reaching the file through other modules is not seen",
+   "old": "                if (imported === target)\n                    reaches = true;\n",
+   "new": ""
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "load_contents is not taken for a read",
+   "old": "load_contents|",
+   "new": ""
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "a written import() makes a test a reader",
+   "old": "\\bimport\\s*\\(\\s*[^'\"\\s]/;",
+   "new": "\\bimport\\s*\\(/;"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "a test whose imports cannot be read is left out",
+   "old": "                reads = true;\n                continue;",
+   "new": "                continue;"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "a parent folder in an import is not resolved",
+   "old": "            parts.pop();",
+   "new": "            parts.push(part);"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "a stylesheet is judged by a choice of tests",
+   "old": "if (!String(target).endsWith('.js'))",
+   "new": "if (false)"
+  },
+  {
+   "file": "tests/mutation/select.js",
+   "label": "import() with a written path is not followed",
+   "old": "        /\\bimport\\s*\\(\\s*(['\"])([^'\"\\n]+)\\1\\s*\\)/g,\n",
+   "new": ""
   }
  ]
 }

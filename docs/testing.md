@@ -31,6 +31,12 @@ fail; one that does not ("survived") is a hole in the tests. They run in tempora
 project, several at a time, and only after each test has passed once without any breakage. See
 `tests/mutation/run.js` for the options.
 
+A breakage judged by the unit tests only runs the test files that can see it: those that import
+the changed file, directly or through other modules, and those that read files themselves. It
+stops at the first failure. A test that neither reaches the file nor reads anything cannot notice
+the change, so the verdict is the same as with the whole suite, only sooner. `make gate-full`
+still judges every breakage with the whole suite (`--exhaustive`), as a check.
+
 ## GNOME Shell 50
 
 The development machine runs GNOME Shell 51. `make test-gnome50` (`tests/container/run.sh`)
