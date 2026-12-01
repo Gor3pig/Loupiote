@@ -653,6 +653,12 @@
    "label": "each list keeps all the rows",
    "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
    "new": "rows = names.filter(row => row.folder === folders);"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content waits no longer than the names",
+   "old": "return this.#kind === 'content' ? 100 : 50;",
+   "new": "return this.#kind === 'content' ? 50 : 50;"
   }
  ]
 }

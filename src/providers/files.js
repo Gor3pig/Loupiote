@@ -394,7 +394,7 @@ export class FilesProvider extends Provider {
 
     // The content is searched once the typing pauses a little longer: it is the slower search.
     get debounceMs() {
-        return this.#kind === 'content' ? 150 : 50;
+        return this.#kind === 'content' ? 100 : 50;
     }
 
     // The content is searched for a few letters at least: fewer find too much to be of use.
