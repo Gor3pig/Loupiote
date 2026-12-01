@@ -10,14 +10,14 @@
   {
    "file": "src/ui/launcher.js",
    "label": "closing does not release the keyboard grab",
-   "old": "        this.#unwatchFocus();\n        this.#releaseGrab();\n        this.#view.clear();",
-   "new": "        this.#unwatchFocus();\n        this.#view.clear();"
+   "old": "        this.#resetMenu();\n        this.#hold.release();\n        this.#view.clear();",
+   "new": "        this.#resetMenu();\n        this.#view.clear();"
   },
   {
    "file": "src/ui/launcher.js",
    "label": "opening does not show the window again",
-   "old": "        this.#overlay.show();\n\n        try {",
-   "new": "\n        try {"
+   "old": "        this.#overlay.show();\n\n        if (!this.#hold.take",
+   "new": "\n        if (!this.#hold.take"
   },
   {
    "file": "src/ui/launcher.js",

@@ -22,8 +22,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the results do not come back after the menu",
-   "old": "        this.#menuBox.hide();\n        this.#view.actor.show();",
-   "new": "        this.#menuBox.hide();",
+   "old": "        this.#confirmation.actor.hide();\n        this.#view.actor.show();",
+   "new": "        this.#confirmation.actor.hide();",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -34,8 +34,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the results stay shown behind the confirmation",
-   "old": "        this.#view.actor.hide();\n        this.#menuBox.show();",
-   "new": "        this.#menuBox.show();",
+   "old": "        this.#view.actor.hide();\n        this.#confirmation.actor.show();",
+   "new": "        this.#confirmation.actor.show();",
    "command": [
     "env",
     "FILES_PARTS=calc",
@@ -286,8 +286,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the search is not kept when coming back",
-   "old": "        this.#overlay.opacity = 255;\n        this.#panel.translation_y = 0;\n        this.#overlay.show();\n        try {",
-   "new": "        this.#entry.set_text('');\n        this.#overlay.opacity = 255;\n        this.#panel.translation_y = 0;\n        this.#overlay.show();\n        try {",
+   "old": "        this.#overlay.opacity = 255;\n        this.#panel.translation_y = 0;\n        this.#overlay.show();\n        if (!this.#hold.take",
+   "new": "        this.#entry.set_text('');\n        this.#overlay.opacity = 255;\n        this.#panel.translation_y = 0;\n        this.#overlay.show();\n        if (!this.#hold.take",
    "command": [
     "env",
     "FILES_PARTS=preview",
@@ -310,7 +310,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the keyboard is not taken back after the preview",
-   "old": "        this.#isOpen = true;\n        this.#entry.grab_key_focus();\n        this.#stopFocusWatch = compat.connectKeyFocus(() => this.#checkFocus());\n        // The same search",
+   "old": "        this.#isOpen = true;\n        this.#entry.grab_key_focus();\n        this.#hold.watchFocus(() => this.#checkFocus());\n        // The same search",
    "new": "        this.#isOpen = true;\n        // The same search",
    "command": [
     "env",
@@ -382,8 +382,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "choosing a type does not complete the field",
-   "old": "        if (typeof item.result.completesTo === 'string') {\n            this.#entry.set_text(item.result.completesTo);",
-   "new": "        if (typeof item.result.completesTo === 'string') {\n            this.#entry.set_text('');",
+   "old": "        if (typeof item.result.completesTo === 'string') {\n            this.#completeWith(item.result.completesTo);",
+   "new": "        if (typeof item.result.completesTo === 'string') {\n            this.#completeWith('');",
    "command": [
     "env",
     "FILES_PARTS=types",
@@ -404,7 +404,7 @@
    ]
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/search-field.js",
    "label": "the label is not shown",
    "old": "            this.#typeLabel.show();",
    "new": "            this.#typeLabel.hide();",
@@ -490,7 +490,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "choosing another source keeps the type of file",
-   "old": "        if (this.#typeChip !== null) {\n            this.#typeChip = null;\n            this.#typeLabel?.hide();\n        }\n        this.#filter = id;",
+   "old": "        if (this.#typeChip !== null) {\n            this.#typeChip = null;\n            this.#field?.setType(null);\n        }\n        this.#filter = id;",
    "new": "        this.#filter = id;",
    "command": [
     "env",
@@ -806,7 +806,7 @@
    ]
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/help-bar.js",
    "label": "the help bar is never shown",
    "old": "        bar.visible = items.length > 0;",
    "new": "        bar.visible = false;",
@@ -1142,7 +1142,7 @@
    ]
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/search-field.js",
    "label": "the rest of a path is never shown in grey",
    "old": "        ghost.visible = room > 8;",
    "new": "        ghost.visible = false;",
@@ -1154,7 +1154,7 @@
    ]
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/search-field.js",
    "label": "the grey rest is put under the cursor",
    "old": "        const after = x + (text.cursor_size > 0 ? text.cursor_size : 2) + 1;",
    "new": "        const after = x;",

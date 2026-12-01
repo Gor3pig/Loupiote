@@ -56,9 +56,9 @@
    ]
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/chips.js",
    "label": "a click on a chip does nothing",
-   "old": "                chip.connect('clicked', () => this.#setFilter(category.id));\n",
+   "old": "            chip.connect('clicked', () => onChoose(category.id));\n",
    "new": "",
    "command": [
     "env",
@@ -106,8 +106,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "there are no chips",
-   "old": "        if (this.#categories.length === 0) {\n            this.#chipBox.hide();",
-   "new": "        if (true) {\n            this.#chipBox.hide();",
+   "old": "        const chips = this.#categories.length === 0 ? [] :",
+   "new": "        const chips = true ? [] :",
    "command": [
     "env",
     "FILES_PARTS=categories",

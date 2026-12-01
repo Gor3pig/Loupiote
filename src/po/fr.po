@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 17:52+0100\n"
+"POT-Creation-Date: 2026-12-01 13:49+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -459,8 +459,8 @@ msgid ""
 "As the window, when it is blurred: its transparency and its blur. Otherwise "
 "the menu is opaque"
 msgstr ""
-"Comme la fenêtre quand elle est floutée : sa transparence et son flou. Sinon, "
-"le menu est opaque"
+"Comme la fenêtre quand elle est floutée : sa transparence et son flou. "
+"Sinon, le menu est opaque"
 
 #: src/prefs.js
 msgid "Window"
@@ -769,7 +769,7 @@ msgstr "Rechercher des applications"
 msgid "Search files"
 msgstr "Rechercher des fichiers"
 
-#: src/ui/launcher.js
+#: src/ui/launcher.js src/ui/search-field.js
 msgid "Search applications and files"
 msgstr "Rechercher des applications et des fichiers"
 
@@ -801,10 +801,6 @@ msgid "Previous search %d of %d"
 msgstr "Recherche précédente %d sur %d"
 
 #: src/ui/launcher.js
-msgid "Search"
-msgstr "Rechercher"
-
-#: src/ui/launcher.js
 msgid "Luciole search"
 msgstr "Recherche Luciole"
 
@@ -815,3 +811,7 @@ msgstr "Résultats"
 #: src/ui/results-view.js
 msgid "Top Hit"
 msgstr "Meilleur résultat"
+
+#: src/ui/search-field.js
+msgid "Search"
+msgstr "Rechercher"

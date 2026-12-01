@@ -1,10 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import Atk from 'gi://Atk';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
-import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
@@ -22,13 +20,16 @@ import * as compat from '../shell/compat.js';
 import {setBackgroundBlur, setBackgroundOpacity} from '../shell/appearance.js';
 import {ContextMenu, destroyClosedMenus} from '../shell/context-menu.js';
 import {describeWindow} from './a11y.js';
+import {CategoryChips} from './chips.js';
+import {Confirmation} from './confirmation.js';
+import {HelpBar} from './help-bar.js';
+import {KeyboardHold} from './keyboard-hold.js';
 import {ResultsView} from './results-view.js';
+import {SearchField} from './search-field.js';
 
 const OPEN_MS = 120;
 const CLOSE_MS = 90;
 const SLIDE_PX = 8;
-// Longest text the search field takes (typed or pasted); a query is a few words.
-const MAX_QUERY_LENGTH = 256;
 // How long "copied" stays on screen before the window closes.
 const CONFIRMATION_MS = 600;
 
@@ -84,7 +85,6 @@ export class Launcher {
     #typeChip = null;
     #chipPending = false;
     #idleIds = new Set();
-    #typeLabel = null;
     // The field's text before the last change, and whether the window is putting it back itself.
     #lastText = '';
     #restoring = false;
@@ -93,28 +93,24 @@ export class Launcher {
     #menuItem = null;
     // GNOME's menu, while it is open (see #openMenu).
     #popup = null;
-    #menuBox = null;
+    // "Path copied" and the like, for a moment before the window closes.
+    #confirmation = null;
     // The bar under the results: what Enter, Space and Ctrl+K do for the chosen result.
     #helpBar = null;
-    #menuRows = null;
     #confirmTimer = 0;
     #onFilter;
     #categories = [];
     #filter = null;
-    #chipBox = null;
-    #chips = new Map();
+    #chips = null;
     #emptyHint = null;
     #history = new HistoryCursor();
     #recalling = false;
-    #hint = null;
     #overlay = null;
     #panel = null;
+    #field = null;
     #entry = null;
-    // The rest of a path typed, in grey after the text: what Tab would add (see #updateGhost).
-    #ghost = null;
     #view = null;
-    #grab = null;
-    #stopFocusWatch = null;
+    #hold;
     #isOpen = false;
     #items = [];
     #merged = null;
@@ -153,6 +149,7 @@ export class Launcher {
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
         getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false}) {
         this.#log = log;
+        this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
         this.#onQuery = onQuery;
         this.#onActivate = onActivate;
@@ -223,10 +220,7 @@ export class Launcher {
         this.#settled = false;
         this.#overlay.show();
 
-        try {
-            this.#grab = compat.pushModal(this.#overlay);
-        } catch (error) {
-            this.#log.error('could not grab the keyboard', error);
+        if (!this.#hold.take(this.#overlay)) {
             this.#overlay.hide();
             return;
         }
@@ -235,7 +229,7 @@ export class Launcher {
         // If the keyboard goes anywhere else (the overview taking it, a dialog, a
         // widget that disappears), nothing typed would reach the launcher any more
         // and it could not even be closed with Escape: it closes instead.
-        this.#stopFocusWatch = compat.connectKeyFocus(() => this.#checkFocus());
+        this.#hold.watchFocus(() => this.#checkFocus());
         this.#log.debug('opened');
         // The clock of the "query to results" timings starts now, not at the last typed key.
         this.#queryAt = GLib.get_monotonic_time();
@@ -280,7 +274,7 @@ export class Launcher {
      * their categories anew and searches again for what the field holds.
      */
     sourcesChanged() {
-        if (!this.#isOpen || !this.#chipBox)
+        if (!this.#isOpen || !this.#chips)
             return;
         this.#buildChips();
         this.#searchAgain();
@@ -291,8 +285,7 @@ export class Launcher {
             return;
         this.#isOpen = false;
         this.#resetMenu();
-        this.#unwatchFocus();
-        this.#releaseGrab();
+        this.#hold.release();
         this.#view.clear();
         this.#view.resetHeight();
         this.#log.debug('closed');
@@ -356,8 +349,7 @@ export class Launcher {
         this.#isOpen = false;
         this.#resetMenu();
         destroyClosedMenus();
-        this.#unwatchFocus();
-        this.#releaseGrab();
+        this.#hold.release();
         if (this.#overlay) {
             this.#overlay.remove_all_transitions();
             this.#panel.remove_all_transitions();
@@ -365,8 +357,8 @@ export class Launcher {
         }
         this.#overlay = null;
         this.#panel = null;
+        this.#field = null;
         this.#entry = null;
-        this.#ghost = null;
         this.#view = null;
         this.#items = [];
     }
@@ -444,15 +436,13 @@ export class Launcher {
 
     // Puts a completion in the field, the cursor at its end: the search follows the new text.
     #completeWith(text) {
-        this.#entry.set_text(text);
-        this.#entry.clutter_text.set_cursor_position(-1);
+        this.#field.completeWith(text);
     }
 
     #activate(item) {
         // A type of file to choose ("/pdf "): it goes into the field, the window stays.
         if (typeof item.result.completesTo === 'string') {
-            this.#entry.set_text(item.result.completesTo);
-            this.#entry.clutter_text.set_cursor_position(-1);
+            this.#completeWith(item.result.completesTo);
             return;
         }
         const confirmation = this.#confirmationOf(item);
@@ -502,42 +492,15 @@ export class Launcher {
         const list = this.#log.guard('reading the categories', () => this.#getCategories(), []);
         this.#categories = Array.isArray(list) ? list : [];
         this.#emptyHint.hide();
-        this.#chipBox.destroy_all_children();
-        this.#chips.clear();
-        if (this.#categories.length === 0) {
-            this.#chipBox.hide();
-        } else {
-            const _ = this.#gettext;
-            for (const category of [{id: null, name: _('All')}, ...this.#categories]) {
-                const chip = new St.Button({
-                    style_class: 'luciole-chip',
-                    label: category.name,
-                    // Reached with Ctrl+digit or the pointer: Tab keeps jumping between sections.
-                    can_focus: false,
-                    reactive: true,
-                    track_hover: true,
-                });
-                chip.accessible_role = Atk.Role.TOGGLE_BUTTON;
-                chip.accessible_name = category.name;
-                chip.connect('clicked', () => this.#setFilter(category.id));
-                this.#chipBox.add_child(chip);
-                this.#chips.set(category.id, chip);
-            }
-            this.#chipBox.show();
-        }
+        const _ = this.#gettext;
+        const chips = this.#categories.length === 0 ? [] : [{id: null, name: _('All')}, ...this.#categories];
+        this.#chips.build(chips, id => this.#setFilter(id));
         this.#markChips();
         this.#updateFilterTexts();
     }
 
     #markChips() {
-        for (const [id, chip] of this.#chips) {
-            const selected = id === this.#filter;
-            chip.set_checked(selected);
-            if (selected)
-                chip.add_accessible_state(Atk.StateType.CHECKED);
-            else
-                chip.remove_accessible_state(Atk.StateType.CHECKED);
-        }
+        this.#chips.mark(this.#filter);
     }
 
     // Ctrl+0 (all), Ctrl+1, Ctrl+2... (the sources in order). True when the key was one of them.
@@ -558,7 +521,7 @@ export class Launcher {
         // A type of file means Files: choosing another source (or All) takes the type away.
         if (this.#typeChip !== null) {
             this.#typeChip = null;
-            this.#typeLabel?.hide();
+            this.#field?.setType(null);
         }
         this.#filter = id;
         this.#log.guard('restricting the search', () => this.#onFilter(id));
@@ -618,14 +581,9 @@ export class Launcher {
 
     #setTypeChip(typeId) {
         this.#typeChip = typeId;
-        if (!this.#typeLabel)
+        if (!this.#field)
             return;
-        if (typeId === null) {
-            this.#typeLabel.hide();
-        } else {
-            this.#typeLabel.set_text(typeLabels(this.#gettext)[typeId] ?? typePrefix(typeId, this.#gettext).trim());
-            this.#typeLabel.show();
-        }
+        this.#field.setType(typeId === null ? null : typeLabels(this.#gettext)[typeId] ?? typePrefix(typeId, this.#gettext).trim());
         // Files only (folders only for "/folders", when they are a source), while a type of file is
         // chosen: the category says so too.
         const folders = typeId === 'folders' && this.#categories.some(category => category.id === 'folders');
@@ -675,8 +633,7 @@ export class Launcher {
         this.#hideMenu();
         this.#isOpen = false;
         this.#suspended = true;
-        this.#unwatchFocus();
-        this.#releaseGrab();
+        this.#hold.release();
         this.#overlay.remove_all_transitions();
         // Hidden while the preview is on screen: whenever the previewer's window comes (it may take
         // seconds to start), nothing of Luciole can be over it.
@@ -698,16 +655,13 @@ export class Launcher {
         this.#overlay.opacity = 255;
         this.#panel.translation_y = 0;
         this.#overlay.show();
-        try {
-            this.#grab = compat.pushModal(this.#overlay);
-        } catch (error) {
-            this.#log.error('could not grab the keyboard', error);
+        if (!this.#hold.take(this.#overlay)) {
             this.#overlay.hide();
             return;
         }
         this.#isOpen = true;
         this.#entry.grab_key_focus();
-        this.#stopFocusWatch = compat.connectKeyFocus(() => this.#checkFocus());
+        this.#hold.watchFocus(() => this.#checkFocus());
         // The same search, the same file chosen.
         this.#view.select(this.#selectedKey);
     }
@@ -879,11 +833,7 @@ export class Launcher {
         // The window is about to close: what is typed meanwhile must not change the search.
         this.#entry.clutter_text.editable = false;
         this.#presentMenuBox();
-        this.#menuRows.destroy_all_children();
-        const row = new St.BoxLayout({style_class: 'luciole-menu-confirmation'});
-        row.add_child(new St.Icon({icon_name: 'object-select-symbolic', style_class: 'luciole-menu-check'}));
-        row.add_child(new St.Label({text, y_align: Clutter.ActorAlign.CENTER}));
-        this.#menuRows.add_child(row);
+        this.#confirmation.say(text);
         this.#confirmTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, CONFIRMATION_MS, () => {
             this.#confirmTimer = 0;
             this.close();
@@ -893,17 +843,17 @@ export class Launcher {
 
     // The confirmation ("Path copied") in place of the chips and the results.
     #presentMenuBox() {
-        this.#chipBox.hide();
-        this.#helpBar.hide();
+        this.#chips.actor.hide();
+        this.#helpBar.actor.hide();
         this.#emptyHint.hide();
         this.#view.actor.hide();
-        this.#menuBox.show();
+        this.#confirmation.actor.show();
     }
 
     #hideMenu() {
-        this.#menuBox.hide();
+        this.#confirmation.actor.hide();
         this.#view.actor.show();
-        this.#chipBox.visible = this.#categories.length > 0;
+        this.#chips.actor.visible = this.#categories.length > 0;
         this.#updateHelpBar();
     }
 
@@ -957,23 +907,17 @@ export class Launcher {
     }
 
     #showHint() {
-        if (!this.#hint)
+        if (!this.#field)
             return;
         const where = this.#history.where(this.#queries());
-        if (!where) {
-            this.#hint.hide();
-            return;
-        }
         const _ = this.#gettext;
-        this.#hint.set_text(_('Previous search %d of %d').format(where.position, where.total));
-        this.#hint.show();
+        this.#field.setHistoryHint(where ? _('Previous search %d of %d').format(where.position, where.total) : null);
     }
 
     // Says what the keys do for the chosen result; hidden when none is chosen, or while a
     // confirmation is shown.
     #updateHelpBar() {
-        const bar = this.#helpBar;
-        if (!bar)
+        if (!this.#helpBar)
             return;
         const item = this.#selectedItem();
         const items = this.#confirmTimer ? [] : helpItems(item, {
@@ -981,45 +925,15 @@ export class Launcher {
             spacePreviews: this.#navigated,
             gettext: this.#gettext,
         });
-        bar.destroy_all_children();
-        // The bar spans the window (its line above too), its words on the right.
-        bar.add_child(new St.Widget({x_expand: true}));
-        for (const {label, key} of items) {
-            const pair = new St.BoxLayout({style_class: 'luciole-help-item'});
-            pair.add_child(new St.Label({text: label, style_class: 'luciole-help-label', y_align: Clutter.ActorAlign.CENTER}));
-            pair.add_child(new St.Label({text: key, style_class: 'luciole-help-key', y_align: Clutter.ActorAlign.CENTER}));
-            bar.add_child(pair);
-        }
-        bar.visible = items.length > 0;
+        this.#helpBar.show(items);
         this.#updateGhost();
     }
 
     // In grey after the text, the rest of the chosen path ("~/Doc" + "uments/"), where the text ends.
-    // Nothing when the cursor is not at the end, or the field scrolled (the text is too long).
     #updateGhost() {
-        const ghost = this.#ghost;
-        if (!ghost)
+        if (!this.#field)
             return;
-        const text = this.#entry.clutter_text;
-        const value = text.get_text();
-        const rest = ghostSuffix(value, this.#selectedItem()?.result?.tabCompletesTo);
-        const atEnd = text.get_cursor_position() === -1 || text.get_cursor_position() === value.length;
-        const [found, x, y] = rest !== '' && atEnd ? text.position_to_coords(-1) : [false, 0, 0];
-        if (!found) {
-            ghost.hide();
-            return;
-        }
-        // Just past the cursor (2 pixels wide unless the theme says otherwise), not under it.
-        const after = x + (text.cursor_size > 0 ? text.cursor_size : 2) + 1;
-        const [textX, textY] = text.get_transformed_position();
-        const [layerX, layerY] = ghost.get_parent().get_transformed_position();
-        const room = text.get_transformed_size()[0] - after;
-        ghost.set_text(rest);
-        ghost.set_position(Math.round(textX - layerX + after), Math.round(textY - layerY + y));
-        // Only what fits in the field is shown.
-        ghost.set_width(Math.max(0, Math.floor(room)));
-        ghost.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-        ghost.visible = room > 8;
+        this.#field.showRest(ghostSuffix(this.#entry.get_text(), this.#selectedItem()?.result?.tabCompletesTo));
     }
 
     #checkFocus() {
@@ -1033,25 +947,6 @@ export class Launcher {
             return;
         this.#log.debug('keyboard focus left the launcher');
         this.close();
-    }
-
-    #unwatchFocus() {
-        const stop = this.#stopFocusWatch;
-        this.#stopFocusWatch = null;
-        if (stop)
-            stop();
-    }
-
-    #releaseGrab() {
-        const grab = this.#grab;
-        this.#grab = null;
-        if (!grab)
-            return;
-        try {
-            compat.popModal(grab);
-        } catch (error) {
-            this.#log.error('could not release the keyboard', error);
-        }
     }
 
     #place() {
@@ -1077,27 +972,9 @@ export class Launcher {
             return;
 
         const _ = this.#gettext;
-        const entry = new St.Entry({
-            style_class: 'luciole-entry',
-            hint_text: _('Search applications and files'),
-            can_focus: true,
-            x_expand: true,
-        });
-        // The search icon, and the type of file the search is restricted to ("PDF"), when there is one.
-        const prefix = new St.BoxLayout({y_align: Clutter.ActorAlign.CENTER});
-        prefix.add_child(new St.Icon({
-            style_class: 'luciole-entry-icon',
-            icon_name: 'edit-find-symbolic',
-        }));
-        const typeLabel = new St.Label({style_class: 'luciole-type-chip', y_align: Clutter.ActorAlign.CENTER, visible: false});
-        prefix.add_child(typeLabel);
-        entry.set_primary_icon(prefix);
-        this.#typeLabel = typeLabel;
-        entry.accessible_name = _('Search');
-        // Shown while a remembered search is on screen (see #recall).
-        const hint = new St.Label({style_class: 'luciole-history-hint', y_align: Clutter.ActorAlign.CENTER, visible: false});
-        entry.set_secondary_icon(hint);
-        this.#hint = hint;
+        const field = new SearchField(this.#gettext);
+        const entry = field.entry;
+        this.#field = field;
 
         const view = new ResultsView({
             gettext: this.#gettext,
@@ -1110,35 +987,20 @@ export class Launcher {
             orientation: Clutter.Orientation.VERTICAL,
             reactive: true,
         });
-        const chipBox = new St.BoxLayout({style_class: 'luciole-chips', visible: false});
+        const chips = new CategoryChips();
         const emptyHint = new St.Label({style_class: 'luciole-empty-hint', visible: false});
-        // The field, with the rest of a path typed shown in grey over it, after the text.
-        const entryBox = new St.Widget({layout_manager: new Clutter.BinLayout(), x_expand: true});
-        entryBox.add_child(entry);
-        // Over the field, a layer of its size where the grey text is put where the text ends.
-        // (Bound to the field itself: laid out by its own content, it would move when that changes.)
-        const ghostLayer = new Clutter.Actor();
-        ghostLayer.add_constraint(new Clutter.BindConstraint({source: entry, coordinate: Clutter.BindCoordinate.ALL}));
-        const ghost = new St.Label({style_class: 'luciole-entry-ghost', visible: false});
-        ghostLayer.add_child(ghost);
-        entryBox.add_child(ghostLayer);
-        this.#ghost = ghost;
-        panel.add_child(entryBox);
-        panel.add_child(chipBox);
+        const helpBar = new HelpBar();
+        const confirmation = new Confirmation();
+        panel.add_child(field.actor);
+        panel.add_child(chips.actor);
         panel.add_child(emptyHint);
         panel.add_child(view.actor);
-        const helpBar = new St.BoxLayout({style_class: 'luciole-help-bar', x_expand: true, visible: false});
-        panel.add_child(helpBar);
-        this.#helpBar = helpBar;
-        // Where "Path copied" (and the like) is said for a moment before the window closes.
-        const menuBox = new St.BoxLayout({style_class: 'luciole-menu', orientation: Clutter.Orientation.VERTICAL, visible: false});
-        const menuRows = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL});
-        menuBox.add_child(menuRows);
-        panel.add_child(menuBox);
-        this.#menuBox = menuBox;
-        this.#menuRows = menuRows;
-        this.#chipBox = chipBox;
+        panel.add_child(helpBar.actor);
+        panel.add_child(confirmation.actor);
+        this.#chips = chips;
         this.#emptyHint = emptyHint;
+        this.#helpBar = helpBar;
+        this.#confirmation = confirmation;
 
         // A vertical box stacks its child from the top; x_align centres it.
         // (St.Bin ignores the alignment here, so it is not used.)
@@ -1153,7 +1015,6 @@ export class Launcher {
         describeWindow(overlay, _('Luciole search'));
 
         const text = entry.clutter_text;
-        text.max_length = MAX_QUERY_LENGTH;
         text.connect('text-changed', () => {
             // Characters reach the field through the input method, not as key presses, so Space is
             // caught here: once a file was chosen with the arrows, a space just added shows the

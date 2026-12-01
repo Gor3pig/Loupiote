@@ -23,7 +23,7 @@
   {
    "file": "src/ui/launcher.js",
    "label": "keyboard focus not watched",
-   "old": "        this.#stopFocusWatch = compat.connectKeyFocus(() => this.#checkFocus());\n        this.#log.debug('opened');",
+   "old": "        this.#hold.watchFocus(() => this.#checkFocus());\n        this.#log.debug('opened');",
    "new": "        this.#log.debug('opened');"
   },
   {
@@ -63,9 +63,9 @@
    "new": ""
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/search-field.js",
    "label": "the search field is not capped",
-   "old": "        text.max_length = MAX_QUERY_LENGTH;\n",
+   "old": "        entry.clutter_text.max_length = MAX_QUERY_LENGTH;\n",
    "new": ""
   },
   {

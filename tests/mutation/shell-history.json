@@ -38,9 +38,9 @@
    "new": "            if (true) {\n                this.#history.reset();"
   },
   {
-   "file": "src/ui/launcher.js",
+   "file": "src/ui/search-field.js",
    "label": "the hint never shows",
-   "old": "        this.#hint.set_text(_('Previous search %d of %d').format(where.position, where.total));\n        this.#hint.show();",
+   "old": "        this.#hint.set_text(text);\n        this.#hint.show();",
    "new": "        this.#hint.hide();"
   },
   {
