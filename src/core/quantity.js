@@ -86,7 +86,11 @@ const PERCENT_WORDS = new Set(['%', 'pourcent', 'pourcents', 'percent', 'pct']);
 // they are said in words before anything is folded: "100 mbit / s". A rate needs no number before
 // it ("en Mb/s"); a size does ("4 Go": "Go" and "To" are words otherwise). Without a capital, only
 // "k" is a prefix, and "mb/s" is read as bits.
-function sayDataUnits(text) {
+function sayDataUnits(raw) {
+    // In capitals only, the case says nothing: "GO" is bytes. (A rate, "MB/S", is bits or bytes: left alone.)
+    const text = raw !== raw.toLowerCase() && raw === raw.toUpperCase()
+        ? raw.replace(/(?<=\d\s*)([KMGT])O(?![A-Za-z])(?!\s*\d)/g, '$1o')
+        : raw;
     const names = {k: 'k', K: 'k', m: 'm', M: 'm', g: 'g', G: 'g', t: 't', T: 't'};
     const say = (prefix, kind, rate) => {
         const bit = ['b', 'bit', 'bits'].includes(kind);
@@ -142,6 +146,10 @@ function readDuration(words, i) {
     let match = /^(\d+)h(\d{1,2})$/.exec(word);
     if (match && Number(match[2]) <= 59)
         return [Number(match[1]) * 3600 + Number(match[2]) * 60, 1];
+    // "4min45": minutes and seconds.
+    match = /^(\d+)min(\d{1,2})$/.exec(word);
+    if (match && Number(match[2]) <= 59)
+        return [Number(match[1]) * 60 + Number(match[2]), 1];
     match = /^(\d+(?:[.,]\d+)?)(h|min|mn|s|sec)$/.exec(word);
     if (match)
         return [toNumber(match[1]) * UNITS.get(match[2]).size, 1];

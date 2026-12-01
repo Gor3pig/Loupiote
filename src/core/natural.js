@@ -8,6 +8,7 @@ import {bareDate, evaluateCalendar} from './calendar.js';
 import {formatDay} from './datetime.js';
 import {evaluateDurations} from './durations.js';
 import {evaluateMoney} from './money.js';
+import {evaluateTravel} from './travel.js';
 import {tokenize} from './phrase.js';
 import {quantify} from './quantity.js';
 
@@ -66,7 +67,7 @@ function context({now, zone, locale, gettext}) {
 // The sentences about amounts: money, trips, transfers, hardware, numbers.
 function evaluateAmounts(text, ctx) {
     const tokens = quantify(text);
-    return tokens ? evaluateMoney(tokens, ctx) : null;
+    return tokens ? evaluateTravel(tokens, ctx) ?? evaluateMoney(tokens, ctx) : null;
 }
 
 /**

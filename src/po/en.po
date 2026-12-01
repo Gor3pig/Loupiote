@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 21:53+0100\n"
+"POT-Creation-Date: 2026-12-01 22:06+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -477,6 +477,63 @@ msgstr "asks for confirmation"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/core/travel.js
+msgid "{size} at {rate}"
+msgstr "{size} at {rate}"
+
+#: src/core/travel.js
+msgid "{size} in {time}"
+msgstr "{size} in {time}"
+
+#. Translators: the symbols of bytes and their multiples (French: o, Ko, Mo...).
+#: src/core/travel.js src/providers/calc.js
+msgid "B"
+msgstr "B"
+
+#: src/core/travel.js src/providers/calc.js
+msgid "kB"
+msgstr "kB"
+
+#: src/core/travel.js src/providers/calc.js
+msgid "MB"
+msgstr "MB"
+
+#: src/core/travel.js src/providers/calc.js
+msgid "GB"
+msgstr "GB"
+
+#: src/core/travel.js src/providers/calc.js
+msgid "TB"
+msgstr "TB"
+
+#: src/core/travel.js
+msgid "{rate} for {time}"
+msgstr "{rate} for {time}"
+
+#: src/core/travel.js
+msgid "{size} per period"
+msgstr "{size} per period"
+
+#: src/core/travel.js
+msgid "{distance} at {speed} · {time}"
+msgstr "{distance} at {speed} · {time}"
+
+#: src/core/travel.js
+msgid "{distance} in {time} · {speed}"
+msgstr "{distance} in {time} · {speed}"
+
+#: src/core/travel.js
+msgid "{distance} in {time}"
+msgstr "{distance} in {time}"
+
+#: src/core/travel.js
+msgid "{distance} at {pace}"
+msgstr "{distance} at {pace}"
+
+#: src/core/travel.js
+msgid "{distance} at {consumption} L/100 km"
+msgstr "{distance} at {consumption} L/100 km"
+
 #: src/core/type-filter.js
 msgid "Images"
 msgstr "Images"
@@ -861,27 +918,6 @@ msgstr "Remove"
 #: src/prefs.js
 msgid "Choose a Folder to Exclude"
 msgstr "Choose a Folder to Exclude"
-
-#. Translators: the symbols of bytes and their multiples (French: o, Ko, Mo...).
-#: src/providers/calc.js
-msgid "B"
-msgstr "B"
-
-#: src/providers/calc.js
-msgid "kB"
-msgstr "kB"
-
-#: src/providers/calc.js
-msgid "MB"
-msgstr "MB"
-
-#: src/providers/calc.js
-msgid "GB"
-msgstr "GB"
-
-#: src/providers/calc.js
-msgid "TB"
-msgstr "TB"
 
 #: src/providers/calc.js
 msgid "KiB"

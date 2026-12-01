@@ -1,0 +1,1168 @@
+{
+ "description": "Mutants for the calculations on trips, transfers and fuel (travel.js, answers.js): operators, comparisons and limits of each line, all killed by tests/travel.test.js. Not listed because equivalent or redundant: guards a later check repeats, the limit on the number of tokens (a longer sentence holds a word that is refused anyway), the check of a unit that the unit table already refuses, the order of a currency sign and a number. Checked one by one.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:16 === -> !==",
+   "old": "> token?.type === ",
+   "new": "> token?.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:18 === -> !==",
+   "old": "(token.type === ",
+   "new": "(token.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:18 === -> !==",
+   "old": ": token.type === ",
+   "new": ": token.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:18 === -> !==",
+   "old": ": token.type === 'qty' && token.unit.kind === ",
+   "new": ": token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:18 && -> ||",
+   "old": ": token.type === 'qty' && ",
+   "new": ": token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:18 * -> /",
+   "old": " token.v * ",
+   "new": " token.v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:19 !== -> ===",
+   "old": "n) !== ",
+   "new": "n) === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:30 === -> !==",
+   "old": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));",
+   "new": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type !== 'qty' && ['bit', 'byte'].includes(token.unit.kind));"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:30 && -> ||",
+   "old": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));",
+   "new": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' || ['bit', 'byte'].includes(token.unit.kind));"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:31 === -> !==",
+   "old": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:31 === -> !==",
+   "old": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:31 && -> ||",
+   "old": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "r(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:33 !== -> ===",
+   "old": "zes.length !== ",
+   "new": "zes.length === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:35 * -> /",
+   "old": "s = sizes[0].v * ",
+   "new": "s = sizes[0].v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:38 === -> !==",
+   "old": "    if (rates.length === 1 && d",
+   "new": "    if (rates.length !== 1 && d"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:38 === -> !==",
+   "old": "tes.length === 1 && durations.length === ",
+   "new": "tes.length === 1 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:38 && -> ||",
+   "old": "    if (rates.length === 1 && d",
+   "new": "    if (rates.length === 1 || d"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:39 * -> /",
+   "old": "d = rates[0].v * ",
+   "new": "d = rates[0].v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:40 > -> >=",
+   "old": "(perSecond > ",
+   "new": "(perSecond >= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:45 === -> !==",
+   "old": "    if (rates.length === 0",
+   "new": "    if (rates.length !== 0"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:45 === -> !==",
+   "old": "0 && durations.length === ",
+   "new": "0 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:45 && -> ||",
+   "old": "(rates.length === 0 && ",
+   "new": "(rates.length === 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:45 && -> ||",
+   "old": "0 && durations.length === 1 && ",
+   "new": "0 && durations.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:47 > -> >=",
+   "old": "(seconds > ",
+   "new": "(seconds >= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:63 < -> <=",
+   "old": "i < ",
+   "new": "i <= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:65 + -> -",
+   "old": "tOf(tokens[i + ",
+   "new": "tOf(tokens[i - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:66 === -> !==",
+   "old": "?.kind === ",
+   "new": "?.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:69 === -> !==",
+   "old": "i].type === ",
+   "new": "i].type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:69 === -> !==",
+   "old": "].unit.kind === ",
+   "new": "].unit.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:69 === -> !==",
+   "old": "].v === ",
+   "new": "].v !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:69 === -> !==",
+   "old": "1].type === ",
+   "new": "1].type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:69 - -> +",
+   "old": " tokens[i - ",
+   "new": " tokens[i + "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:70 - -> +",
+   "old": "(tokens[i - ",
+   "new": "(tokens[i + "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:77 === -> !==",
+   "old": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));",
+   "new": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type !== 'qty' && ['bit', 'byte'].includes(token.unit.kind));"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:77 && -> ||",
+   "old": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));",
+   "new": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' || ['bit', 'byte'].includes(token.unit.kind));"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:78 === -> !==",
+   "old": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:78 === -> !==",
+   "old": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:78 && -> ||",
+   "old": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');",
+   "new": "e(tokens, ctx) {\n    const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));\n    const rates = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'rate');"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:83 === -> !==",
+   "old": "    if (rates.length === 1 && s",
+   "new": "    if (rates.length !== 1 && s"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:83 === -> !==",
+   "old": " sizes.length === ",
+   "new": " sizes.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:83 && -> ||",
+   "old": "    if (rates.length === 1 && s",
+   "new": "    if (rates.length === 1 || s"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:85 !== -> ===",
+   "old": "g.length !== ",
+   "new": "g.length === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:88 * -> /",
+   "old": "s = rates[0].v * ",
+   "new": "s = rates[0].v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:88 * -> /",
+   "old": "e * ",
+   "new": "e / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:95 === -> !==",
+   "old": "(sizes.length === ",
+   "new": "(sizes.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:95 === -> !==",
+   "old": " rates.length === ",
+   "new": " rates.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:95 && -> ||",
+   "old": "zes.length === 1 && ",
+   "new": "zes.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:95 && -> ||",
+   "old": " rates.length === 0 && ",
+   "new": " rates.length === 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:96 * -> /",
+   "old": "d = sizes[0].v * ",
+   "new": "d = sizes[0].v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:114 1000 -> 1001",
+   "old": "1000",
+   "new": "1001"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:114 1000 -> 999",
+   "old": "1000",
+   "new": "999"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:118 === -> !==",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
+   "new": "    const distances = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'length' "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:118 === -> !==",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
+   "new": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'length' "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:118 && -> ||",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
+   "new": "    const distances = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'length' "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:118 && -> ||",
+   "old": "h' && ",
+   "new": "h' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:119 === -> !==",
+   "old": "ds = tokens.filter(token => token.type === ",
+   "new": "ds = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:119 === -> !==",
+   "old": "ds = tokens.filter(token => token.type === 'qty' && token.unit.kind === ",
+   "new": "ds = tokens.filter(token => token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:119 && -> ||",
+   "old": "ds = tokens.filter(token => token.type === 'qty' && ",
+   "new": "ds = tokens.filter(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:120 * -> /",
+   "old": "00 * ",
+   "new": "00 / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:124 === -> !==",
+   "old": "ze === ",
+   "new": "ze !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:124 || -> &&",
+   "old": "E || ",
+   "new": "E && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:124 - -> +",
+   "old": "e - ",
+   "new": "e + "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:131 === -> !==",
+   "old": "    if (distances.length === 1 && s",
+   "new": "    if (distances.length !== 1 && s"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:131 === -> !==",
+   "old": "es.length === 1 && speeds.length === ",
+   "new": "es.length === 1 && speeds.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:131 === -> !==",
+   "old": " speeds.length === 1 && durations.length === ",
+   "new": " speeds.length === 1 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:131 && -> ||",
+   "old": "    if (distances.length === 1 && s",
+   "new": "    if (distances.length === 1 || s"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:131 && -> ||",
+   "old": " speeds.length === 1 && ",
+   "new": " speeds.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:132 * -> /",
+   "old": "ns.length === 0) {\n        meters = distances[0].v * distances[0].unit.size;",
+   "new": "ns.length === 0) {\n        meters = distances[0].v / distances[0].unit.size;"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:133 * -> /",
+   "old": ";\n        perSecond = speeds[0].v * speeds[0].unit.size;",
+   "new": ";\n        perSecond = speeds[0].v / speeds[0].unit.size;"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:135 === -> !==",
+   "old": "e if (distances.length === ",
+   "new": "e if (distances.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:135 === -> !==",
+   "old": "e if (distances.length === 1 && durations.length === ",
+   "new": "e if (distances.length === 1 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:135 === -> !==",
+   "old": "ns.length === 1 && speeds.length === ",
+   "new": "ns.length === 1 && speeds.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:135 && -> ||",
+   "old": "e if (distances.length === 1 && ",
+   "new": "e if (distances.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:135 && -> ||",
+   "old": "es.length === 1 && durations.length === 1 && ",
+   "new": "es.length === 1 && durations.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:136 * -> /",
+   "old": "ds.length === 0) {\n        meters = distances[0].v * distances[0].unit.size;",
+   "new": "ds.length === 0) {\n        meters = distances[0].v / distances[0].unit.size;"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:139 === -> !==",
+   "old": "(speeds.length === ",
+   "new": "(speeds.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:139 === -> !==",
+   "old": "(speeds.length === 1 && durations.length === ",
+   "new": "(speeds.length === 1 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:139 === -> !==",
+   "old": "& distances.length === ",
+   "new": "& distances.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:139 && -> ||",
+   "old": "(speeds.length === 1 && ",
+   "new": "(speeds.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:139 && -> ||",
+   "old": "ds.length === 1 && durations.length === 1 && ",
+   "new": "ds.length === 1 && durations.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:140 * -> /",
+   "old": "{\n        perSecond = speeds[0].v * speeds[0].unit.size;",
+   "new": "{\n        perSecond = speeds[0].v / speeds[0].unit.size;"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:142 * -> /",
+   "old": "= perSecond * ",
+   "new": "= perSecond / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:146 && -> ||",
+   "old": "rs > 0 && ",
+   "new": "rs > 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:146 && -> ||",
+   "old": "ds > 0 && ",
+   "new": "ds > 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:146 && -> ||",
+   "old": "d > 0 && ",
+   "new": "d > 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:146 && -> ||",
+   "old": "s) && ",
+   "new": "s) || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:148 * -> /",
+   "old": "M, kmh: perSecond * ",
+   "new": "M, kmh: perSecond / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:154 === -> !==",
+   "old": "    if (distances.length === 1 && d",
+   "new": "    if (distances.length !== 1 && d"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:154 === -> !==",
+   "old": "  if (distances.length === 1 && durations.length === ",
+   "new": "  if (distances.length === 1 && durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:154 && -> ||",
+   "old": "    if (distances.length === 1 && d",
+   "new": "    if (distances.length === 1 || d"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:158 * -> /",
+   "old": "{seconds_per_km: secondsPerKm, kmh: perSecond * ",
+   "new": "{seconds_per_km: secondsPerKm, kmh: perSecond / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:163 === -> !==",
+   "old": "= distances.length === ",
+   "new": "= distances.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:163 === -> !==",
+   "old": ": durations.length === ",
+   "new": ": durations.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:170 === -> !==",
+   "old": "    if (token?.type === 'r",
+   "new": "    if (token?.type !== 'r"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:170 < -> <=",
+   "old": "b < ",
+   "new": "b <= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:170 && -> ||",
+   "old": "?.type === 'ratio' && ",
+   "new": "?.type === 'ratio' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:170 60 -> 61",
+   "old": "b < 60",
+   "new": "b < 61"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:171 + -> -",
+   "old": "a * 60 + ",
+   "new": "a * 60 - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:171 * -> /",
+   "old": "n.a * ",
+   "new": "n.a / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:172 === -> !==",
+   "old": "    if (token?.type === 'w",
+   "new": "    if (token?.type !== 'w"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:174 && -> ||",
+   "old": "h && ",
+   "new": "h || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:175 + -> -",
+   "old": ") * 60 + ",
+   "new": ") * 60 - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:175 * -> /",
+   "old": ") * ",
+   "new": ") / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:177 === -> !==",
+   "old": "n token?.type === ",
+   "new": "n token?.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:185 === -> !==",
+   "old": "x) === ",
+   "new": "x) !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:191 === -> !==",
+   "old": "mes.length === ",
+   "new": "mes.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:191 === -> !==",
+   "old": "[1]) === ",
+   "new": "[1]) !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:191 && -> ||",
+   "old": "e)) && ",
+   "new": "e)) || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:191 || -> &&",
+   "old": "=== 1 || ",
+   "new": "=== 1 && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:191 + -> -",
+   "old": ") + ",
+   "new": ") - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:196 === -> !==",
+   "old": "d(token => token.type === ",
+   "new": "d(token => token.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:197 === -> !==",
+   "old": "hs = tokens.filter(token => token.type === ",
+   "new": "hs = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:197 === -> !==",
+   "old": "hs = tokens.filter(token => token.type === 'qty' && token.unit.kind === ",
+   "new": "hs = tokens.filter(token => token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:197 && -> ||",
+   "old": "hs = tokens.filter(token => token.type === 'qty' && ",
+   "new": "hs = tokens.filter(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:199 === -> !==",
+   "old": " 1]) === ",
+   "new": " 1]) !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:199 || -> &&",
+   "old": "ES) || ",
+   "new": "ES) && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:199 + -> -",
+   "old": "n)) && wordOf(tokens[i + ",
+   "new": "n)) && wordOf(tokens[i - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:200 === -> !==",
+   "old": "    if (meters === null && k",
+   "new": "    if (meters !== null && k"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:200 && -> ||",
+   "old": "    if (meters === null && k",
+   "new": "    if (meters === null || k"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:200 && -> ||",
+   "old": "k && ",
+   "new": "k || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:201 * -> /",
+   "old": "w * ",
+   "new": "w / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:202 === -> !==",
+   "old": "    if (meters === null && l",
+   "new": "    if (meters !== null && l"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:202 === -> !==",
+   "old": "hs.length === ",
+   "new": "hs.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:202 && -> ||",
+   "old": "    if (meters === null && l",
+   "new": "    if (meters === null || l"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:202 && -> ||",
+   "old": "hs.length === 1 && ",
+   "new": "hs.length === 1 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:203 * -> /",
+   "old": "hs[0].v * ",
+   "new": "hs[0].v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:204 > -> >=",
+   "old": "    if (!(meters > 0)",
+   "new": "    if (!(meters >= 0)"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:206 !== -> ===",
+   "old": "x) !== ",
+   "new": "x) === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:207 !== -> ===",
+   "old": "t.length !== ",
+   "new": "t.length === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:211 - -> +",
+   "old": "ex - ",
+   "new": "ex + "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:212 === -> !==",
+   "old": "l = tokens[index].type === ",
+   "new": "l = tokens[index].type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:212 && -> ||",
+   "old": "].type === 'ratio' && ",
+   "new": "].type === 'ratio' || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:213 + -> -",
+   "old": "00 + ",
+   "new": "00 - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:213 * -> /",
+   "old": "].a * ",
+   "new": "].a / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:213 * -> /",
+   "old": "b * ",
+   "new": "b / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:215 === -> !==",
+   "old": "n = tokens[index].type === ",
+   "new": "n = tokens[index].type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:216 && -> ||",
+   "old": "n && ",
+   "new": "n || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:216 && -> ||",
+   "old": "e) && ",
+   "new": "e) || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:216 || -> &&",
+   "old": "l || ",
+   "new": "l && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:219 * -> /",
+   "old": "/ given * ",
+   "new": "/ given / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:222 * -> /",
+   "old": "= given * ",
+   "new": "= given / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:237 === -> !==",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
+   "new": "    const distances = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'length')"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:237 === -> !==",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
+   "new": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'length')"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:237 && -> ||",
+   "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
+   "new": "    const distances = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'length')"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 !== -> ===",
+   "old": "mes.length !== ",
+   "new": "mes.length === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 > -> >=",
+   "old": "es.length > ",
+   "new": "es.length >= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 < -> <=",
+   "old": "h < ",
+   "new": "h <= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 || -> &&",
+   "old": "< 1 || ",
+   "new": "< 1 && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 || -> &&",
+   "old": "mes.length !== 1 || ",
+   "new": "mes.length !== 1 && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 2 -> 3",
+   "old": "> 2",
+   "new": "> 3"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:239 2 -> 1",
+   "old": "> 2",
+   "new": "> 1"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:243 + -> -",
+   "old": "t = tokens[at + ",
+   "new": "t = tokens[at - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:244 + -> -",
+   "old": "d = tokens[at + ",
+   "new": "d = tokens[at - "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:245 === -> !==",
+   "old": "t?.type === ",
+   "new": "t?.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:245 === -> !==",
+   "old": "p === ",
+   "new": "p !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:245 || -> &&",
+   "old": "' || ",
+   "new": "' && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 === -> !==",
+   "old": "= hundred?.type === ",
+   "new": "= hundred?.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 === -> !==",
+   "old": "m' && hundred.v === ",
+   "new": "m' && hundred.v !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 === -> !==",
+   "old": "| hundred?.type === ",
+   "new": "| hundred?.type !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 === -> !==",
+   "old": "y' && hundred.v === ",
+   "new": "y' && hundred.v !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 === -> !==",
+   "old": "d.unit.kind === ",
+   "new": "d.unit.kind !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 || -> &&",
+   "old": "0 || ",
+   "new": "0 && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 100 -> 101",
+   "old": "m' && hundred.v === 100",
+   "new": "m' && hundred.v === 101"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 100 -> 99",
+   "old": "m' && hundred.v === 100",
+   "new": "m' && hundred.v === 99"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 100 -> 101",
+   "old": "y' && hundred.v === 100",
+   "new": "y' && hundred.v === 101"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:246 100 -> 99",
+   "old": "y' && hundred.v === 100",
+   "new": "y' && hundred.v === 99"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:247 || -> &&",
+   "old": "ted || ",
+   "new": "ted && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:250 !== -> ===",
+   "old": "> token !== ",
+   "new": "> token === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:251 > -> >=",
+   "old": "ed > ",
+   "new": "ed >= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:251 || -> &&",
+   "old": "e || ",
+   "new": "e && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:253 * -> /",
+   "old": "e.v * ",
+   "new": "e.v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:254 * -> /",
+   "old": "eters * ",
+   "new": "eters / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:256 === -> !==",
+   "old": "n === ",
+   "new": "n !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:256 !== -> ===",
+   "old": "& token !== ",
+   "new": "& token === "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:256 && -> ||",
+   "old": "n) && ",
+   "new": "n) || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:256 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:256 && -> ||",
+   "old": "x > 0 && ",
+   "new": "x > 0 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:257 === -> !==",
+   "old": "t.length === ",
+   "new": "t.length !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:258 > -> >=",
+   "old": "t.length > ",
+   "new": "t.length >= "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:262 === -> !==",
+   "old": "s = price === ",
+   "new": "s = price !== "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:262 * -> /",
+   "old": " liters * ",
+   "new": " liters / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:263 === -> !==",
+   "old": "t = price === ",
+   "new": "t = price !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:17 === -> !==",
+   "old": "?.type === ",
+   "new": "?.type !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 === -> !==",
+   "old": "n.type === ",
+   "new": "n.type !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 === -> !==",
+   "old": "d === ",
+   "new": "d !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 && -> ||",
+   "old": "' && ",
+   "new": "' || "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:28 > -> >=",
+   "old": "rs > ",
+   "new": "rs >= "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 === -> !==",
+   "old": "es === ",
+   "new": "es !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 === -> !==",
+   "old": "& seconds === ",
+   "new": "& seconds !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 && -> ||",
+   "old": "0 && ",
+   "new": "0 || "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:31 === -> !==",
+   "old": "n seconds === ",
+   "new": "n seconds !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:33 > -> >=",
+   "old": "es > ",
+   "new": "es >= "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:41 >= -> >",
+   "old": "d >= ",
+   "new": "d > "
+  }
+ ]
+}
