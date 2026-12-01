@@ -94,6 +94,7 @@ export class SearchController {
     #scored = new Map();
     #emptyQuery = true;
     #query = '';
+    #startedAt = 0;
     #filter = null;
     // The type of file the current search is restricted to ("/pdf ..."), or null.
     #typeFilter = null;
@@ -176,6 +177,7 @@ export class SearchController {
         this.#scored = new Map();
 
         this.#query = rawQuery.trim();
+        this.#startedAt = this.#scheduler.now();
         // "/" and the beginning of a type: the types to choose from, nothing searched.
         const typed = parseTypeQuery(rawQuery);
         if (typed?.suggestions) {
@@ -359,8 +361,11 @@ export class SearchController {
                     this.#log.warn(`provider "${provider.id}" gave no answer within ${provider.timeoutMs} ms`);
                 return;
             }
-            if (alive())
+            if (alive()) {
                 this.#accept(provider, outcome, matcher);
+                // How long each source took to answer, for the debug timings.
+                this.#log.debug(`perf ${provider.id} answered: ${this.#scheduler.now() - this.#startedAt} ms`);
+            }
         } catch (error) {
             if (alive() && !isCancelledError(error))
                 this.#log.error(`provider "${provider.id}" failed`, error);

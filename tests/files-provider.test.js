@@ -9,7 +9,7 @@ import GLib from 'gi://GLib';
 import Tracker from 'gi://Tracker';
 
 import {KNOWN_TERMINALS, chooseTerminal, usableTerminals} from '../src/core/terminal.js';
-import {FilesProvider, keepType} from '../src/providers/files.js';
+import {FilesProvider, SharedNameSearch, keepType} from '../src/providers/files.js';
 import {InstalledTerminals} from '../src/providers/terminals.js';
 import {recordingLog} from './fakes/provider.js';
 import {assert, assertEquals, test} from './harness.js';
@@ -53,7 +53,7 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, kind = 'files', terminals = [], terminalChoice = ''} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
@@ -81,6 +81,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     };
     const provider = new FilesProvider({
         kind,
+        ...(nameSearch ? {nameSearch} : {}),
         copyFile: uri => copied.push(uri),
         spawn: argv => spawned.push(argv),
         findTerminal: async (choice, _cancellable, installed) => {
@@ -684,4 +685,189 @@ test('the content is a section after the files, with no chip, weighed less than 
     assert(t.provider.priority > 25, 'after every other section (System is 25): never chosen first');
     assert(t.provider.scoreWeight < 0.9 && t.provider.debounceMs > 50, 'after the files, and less');
     t.provider.destroy();
+});
+
+// The index of a test, whose queries wait until the test lets them run, in the order it asked:
+// what a source asks, and when, can be seen. A query whose search was stopped before it ran
+// fails as a cancellation, as the index does.
+function gatedIndex(files) {
+    const database = memoryDatabase(files);
+    const asked = [];
+    const waiting = [];
+    const CANCELLED = Symbol('cancelled');
+    const connection = {
+        query_statement(text, cancellable) {
+            const statement = database.query_statement(text, cancellable);
+            const kind = text.includes('fts:snippet') ? 'content' : text.includes('?mime') ? 'typed' : 'names';
+            return {
+                bind_string: (name, value) => statement.bind_string(name, value),
+                execute_async(own, callback) {
+                    asked.push(kind);
+                    waiting.push(() => {
+                        if (own?.is_cancelled())
+                            callback(this, CANCELLED);
+                        else
+                            statement.execute_async(own, (_source, result) => callback(this, result));
+                    });
+                },
+                execute_finish(result) {
+                    if (result === CANCELLED)
+                        throw new GLib.Error(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED, 'Operation was cancelled');
+                    return statement.execute_finish(result);
+                },
+            };
+        },
+        close_async(_cancellable, callback) {
+            callback?.(this, null);
+        },
+        close_finish() {},
+    };
+    // Lets the searches go on for a while, each query they ask running as soon as it is asked.
+    const release = async () => {
+        for (let i = 0; i < 50; i++) {
+            while (waiting.length > 0)
+                waiting.shift()();
+            await new Promise(resolve => GLib.timeout_add(GLib.PRIORITY_DEFAULT, 10, () => {
+                resolve();
+                return GLib.SOURCE_REMOVE;
+            }));
+        }
+    };
+    return {openConnection: async () => connection, asked, release};
+}
+
+const searchWith = (t, query, cancellable = new Gio.Cancellable()) =>
+    t.provider.search(query, {cancellable, limit: 6, emit() {}});
+
+test('Files and Folders searching the same text ask the index once, and each gets its own list', async () => {
+    const index = gatedIndex(WITH_FOLDERS);
+    const nameSearch = new SharedNameSearch();
+    const files = setupProvider({openConnection: index.openConnection, nameSearch});
+    const folders = setupProvider({openConnection: index.openConnection, nameSearch, kind: 'folders'});
+    await files.ready;
+    await folders.ready;
+    const both = Promise.all([searchWith(files, 'compta'), searchWith(folders, 'compta')]);
+    await index.release();
+    const [foundFiles, foundFolders] = await both;
+    assertEquals(index.asked, ['names'], 'one query for the two sources');
+    assertEquals(titles(foundFiles), ['compta-mars.ods']);
+    assertEquals(titles(foundFolders).sort(), ['Compta', 'Compta 2025']);
+    // Another text is another query.
+    const again = searchWith(folders, 'archives');
+    await index.release();
+    await again;
+    assertEquals(index.asked, ['names', 'names']);
+    files.provider.destroy();
+    folders.provider.destroy();
+});
+
+test('when the search of one source is stopped for it alone, the other source asks again and still finds', async () => {
+    const index = gatedIndex(WITH_FOLDERS);
+    const nameSearch = new SharedNameSearch();
+    const files = setupProvider({openConnection: index.openConnection, nameSearch});
+    const folders = setupProvider({openConnection: index.openConnection, nameSearch, kind: 'folders'});
+    await files.ready;
+    await folders.ready;
+    const stopped = new Gio.Cancellable();
+    const first = searchWith(files, 'compta', stopped).then(() => 'answered', error => error);
+    const second = searchWith(folders, 'compta');
+    for (let i = 0; i < 5; i++)
+        await nextIdle();
+    // Files took too long, or was turned off: its search alone is stopped.
+    stopped.cancel();
+    await index.release();
+    await index.release();
+    assert((await first) instanceof GLib.Error, 'the stopped search ends as a cancellation');
+    assertEquals(titles(await second).sort(), ['Compta', 'Compta 2025']);
+    assertEquals(index.asked, ['names', 'names'], 'Folders asked again');
+    files.provider.destroy();
+    folders.provider.destroy();
+});
+
+test('the content is searched only once the names are found, never alongside them', async () => {
+    const index = gatedIndex(WITH_CONTENT);
+    const nameSearch = new SharedNameSearch();
+    const files = setupProvider({openConnection: index.openConnection, nameSearch});
+    const content = setupProvider({openConnection: index.openConnection, nameSearch, kind: 'content'});
+    await files.ready;
+    await content.ready;
+    const names = searchWith(files, 'devis toiture');
+    for (let i = 0; i < 5; i++)
+        await nextIdle();
+    const passages = searchWith(content, 'devis toiture');
+    for (let i = 0; i < 5; i++)
+        await nextIdle();
+    assertEquals(index.asked, ['names'], 'the content waits while the names are searched');
+    await index.release();
+    await index.release();
+    assertEquals(index.asked, ['names', 'content']);
+    assertEquals(titles(await names), ['devis-toiture.pdf']);
+    assertEquals(titles(await passages).sort(), ['Budget maison.ods', 'Travaux printemps.odt']);
+    // Another text: the content does not wait for a search of the names that is not its own.
+    const alone = searchWith(content, 'relancer devis');
+    for (let i = 0; i < 5; i++)
+        await nextIdle();
+    assertEquals(index.asked, ['names', 'content', 'content']);
+    await index.release();
+    await alone;
+    files.provider.destroy();
+    content.provider.destroy();
+});
+
+test('the search of the names is shared while it runs and just after, never once it failed', async () => {
+    let clock = 0;
+    const shared = new SharedNameSearch({now: () => clock});
+    let runs = 0;
+    const run = () => {
+        runs++;
+        return Promise.resolve([runs]);
+    };
+    const first = shared.rows('a*', run);
+    assert(shared.rows('a*', run) === first, 'while it runs');
+    await first;
+    clock = 999;
+    assertEquals(await shared.rows('a*', run), [1], 'just after');
+    clock = 1000;
+    assertEquals(await shared.rows('a*', run), [2], 'not a second later: the index may have changed');
+    assertEquals(await shared.rows('b*', run), [3], 'other terms, another search');
+    let failed = 0;
+    const failing = () => {
+        failed++;
+        return Promise.reject(new Error('no index'));
+    };
+    await shared.rows('c*', failing).catch(() => {});
+    await shared.rows('c*', failing).catch(() => {});
+    assertEquals(failed, 2, 'a failure is never given to another source');
+    let settled = false;
+    let finish;
+    shared.rows('d*', () => new Promise(resolve => {
+        finish = resolve;
+    }));
+    shared.settled('d*').then(() => {
+        settled = true;
+    });
+    await shared.settled('e*');
+    await nextIdle();
+    assert(!settled, 'the content waits while the names are searched');
+    finish([]);
+    await nextIdle();
+    assert(settled, 'then goes');
+});
+
+test('Files and Folders keep forty rows each, as each had its own query before', async () => {
+    const many = [];
+    for (let i = 0; i < 45; i++) {
+        many.push(['/home/me/Documents', `lot-${i}.txt`]);
+        many.push(['/home/me/Lots', `lot ${i}/`]);
+    }
+    const nameSearch = new SharedNameSearch();
+    const files = setupProvider({files: many, nameSearch});
+    const folders = setupProvider({files: many, nameSearch, kind: 'folders'});
+    await files.ready;
+    await folders.ready;
+    const [foundFiles, foundFolders] = await Promise.all([files.search('lot'), folders.search('lot')]);
+    assertEquals([foundFiles.length, foundFolders.length], [40, 40]);
+    assert(foundFiles.every(r => !r.data.folder) && foundFolders.every(r => r.data.folder), 'each list its own kind');
+    files.provider.destroy();
+    folders.provider.destroy();
 });

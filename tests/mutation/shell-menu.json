@@ -892,8 +892,8 @@
   {
    "file": "src/extension.js",
    "label": "the files cannot start a terminal",
-   "old": "spawn: argv => compat.spawn(argv)};",
-   "new": "spawn: () => {}};",
+   "old": "spawn: argv => compat.spawn(argv), nameSearch",
+   "new": "spawn: () => {}, nameSearch",
    "command": [
     "env",
     "FILES_PARTS=menu",

@@ -13,34 +13,24 @@ import {InstalledTerminals, currentTerminal} from './terminals.js';
 const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
 
 // The user's text reaches this query only as the bound value ~terms, never as
-// part of the SPARQL text. LIMIT leaves room for the rows that exclusions drop.
+// part of the SPARQL text. Files and folders come from this one query: the index answers its
+// queries one after the other, so two of them (one for files, one for folders) took three times
+// as long. The index keeps a folder as a file whose content is an nfo:Folder. LIMIT leaves room for
+// the rows that exclusions drop, for both lists.
 const QUERY = `
-SELECT ?url ?name ?modified (fts:rank(?f) AS ?rank)
+SELECT ?url ?name ?modified (fts:rank(?f) AS ?rank) (EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder } AS ?isFolder)
 WHERE {
     ?f a nfo:FileDataObject ;
        nie:url ?url ;
        nfo:fileName ?name ;
        nfo:fileLastModified ?modified ;
        fts:match ~terms .
-    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }
 }
 ORDER BY DESC(?rank)
-LIMIT 40`;
+LIMIT 200`;
 
-// The same for folders only: the index keeps a folder as a file whose content is an nfo:Folder.
-// Asked as a filter, like the files' query: a join was three to four times slower on a real index.
-const FOLDERS_QUERY = `
-SELECT ?url ?name ?modified (fts:rank(?f) AS ?rank)
-WHERE {
-    ?f a nfo:FileDataObject ;
-       nie:url ?url ;
-       nfo:fileName ?name ;
-       nfo:fileLastModified ?modified ;
-       fts:match ~terms .
-    FILTER EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }
-}
-ORDER BY DESC(?rank)
-LIMIT 40`;
+// How many rows of each list (files, folders) are kept from that query.
+const LIST_ROWS = 40;
 
 // The same, for a search restricted to one type of file ("/pdf ..."): with the MIME type the index
 // knows (when it knows one), and more rows, since many are left out by the type.
@@ -178,11 +168,11 @@ function openUri(uri, cancellable) {
  *
  * @returns {Promise<Array<{url: string, name: string, modified: string, rank: number}>>}
  */
-function runQuery(connection, terms, cancellable, {typed = false, folders = false, content = false} = {}) {
+function runQuery(connection, terms, cancellable, {typed = false, content = false} = {}) {
     return new Promise((resolve, reject) => {
         let statement;
         try {
-            statement = connection.query_statement(content ? CONTENT_QUERY : typed ? TYPED_QUERY : folders ? FOLDERS_QUERY : QUERY, null);
+            statement = connection.query_statement(content ? CONTENT_QUERY : typed ? TYPED_QUERY : QUERY, null);
             statement.bind_string('terms', terms);
         } catch (error) {
             reject(error);
@@ -221,8 +211,10 @@ function runQuery(connection, terms, cancellable, {typed = false, folders = fals
                         rank: cursor.get_double(3),
                         ...(typed ? {mime: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
                         ...(content ? {snippet: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
-                        // A folder: found by the folders' query, or known by its type.
-                        folder: folders || (typed && cursor.is_bound(4) && cursor.get_string(4)[0] === 'inode/directory'),
+                        // A folder: said by the names' query, or known by its type.
+                        folder: typed
+                            ? cursor.is_bound(4) && cursor.get_string(4)[0] === 'inode/directory'
+                            : !content && cursor.get_boolean(4),
                     });
                     readNext();
                 } catch (error) {
@@ -250,6 +242,58 @@ export function keepType(rows, typeId) {
             break;
     }
     return kept;
+}
+
+// A search of the names just over is still good for this long: Files and Folders, started together,
+// may not ask at the very same moment.
+const REUSE_MS = 1000;
+
+/**
+ * The search of the names that Files and Folders share: the first of them to search some terms
+ * runs the query, the other one takes its rows. The search of the content waits for it to end,
+ * so that it never holds back the names in the index, which answers one query at a time.
+ */
+export class SharedNameSearch {
+    #entry = null;
+    #now;
+
+    /** @param {{now?: () => number}} [options] - the time in milliseconds, for tests */
+    constructor({now = () => GLib.get_monotonic_time() / 1000} = {}) {
+        this.#now = now;
+    }
+
+    /**
+     * The rows for these terms: from the search already running for them or just over, else
+     * from a new one, run by `run`.
+     *
+     * @param {string} terms
+     * @param {() => Promise<object[]>} run
+     * @returns {Promise<object[]>}
+     */
+    rows(terms, run) {
+        const current = this.#entry;
+        if (current && current.terms === terms && (current.endedAt === null || this.#now() - current.endedAt < REUSE_MS))
+            return current.promise;
+        const entry = {terms, endedAt: null, promise: null};
+        entry.promise = run();
+        this.#entry = entry;
+        entry.promise.then(() => {
+            entry.endedAt = this.#now();
+        }, () => {
+            // A failed search is never given to anyone else.
+            if (this.#entry === entry)
+                this.#entry = null;
+        });
+        return entry.promise;
+    }
+
+    /** Resolves once the search of the names for these terms, if one is running, is over. */
+    settled(terms) {
+        const current = this.#entry;
+        if (!current || current.terms !== terms || current.endedAt !== null)
+            return Promise.resolve();
+        return current.promise.then(() => {}, () => {});
+    }
 }
 
 function unavailable() {
@@ -290,6 +334,7 @@ export class FilesProvider extends Provider {
     #running = new Set();
     // 'files', or 'folders': the same index, the folders in a source of their own.
     #kind;
+    #names;
 
     /**
      * @param {object} [options]
@@ -304,9 +349,11 @@ export class FilesProvider extends Provider {
      * @param {(choice: string, cancellable: Gio.Cancellable, installed: () => object[]) => Promise<{name: string, argvFor: (dir: string) => string[]} | null>} [options.findTerminal] -
      *   the terminal chosen in the preferences ("" for automatic), or null when none is installed
      * @param {InstalledTerminals} [options.installedTerminals] - the usable terminals, kept between uses
+     * @param {SharedNameSearch} [options.nameSearch] - the search of the names, shared by Files, Folders and the content
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder,
-        copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals()} = {}) {
+        copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals(),
+        nameSearch = new SharedNameSearch()} = {}) {
         super();
         this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
@@ -318,6 +365,7 @@ export class FilesProvider extends Provider {
         this.#spawn = spawn;
         this.#findTerminal = findTerminal;
         this.#installedTerminals = installedTerminals;
+        this.#names = nameSearch;
     }
 
     get id() {
@@ -430,9 +478,13 @@ export class FilesProvider extends Provider {
         if (!connection || this.#destroyed || cancellable.is_cancelled())
             return [];
 
-        // In the content: only for a few letters at least, and not for a type of file.
+        // In the content: only for a few letters at least, and not for a type of file; once the names
+        // are found, which the index would otherwise make wait.
         if (this.#kind === 'content') {
             if (typeFilter !== null || !this.wants(query))
+                return [];
+            await this.#names.settled(terms);
+            if (this.#destroyed || cancellable.is_cancelled())
                 return [];
             const rows = await runQuery(connection, terms, cancellable, {content: true});
             return rowsToResults(rows, {
@@ -449,10 +501,13 @@ export class FilesProvider extends Provider {
         const folders = this.#kind === 'folders';
         if (folders && typeFilter !== null && typeFilter !== 'folders')
             return [];
-        const typed = typeFilter !== null && !folders;
-        let rows = await runQuery(connection, terms, cancellable, {typed, folders});
-        if (typed)
-            rows = keepType(rows, typeFilter);
+        let rows;
+        if (typeFilter !== null && !folders) {
+            rows = keepType(await runQuery(connection, terms, cancellable, {typed: true}), typeFilter);
+        } else {
+            const names = await this.#namesFor(terms, connection, cancellable);
+            rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);
+        }
         return rowsToResults(rows, {
             home: GLib.get_home_dir(),
             excludedFolders: this.#settings.get_strv('excluded-folders'),
@@ -460,6 +515,20 @@ export class FilesProvider extends Provider {
             iconFor: iconForName,
             source: this.#kind,
         });
+    }
+
+    // The rows of the names: those of the other source when it searched the same terms, else from
+    // this source's own query. If the other source's search was stopped for that source alone (it
+    // was turned off, or took too long), this one asks again.
+    async #namesFor(terms, connection, cancellable) {
+        const run = () => runQuery(connection, terms, cancellable);
+        try {
+            return await this.#names.rows(terms, run);
+        } catch (error) {
+            if (cancellable.is_cancelled() || this.#destroyed || !error.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                throw error;
+            return this.#names.rows(terms, run);
+        }
     }
 
     // A local file or folder that is still there; else it throws, and nothing is done with it.

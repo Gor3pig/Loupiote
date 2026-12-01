@@ -225,14 +225,14 @@
   {
    "file": "src/providers/files.js",
    "label": "results not ordered",
-   "old": "    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}\nORDER BY DESC(?rank)\nLIMIT 40`;",
-   "new": "    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}\nLIMIT 40`;"
+   "old": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 200`;",
+   "new": "       fts:match ~terms .\n}\nLIMIT 200`;"
   },
   {
    "file": "src/providers/files.js",
    "label": "limit of one",
-   "old": "    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}\nORDER BY DESC(?rank)\nLIMIT 40`",
-   "new": "    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}\nORDER BY DESC(?rank)\nLIMIT 1`"
+   "old": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 200`;",
+   "new": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 1`;"
   },
   {
    "file": "src/providers/files.js",
@@ -351,20 +351,20 @@
   {
    "file": "src/providers/files.js",
    "label": "Files lists folders too",
-   "old": "       fts:match ~terms .\n    FILTER NOT EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}",
-   "new": "       fts:match ~terms .\n}"
+   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => folders ? row.folder : true).slice(0, LIST_ROWS);"
   },
   {
    "file": "src/providers/files.js",
    "label": "Folders lists files too",
-   "old": "       fts:match ~terms .\n    FILTER EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder }\n}",
-   "new": "       fts:match ~terms .\n}"
+   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => folders ? true : !row.folder).slice(0, LIST_ROWS);"
   },
   {
    "file": "src/providers/files.js",
    "label": "a folder found by type is not known as a folder",
-   "old": "                        folder: folders || (typed && cursor.is_bound(4) && cursor.get_string(4)[0] === 'inode/directory'),",
-   "new": "                        folder: folders,"
+   "old": "                            ? cursor.is_bound(4) && cursor.get_string(4)[0] === 'inode/directory'\n",
+   "new": "                            ? false\n"
   },
   {
    "file": "src/providers/files.js",
@@ -605,6 +605,54 @@
    "label": "the source does not end the watch on applications",
    "old": "        this.#installedTerminals.destroy();\n",
    "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content searched alongside the names",
+   "old": "            await this.#names.settled(terms);\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the names are not shared",
+   "old": "        if (current && current.terms === terms && (current.endedAt === null",
+   "new": "        if (false && current && current.terms === terms && (current.endedAt === null"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "no second search after the other source's was stopped",
+   "old": "            if (cancellable.is_cancelled() || this.#destroyed || !error.matches",
+   "new": "            if (true || cancellable.is_cancelled() || this.#destroyed || !error.matches"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "names reused for too long",
+   "old": "this.#now() - current.endedAt < REUSE_MS",
+   "new": "this.#now() - current.endedAt <= REUSE_MS"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a failed search of the names is reused",
+   "old": "            if (this.#entry === entry)\n                this.#entry = null;\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content does not wait for the names",
+   "old": "        if (!current || current.terms !== terms || current.endedAt !== null)\n            return Promise.resolve();",
+   "new": "        return Promise.resolve();"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the names' query does not say which rows are folders",
+   "old": "                            : !content && cursor.get_boolean(4),",
+   "new": "                            : false,"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "each list keeps all the rows",
+   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => row.folder === folders);"
   }
  ]
 }

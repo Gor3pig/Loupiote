@@ -9,7 +9,7 @@ import {ProviderRegistry, withFollowers} from './core/registry.js';
 import {SearchController} from './core/session.js';
 import {AppsProvider} from './providers/apps.js';
 import {CalcProvider} from './providers/calc.js';
-import {FilesProvider} from './providers/files.js';
+import {FilesProvider, SharedNameSearch} from './providers/files.js';
 import {EmojiProvider} from './providers/emoji.js';
 import {PathsProvider} from './providers/paths.js';
 import {WebProvider} from './providers/web.js';
@@ -168,7 +168,8 @@ export default class LucioleExtension extends Extension {
 
         const registry = new ProviderRegistry({log});
         registry.register('apps', () => new AppsProvider());
-        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv)};
+        // Files, Folders and the content ask the index through one search of the names.
+        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv), nameSearch: new SharedNameSearch()};
         registry.register('files', () => new FilesProvider(fileOptions));
         registry.register('folders', () => new FilesProvider({kind: 'folders', ...fileOptions}));
         registry.register('content', () => new FilesProvider({kind: 'content', ...fileOptions}));

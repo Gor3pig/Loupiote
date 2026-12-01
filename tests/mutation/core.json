@@ -447,8 +447,8 @@
   {
    "file": "src/core/session.js",
    "label": "late answers accepted",
-   "old": "            if (alive())\n                this.#accept(provider, outcome, matcher);",
-   "new": "            this.#accept(provider, outcome, matcher);"
+   "old": "            if (alive()) {\n                this.#accept(provider, outcome, matcher);",
+   "new": "            {\n                this.#accept(provider, outcome, matcher);"
   },
   {
    "file": "src/core/session.js",
@@ -1827,8 +1827,8 @@
   {
    "file": "src/providers/files.js",
    "label": "a typed search keeps every file",
-   "old": "        if (typed)\n            rows = keepType(rows, typeFilter);\n",
-   "new": "\n"
+   "old": "rows = keepType(await runQuery(connection, terms, cancellable, {typed: true}), typeFilter);",
+   "new": "rows = await runQuery(connection, terms, cancellable, {typed: true});"
   },
   {
    "file": "src/providers/files.js",
