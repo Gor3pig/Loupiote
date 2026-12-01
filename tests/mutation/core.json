@@ -1455,8 +1455,8 @@
   {
    "file": "src/providers/calc.js",
    "label": "a text that is not a calculation gives a result",
-   "old": "        if (!outcome)\n            return [];",
-   "new": "        if (!outcome)\n            return [{id: 'x', title: '?'}];"
+   "old": "        const rows = outcome ? [this.#row(outcome, 0)] : [];",
+   "new": "        const rows = outcome ? [this.#row(outcome, 0)] : [{id: 'x', title: '?'}];"
   },
   {
    "file": "src/providers/calc.js",

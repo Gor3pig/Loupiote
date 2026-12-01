@@ -4,6 +4,7 @@
 import {evaluateQuery} from '../core/calc.js';
 import {evaluateDateQuery, systemZones} from '../core/datetime.js';
 import {evaluateNetwork} from '../core/ipcalc.js';
+import {evaluateBareDate, evaluateSentence} from '../core/natural.js';
 import {Provider} from '../core/provider.js';
 
 /** The decimal mark of the session's language, "." when it cannot be told. */
@@ -119,21 +120,46 @@ export class CalcProvider extends Provider {
         }
         const outcome = evaluateQuery(query, {decimal: this.#decimal, symbol: shownAs => this.#symbols()[shownAs] ?? shownAs}) ??
             this.#dateOrTime(query);
-        if (!outcome)
-            return [];
-        return [{
-            id: outcome.text,
+        // A sentence on hours or dates ("combien d'heures entre 13h45 et 18h30"): after what the
+        // calculator already reads, which keeps its answer and its place.
+        const sentence = this.#sentence(query, evaluateSentence);
+        const rows = outcome ? [this.#row(outcome, 0)] : [];
+        if (sentence && outcome?.result === sentence.result)
+            Object.assign(rows[0].data, {answer: sentence.answer, also: sentence.also ?? []});
+        else if (sentence)
+            rows.push(this.#row(sentence, rows.length), ...(sentence.rows ?? []).map((row, i) => this.#row({...sentence, ...row, full: row.result, answer: null}, rows.length + 1 + i)));
+        else if (outcome?.kind === 'calc') {
+            // "25/12" is a division, and a date when there is one: the day it is, second.
+            const day = this.#sentence(query, evaluateBareDate);
+            if (day)
+                rows.push(this.#row(day, 1));
+        }
+        return rows.slice(0, this.maxResults);
+    }
+
+    #row(outcome, index) {
+        const _ = this.#gettext;
+        return {
+            id: `${outcome.text}#${index}`,
             title: outcome.result,
             // What Enter does is said in the bar under the results; a date says what was asked.
             subtitle: outcome.detail ?? outcome.text,
             icon: ICONS[outcome.kind] ?? ICONS.calc,
             // The typed text matches itself: the result always scores as a full match.
             matchFields: [outcome.text],
-            providerScore: 1,
-            data: {copy: outcome.result, full: outcome.full},
+            // In the order they are listed.
+            providerScore: 1 - index / 100,
+            // The calculation understood, for the tests that measure what is understood.
+            data: {copy: outcome.result, full: outcome.full, ...outcome.answer ? {answer: outcome.answer, also: outcome.also ?? []} : {}},
             // Enter copies, so the window says so for a moment instead of closing at once.
             activationConfirmation: _('Result copied'),
-        }];
+        };
+    }
+
+    // A sentence read in the language and the time zone of the session.
+    #sentence(query, read) {
+        const {zone, locale} = this.#clock();
+        return read(query, {now: this.#now(), zone, locale, gettext: this.#gettext ?? (text => text)});
     }
 
     // A date or a time zone question, in the language and the time zone of the session.

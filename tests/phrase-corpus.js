@@ -1,0 +1,72 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+// The sentences of a corpus put to the calculator source, and its answers compared with the
+// expected ones. Used by the unit tests (tests/data/phrases) and by tests/tools/measure-phrases.js.
+// A corpus entry is {id, calc, lang, phrase, expected}; a negative one is {id, lang, phrase}.
+
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+
+import {CalcProvider} from '../src/providers/calc.js';
+
+/** The calculations Luciole answers so far: the others in a corpus are counted apart. */
+export const READY = Object.freeze([
+    'ecart-heures', 'ecart-dates', 'heure-plus-duree', 'somme-durees', 'jour-semaine', 'numero-semaine', 'date-plus-duree',
+    'anciennete', 'heures-decimales', 'temps-restant', 'jours-ouvres', 'feries', 'pourcentage-durees',
+]);
+
+/** "Now" for every corpus: Tuesday 9 March 2027, 14:20 in Paris. */
+export const CORPUS_NOW = Date.UTC(2027, 2, 9, 13, 20);
+
+const decoder = new TextDecoder();
+
+/** The entries of a corpus file, or of every .json file of a folder (in name order). */
+export function loadCorpus(path) {
+    const file = Gio.File.new_for_path(path);
+    if (file.query_file_type(Gio.FileQueryInfoFlags.NONE, null) !== Gio.FileType.DIRECTORY)
+        return JSON.parse(decoder.decode(file.load_contents(null)[1]));
+    const names = [];
+    const children = file.enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null);
+    for (let info = children.next_file(null); info; info = children.next_file(null))
+        names.push(info.get_name());
+    return names.filter(name => name.endsWith('.json')).sort().flatMap(name => {
+        const entries = JSON.parse(decoder.decode(file.get_child(name).load_contents(null)[1]));
+        // A file of the folder is named after its calculation; its negatives are "_negatives.json".
+        return entries.map(entry => ({...entry, calc: entry.calc ?? (name.startsWith('_') ? undefined : name.slice(0, -5))}));
+    });
+}
+
+/** A calculator source as the session would have it, at CORPUS_NOW in Paris. */
+export async function corpusProvider(locale = 'fr-FR') {
+    const provider = new CalcProvider({copyText() {}, decimal: ',', now: () => CORPUS_NOW, clock: () => ({zone: 'Europe/Paris', locale})});
+    await provider.init({gettext: text => text});
+    return async phrase => {
+        const rows = await provider.search(phrase, {cancellable: new Gio.Cancellable(), limit: 4, emit() {}});
+        return rows.flatMap(row => (row.data.answer ? [row.data.answer, ...row.data.also] : []));
+    };
+}
+
+// Texts are compared without case, accents, spaces or hyphens.
+const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\s-]/g, '');
+
+/** True when a value read is the one expected: numbers within 0.5 % (or 0.01), texts as said above. */
+export function sameValue(found, expected) {
+    if (typeof expected === 'number')
+        return typeof found === 'number' && Math.abs(found - expected) <= Math.max(0.01, Math.abs(expected) * 0.005);
+    return found !== undefined && found !== null && plain(found) === plain(expected);
+}
+
+/**
+ * What became of an entry: 'right' (a reading of its calculation has every expected value), 'wrong'
+ * (its calculation was read, with another value), or 'missed' (not read as its calculation).
+ */
+export function verdict(entry, readings) {
+    const mine = readings.filter(reading => reading.calc === entry.calc);
+    if (mine.some(reading => Object.entries(entry.expected).every(([key, value]) => sameValue(reading[key], value))))
+        return 'right';
+    return mine.length > 0 ? 'wrong' : 'missed';
+}
+
+/** True when GLib can tell the file is there. */
+export const exists = path => GLib.file_test(path, GLib.FileTest.EXISTS);

@@ -1,0 +1,4222 @@
+{
+ "description": "Mutants for the calculations on hours and dates (phrase.js, durations.js, calendar.js, natural.js): operators, comparisons and limits of each line, all killed by tests/phrases*.test.js. Not listed because equivalent or redundant: the guards that a later check repeats (a sentence refused by two conditions at once, a limit that only a value the tokens cannot hold would reach), an empty-set test that the loop already makes, the equal-value edge of a comparison whose two sides cannot be equal (the day of the week against the hour of a time), the first day of a 31-day limit (32 March is no date anyway), a locale test whose two indexes cannot be equal, and a typeof check that the surrounding try/catch makes redundant. Lines marked here by label were checked one by one.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:12 80 -> 81",
+   "old": "80",
+   "new": "81"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:12 80 -> 79",
+   "old": "80",
+   "new": "79"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:67 === -> !==",
+   "old": "    if (word === 'p",
+   "new": "    if (word !== 'p"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:70 >= -> >",
+   "old": "]) >= ",
+   "new": "]) > "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:70 <= -> <",
+   "old": "1]) <= ",
+   "new": "1]) < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:70 && -> ||",
+   "old": " match && ",
+   "new": " match || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:70 && -> ||",
+   "old": ") >= 1 && ",
+   "new": ") >= 1 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:70 31 -> 30",
+   "old": "31",
+   "new": "30"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:73 && -> ||",
+   "old": "rd && ",
+   "new": "rd || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 >= -> >",
+   "old": "d) >= ",
+   "new": "d) > "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 <= -> <",
+   "old": "d) <= ",
+   "new": "d) < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 && -> ||",
+   "old": "') && ",
+   "new": "') || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 && -> ||",
+   "old": "00 && ",
+   "new": "00 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 1600 -> 1601",
+   "old": "1600",
+   "new": "1601"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 1600 -> 1599",
+   "old": "1600",
+   "new": "1599"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 2400 -> 2401",
+   "old": "2400",
+   "new": "2401"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:74 2400 -> 2399",
+   "old": "2400",
+   "new": "2399"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 >= -> >",
+   "old": "h >= ",
+   "new": "h > "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 >= -> >",
+   "old": "y >= ",
+   "new": "y > "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 <= -> <",
+   "old": "nth <= ",
+   "new": "nth < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 && -> ||",
+   "old": "h >= 1 && ",
+   "new": "h >= 1 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 && -> ||",
+   "old": "<= 12 && ",
+   "new": "<= 12 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 12 -> 13",
+   "old": "<= 12",
+   "new": "<= 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:77 12 -> 11",
+   "old": "<= 12",
+   "new": "<= 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:79 <= -> <",
+   "old": "y <= ",
+   "new": "y < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:84 === -> !==",
+   "old": "    if (words[i] === 'et' && [",
+   "new": "    if (words[i] !== 'et' && ["
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:84 && -> ||",
+   "old": "    if (words[i] === 'et' && [",
+   "new": "    if (words[i] === 'et' || ["
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:84 + -> -",
+   "old": "i'].includes(words[i + ",
+   "new": "i'].includes(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:86 === -> !==",
+   "old": "    if (words[i] === 'et' && w",
+   "new": "    if (words[i] !== 'et' && w"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:86 === -> !==",
+   "old": "t' && words[i + 1] === ",
+   "new": "t' && words[i + 1] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:86 && -> ||",
+   "old": "    if (words[i] === 'et' && w",
+   "new": "    if (words[i] === 'et' || w"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:86 + -> -",
+   "old": "t' && words[i + ",
+   "new": "t' && words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 === -> !==",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'l",
+   "new": "    if (words[i] !== 'moins' && words[i + 1] === 'l"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 === -> !==",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'l",
+   "new": "    if (words[i] === 'moins' && words[i + 1] !== 'l"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 === -> !==",
+   "old": "' && words[i + 2] === ",
+   "new": "' && words[i + 2] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 && -> ||",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'l",
+   "new": "    if (words[i] === 'moins' || words[i + 1] === 'l"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 && -> ||",
+   "old": "le' && ",
+   "new": "le' || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 + -> -",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'l",
+   "new": "    if (words[i] === 'moins' && words[i - 1] === 'l"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:88 + -> -",
+   "old": "le' && words[i + ",
+   "new": "le' && words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:90 === -> !==",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'q",
+   "new": "    if (words[i] !== 'moins' && words[i + 1] === 'q"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:90 === -> !==",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'q",
+   "new": "    if (words[i] === 'moins' && words[i + 1] !== 'q"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:90 && -> ||",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'q",
+   "new": "    if (words[i] === 'moins' || words[i + 1] === 'q"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:90 + -> -",
+   "old": "    if (words[i] === 'moins' && words[i + 1] === 'q",
+   "new": "    if (words[i] === 'moins' && words[i - 1] === 'q"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:104 && -> ||",
+   "old": "!match && ",
+   "new": "!match || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:104 + -> -",
+   "old": "m'].includes(words[i + ",
+   "new": "m'].includes(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:106 + -> -",
+   "old": "], words[i + ",
+   "new": "], words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:107 2 -> 3",
+   "old": " = 2",
+   "new": " = 3"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:107 2 -> 1",
+   "old": " = 2",
+   "new": " = 1"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 > -> >=",
+   "old": "r > ",
+   "new": "r >= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 > -> >=",
+   "old": "e > ",
+   "new": "e >= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 < -> <=",
+   "old": "r < ",
+   "new": "r <= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 || -> &&",
+   "old": "1 || ",
+   "new": "1 && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 || -> &&",
+   "old": "2 || ",
+   "new": "2 && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 12 -> 13",
+   "old": "r > 12",
+   "new": "r > 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 12 -> 11",
+   "old": "r > 12",
+   "new": "r > 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 59 -> 60",
+   "old": "> 59",
+   "new": "> 60"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:111 59 -> 58",
+   "old": "> 59",
+   "new": "> 58"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:113 === -> !==",
+   "old": "[3] === ",
+   "new": "[3] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:113 + -> -",
+   "old": "2) + ",
+   "new": "2) - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:117 <= -> <",
+   "old": "2]) <= ",
+   "new": "2]) < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:117 59 -> 60",
+   "old": "2]) <= 59",
+   "new": "2]) <= 60"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:117 59 -> 58",
+   "old": "2]) <= 59",
+   "new": "2]) <= 58"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:119 && -> ||",
+   "old": "(match && ",
+   "new": "(match || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:119 && -> ||",
+   "old": "] === undefined && ",
+   "new": "] === undefined || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:120 === -> !==",
+   "old": " match[2] === ",
+   "new": " match[2] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:120 <= -> <",
+   "old": "0) <= ",
+   "new": "0) < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:120 + -> -",
+   "old": ")}, words, i + ",
+   "new": ")}, words, i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:120 59 -> 60",
+   "old": "0) <= 59",
+   "new": "0) <= 60"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:120 59 -> 58",
+   "old": "0) <= 59",
+   "new": "0) <= 58"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:123 * -> /",
+   "old": "]) * ",
+   "new": "]) / "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:124 && -> ||",
+   "old": "ber(word) && ",
+   "new": "ber(word) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:124 + -> -",
+   "old": " HOUR_WORDS.has(words[i + ",
+   "new": " HOUR_WORDS.has(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:126 * -> /",
+   "old": "d) * ",
+   "new": "d) / "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:127 !== -> ===",
+   "old": "] !== ",
+   "new": "] === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:127 + -> -",
+   "old": ": words[i + ",
+   "new": ": words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:127 + -> -",
+   "old": "'}, words, i + ",
+   "new": "'}, words, i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 <= -> <",
+   "old": "i]) <= ",
+   "new": "i]) < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 <= -> <",
+   "old": "gth <= ",
+   "new": "gth < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 && -> ||",
+   "old": "n && ",
+   "new": "n || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 && -> ||",
+   "old": "i]) && ",
+   "new": "i]) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 && -> ||",
+   "old": "9 && ",
+   "new": "9 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 59 -> 60",
+   "old": "i]) <= 59",
+   "new": "i]) <= 60"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 59 -> 58",
+   "old": "i]) <= 59",
+   "new": "i]) <= 58"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:134 2 -> 1",
+   "old": "th <= 2",
+   "new": "th <= 1"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:135 && -> ||",
+   "old": "R_WORDS.has(words[i + 1]) && ",
+   "new": "R_WORDS.has(words[i + 1]) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:135 || -> &&",
+   "old": "(words[i + 1]) || ",
+   "new": "(words[i + 1]) && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:137 === -> !==",
+   "old": "| words[i + 1] === ",
+   "new": "| words[i + 1] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:137 && -> ||",
+   "old": "] && ",
+   "new": "] || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:137 && -> ||",
+   "old": "E_WORDS.has(words[i + 1]) && ",
+   "new": "E_WORDS.has(words[i + 1]) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:137 || -> &&",
+   "old": " words[i + 1]) || ",
+   "new": " words[i + 1]) && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:147 <= -> <",
+   "old": ".h <= ",
+   "new": ".h < "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:147 23 -> 24",
+   "old": "23",
+   "new": "24"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:147 23 -> 22",
+   "old": "23",
+   "new": "22"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:149 + -> -",
+   "old": "0 + ",
+   "new": "0 - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:149 + -> -",
+   "old": "m + ",
+   "new": "m - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:149 * -> /",
+   "old": "h * ",
+   "new": "h / "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:150 + -> -",
+   "old": "s + ",
+   "new": "s - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:151 + -> -",
+   "old": "0) + ",
+   "new": "0) - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:166 === -> !==",
+   "old": "].length === ",
+   "new": "].length !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:166 !== -> ===",
+   "old": "r !== ",
+   "new": "r === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:166 && -> ||",
+   "old": "r !== null && ",
+   "new": "r !== null || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:166 2 -> 3",
+   "old": "== 2",
+   "new": "== 3"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:166 2 -> 1",
+   "old": "== 2",
+   "new": "== 1"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:167 2000 -> 2001",
+   "old": "2000",
+   "new": "2001"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:167 2000 -> 1999",
+   "old": "2000",
+   "new": "1999"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:168 && -> ||",
+   "old": "st && ",
+   "new": "st || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:173 === -> !==",
+   "old": "    if (word === 'a",
+   "new": "    if (word !== 'a"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:179 !== -> ===",
+   "old": "    if (day !== null && m",
+   "new": "    if (day === null && m"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:179 && -> ||",
+   "old": "    if (day !== null && m",
+   "new": "    if (day !== null || m"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:179 + -> -",
+   "old": "& monthOf(words[i + ",
+   "new": "& monthOf(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:180 + -> -",
+   "old": ")) {\n        const year = yearOf(words[i + 2]);",
+   "new": ")) {\n        const year = yearOf(words[i - 2]);"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:181 + -> -",
+   "old": ", monthOf(words[i + ",
+   "new": ", monthOf(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:183 + -> -",
+   "old": ": monthOf(words[i + ",
+   "new": ": monthOf(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:187 !== -> ===",
+   "old": "    if (day !== null && S",
+   "new": "    if (day === null && S"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:187 + -> -",
+   "old": "N_WORDS.has(words[i + ",
+   "new": "N_WORDS.has(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:188 + -> -",
+   "old": "e'].includes(words[i + ",
+   "new": "e'].includes(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:188 + -> -",
+   "old": "? i + ",
+   "new": "? i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:188 + -> -",
+   "old": ": i + ",
+   "new": ": i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:189 !== -> ===",
+   "old": "t]) !== ",
+   "new": "t]) === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 === -> !==",
+   "old": "ond[0].type === ",
+   "new": "ond[0].type !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 === -> !==",
+   "old": "et === ",
+   "new": "et !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 && -> ||",
+   "old": "nd && ",
+   "new": "nd || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 && -> ||",
+   "old": "te' && ",
+   "new": "te' || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 && -> ||",
+   "old": "t === undefined && ",
+   "new": "t === undefined || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:190 && -> ||",
+   "old": "c && ",
+   "new": "c || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:195 === -> !==",
+   "old": ") === ",
+   "new": ") !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:195 !== -> ===",
+   "old": "1]) !== ",
+   "new": "1]) === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:195 && -> ||",
+   "old": "    if (month && d",
+   "new": "    if (month || d"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:195 && -> ||",
+   "old": ") !== null && ",
+   "new": ") !== null || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:196 + -> -",
+   "old": "l) {\n        const year = yearOf(words[i + 2]);",
+   "new": "l) {\n        const year = yearOf(words[i - 2]);"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:197 + -> -",
+   "old": ", dayNumber(words[i + ",
+   "new": ", dayNumber(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:199 + -> -",
+   "old": ": dayNumber(words[i + ",
+   "new": ": dayNumber(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 === -> !==",
+   "old": "!(word === ",
+   "new": "!(word !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 && -> ||",
+   "old": "    if (month && (",
+   "new": "    if (month || ("
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 && -> ||",
+   "old": ")) && ",
+   "new": ")) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 && -> ||",
+   "old": "y' && ",
+   "new": "y' || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 || -> &&",
+   "old": "d) || ",
+   "new": "d) && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 + -> -",
+   "old": "| yearOf(words[i + ",
+   "new": "| yearOf(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:202 + -> -",
+   "old": "!yearOf(words[i + ",
+   "new": "!yearOf(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:203 + -> -",
+   "old": "        const year = yearOf(words[i + 1",
+   "new": "        const year = yearOf(words[i - 1"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:220 + -> -",
+   "old": "= words[i + ",
+   "new": "= words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:223 === -> !==",
+   "old": "xt === ",
+   "new": "xt !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:225 && -> ||",
+   "old": "    if (isInteger(word) && ['jours', 'jour',",
+   "new": "    if (isInteger(word) || ['jours', 'jour',"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:225 && -> ||",
+   "old": "j'].includes(next) && ",
+   "new": "j'].includes(next) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:225 + -> -",
+   "old": "SS.has(words[i + ",
+   "new": "SS.has(words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:227 === -> !==",
+   "old": ") && words[i + 2] === ",
+   "new": ") && words[i + 2] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:227 === -> !==",
+   "old": " 3] === ",
+   "new": " 3] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:227 + -> -",
+   "old": "t) && words[i + ",
+   "new": "t) && words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:227 + -> -",
+   "old": "de' && words[i + ",
+   "new": "de' && words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:231 && -> ||",
+   "old": "    if (isInteger(word) && n",
+   "new": "    if (isInteger(word) || n"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:231 && -> ||",
+   "old": "xt && ",
+   "new": "xt || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:231 && -> ||",
+   "old": " next) && ",
+   "new": " next) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 !== -> ===",
+   "old": "k && token.h !== ",
+   "new": "k && token.h === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 !== -> ===",
+   "old": "2 && token.h !== ",
+   "new": "2 && token.h === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 > -> >=",
+   "old": ".h > ",
+   "new": ".h >= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 && -> ||",
+   "old": "k && ",
+   "new": "k || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 && -> ||",
+   "old": "!== 12 && ",
+   "new": "!== 12 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:241 || -> &&",
+   "old": "0 || ",
+   "new": "0 && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:244 === -> !==",
+   "old": "k] === ",
+   "new": "k] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:244 + -> -",
+   "old": "> words[i + ",
+   "new": "> words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 === -> !==",
+   "old": "  if (add === ",
+   "new": "  if (add !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 < -> <=",
+   "old": "h < ",
+   "new": "h <= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 && -> ||",
+   "old": "=== 12 && ",
+   "new": "=== 12 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 12 -> 13",
+   "old": "d === 12",
+   "new": "d === 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 12 -> 11",
+   "old": "d === 12",
+   "new": "d === 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 12 -> 13",
+   "old": "< 12",
+   "new": "< 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:245 12 -> 11",
+   "old": "< 12",
+   "new": "< 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:246 12 -> 13",
+   "old": "+= 12",
+   "new": "+= 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:246 12 -> 11",
+   "old": "+= 12",
+   "new": "+= 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:247 === -> !==",
+   "old": "e if (add === ",
+   "new": "e if (add !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:247 === -> !==",
+   "old": ".h === ",
+   "new": ".h !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:247 && -> ||",
+   "old": " 0 && ",
+   "new": " 0 || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:247 12 -> 13",
+   "old": "h === 12",
+   "new": "h === 13"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:247 12 -> 11",
+   "old": "h === 12",
+   "new": "h === 11"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:268 !== -> ===",
+   "old": "t !== ",
+   "new": "t === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:268 > -> >=",
+   "old": "th > ",
+   "new": "th >= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:268 || -> &&",
+   "old": "g' || ",
+   "new": "g' && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:270 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:271 === -> !==",
+   "old": "s.length === ",
+   "new": "s.length !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:274 < -> <=",
+   "old": "i < ",
+   "new": "i <= "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:280 === -> !==",
+   "old": "und[0].type === ",
+   "new": "und[0].type !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:282 === -> !==",
+   "old": ") && words[i + 1] === ",
+   "new": ") && words[i + 1] !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:282 && -> ||",
+   "old": " word) && ",
+   "new": " word) || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:282 + -> -",
+   "old": "d) && words[i + ",
+   "new": "d) && words[i - "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:284 2 -> 3",
+   "old": "i += 2",
+   "new": "i += 3"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:284 2 -> 1",
+   "old": "i += 2",
+   "new": "i += 1"
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:309 !== -> ===",
+   "old": "y(token => token.type !== ",
+   "new": "y(token => token.type === "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:309 || -> &&",
+   "old": "d' || ",
+   "new": "d' && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:309 || -> &&",
+   "old": "w) || ",
+   "new": "w) && "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:314 === -> !==",
+   "old": "n.type === ",
+   "new": "n.type !== "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:314 && -> ||",
+   "old": "d' && ",
+   "new": "d' || "
+  },
+  {
+   "file": "src/core/phrase.js",
+   "label": "phrase.js:324 !== -> ===",
+   "old": "r(token => token.type !== ",
+   "new": "r(token => token.type === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:16 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:16 24 -> 25",
+   "old": " = 24",
+   "new": " = 25"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:16 24 -> 23",
+   "old": " = 24",
+   "new": " = 23"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:19 === -> !==",
+   "old": "> (token.type === ",
+   "new": "> (token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:19 + -> -",
+   "old": "? token.h * 60 + ",
+   "new": "? token.h * 60 - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:19 * -> /",
+   "old": "? token.h * ",
+   "new": "? token.h / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 === -> !==",
+   "old": "k = token => token.type === ",
+   "new": "k = token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 <= -> <",
+   "old": "k = token => token.type === 'hm' && token.h <= ",
+   "new": "k = token => token.type === 'hm' && token.h < "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 <= -> <",
+   "old": "3 && token.m <= ",
+   "new": "3 && token.m < "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 && -> ||",
+   "old": "k = token => token.type === 'hm' && ",
+   "new": "k = token => token.type === 'hm' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 && -> ||",
+   "old": "23 && ",
+   "new": "23 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 && -> ||",
+   "old": "9 && ",
+   "new": "9 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 23 -> 24",
+   "old": "= 23",
+   "new": "= 24"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 23 -> 22",
+   "old": "= 23",
+   "new": "= 22"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:21 59 -> 58",
+   "old": "3 && token.m <= 59",
+   "new": "3 && token.m <= 58"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:29 > -> >=",
+   "old": "e > ",
+   "new": "e >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:29 && -> ||",
+   "old": "s < 0 && ",
+   "new": "s < 0 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:30 === -> !==",
+   "old": "rs === ",
+   "new": "rs !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:33 === -> !==",
+   "old": "st === ",
+   "new": "st !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:38 + -> -",
+   "old": ") % DAY_MINUTES) + ",
+   "new": ") % DAY_MINUTES) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:43 + -> -",
+   "old": "s % DAY_MINUTES) + ",
+   "new": "s % DAY_MINUTES) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:52 === -> !==",
+   "old": "    if (offset === 0",
+   "new": "    if (offset !== 0"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:54 === -> !==",
+   "old": "    if (offset === 1",
+   "new": "    if (offset !== 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:56 === -> !==",
+   "old": "    if (offset === -",
+   "new": "    if (offset !== -"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 !== -> ===",
+   "old": "s.length !== ",
+   "new": "s.length === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 !== -> ===",
+   "old": " kept.length !== ",
+   "new": " kept.length === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 > -> >=",
+   "old": "es.length > ",
+   "new": "es.length >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 || -> &&",
+   "old": "s.length !== 2 || ",
+   "new": "s.length !== 2 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 || -> &&",
+   "old": "d) || ",
+   "new": "d) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 || -> &&",
+   "old": "h || ",
+   "new": "h && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 + -> -",
+   "old": "2 + ",
+   "new": "2 - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 + -> -",
+   "old": "s.length + ",
+   "new": "s.length - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 2 -> 3",
+   "old": "s.length !== 2",
+   "new": "s.length !== 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 2 -> 1",
+   "old": "s.length !== 2",
+   "new": "s.length !== 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 2 -> 3",
+   "old": " kept.length !== 2",
+   "new": " kept.length !== 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:77 2 -> 1",
+   "old": " kept.length !== 2",
+   "new": " kept.length !== 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 === -> !==",
+   "old": "(ops.length === ",
+   "new": "(ops.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 !== -> ===",
+   "old": "p !== ",
+   "new": "p === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 !== -> ===",
+   "old": "] !== ",
+   "new": "] === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 > -> >=",
+   "old": "ps.length > ",
+   "new": "ps.length >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 && -> ||",
+   "old": "s.length === 1 && ",
+   "new": "s.length === 1 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 || -> &&",
+   "old": "> 1 || ",
+   "new": "> 1 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:79 || -> &&",
+   "old": "' || ",
+   "new": "' && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:81 === -> !==",
+   "old": " ops.length === ",
+   "new": " ops.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:81 === -> !==",
+   "old": "e(token => token.type === ",
+   "new": "e(token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:81 + -> -",
+   "old": "s[0]) + ",
+   "new": "s[0]) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:82 === -> !==",
+   "old": "s[0].type === ",
+   "new": "s[0].type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:82 && -> ||",
+   "old": "].type === 'word' && ",
+   "new": "].type === 'word' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:82 || -> &&",
+   "old": "S) || ",
+   "new": "S) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:82 || -> &&",
+   "old": "P_ASKED) || ",
+   "new": "P_ASKED) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:82 || -> &&",
+   "old": "oined || ",
+   "new": "oined && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:84 + -> -",
+   "old": "> token.h * 60 + ",
+   "new": "> token.h * 60 - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:84 * -> /",
+   "old": "> token.h * ",
+   "new": "> token.h / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:85 + -> -",
+   "old": "S + ",
+   "new": "S - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:85 - -> +",
+   "old": "o - ",
+   "new": "o + "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:86 < -> <=",
+   "old": "o < ",
+   "new": "o <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:90 === -> !==",
+   "old": "es.length === ",
+   "new": "es.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:96 + -> -",
+   "old": "] + ",
+   "new": "] - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:96 - -> +",
+   "old": "] - ",
+   "new": "] + "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:97 + -> -",
+   "old": "() + ",
+   "new": "() - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:98 - -> +",
+   "old": "d - ",
+   "new": "d + "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:99 !== -> ===",
+   "old": "l !== ",
+   "new": "l === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 === -> !==",
+   "old": "d = token => token.type === ",
+   "new": "d = token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 <= -> <",
+   "old": "d = token => token.type === 'hm' && token.h <= ",
+   "new": "d = token => token.type === 'hm' && token.h < "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 <= -> <",
+   "old": "4 && token.m <= ",
+   "new": "4 && token.m < "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 && -> ||",
+   "old": "d = token => token.type === 'hm' && ",
+   "new": "d = token => token.type === 'hm' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 && -> ||",
+   "old": "4 && ",
+   "new": "4 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 24 -> 25",
+   "old": "<= 24",
+   "new": "<= 25"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 24 -> 23",
+   "old": "<= 24",
+   "new": "<= 23"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:109 59 -> 58",
+   "old": "4 && token.m <= 59",
+   "new": "4 && token.m <= 58"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:121 === -> !==",
+   "old": "| token.type === ",
+   "new": "| token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:121 < -> <=",
+   "old": "    if (kept.length < 2",
+   "new": "    if (kept.length <= 2"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:121 2 -> 3",
+   "old": "t.length < 2",
+   "new": "t.length < 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:128 === -> !==",
+   "old": "     if (token.type === ",
+   "new": "     if (token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:131 === -> !==",
+   "old": "n.op === ",
+   "new": "n.op !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:134 && -> ||",
+   "old": "            if (!expectTerm && !",
+   "new": "            if (!expectTerm || !"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:136 !== -> ===",
+   "old": "n !== ",
+   "new": "n === "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:136 && -> ||",
+   "old": "            if (!expectTerm && s",
+   "new": "            if (!expectTerm || s"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:142 < -> <=",
+   "old": "s.length < ",
+   "new": "s.length <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:142 || -> &&",
+   "old": "rm || ",
+   "new": "rm && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:142 || -> &&",
+   "old": "s.length < 2 || ",
+   "new": "s.length < 2 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:142 2 -> 3",
+   "old": "s.length < 2",
+   "new": "s.length < 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:144 + -> -",
+   "old": "s.reduce((sum, [s, token]) => sum + ",
+   "new": "s.reduce((sum, [s, token]) => sum - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:144 * -> /",
+   "old": "s.reduce((sum, [s, token]) => sum + s * ",
+   "new": "s.reduce((sum, [s, token]) => sum + s / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:150 && -> ||",
+   "old": "t) && ",
+   "new": "t) || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:151 + -> -",
+   "old": "t) + ",
+   "new": "t) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:151 + -> -",
+   "old": ").reduce((sum, [s, token]) => sum + ",
+   "new": ").reduce((sum, [s, token]) => sum - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:151 * -> /",
+   "old": ").reduce((sum, [s, token]) => sum + s * ",
+   "new": ").reduce((sum, [s, token]) => sum + s / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:155 >= -> >",
+   "old": "l >= ",
+   "new": "l > "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:155 && -> ||",
+   "old": "k && ",
+   "new": "k || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:155 && -> ||",
+   "old": "D) && ",
+   "new": "D) || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:156 && -> ||",
+   "old": "!asTime && ",
+   "new": "!asTime || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 === -> !==",
+   "old": "ms.length === ",
+   "new": "ms.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 >= -> >",
+   "old": "h >= ",
+   "new": "h > "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 && -> ||",
+   "old": " asTime && ",
+   "new": " asTime || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 && -> ||",
+   "old": "s.length === 2 && ",
+   "new": "s.length === 2 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 || -> &&",
+   "old": "um || ",
+   "new": "um && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 || -> &&",
+   "old": "n || ",
+   "new": "n && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 2 -> 3",
+   "old": "s.length === 2",
+   "new": "s.length === 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 2 -> 1",
+   "old": "s.length === 2",
+   "new": "s.length === 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 7 -> 8",
+   "old": "= 7",
+   "new": "= 8"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:160 7 -> 6",
+   "old": "= 7",
+   "new": "= 6"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:163 + -> -",
+   "old": "e) + ",
+   "new": "e) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:164 >= -> >",
+   "old": "m && (asTime.minutes < 0 || asTime.minutes >= ",
+   "new": "m && (asTime.minutes < 0 || asTime.minutes > "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:164 < -> <=",
+   "old": "m && (asTime.minutes < ",
+   "new": "m && (asTime.minutes <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:164 && -> ||",
+   "old": "um && ",
+   "new": "um || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:164 || -> &&",
+   "old": "m && (asTime.minutes < 0 || ",
+   "new": "m && (asTime.minutes < 0 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:170 >= -> >",
+   "old": "e && (asTime.minutes < 0 || asTime.minutes >= ",
+   "new": "e && (asTime.minutes < 0 || asTime.minutes > "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:170 < -> <=",
+   "old": "e && (asTime.minutes < ",
+   "new": "e && (asTime.minutes <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:170 && -> ||",
+   "old": "(asTime && ",
+   "new": "(asTime || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:170 || -> &&",
+   "old": "e && (asTime.minutes < 0 || ",
+   "new": "e && (asTime.minutes < 0 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 !== -> ===",
+   "old": "    if (kept.length !== 2",
+   "new": "    if (kept.length === 2"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 || -> &&",
+   "old": "t.length !== 2 || ",
+   "new": "t.length !== 2 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 || -> &&",
+   "old": "n(kept[0]) || ",
+   "new": "n(kept[0]) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 || -> &&",
+   "old": "1]) || ",
+   "new": "1]) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 2 -> 3",
+   "old": "(kept.length !== 2",
+   "new": "(kept.length !== 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:182 2 -> 1",
+   "old": "(kept.length !== 2",
+   "new": "(kept.length !== 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:184 === -> !==",
+   "old": ").filter(token => token.type === ",
+   "new": ").filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:184 + -> -",
+   "old": "t[0]) + ",
+   "new": "t[0]) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:186 === -> !==",
+   "old": "n === ",
+   "new": "n !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:188 + -> -",
+   "old": "1]) + ",
+   "new": "1]) - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:188 * -> /",
+   "old": "n * ",
+   "new": "n / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:202 === -> !==",
+   "old": "x(token => token.type === ",
+   "new": "x(token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:202 && -> ||",
+   "old": "x(token => token.type === 'word' && ",
+   "new": "x(token => token.type === 'word' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:205 < -> <=",
+   "old": "at < ",
+   "new": "at <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:205 < -> <=",
+   "old": " kept.length < ",
+   "new": " kept.length <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:205 && -> ||",
+   "old": "t < 0 && ",
+   "new": "t < 0 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:208 && -> ||",
+   "old": "w && ",
+   "new": "w || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:210 + -> -",
+   "old": "n) => sum + ",
+   "new": "n) => sum - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 <= -> <",
+   "old": "d <= ",
+   "new": "d < "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 > -> >=",
+   "old": "d > ",
+   "new": "d >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 || -> &&",
+   "old": "= 0 || ",
+   "new": "= 0 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 * -> /",
+   "old": "0 * ",
+   "new": "0 / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 100 -> 101",
+   "old": "> 100",
+   "new": "> 101"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:211 100 -> 99",
+   "old": "> 100",
+   "new": "> 99"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:213 + -> -",
+   "old": "s + ",
+   "new": "s - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 !== -> ===",
+   "old": "    if (kept.length !== 1 || !i",
+   "new": "    if (kept.length === 1 || !i"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 > -> >=",
+   "old": ".h > ",
+   "new": ".h >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 || -> &&",
+   "old": "    if (kept.length !== 1 || !i",
+   "new": "    if (kept.length !== 1 && !i"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 || -> &&",
+   "old": "d(kept[0]) || ",
+   "new": "d(kept[0]) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 || -> &&",
+   "old": "23 || ",
+   "new": "23 && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 23 -> 24",
+   "old": "> 23",
+   "new": "> 24"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:230 23 -> 22",
+   "old": "> 23",
+   "new": "> 22"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:232 && -> ||",
+   "old": "s')) && ",
+   "new": "s')) || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:232 || -> &&",
+   "old": "T_ASKED) || ",
+   "new": "T_ASKED) && "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:235 + -> -",
+   "old": "].h * 60 + ",
+   "new": "].h * 60 - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:235 * -> /",
+   "old": "].h * ",
+   "new": "].h / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:236 < -> <=",
+   "old": "et < ",
+   "new": "et <= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:239 - -> +",
+   "old": ") - ",
+   "new": ") + "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:254 !== -> ===",
+   "old": "    if (kept.length !== 1 || !o",
+   "new": "    if (kept.length === 1 || !o"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:254 || -> &&",
+   "old": "    if (kept.length !== 1 || !o",
+   "new": "    if (kept.length !== 1 && !o"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:258 === -> !==",
+   "old": "    if (token.type === 'd",
+   "new": "    if (token.type !== 'd"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:258 && -> ||",
+   "old": "c' && ",
+   "new": "c' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:262 === -> !==",
+   "old": "    if (token.type === 'h",
+   "new": "    if (token.type !== 'h"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:262 && -> ||",
+   "old": "(token.type === 'hm' && ",
+   "new": "(token.type === 'hm' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:279 > -> >=",
+   "old": "t.length > ",
+   "new": "t.length >= "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:279 < -> <=",
+   "old": "    if (kept.length < 1",
+   "new": "    if (kept.length <= 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:279 3 -> 2",
+   "old": "> 3",
+   "new": "> 2"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:284 === -> !==",
+   "old": "s.filter(token => token.type === ",
+   "new": "s.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:285 === -> !==",
+   "old": " kept.length === ",
+   "new": " kept.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:285 && -> ||",
+   "old": "t.length === 1 && ",
+   "new": "t.length === 1 || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:286 === -> !==",
+   "old": "  if (kept.length === ",
+   "new": "  if (kept.length !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:286 === -> !==",
+   "old": "  if (kept.length === 2 && kept[0].type === ",
+   "new": "  if (kept.length === 2 && kept[0].type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:286 2 -> 3",
+   "old": "  if (kept.length === 2",
+   "new": "  if (kept.length === 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:286 2 -> 1",
+   "old": "  if (kept.length === 2",
+   "new": "  if (kept.length === 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:288 >= -> >",
+   "old": "2 >= ",
+   "new": "2 > "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:288 && -> ||",
+   "old": "n && ",
+   "new": "n || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:288 + -> -",
+   "old": "].length + ",
+   "new": "].length - "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:289 * -> /",
+   "old": "0]) * ",
+   "new": "0]) / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:291 === -> !==",
+   "old": "    } else if (kept.length === 2",
+   "new": "    } else if (kept.length !== 2"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:291 === -> !==",
+   "old": "e if (kept.length === 2 && kept[0].type === ",
+   "new": "e if (kept.length === 2 && kept[0].type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:291 2 -> 3",
+   "old": "e if (kept.length === 2",
+   "new": "e if (kept.length === 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:291 2 -> 1",
+   "old": "e if (kept.length === 2",
+   "new": "e if (kept.length === 1"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:292 * -> /",
+   "old": "1]) * ",
+   "new": "1]) / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:294 === -> !==",
+   "old": "    } else if (kept.length === 3",
+   "new": "    } else if (kept.length !== 3"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:294 === -> !==",
+   "old": "1].type === ",
+   "new": "1].type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:294 3 -> 4",
+   "old": "= 3",
+   "new": "= 4"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:294 3 -> 2",
+   "old": "= 3",
+   "new": "= 2"
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:296 === -> !==",
+   "old": "b.type === ",
+   "new": "b.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:297 === -> !==",
+   "old": " op.op === ",
+   "new": " op.op !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:297 * -> /",
+   "old": "a) * ",
+   "new": "a) / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:299 === -> !==",
+   "old": "(op.op === ",
+   "new": "(op.op !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:299 === -> !==",
+   "old": "a.type === ",
+   "new": "a.type !== "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:299 && -> ||",
+   "old": "x' && ",
+   "new": "x' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:299 && -> ||",
+   "old": "a.type === 'num' && ",
+   "new": "a.type === 'num' || "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:300 * -> /",
+   "old": "b) * ",
+   "new": "b) / "
+  },
+  {
+   "file": "src/core/durations.js",
+   "label": "durations.js:304 === -> !==",
+   "old": "es === ",
+   "new": "es !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:17 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:17 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:17 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:17 24 -> 25",
+   "old": "24",
+   "new": "25"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:17 24 -> 23",
+   "old": "24",
+   "new": "23"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:19 146000 -> 146001",
+   "old": "146000",
+   "new": "146001"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:19 146000 -> 145999",
+   "old": "146000",
+   "new": "145999"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:22 - -> +",
+   "old": " Date.UTC(y, m - ",
+   "new": " Date.UTC(y, m + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:25 + -> -",
+   "old": "e.getUTCMonth() + ",
+   "new": "e.getUTCMonth() - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:29 + -> -",
+   "old": "y() + ",
+   "new": "y() - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:29 + -> -",
+   "old": "% 7) + ",
+   "new": "% 7) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:38 + -> -",
+   "old": "b + ",
+   "new": "b - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:39 + -> -",
+   "old": "f + ",
+   "new": "f - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:39 - -> +",
+   "old": "(b - ",
+   "new": "(b + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:40 + -> -",
+   "old": " a + ",
+   "new": " a - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:40 + -> -",
+   "old": "g + ",
+   "new": "g - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:40 - -> +",
+   "old": " b - ",
+   "new": " b + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:40 - -> +",
+   "old": " d - ",
+   "new": " d + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:40 * -> /",
+   "old": "19 * ",
+   "new": "19 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 + -> -",
+   "old": "32 + ",
+   "new": "32 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 + -> -",
+   "old": "e + ",
+   "new": "e - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 - -> +",
+   "old": "i - ",
+   "new": "i + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 - -> +",
+   "old": " h - ",
+   "new": " h + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 * -> /",
+   "old": "2 + 2 * ",
+   "new": "2 + 2 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:43 * -> /",
+   "old": "e + 2 * ",
+   "new": "e + 2 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:44 + -> -",
+   "old": "(a + ",
+   "new": "(a - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:44 + -> -",
+   "old": " h + ",
+   "new": " h - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:44 * -> /",
+   "old": "1 * ",
+   "new": "1 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:44 * -> /",
+   "old": "22 * ",
+   "new": "22 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:45 + -> -",
+   "old": "r((h + ",
+   "new": "r((h - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:45 + -> -",
+   "old": "r((h + l - 7 * m + ",
+   "new": "r((h + l - 7 * m - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:45 - -> +",
+   "old": "r((h + l - ",
+   "new": "r((h + l + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:45 * -> /",
+   "old": "r((h + l - 7 * ",
+   "new": "r((h + l - 7 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:46 + -> -",
+   "old": " ((h + ",
+   "new": " ((h - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:46 + -> -",
+   "old": " ((h + l - 7 * m + ",
+   "new": " ((h + l - 7 * m - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:46 + -> -",
+   "old": "1) + ",
+   "new": "1) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:46 - -> +",
+   "old": " ((h + l - ",
+   "new": " ((h + l + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:46 * -> /",
+   "old": " ((h + l - 7 * ",
+   "new": " ((h + l - 7 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:52 + -> -",
+   "old": "r-monday', y => easter(y) + ",
+   "new": "r-monday', y => easter(y) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:53 + -> -",
+   "old": "n', y => easter(y) + ",
+   "new": "n', y => easter(y) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:53 + -> -",
+   "old": "t-monday', y => easter(y) + ",
+   "new": "t-monday', y => easter(y) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:53 * -> /",
+   "old": "39 * ",
+   "new": "39 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:53 * -> /",
+   "old": "50 * ",
+   "new": "50 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:60 - -> +",
+   "old": "a.day - ",
+   "new": "a.day + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:72 <= -> <",
+   "old": "s) <= ",
+   "new": "s) < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:72 && -> ||",
+   "old": "5 && ",
+   "new": "5 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:72 5 -> 6",
+   "old": "s) <= 5",
+   "new": "s) <= 6"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:72 5 -> 4",
+   "old": "s) <= 5",
+   "new": "s) <= 4"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:77 <= -> <",
+   "old": " day <= ",
+   "new": " day < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:85 > -> >=",
+   "old": "ft > ",
+   "new": "ft >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:96 + -> -",
+   "old": "ms + ",
+   "new": "ms - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:96 - -> +",
+   "old": "(4 - ",
+   "new": "(4 + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:96 * -> /",
+   "old": ")) * ",
+   "new": ")) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:98 + -> -",
+   "old": "/ 7) + ",
+   "new": "/ 7) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:98 - -> +",
+   "old": "sday - ",
+   "new": "sday + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 + -> -",
+   "old": "S + ",
+   "new": "S - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 - -> +",
+   "old": "n4 - ",
+   "new": "n4 + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 - -> +",
+   "old": "4) - ",
+   "new": "4) + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 - -> +",
+   "old": "k - ",
+   "new": "k + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 * -> /",
+   "old": "4) - 1) * ",
+   "new": "4) - 1) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 * -> /",
+   "old": "k - 1) * ",
+   "new": "k - 1) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:104 * -> /",
+   "old": "* 7 * ",
+   "new": "* 7 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:105 === -> !==",
+   "old": "k(monday)[1] === ",
+   "new": "k(monday)[1] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:105 === -> !==",
+   "old": "y)[0] === ",
+   "new": "y)[0] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:105 >= -> >",
+   "old": "k >= ",
+   "new": "k > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:111 + -> -",
+   "old": " m - 1 + ",
+   "new": " m - 1 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:111 - -> +",
+   "old": "(Date.UTC(y, m - ",
+   "new": "(Date.UTC(y, m + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:112 + -> -",
+   "old": "t.getUTCMonth() + ",
+   "new": "t.getUTCMonth() - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 < -> <=",
+   "old": "td < ",
+   "new": "td <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 + -> -",
+   "old": "12 + ",
+   "new": "12 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 - -> +",
+   "old": "ty - ",
+   "new": "ty + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 - -> +",
+   "old": "tm - ",
+   "new": "tm + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 - -> +",
+   "old": "m) - ",
+   "new": "m) + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:120 * -> /",
+   "old": "y) * ",
+   "new": "y) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:122 + -> -",
+   "old": "t anchor = Date.UTC(fy, fm - 1 + ",
+   "new": "t anchor = Date.UTC(fy, fm - 1 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:122 - -> +",
+   "old": "t anchor = Date.UTC(fy, fm - ",
+   "new": "t anchor = Date.UTC(fy, fm + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:123 > -> >=",
+   "old": "r > ",
+   "new": "r >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:125 + -> -",
+   "old": "  anchor = Date.UTC(fy, fm - 1 + ",
+   "new": "  anchor = Date.UTC(fy, fm - 1 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:125 - -> +",
+   "old": "  anchor = Date.UTC(fy, fm - ",
+   "new": "  anchor = Date.UTC(fy, fm + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:127 - -> +",
+   "old": "o - ",
+   "new": "o + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:135 !== -> ===",
+   "old": "    if (token.offset !== undefined)",
+   "new": "    if (token.offset === undefined)"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:136 + -> -",
+   "old": "oday + ",
+   "new": "oday - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:136 * -> /",
+   "old": "t * ",
+   "new": "t / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:137 !== -> ===",
+   "old": "(token.y !== ",
+   "new": "(token.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:137 !== -> ===",
+   "old": "(token.y !== null && token.y !== ",
+   "new": "(token.y !== null && token.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:137 && -> ||",
+   "old": "(token.y !== null && ",
+   "new": "(token.y !== null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:140 <= -> <",
+   "old": " y <= ",
+   "new": " y < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:140 + -> -",
+   "old": "= year + ",
+   "new": "= year - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:142 === -> !==",
+   "old": "m && partsOf(day)[2] === ",
+   "new": "m && partsOf(day)[2] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:142 >= -> >",
+   "old": "(day >= ",
+   "new": "(day > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:142 && -> ||",
+   "old": "m && ",
+   "new": "m || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:150 !== -> ===",
+   "old": "    if (token.offset !== undefined ",
+   "new": "    if (token.offset === undefined "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:150 !== -> ===",
+   "old": "| token.y !== ",
+   "new": "| token.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:150 !== -> ===",
+   "old": " token.y !== null && token.y !== ",
+   "new": " token.y !== null && token.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:150 && -> ||",
+   "old": " token.y !== null && ",
+   "new": " token.y !== null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:150 || -> &&",
+   "old": "d || ",
+   "new": "d && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:153 >= -> >",
+   "old": " y >= ",
+   "new": " y > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:153 - -> +",
+   "old": "r - ",
+   "new": "r + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:155 === -> !==",
+   "old": "y && partsOf(day)[2] === ",
+   "new": "y && partsOf(day)[2] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:155 <= -> <",
+   "old": "(day <= ",
+   "new": "(day < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:155 && -> ||",
+   "old": " today && ",
+   "new": " today || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:161 !== -> ===",
+   "old": "ay !== ",
+   "new": "ay === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:161 <= -> <",
+   "old": "oday) <= ",
+   "new": "oday) < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:161 && -> ||",
+   "old": "ay !== null && ",
+   "new": "ay !== null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:161 - -> +",
+   "old": "s(day - ",
+   "new": "s(day + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:161 * -> /",
+   "old": "S * ",
+   "new": "S / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:173 === -> !==",
+   "old": "ts.length === ",
+   "new": "ts.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:173 > -> >=",
+   "old": "7 > ",
+   "new": "7 >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:173 || -> &&",
+   "old": "7 > 0 || ",
+   "new": "7 > 0 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 === -> !==",
+   "old": "(a.y === ",
+   "new": "(a.y !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 === -> !==",
+   "old": " a.y === ",
+   "new": " a.y !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 === -> !==",
+   "old": "et === ",
+   "new": "et !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 !== -> ===",
+   "old": ") && b.y !== ",
+   "new": ") && b.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 !== -> ===",
+   "old": "l && b.y !== ",
+   "new": "l && b.y === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 && -> ||",
+   "old": "d) && ",
+   "new": "d) || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 && -> ||",
+   "old": "b.y !== null && ",
+   "new": "b.y !== null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 && -> ||",
+   "old": "ed && ",
+   "new": "ed || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:189 || -> &&",
+   "old": "y === null || ",
+   "new": "y === null && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:192 > -> >=",
+   "old": "rt > ",
+   "new": "rt >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:193 - -> +",
+   "old": ".y - ",
+   "new": ".y + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:197 === -> !==",
+   "old": "rt === ",
+   "new": "rt !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 !== -> ===",
+   "old": "    if (kept.length !== 2",
+   "new": "    if (kept.length === 2"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 !== -> ===",
+   "old": ").length !== ",
+   "new": ").length === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 2 -> 3",
+   "old": "t.length !== 2",
+   "new": "t.length !== 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 2 -> 1",
+   "old": "t.length !== 2",
+   "new": "t.length !== 1"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 2 -> 3",
+   "old": ").length !== 2",
+   "new": ").length !== 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:206 2 -> 1",
+   "old": ").length !== 2",
+   "new": ").length !== 1"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:212 - -> +",
+   "old": "nd - ",
+   "new": "nd + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:215 >= -> >",
+   "old": "s >= ",
+   "new": "s > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:215 7 -> 8",
+   "old": "= 7",
+   "new": "= 8"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:215 7 -> 6",
+   "old": "= 7",
+   "new": "= 6"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:227 !== -> ===",
+   "old": "    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, W",
+   "new": "    if (kept.length === 1 || kept[0].type !== 'date' || !onlyWords(tokens, W"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:227 !== -> ===",
+   "old": "    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, W",
+   "new": "    if (kept.length !== 1 || kept[0].type === 'date' || !onlyWords(tokens, W"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:237 - -> +",
+   "old": "((day - ",
+   "new": "((day + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:239 > -> >=",
+   "old": "s > ",
+   "new": "s >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:241 < -> <=",
+   "old": "s < ",
+   "new": "s <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:254 > -> >=",
+   "old": "t.length > ",
+   "new": "t.length >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:254 || -> &&",
+   "old": "K_WORDS) || ",
+   "new": "K_WORDS) && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:254 || -> &&",
+   "old": "K_ASKED) || ",
+   "new": "K_ASKED) && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:254 2 -> 3",
+   "old": "> 2",
+   "new": "> 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:254 2 -> 1",
+   "old": "> 2",
+   "new": "> 1"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:257 === -> !==",
+   "old": "    if (kept.length === 0",
+   "new": "    if (kept.length !== 0"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:257 === -> !==",
+   "old": "| kept.length === ",
+   "new": "| kept.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:257 === -> !==",
+   "old": " kept.length === 1 && kept[0].type === ",
+   "new": " kept.length === 1 && kept[0].type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:257 && -> ||",
+   "old": " kept.length === 1 && ",
+   "new": " kept.length === 1 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:257 || -> &&",
+   "old": "t.length === 0 || ",
+   "new": "t.length === 0 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:258 === -> !==",
+   "old": "= kept.length === ",
+   "new": "= kept.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:262 - -> +",
+   "old": " day - ",
+   "new": " day + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:262 - -> +",
+   "old": "y) - ",
+   "new": "y) + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:262 * -> /",
+   "old": "y) - 1) * ",
+   "new": "y) - 1) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:263 === -> !==",
+   "old": "+ (year === ",
+   "new": "+ (year !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:263 + -> -",
+   "old": "x) + ",
+   "new": "x) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:267 !== -> ===",
+   "old": "er.type !== ",
+   "new": "er.type === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:267 !== -> ===",
+   "old": "ar.type !== ",
+   "new": "ar.type === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:267 && -> ||",
+   "old": "r && ",
+   "new": "r || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:271 === -> !==",
+   "old": "ay === ",
+   "new": "ay !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:279 === -> !==",
+   "old": "f(monday)[1] === ",
+   "new": "f(monday)[1] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:279 && -> ||",
+   "old": "r') && ",
+   "new": "r') || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:279 + -> -",
+   "old": "f(monday + ",
+   "new": "f(monday - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:279 * -> /",
+   "old": "f(monday + 6 * ",
+   "new": "f(monday + 6 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:282 + -> -",
+   "old": "e(monday + ",
+   "new": "e(monday - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:282 * -> /",
+   "old": "e(monday + 6 * ",
+   "new": "e(monday + 6 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:293 < -> <=",
+   "old": "pt.length < ",
+   "new": "pt.length <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:297 === -> !==",
+   "old": ";\n    const words = tokens.filter(token => token.type === 'word').map(token => token.w);",
+   "new": ";\n    const words = tokens.filter(token => token.type !== 'word').map(token => token.w);"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:299 - -> +",
+   "old": "th - ",
+   "new": "th + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 === -> !==",
+   "old": "t.type === ",
+   "new": "t.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 === -> !==",
+   "old": ").every(token => token.type === ",
+   "new": ").every(token => token.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 !== -> ===",
+   "old": "r !== ",
+   "new": "r === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 >= -> >",
+   "old": "h >= ",
+   "new": "h > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 && -> ||",
+   "old": ">= 2 && ",
+   "new": ">= 2 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 && -> ||",
+   "old": "t.type === 'date' && ",
+   "new": "t.type === 'date' || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 && -> ||",
+   "old": ").every(token => token.type === 'cal') && ",
+   "new": ").every(token => token.type === 'cal') || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:304 2 -> 3",
+   "old": ">= 2",
+   "new": ">= 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:307 === -> !==",
+   "old": "o && kept.every(token => token.type === ",
+   "new": "o && kept.every(token => token.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:307 && -> ||",
+   "old": "o && ",
+   "new": "o || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:307 && -> ||",
+   "old": "t.every(token => token.type === 'cal') && ",
+   "new": "t.every(token => token.type === 'cal') || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:310 === -> !==",
+   "old": "(kept[0].type === ",
+   "new": "(kept[0].type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:313 !== -> ===",
+   "old": "st[0].type !== ",
+   "new": "st[0].type === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:313 < -> <=",
+   "old": "st.length < ",
+   "new": "st.length <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:313 2 -> 3",
+   "old": "< 2",
+   "new": "< 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:315 || -> &&",
+   "old": "l' || ",
+   "new": "l' && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:327 === -> !==",
+   "old": "  if (token.type === ",
+   "new": "  if (token.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:327 && -> ||",
+   "old": "p' && ",
+   "new": "p' || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:327 && -> ||",
+   "old": "p) && ",
+   "new": "p) || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:328 === -> !==",
+   "old": "p === ",
+   "new": "p !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:330 === -> !==",
+   "old": "e if (token.type === ",
+   "new": "e if (token.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:330 !== -> ===",
+   "old": "n !== ",
+   "new": "n === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:331 === -> !==",
+   "old": "= token.unit === ",
+   "new": "= token.unit !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:331 === -> !==",
+   "old": "| token.unit === ",
+   "new": "| token.unit !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:331 || -> &&",
+   "old": "y' || ",
+   "new": "y' && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:332 === -> !==",
+   "old": "+ sign * token.n * (token.unit === ",
+   "new": "+ sign * token.n * (token.unit !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:332 + -> -",
+   "old": " day + ",
+   "new": " day - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:332 * -> /",
+   "old": "+ sign * ",
+   "new": "+ sign / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:332 * -> /",
+   "old": "+ sign * token.n * ",
+   "new": "+ sign * token.n / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:332 * -> /",
+   "old": ": 1) * ",
+   "new": ": 1) / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:333 === -> !==",
+   "old": ", sign * token.n * (token.unit === ",
+   "new": ", sign * token.n * (token.unit !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:333 * -> /",
+   "old": ", sign * ",
+   "new": ", sign / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:333 * -> /",
+   "old": ", sign * token.n * ",
+   "new": ", sign * token.n / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:340 === -> !==",
+   "old": "d.length === ",
+   "new": "d.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:340 === -> !==",
+   "old": " base === ",
+   "new": " base !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:357 !== -> ===",
+   "old": "    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, S",
+   "new": "    if (kept.length === 1 || kept[0].type !== 'date' || !onlyWords(tokens, S"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:357 !== -> ===",
+   "old": "    if (kept.length !== 1 || kept[0].type !== 'date' || !onlyWords(tokens, S",
+   "new": "    if (kept.length !== 1 || kept[0].type === 'date' || !onlyWords(tokens, S"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:360 && -> ||",
+   "old": "e && ",
+   "new": "e || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:363 === -> !==",
+   "old": "m === ",
+   "new": "m !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:363 > -> >=",
+   "old": "m > ",
+   "new": "m >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:363 || -> &&",
+   "old": "m === null || ",
+   "new": "m === null && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:363 || -> &&",
+   "old": "y || ",
+   "new": "y && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:368 === -> !==",
+   "old": "i === ",
+   "new": "i !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:368 === -> !==",
+   "old": "+ days === ",
+   "new": "+ days !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:368 > -> >=",
+   "old": "] > ",
+   "new": "] >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:368 && -> ||",
+   "old": "i === 0 && ",
+   "new": "i === 0 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:368 || -> &&",
+   "old": "] > 0 || ",
+   "new": "] > 0 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:369 - -> +",
+   "old": "oday - ",
+   "new": "oday + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:372 + -> -",
+   "old": "m)[0] + ",
+   "new": "m)[0] - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:372 + -> -",
+   "old": "+ years + ",
+   "new": "+ years - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:372 - -> +",
+   "old": "] - ",
+   "new": "] + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:373 - -> +",
+   "old": "t - ",
+   "new": "t + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:374 === -> !==",
+   "old": "hs === ",
+   "new": "hs !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:374 === -> !==",
+   "old": "& days === ",
+   "new": "& days !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:374 && -> ||",
+   "old": "s === 0 && ",
+   "new": "s === 0 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:392 === -> !==",
+   "old": "!(business.length === ",
+   "new": "!(business.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:392 || -> &&",
+   "old": "G_WORDS) || ",
+   "new": "G_WORDS) && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:392 || -> &&",
+   "old": "=== 1 || ",
+   "new": "=== 1 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:396 === -> !==",
+   "old": " (business.length === ",
+   "new": " (business.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 !== -> ===",
+   "old": "     if (kept.length !== ",
+   "new": "     if (kept.length === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 > -> >=",
+   "old": "es.length > ",
+   "new": "es.length >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 > -> >=",
+   "old": ".n > ",
+   "new": ".n >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 < -> <=",
+   "old": "n < ",
+   "new": "n <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 + -> -",
+   "old": "= 1 + ",
+   "new": "= 1 - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 5000 -> 5001",
+   "old": "5000",
+   "new": "5001"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:398 5000 -> 4999",
+   "old": "5000",
+   "new": "4999"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:400 === -> !==",
+   "old": "es.length === ",
+   "new": "es.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:400 && -> ||",
+   "old": "h === 0 && ",
+   "new": "h === 0 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 === -> !==",
+   "old": "    if (kept.length === 2",
+   "new": "    if (kept.length !== 2"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 === -> !==",
+   "old": "e').length === ",
+   "new": "e').length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 2 -> 3",
+   "old": "t.length === 2",
+   "new": "t.length === 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 2 -> 1",
+   "old": "t.length === 2",
+   "new": "t.length === 1"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 2 -> 3",
+   "old": ").length === 2",
+   "new": ").length === 3"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:411 2 -> 1",
+   "old": ").length === 2",
+   "new": ").length === 1"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:413 === -> !==",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'y",
+   "new": "    } else if (kept.length !== 1 && kept[0].type === 'y"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:413 === -> !==",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'y",
+   "new": "    } else if (kept.length === 1 && kept[0].type !== 'y"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:413 && -> ||",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'y",
+   "new": "    } else if (kept.length === 1 || kept[0].type === 'y"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:415 === -> !==",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'm",
+   "new": "    } else if (kept.length !== 1 && kept[0].type === 'm"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:415 === -> !==",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'm",
+   "new": "    } else if (kept.length === 1 && kept[0].type !== 'm"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:415 && -> ||",
+   "old": "    } else if (kept.length === 1 && kept[0].type === 'm",
+   "new": "    } else if (kept.length === 1 || kept[0].type === 'm"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:418 >= -> >",
+   "old": "m >= ",
+   "new": "m > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:418 + -> -",
+   "old": ": year + ",
+   "new": ": year - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:419 + -> -",
+   "old": ", m + ",
+   "new": ", m - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:419 - -> +",
+   "old": "1) - ",
+   "new": "1) + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:425 < -> <=",
+   "old": "nd < ",
+   "new": "nd <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:428 === -> !==",
+   "old": "d)[0] === ",
+   "new": "d)[0] !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 >= -> >",
+   "old": " .filter(holiday => holiday.day >= ",
+   "new": " .filter(holiday => holiday.day > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 <= -> <",
+   "old": ".day <= ",
+   "new": ".day < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 <= -> <",
+   "old": "d && weekday(holiday.day) <= ",
+   "new": "d && weekday(holiday.day) < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 && -> ||",
+   "old": "t && ",
+   "new": "t || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 && -> ||",
+   "old": "nd && ",
+   "new": "nd || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 5 -> 6",
+   "old": "d && weekday(holiday.day) <= 5",
+   "new": "d && weekday(holiday.day) <= 6"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:429 5 -> 4",
+   "old": "d && weekday(holiday.day) <= 5",
+   "new": "d && weekday(holiday.day) <= 4"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:431 === -> !==",
+   "old": " off === ",
+   "new": " off !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:431 === -> !==",
+   "old": "(off === ",
+   "new": "(off !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:432 === -> !==",
+   "old": "(days) === ",
+   "new": "(days) !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:463 === -> !==",
+   "old": "    if (key === 'e",
+   "new": "    if (key !== 'e"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:465 === -> !==",
+   "old": "\n    if (key === 'pentecost')",
+   "new": "\n    if (key !== 'pentecost')"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:466 + -> -",
+   "old": "r) + ",
+   "new": "r) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:466 * -> /",
+   "old": "49 * ",
+   "new": "49 / "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:467 === -> !==",
+   "old": ".key === ",
+   "new": ".key !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 === -> !==",
+   "old": "rs.length === ",
+   "new": "rs.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 !== -> ===",
+   "old": "s[0].type !== ",
+   "new": "s[0].type === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 > -> >=",
+   "old": "ers.length > ",
+   "new": "ers.length >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 > -> >=",
+   "old": "ars.length > ",
+   "new": "ars.length >= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 && -> ||",
+   "old": "rs.length === 1 && ",
+   "new": "rs.length === 1 || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 || -> &&",
+   "old": "h > 0 || ",
+   "new": "h > 0 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:482 || -> &&",
+   "old": "rs.length > 1 || ",
+   "new": "rs.length > 1 && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:487 === -> !==",
+   "old": ".\n    const words = tokens.filter(token => token.type === 'word').map(token => token.w);",
+   "new": ".\n    const words = tokens.filter(token => token.type !== 'word').map(token => token.w);"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:491 === -> !==",
+   "old": "     if (year === ",
+   "new": "     if (year !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:491 < -> <=",
+   "old": "y < ",
+   "new": "y <= "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:491 && -> ||",
+   "old": "     if (year === null && ",
+   "new": "     if (year === null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:492 + -> -",
+   "old": "y)[0] + ",
+   "new": "y)[0] - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:493 === -> !==",
+   "old": "= key === ",
+   "new": "= key !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:494 === -> !==",
+   "old": ": key === ",
+   "new": ": key !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:496 === -> !==",
+   "old": "     if (key === ",
+   "new": "     if (key !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:497 + -> -",
+   "old": "o(day + ",
+   "new": "o(day - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:498 + -> -",
+   "old": "_) + ",
+   "new": "_) - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:504 >= -> >",
+   "old": "d(holiday => holiday.day >= ",
+   "new": "d(holiday => holiday.day > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:504 + -> -",
+   "old": "w + ",
+   "new": "w - "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:505 - -> +",
+   "old": "t.day - ",
+   "new": "t.day + "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:511 === -> !==",
+   "old": " year === ",
+   "new": " year !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:511 && -> ||",
+   "old": " year === null && ",
+   "new": " year === null || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:511 || -> &&",
+   "old": "NT_WORDS) || ",
+   "new": "NT_WORDS) && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:511 || -> &&",
+   "old": "T_ASKED) || ",
+   "new": "T_ASKED) && "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:512 && -> ||",
+   "old": "d' && ",
+   "new": "d' || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:516 <= -> <",
+   "old": "> weekday(holiday.day) <= ",
+   "new": "> weekday(holiday.day) < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:516 5 -> 6",
+   "old": "> weekday(holiday.day) <= 5",
+   "new": "> weekday(holiday.day) <= 6"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:516 5 -> 4",
+   "old": "> weekday(holiday.day) <= 5",
+   "new": "> weekday(holiday.day) <= 4"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:517 === -> !==",
+   "old": "kdays) === ",
+   "new": "kdays) !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:521 >= -> >",
+   "old": "l.filter(holiday => holiday.day >= ",
+   "new": "l.filter(holiday => holiday.day > "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:521 <= -> <",
+   "old": "y && weekday(holiday.day) <= ",
+   "new": "y && weekday(holiday.day) < "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:521 && -> ||",
+   "old": ">= ctx.today && ",
+   "new": ">= ctx.today || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:521 5 -> 6",
+   "old": "y && weekday(holiday.day) <= 5",
+   "new": "y && weekday(holiday.day) <= 6"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:521 5 -> 4",
+   "old": "y && weekday(holiday.day) <= 5",
+   "new": "y && weekday(holiday.day) <= 4"
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:537 === -> !==",
+   "old": "& tokens.filter(token => token.type === ",
+   "new": "& tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:537 === -> !==",
+   "old": "d').length === ",
+   "new": "d').length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:537 && -> ||",
+   "old": "S) && ",
+   "new": "S) || "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:557 === -> !==",
+   "old": "ns.length === ",
+   "new": "ns.length !== "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "calendar.js:557 === -> !==",
+   "old": "s[0].type === ",
+   "new": "s[0].type !== "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:12 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:12 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:12 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:12 24 -> 25",
+   "old": "= 24",
+   "new": "= 25"
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:12 24 -> 23",
+   "old": "= 24",
+   "new": "= 23"
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:40 === -> !==",
+   "old": "d(part => part.type === ",
+   "new": "d(part => part.type !== "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:47 - -> +",
+   "old": "h - ",
+   "new": "h + "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:48 + -> -",
+   "old": "t = new Date(today + ",
+   "new": "t = new Date(today - "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:51 + -> -",
+   "old": "t.getUTCMonth() + ",
+   "new": "t.getUTCMonth() - "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:52 + -> -",
+   "old": "0 + ",
+   "new": "0 - "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:52 * -> /",
+   "old": "r * ",
+   "new": "r / "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:54 !== -> ===",
+   "old": "et !== ",
+   "new": "et === "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:55 + -> -",
+   "old": "r = new Date(today + ",
+   "new": "r = new Date(today - "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:55 * -> /",
+   "old": "t * ",
+   "new": "t / "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:56 + -> -",
+   "old": "r.getUTCMonth() + ",
+   "new": "r.getUTCMonth() - "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:60 - -> +",
+   "old": "m - ",
+   "new": "m + "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:77 !== -> ===",
+   "old": "xt !== ",
+   "new": "xt === "
+  },
+  {
+   "file": "src/core/natural.js",
+   "label": "natural.js:77 !== -> ===",
+   "old": "e !== ",
+   "new": "e === "
+  }
+ ]
+}

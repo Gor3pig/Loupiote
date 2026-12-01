@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 13:49+0100\n"
+"POT-Creation-Date: 2026-12-01 17:36+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -15,6 +15,142 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: src/core/calendar.js
+msgid "from the {start} to the {end}"
+msgstr "from {start} to {end}"
+
+#: src/core/calendar.js
+msgid "today"
+msgstr "today"
+
+#: src/core/calendar.js
+msgid "in {days}"
+msgstr "in {days}"
+
+#: src/core/calendar.js
+msgid "{days} ago"
+msgstr "{days} ago"
+
+#: src/core/calendar.js
+msgid "week {week}"
+msgstr "week {week}"
+
+#: src/core/calendar.js
+msgid "week {week} of {year}"
+msgstr "week {week} of {year}"
+
+#: src/core/calendar.js
+msgid "birthday today"
+msgstr "birthday today"
+
+#: src/core/calendar.js
+msgid "birthday in {days}"
+msgstr "birthday in {days}"
+
+#: src/core/calendar.js
+msgid "since {date}"
+msgstr "since {date}"
+
+#: src/core/calendar.js
+msgid "{count} working days after {date}"
+msgstr "{count} working days after {date}"
+
+#: src/core/calendar.js
+msgid "from the {start} to the {end}, both included"
+msgstr "from {start} to {end}, both included"
+
+#: src/core/calendar.js
+msgid "no public holiday on a weekday"
+msgstr "no public holiday on a weekday"
+
+#: src/core/calendar.js
+msgid "{count} public holiday off"
+msgstr "{count} public holiday off"
+
+#: src/core/calendar.js
+msgid "{count} public holidays off"
+msgstr "{count} public holidays off"
+
+#: src/core/calendar.js
+msgid "{count} working day"
+msgstr "{count} working day"
+
+#: src/core/calendar.js
+msgid "{count} working days"
+msgstr "{count} working days"
+
+#: src/core/calendar.js
+msgid "Easter"
+msgstr "Easter"
+
+#: src/core/calendar.js
+msgid "Easter Monday"
+msgstr "Easter Monday"
+
+#: src/core/calendar.js
+msgid "Ascension Day"
+msgstr "Ascension Day"
+
+#: src/core/calendar.js
+msgid "Pentecost"
+msgstr "Pentecost"
+
+#: src/core/calendar.js
+msgid "Whit Monday"
+msgstr "Whit Monday"
+
+#: src/core/calendar.js
+msgid "Christmas"
+msgstr "Christmas"
+
+#: src/core/calendar.js
+msgid "New Year's Day"
+msgstr "New Year's Day"
+
+#: src/core/calendar.js
+msgid "Labour Day"
+msgstr "Labour Day"
+
+#: src/core/calendar.js
+msgid "Victory in Europe Day"
+msgstr "Victory in Europe Day"
+
+#: src/core/calendar.js
+msgid "Bastille Day"
+msgstr "Bastille Day"
+
+#: src/core/calendar.js
+msgid "Assumption Day"
+msgstr "Assumption Day"
+
+#: src/core/calendar.js
+msgid "All Saints' Day"
+msgstr "All Saints' Day"
+
+#: src/core/calendar.js
+msgid "Armistice Day"
+msgstr "Armistice Day"
+
+#: src/core/calendar.js
+msgid "Easter Monday on {date}"
+msgstr "Easter Monday on {date}"
+
+#: src/core/calendar.js
+msgid "Whit Monday on {date}"
+msgstr "Whit Monday on {date}"
+
+#: src/core/calendar.js
+msgid "{count} public holiday on a weekday"
+msgstr "{count} public holiday on a weekday"
+
+#: src/core/calendar.js
+msgid "{count} public holidays on weekdays"
+msgstr "{count} public holidays on weekdays"
+
+#: src/core/calendar.js
+msgid "of {total} in {year} · metropolitan France"
+msgstr "of {total} in {year} · metropolitan France"
 
 #: src/core/datetime.js
 msgid "same time as here"
@@ -47,6 +183,54 @@ msgstr "{hours} apart"
 #: src/core/datetime.js
 msgid "until {date}"
 msgstr "until {date}"
+
+#: src/core/durations.js
+msgid "the next day"
+msgstr "the next day"
+
+#: src/core/durations.js
+msgid "the day before"
+msgstr "the day before"
+
+#: src/core/durations.js
+msgid "{count} days later"
+msgstr "{count} days later"
+
+#: src/core/durations.js
+msgid "{count} days before"
+msgstr "{count} days before"
+
+#: src/core/durations.js
+msgid "from {start} to {end} the next day"
+msgstr "from {start} to {end} the next day"
+
+#: src/core/durations.js
+msgid "from {start} to {end}"
+msgstr "from {start} to {end}"
+
+#: src/core/durations.js
+msgid "the clocks change that night"
+msgstr "the clocks change that night"
+
+#: src/core/durations.js
+msgid "as a duration: {duration}"
+msgstr "as a duration: {duration}"
+
+#: src/core/durations.js
+msgid "as a time: {time}"
+msgstr "as a time: {time}"
+
+#: src/core/durations.js
+msgid "in {duration} (it is {time})"
+msgstr "in {duration} (it is {time})"
+
+#: src/core/durations.js
+msgid "until {time}, tomorrow"
+msgstr "until {time}, tomorrow"
+
+#: src/core/durations.js
+msgid "until {time}, today"
+msgstr "until {time}, today"
 
 #: src/core/emoji.js
 msgid "Copied"

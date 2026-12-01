@@ -66,13 +66,13 @@ const TIME_IN = new Set(['heure', 'time']);
 const PLACE_WORDS = new Set(['a', 'au', 'en', 'de', 'in', 'at']);
 const TARGET_WORDS = new Set(['en', 'vers', 'to', 'in', '->', 'a']);
 const UNTIL_WORDS = ['jusqu\'au', 'jusqu\'a', 'jusquau', 'jusqua', 'avant le', 'avant', 'until', 'till', 'to', 'before'];
-const UNITS = Object.freeze({
+export const UNITS = Object.freeze({
     jour: 'day', jours: 'day', j: 'day', day: 'day', days: 'day', d: 'day',
     semaine: 'week', semaines: 'week', sem: 'week', week: 'week', weeks: 'week', w: 'week',
     mois: 'month', month: 'month', months: 'month',
     an: 'year', ans: 'year', annee: 'year', annees: 'year', year: 'year', years: 'year',
 });
-const MONTHS = Object.freeze({
+export const MONTHS = Object.freeze({
     janvier: 1, janv: 1, january: 1, jan: 1, fevrier: 2, fevr: 2, fev: 2, february: 2, feb: 2,
     mars: 3, march: 3, mar: 3, avril: 4, avr: 4, april: 4, apr: 4, mai: 5, may: 5,
     juin: 6, june: 6, jun: 6, juillet: 7, juil: 7, july: 7, jul: 7, aout: 8, august: 8, aug: 8,
@@ -134,16 +134,18 @@ export function parseOffset(text) {
     return (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
 }
 
-// The calendar day of a moment in a time zone: [year, month, day].
-function dayIn(zone, ms) {
+/** The calendar day of a moment in a time zone: [year, month, day]. */
+export function dayIn(zone, ms) {
     const parts = new Intl.DateTimeFormat('en-US', {timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric'}).formatToParts(new Date(ms));
     const get = type => Number(parts.find(part => part.type === type)?.value);
     return [get('year'), get('month'), get('day')];
 }
 
-// The moment it is <hour>:<minute> on a calendar day in a time zone (the offset read at that moment,
-// twice, so that a change of the clocks that day is taken into account).
-function momentAt(zone, [year, month, day], hour, minute) {
+/**
+ * The moment it is <hour>:<minute> on a calendar day in a time zone (the offset read at that moment,
+ * twice, so that a change of the clocks that day is taken into account).
+ */
+export function momentAt(zone, [year, month, day], hour, minute) {
     const wall = Date.UTC(year, month - 1, day, hour, minute);
     let ms = wall - (offsetMinutes(zone, wall) ?? 0) * 60000;
     ms = wall - (offsetMinutes(zone, ms) ?? 0) * 60000;
@@ -209,8 +211,8 @@ function validDate(year, month, day) {
     return day <= days ? [year, month, day] : null;
 }
 
-// Fills "{name}" in a text with values.
-function fill(text, values) {
+/** Fills "{name}" in a text with values. */
+export function fill(text, values) {
     return text.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));
 }
 
@@ -248,13 +250,14 @@ export function evaluateDateQuery(text, {now, zone, locale, zones = systemZones(
     }
 }
 
-// "07:00" in a language that counts to 24, "7:00 AM" in one that counts to 12.
-function formatTime(ms, zone, locale) {
+/** "07:00" in a language that counts to 24, "7:00 AM" in one that counts to 12. */
+export function formatTime(ms, zone, locale) {
     const twelve = ['h11', 'h12'].includes(new Intl.DateTimeFormat(locale, {hour: 'numeric'}).resolvedOptions().hourCycle);
     return new Intl.DateTimeFormat(locale, {timeZone: zone, hour: twelve ? 'numeric' : '2-digit', minute: '2-digit'}).format(new Date(ms));
 }
 
-function formatDay(ms, zone, locale, withYear = false) {
+/** "mardi 9 mars" (and the year when asked), in a language. */
+export function formatDay(ms, zone, locale, withYear = false) {
     return new Intl.DateTimeFormat(locale, {timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', ...withYear ? {year: 'numeric'} : {}}).format(new Date(ms));
 }
 
