@@ -81,7 +81,9 @@ function context({now, zone, locale, gettext}) {
 // The sentences about amounts: money, trips, transfers, hardware, numbers.
 function evaluateAmounts(text, ctx) {
     const tokens = quantify(text);
-    return evaluateNumbers(text, ctx) ?? (tokens ? evaluateConversions(tokens, ctx) ?? evaluateTravel(tokens, ctx) ?? evaluateTech(tokens, ctx) ?? evaluateMoney(tokens, ctx) : null);
+    // A "?" or a pause says nothing, except to a rule of three (money keeps them).
+    const bare = tokens?.filter(token => !(token.type === 'word' && ['inconnue', 'virgule'].includes(token.w)));
+    return evaluateNumbers(text, ctx) ?? (tokens ? evaluateConversions(bare, ctx) ?? evaluateTravel(bare, ctx) ?? evaluateTech(bare, ctx) ?? evaluateMoney(tokens, ctx) : null);
 }
 
 /**

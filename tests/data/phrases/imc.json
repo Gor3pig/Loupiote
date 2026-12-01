@@ -241,5 +241,113 @@
    "bmi": 16.901,
    "category": "maigreur"
   }
+ },
+ {
+  "id": "h2-imc-1",
+  "lang": "fr",
+  "phrase": "imc 70 kg 1,75 m",
+  "expected": {
+   "bmi": 22.8571,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h2-imc-2",
+  "lang": "fr",
+  "phrase": "IMC 52 kg 1m70",
+  "expected": {
+   "bmi": 17.9931,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h2-imc-3",
+  "lang": "fr",
+  "phrase": "85 kg 178 cm imc",
+  "expected": {
+   "bmi": 26.8274,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h2-imc-4",
+  "lang": "fr",
+  "phrase": "indice de masse corporelle 105 kg pour 1,80",
+  "expected": {
+   "bmi": 32.4074,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h2-imc-5",
+  "lang": "fr",
+  "phrase": "je pèse 60 kg et je mesure 1,65 m",
+  "expected": {
+   "bmi": 22.0386,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h2-imc-6",
+  "lang": "fr",
+  "phrase": "imc 95kg 1.85m",
+  "expected": {
+   "bmi": 27.7575,
+   "category": "surpoids"
+  }
+ },
+ {
+  "id": "h2-imc-7",
+  "lang": "fr",
+  "phrase": "58 kg / 1,60 m imc",
+  "expected": {
+   "bmi": 22.6562,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h2-imc-8",
+  "lang": "fr",
+  "phrase": "calcul imc poids 48 kg taille 172 cm",
+  "expected": {
+   "bmi": 16.225,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h2-imc-9",
+  "lang": "en",
+  "phrase": "bmi 80 kg 1.80 m",
+  "expected": {
+   "bmi": 24.6914,
+   "category": "normal"
+  }
+ },
+ {
+  "id": "h2-imc-10",
+  "lang": "en",
+  "phrase": "bmi 100kg 180cm",
+  "expected": {
+   "bmi": 30.8642,
+   "category": "obesite"
+  }
+ },
+ {
+  "id": "h2-imc-11",
+  "lang": "en",
+  "phrase": "my bmi: 48 kg, 168 cm",
+  "expected": {
+   "bmi": 17.0068,
+   "category": "maigreur"
+  }
+ },
+ {
+  "id": "h2-imc-12",
+  "lang": "en",
+  "phrase": "bmi 78 kg 175 cm",
+  "expected": {
+   "bmi": 25.4694,
+   "category": "surpoids"
+  }
  }
 ]

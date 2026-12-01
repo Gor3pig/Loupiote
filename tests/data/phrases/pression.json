@@ -241,5 +241,113 @@
    "value": 1.0066617,
    "unit": "atm"
   }
+ },
+ {
+  "id": "h2-pression-1",
+  "lang": "fr",
+  "phrase": "2,2 bar en psi",
+  "expected": {
+   "value": 31.9083,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h2-pression-2",
+  "lang": "fr",
+  "phrase": "1013 hPa en atm",
+  "expected": {
+   "value": 0.9998,
+   "unit": "atm"
+  }
+ },
+ {
+  "id": "h2-pression-3",
+  "lang": "fr",
+  "phrase": "1 atm en Pa",
+  "expected": {
+   "value": 101325.0,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "h2-pression-4",
+  "lang": "fr",
+  "phrase": "32 psi en bar",
+  "expected": {
+   "value": 2.2063,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h2-pression-5",
+  "lang": "fr",
+  "phrase": "3 bars en hPa",
+  "expected": {
+   "value": 3000.0,
+   "unit": "hPa"
+  }
+ },
+ {
+  "id": "h2-pression-6",
+  "lang": "fr",
+  "phrase": "200 000 Pa en bar",
+  "expected": {
+   "value": 2.0,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h2-pression-7",
+  "lang": "fr",
+  "phrase": "1 atm c'est combien de psi",
+  "expected": {
+   "value": 14.6959,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h2-pression-8",
+  "lang": "fr",
+  "phrase": "980 hPa → bar",
+  "expected": {
+   "value": 0.98,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h2-pression-9",
+  "lang": "en",
+  "phrase": "30 psi to bar",
+  "expected": {
+   "value": 2.0684,
+   "unit": "bar"
+  }
+ },
+ {
+  "id": "h2-pression-10",
+  "lang": "en",
+  "phrase": "2 atm in psi",
+  "expected": {
+   "value": 29.3919,
+   "unit": "psi"
+  }
+ },
+ {
+  "id": "h2-pression-11",
+  "lang": "en",
+  "phrase": "1.5 bar to Pa",
+  "expected": {
+   "value": 150000.0,
+   "unit": "Pa"
+  }
+ },
+ {
+  "id": "h2-pression-12",
+  "lang": "en",
+  "phrase": "1020 hPa to atm",
+  "expected": {
+   "value": 1.0067,
+   "unit": "atm"
+  }
  }
 ]

@@ -20,7 +20,7 @@ const times = tokens => tokens.filter(token => secondsOf(token) !== null);
 
 // --- Transfers and data ----------------------------------------------------------------------
 
-const TRANSFER_WORDS = set('connexion', 'une', 'un', 'prend', 'ca', 'bandwidth', 'debit', 'avec', 'a', 'faut', 'il', 'pour', 'long', 'combien', 'temps', 'temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
+const TRANSFER_WORDS = set('transferes', 'transferee', 'transferred', 'transfere', 'throughput', 'vitesse', 'debit', 'mbit', 'mbyte', 'gbit', 'gbyte', 'kbit', 'kbyte', 'tbit', 'tbyte', 's', 'envoi', 'fichier', 'de', 'en', 'speed', 'connexion', 'une', 'un', 'prend', 'ca', 'bandwidth', 'debit', 'avec', 'a', 'faut', 'il', 'pour', 'long', 'combien', 'temps', 'temps', 'pour', 'combien', 'de', 'telecharger', 'copier', 'envoyer', 'debit', 'transfert', 'download', 'transfer', 'time',
     'how', 'long', 'to', 'speed', 'needed', 'for', 'quel', 'upload', 'a', 'en', 'at', 'in', 'uploader', 'charger', 'mettre', 'sauvegarder',
     'sauvegarde', 'backup', 'telechargement', 'necessaire', 'il', 'faut', 'take', 'takes', 'will', 'it', 'moyen', 'bitrate', 'vitesse', 'requise',
     'minimum', 'copy', 'send', 'sending', 'copying', 'downloading', 'uploading', 'duree', 'needs', 'need', 'required', 'envoi', 'copie', 'sur', 'avec',
@@ -51,7 +51,7 @@ function transfer(tokens, ctx) {
     return null;
 }
 
-const DATA_WORDS = set('go', 'gb', 'mo', 'to', 'consommees', 'consomme', 'used', 'use', 'user', 'donnees', 'data', 'combien', 'de', 'en', 'at', 'for', 'pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
+const DATA_WORDS = set('octets', 'octet', 'bytes', 'necessaire', 'required', 'needed', 'requis', 'requise', 'debit', 'bitrate', 'nombre', 'il', 'faut', 'go', 'gb', 'mo', 'to', 'consommees', 'consomme', 'used', 'use', 'user', 'donnees', 'data', 'combien', 'de', 'en', 'at', 'for', 'pendant', 'sur', 'for', 'during', 'over', 'donnees', 'data', 'volume', 'combien', 'ca', 'fait', 'flux', 'stream', 'consomme',
     'consume', 'debit', 'moyen', 'quel', 'par', 'per', 'a', 'en', 'in', 'moyenne', 'average', 'bitrate', 'mbps', 'pour', 'de', 'transferees',
     'transferred', 'telecharges', 'downloaded', 'en', 'chaque', 'every', 'each', 'rate', 'bandwidth', 'bande', 'passante', 'consommation', 'usage',
     'trafic', 'traffic', 'mois', 'month', 'jour', 'day', 'semaine', 'week', 'heure', 'hour', 'an', 'year', 'annee', 'seconde', 'second', 'minute', 'at',
@@ -103,12 +103,12 @@ function dataVolume(tokens, ctx) {
 
 // --- Trips and paces -------------------------------------------------------------------------
 
-const TRIP_WORDS = set('sur', 'kilo', 'parcourue', 'parcouru', 'faire', 'time', 'quelle', 'vitesse', 'pour', 'travel', 'temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
+const TRIP_WORDS = set('dure', 'last', 'lasts', 'takes', 'sur', 'kilo', 'parcourue', 'parcouru', 'faire', 'time', 'quelle', 'vitesse', 'pour', 'travel', 'temps', 'de', 'trajet', 'a', 'en', 'pour', 'combien', 'vitesse', 'moyenne', 'distance', 'pendant', 'ca', 'fait', 'km', 'minutes',
     'how', 'long', 'is', 'at', 'in', 'for', 'average', 'speed', 'travel', 'drive', 'trip', 'duration', 'il', 'faut', 'mettre', 'roule', 'rouler',
     'route', 'arrive', 'arriver', 'take', 'takes', 'will', 'it', 'duree', 'moyen', 'far', 'loin', 'parcourt', 'parcours', 'parcourir', 'travelled',
     'traveled', 'miles', 'kilometres', 'kilometers', 'mph', 'voiture', 'car', 'velo', 'bike', 'marche', 'walk', 'walking', 'riding', 'driving',
     'what', 'my', 'ma', 'mon', 'quelle', 'quel', 'cover', 'covers', 'go', 'goes', 'train', 'avion', 'plane', 'bus', 'to', 'get', 'there', 'la', 'bas');
-const PACE_CUES = set('allure', 'pace', 'running', 'course', 'courir', 'run', 'footing', 'jogging', 'cours');
+const PACE_CUES = set('final', 'finale', 'temps', 'allure', 'pace', 'running', 'course', 'courir', 'run', 'footing', 'jogging', 'cours');
 const PER_KM = set('au', 'par', 'per');
 
 const KM = 1000;
@@ -213,7 +213,10 @@ function race(tokens, ctx) {
     const {locale, _} = ctx;
     const before = wordOf(tokens[index - 1]);
     const total = tokens[index].type === 'ratio' && ['en', 'in'].includes(before);
-    const given = total ? tokens[index].a * 3600 + tokens[index].b * 60 : paceOf(tokens, index);
+    // "1:50" for a half marathon is hours and minutes, "24:30" for 5 km minutes and seconds: the one that gives a pace a person can keep.
+    const plausible = seconds => seconds / (meters / KM) >= 150 && seconds / (meters / KM) <= 900;
+    const [hoursMinutes, minutesSeconds] = total ? [tokens[index].a * 3600 + tokens[index].b * 60, tokens[index].a * 60 + tokens[index].b] : [0, 0];
+    const given = total ? (plausible(hoursMinutes) || !plausible(minutesSeconds) ? hoursMinutes : minutesSeconds) : paceOf(tokens, index);
     // A race and a time: the pace. A race and a pace: the time.
     const durationGiven = tokens[index].type === 'dur';
     const timeGiven = total || durationGiven && ['en', 'in'].includes(before) && !hasWord(tokens, PER_KM);
@@ -229,7 +232,7 @@ function race(tokens, ctx) {
 
 // --- Fuel ------------------------------------------------------------------------------------
 
-const FUEL_WORDS = set('faire', 'avec', 'au', 'needed', 'need', 'liters', 'litres', 'combien', 'pour', 'de', 'il', 'faut', 'liter', 'consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
+const FUEL_WORDS = set('sur', 'on', 'faire', 'avec', 'au', 'needed', 'need', 'liters', 'litres', 'combien', 'pour', 'de', 'il', 'faut', 'liter', 'consommation', 'conso', 'carburant', 'essence', 'gazole', 'diesel', 'fuel', 'cost', 'trip', 'budget', 'litres', 'combien',
     'pour', 'a', 'le', 'litre', 'prix', 'cout', 'aux', 'per', 'l', 'liters', 'liter', 'gas', 'petrol', 'de', 'au', 'of', 'at', 'for', 'how', 'much',
     'trajet', 'voyage', 'kilometres', 'on', 'my', 'car', 'voiture', 'ma', 'mon', 'consumption', 'it', 'will', 'whole', 'prix', 'coute', 'coût',
     'depense', 'dépense', 'sp95', 'sp98', 'e10', 'une', 'un', 'a', 'cents', 'euros', 'tank', 'full', 'plein');

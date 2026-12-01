@@ -230,5 +230,101 @@
   "expected": {
    "minutes": 200
   }
+ },
+ {
+  "id": "h2-ecart-heures-1",
+  "lang": "fr",
+  "phrase": "de 9h15 à 17h40",
+  "expected": {
+   "minutes": 505
+  }
+ },
+ {
+  "id": "h2-ecart-heures-2",
+  "lang": "fr",
+  "phrase": "combien d'heures entre 22h et 6h ?",
+  "expected": {
+   "minutes": 480
+  }
+ },
+ {
+  "id": "h2-ecart-heures-3",
+  "lang": "fr",
+  "phrase": "13 h 45 -> 16 h 10",
+  "expected": {
+   "minutes": 145
+  }
+ },
+ {
+  "id": "h2-ecart-heures-4",
+  "lang": "fr",
+  "phrase": "temps entre 8h30 et midi",
+  "expected": {
+   "minutes": 210
+  }
+ },
+ {
+  "id": "h2-ecart-heures-5",
+  "lang": "fr",
+  "phrase": "de 23h50 à 00h20 ça fait combien",
+  "expected": {
+   "minutes": 30
+  }
+ },
+ {
+  "id": "h2-ecart-heures-6",
+  "lang": "fr",
+  "phrase": "durée 7h05 jusqu'à 11h50",
+  "expected": {
+   "minutes": 285
+  }
+ },
+ {
+  "id": "h2-ecart-heures-7",
+  "lang": "fr",
+  "phrase": "de minuit à 5h45",
+  "expected": {
+   "minutes": 345
+  }
+ },
+ {
+  "id": "h2-ecart-heures-8",
+  "lang": "fr",
+  "phrase": "14h→18h30",
+  "expected": {
+   "minutes": 270
+  }
+ },
+ {
+  "id": "h2-ecart-heures-9",
+  "lang": "en",
+  "phrase": "time between 9am and 5:30pm",
+  "expected": {
+   "minutes": 510
+  }
+ },
+ {
+  "id": "h2-ecart-heures-10",
+  "lang": "en",
+  "phrase": "from 10pm to 2am",
+  "expected": {
+   "minutes": 240
+  }
+ },
+ {
+  "id": "h2-ecart-heures-11",
+  "lang": "en",
+  "phrase": "how long from 6:15 to 11:45?",
+  "expected": {
+   "minutes": 330
+  }
+ },
+ {
+  "id": "h2-ecart-heures-12",
+  "lang": "en",
+  "phrase": "8:00 pm until 7:30 am how many hours",
+  "expected": {
+   "minutes": 690
+  }
  }
 ]

@@ -115,7 +115,7 @@ function sayWord(text) {
         .replace(/[ΩΩω]/g, ' ohm ')
         .replace(/°\s*[cC]?/g, ' celsius ')
         .replace(/([€$£])/g, ' $1 ')
-        .replace(/(\d)\s*(?:×|[xX])\s*(\d)/g, '$1x$2')
+        .replace(/(\d)\s*(?:×|[xX*])\s*(\d)/g, '$1x$2')
         // "règle de trois" is a name, not a number; "?" is the unknown asked for.
         .replace(/r[eéèÉÈ]gle\s+de\s+(?:3|trois)|rule\s+of\s+(?:3|three)/gi, ' regledetrois ')
         .replace(/\?/g, ' inconnue ')
@@ -125,13 +125,16 @@ function sayWord(text) {
         .replace(/,\s+/g, ' virgule ');
 }
 
+const ENGLISH_HINTS = new Set(['in', 'for', 'at', 'of', 'spell', 'words', 'letters', 'years', 'year', 'months', 'month', 'loan', 'over', 'per', 'trip', 'the', 'and', 'with',
+    'how', 'much', 'mortgage', 'rate', 'tax', 'vat', 'pace', 'miles', 'weeks', 'days', 'hours', 'to', 'out', 'savings', 'invest', 'invested', 'monthly']);
 const NUMBER = /^\d+(?:[.,]\d+)?$/;
 const toNumber = word => Number(word.replace(',', '.'));
 
 // A number at words[i], possibly written in groups of three digits ("150 000"): [value, words used].
-function readNumber(words, i) {
+function readNumber(words, i, english) {
     // "150,000" as English writes thousands.
-    if (/^\d{1,3}(?:,\d{3})+$/.test(words[i] ?? ''))
+    // ("42,195 km" is a decimal number: thousands start from a group of three digits, or have several.)
+    if (english && /^\d{1,3}(?:,\d{3})+$/.test(words[i] ?? '') || /^\d{3}(?:,\d{3})+$|^\d{1,3}(?:,\d{3}){2,}$/.test(words[i] ?? ''))
         return [Number(words[i].replaceAll(',', '')), 1, [words[i]]];
     if (!NUMBER.test(words[i] ?? ''))
         return null;
@@ -194,11 +197,13 @@ export function quantify(text) {
     if (words.length === 0)
         return null;
     const tokens = [];
+    // In an English sentence, "1,200" is twelve hundred; in a French one, 1.2 ("42,195 km").
+    const english = words.some(word => ENGLISH_HINTS.has(word));
     for (let i = 0; i < words.length;) {
         const word = words[i];
         let match;
         const duration = readDuration(words, i);
-        const number = readNumber(words, i);
+        const number = readNumber(words, i, english);
         if (duration) {
             tokens.push({type: 'dur', seconds: duration[0]});
             i += duration[1];

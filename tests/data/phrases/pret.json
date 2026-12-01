@@ -241,5 +241,113 @@
    "monthly": 364.52,
    "interest_total": 1122.71
   }
+ },
+ {
+  "id": "h2-pret-1",
+  "lang": "fr",
+  "phrase": "prêt 200000 € sur 20 ans à 3,5 %",
+  "expected": {
+   "monthly": 1159.9194,
+   "interest_total": 78380.6646
+  }
+ },
+ {
+  "id": "h2-pret-2",
+  "lang": "fr",
+  "phrase": "emprunt de 15 000 euros 5% 48 mois",
+  "expected": {
+   "monthly": 345.4394,
+   "interest_total": 1581.0914
+  }
+ },
+ {
+  "id": "h2-pret-3",
+  "lang": "fr",
+  "phrase": "mensualité pour 150 000 à 4 % sur 25 ans",
+  "expected": {
+   "monthly": 791.7553,
+   "interest_total": 87526.5781
+  }
+ },
+ {
+  "id": "h2-pret-4",
+  "lang": "fr",
+  "phrase": "crédit 8000 € 3 ans taux 2,9%",
+  "expected": {
+   "monthly": 232.2973,
+   "interest_total": 362.7021
+  }
+ },
+ {
+  "id": "h2-pret-5",
+  "lang": "fr",
+  "phrase": "je veux emprunter 320 000 sur 30 ans à 3,8 %, mensualité ?",
+  "expected": {
+   "monthly": 1491.0635,
+   "interest_total": 216782.8683
+  }
+ },
+ {
+  "id": "h2-pret-6",
+  "lang": "fr",
+  "phrase": "taux 1,9% durée 84 mois capital 22 500 €",
+  "expected": {
+   "monthly": 286.2761,
+   "interest_total": 1547.1887
+  }
+ },
+ {
+  "id": "h2-pret-7",
+  "lang": "fr",
+  "phrase": "crédit conso 5 000 euros à 6,2 % pendant 24 mois",
+  "expected": {
+   "monthly": 222.0539,
+   "interest_total": 329.2941
+  }
+ },
+ {
+  "id": "h2-pret-8",
+  "lang": "fr",
+  "phrase": "prêt immo 275 000 € 15 ans 3,1%",
+  "expected": {
+   "monthly": 1912.3535,
+   "interest_total": 69223.6251
+  }
+ },
+ {
+  "id": "h2-pret-9",
+  "lang": "en",
+  "phrase": "loan 250000 at 6% for 30 years",
+  "expected": {
+   "monthly": 1498.8763,
+   "interest_total": 289595.4726
+  }
+ },
+ {
+  "id": "h2-pret-10",
+  "lang": "en",
+  "phrase": "mortgage 180,000 at 4.5% over 15 years",
+  "expected": {
+   "monthly": 1376.9879,
+   "interest_total": 67857.8256
+  }
+ },
+ {
+  "id": "h2-pret-11",
+  "lang": "en",
+  "phrase": "monthly payment on a 12000 loan at 7% over 36 months",
+  "expected": {
+   "monthly": 370.5252,
+   "interest_total": 1338.9058
+  }
+ },
+ {
+  "id": "h2-pret-12",
+  "lang": "en",
+  "phrase": "loan of 30,000 for 5 years at 3.2% interest",
+  "expected": {
+   "monthly": 541.7312,
+   "interest_total": 2503.8699
+  }
  }
 ]

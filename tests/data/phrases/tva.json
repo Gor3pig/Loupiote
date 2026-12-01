@@ -241,5 +241,113 @@
    "ht": 62.5,
    "ttc": 75.0
   }
+ },
+ {
+  "id": "h2-tva-1",
+  "lang": "fr",
+  "phrase": "120 € HT en TTC",
+  "expected": {
+   "ht": 120,
+   "ttc": 144.0
+  }
+ },
+ {
+  "id": "h2-tva-2",
+  "lang": "fr",
+  "phrase": "TTC 90 en HT",
+  "expected": {
+   "ht": 75.0,
+   "ttc": 90
+  }
+ },
+ {
+  "id": "h2-tva-3",
+  "lang": "fr",
+  "phrase": "tva 5,5% sur 200 HT",
+  "expected": {
+   "ht": 200,
+   "ttc": 211.0
+  }
+ },
+ {
+  "id": "h2-tva-4",
+  "lang": "fr",
+  "phrase": "480 ttc -> ht",
+  "expected": {
+   "ht": 400.0,
+   "ttc": 480
+  }
+ },
+ {
+  "id": "h2-tva-5",
+  "lang": "fr",
+  "phrase": "prix HT 59,90 + TVA 10%",
+  "expected": {
+   "ht": 59.9,
+   "ttc": 65.89
+  }
+ },
+ {
+  "id": "h2-tva-6",
+  "lang": "fr",
+  "phrase": "combien fait 250 euros TTC hors taxe ?",
+  "expected": {
+   "ht": 208.3333,
+   "ttc": 250
+  }
+ },
+ {
+  "id": "h2-tva-7",
+  "lang": "fr",
+  "phrase": "1 250 € HT avec la tva",
+  "expected": {
+   "ht": 1250,
+   "ttc": 1500.0
+  }
+ },
+ {
+  "id": "h2-tva-8",
+  "lang": "fr",
+  "phrase": "hors taxes de 126,50 TTC à 10 %",
+  "expected": {
+   "ht": 115.0,
+   "ttc": 126.5
+  }
+ },
+ {
+  "id": "h2-tva-9",
+  "lang": "en",
+  "phrase": "add 20% VAT to 85",
+  "expected": {
+   "ht": 85,
+   "ttc": 102.0
+  }
+ },
+ {
+  "id": "h2-tva-10",
+  "lang": "en",
+  "phrase": "remove VAT from 240 incl VAT",
+  "expected": {
+   "ht": 200.0,
+   "ttc": 240
+  }
+ },
+ {
+  "id": "h2-tva-11",
+  "lang": "en",
+  "phrase": "VAT 7% on 300 net",
+  "expected": {
+   "ht": 300,
+   "ttc": 321.0
+  }
+ },
+ {
+  "id": "h2-tva-12",
+  "lang": "en",
+  "phrase": "price without tax: 59.99 with 20% tax included",
+  "expected": {
+   "ht": 49.9917,
+   "ttc": 59.99
+  }
  }
 ]

@@ -214,5 +214,101 @@
   "expected": {
    "seconds": 480.0
   }
+ },
+ {
+  "id": "h2-transfert-1",
+  "lang": "fr",
+  "phrase": "fichier 4 Go à 100 Mbit/s",
+  "expected": {
+   "seconds": 320.0
+  }
+ },
+ {
+  "id": "h2-transfert-2",
+  "lang": "fr",
+  "phrase": "télécharger 700 Mo à 50 Mb/s",
+  "expected": {
+   "seconds": 112.0
+  }
+ },
+ {
+  "id": "h2-transfert-3",
+  "lang": "fr",
+  "phrase": "1 To sur du 1 Gbit/s ça prend combien",
+  "expected": {
+   "seconds": 8000.0
+  }
+ },
+ {
+  "id": "h2-transfert-4",
+  "lang": "fr",
+  "phrase": "copier 25 Go à 20 Mo/s",
+  "expected": {
+   "seconds": 1250.0
+  }
+ },
+ {
+  "id": "h2-transfert-5",
+  "lang": "fr",
+  "phrase": "8 Go transférés en 10 minutes, quel débit ?",
+  "expected": {
+   "bits_per_second": 106666666.6667
+  }
+ },
+ {
+  "id": "h2-transfert-6",
+  "lang": "fr",
+  "phrase": "500 Mo en 20 s débit",
+  "expected": {
+   "bits_per_second": 200000000.0
+  }
+ },
+ {
+  "id": "h2-transfert-7",
+  "lang": "fr",
+  "phrase": "envoi de 2 Go en 5 min : vitesse en Mbit/s",
+  "expected": {
+   "bits_per_second": 53333333.3333
+  }
+ },
+ {
+  "id": "h2-transfert-8",
+  "lang": "fr",
+  "phrase": "durée pour 120 Mo avec 8 Mbit/s",
+  "expected": {
+   "seconds": 120.0
+  }
+ },
+ {
+  "id": "h2-transfert-9",
+  "lang": "en",
+  "phrase": "download 3 GB at 25 Mbps",
+  "expected": {
+   "seconds": 960.0
+  }
+ },
+ {
+  "id": "h2-transfert-10",
+  "lang": "en",
+  "phrase": "time to transfer 100 MB at 10 MB/s",
+  "expected": {
+   "seconds": 10.0
+  }
+ },
+ {
+  "id": "h2-transfert-11",
+  "lang": "en",
+  "phrase": "1.5 TB at 200 MB/s",
+  "expected": {
+   "seconds": 7500.0
+  }
+ },
+ {
+  "id": "h2-transfert-12",
+  "lang": "en",
+  "phrase": "transfer 750 MB in 30 s throughput",
+  "expected": {
+   "bits_per_second": 200000000.0
+  }
  }
 ]

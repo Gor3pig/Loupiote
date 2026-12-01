@@ -214,5 +214,101 @@
   "expected": {
    "value": 396.0
   }
+ },
+ {
+  "id": "h2-remise-1",
+  "lang": "fr",
+  "phrase": "89 - 20%",
+  "expected": {
+   "value": 71.2
+  }
+ },
+ {
+  "id": "h2-remise-2",
+  "lang": "fr",
+  "phrase": "combien ça fait si je retire 20 % de 89 ?",
+  "expected": {
+   "value": 71.2
+  }
+ },
+ {
+  "id": "h2-remise-3",
+  "lang": "fr",
+  "phrase": "prix 249 € remise 15 %",
+  "expected": {
+   "value": 211.65
+  }
+ },
+ {
+  "id": "h2-remise-4",
+  "lang": "fr",
+  "phrase": "soldes -30% sur 79,90",
+  "expected": {
+   "value": 55.93
+  }
+ },
+ {
+  "id": "h2-remise-5",
+  "lang": "fr",
+  "phrase": "120 euros moins 12,5%",
+  "expected": {
+   "value": 105.0
+  }
+ },
+ {
+  "id": "h2-remise-6",
+  "lang": "fr",
+  "phrase": "réduction de 40 % sur 1 200",
+  "expected": {
+   "value": 720.0
+  }
+ },
+ {
+  "id": "h2-remise-7",
+  "lang": "fr",
+  "phrase": "je paie combien : 64 € avec 25 % de réduction",
+  "expected": {
+   "value": 48.0
+  }
+ },
+ {
+  "id": "h2-remise-8",
+  "lang": "fr",
+  "phrase": "45€ -10 %",
+  "expected": {
+   "value": 40.5
+  }
+ },
+ {
+  "id": "h2-remise-9",
+  "lang": "en",
+  "phrase": "price 60 with 25% off",
+  "expected": {
+   "value": 45.0
+  }
+ },
+ {
+  "id": "h2-remise-10",
+  "lang": "en",
+  "phrase": "30% discount on 149.99",
+  "expected": {
+   "value": 104.993
+  }
+ },
+ {
+  "id": "h2-remise-11",
+  "lang": "en",
+  "phrase": "80 € minus 15 percent",
+  "expected": {
+   "value": 68.0
+  }
+ },
+ {
+  "id": "h2-remise-12",
+  "lang": "en",
+  "phrase": "how much is 200 after a 35% discount",
+  "expected": {
+   "value": 130.0
+  }
  }
 ]

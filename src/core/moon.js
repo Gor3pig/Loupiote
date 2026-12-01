@@ -108,7 +108,7 @@ export function phaseOfDay(dayStart, dayEnd) {
     return [key, null];
 }
 
-const MOON_WORDS = set('lune', 'moon', 'prochaine', 'prochain', 'next', 'phase', 'phases', 'quand', 'est', 'c', 'de', 'la', 'le', 'du', 'when', 'is', 'the', 'on',
+const MOON_WORDS = set('ce', 'soir', 'tonight', 'this', 'evening', 'cette', 'nuit', 'night', 'lune', 'moon', 'prochaine', 'prochain', 'next', 'phase', 'phases', 'quand', 'est', 'c', 'de', 'la', 'le', 'du', 'when', 'is', 'the', 'on',
     'pleine', 'full', 'nouvelle', 'new', 'premier', 'dernier', 'first', 'last', 'quartier', 'quarter', 'a', 'of', 'what', 'quelle', 'sera',
     'will', 'be', 'that', 'day', 'ce', 'jour', 'en', 'in', 'l', 'lunaire', 'lunar', 'cycle', 'croissant', 'gibbeuse', 'crescent', 'gibbous', 'waxing', 'waning');
 
@@ -137,7 +137,11 @@ export function evaluateMoon(text, ctx) {
     const {now, zone, locale, _} = ctx;
     const adjacent = (first, second) => words.some((word, i) => word === first && words[i + 1] === second);
     const kind = KIND_WORDS.find(([, forms]) => forms.some(form => form.length === 2 ? adjacent(form[0], form[1]) : words.includes(form[0])))?.[0];
+    // "pleine lune" alone is a name to look for: it has to be asked ("prochaine", "quand", "next"...), but a quarter of the Moon is clear enough.
+    const asked = words.some(word => ['prochaine', 'prochain', 'next', 'quand', 'when'].includes(word)) || kind?.includes('quarter');
     if (kind && dates.length === 0 && !words.includes('phase')) {
+        if (!asked)
+            return null;
         const when = nextPhase(now, PHASES[kind]);
         if (!Number.isFinite(when))
             return null;

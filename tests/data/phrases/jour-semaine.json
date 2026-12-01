@@ -214,5 +214,93 @@
   "expected": {
    "weekday": 3
   }
+ },
+ {
+  "id": "h2-jour-semaine-1",
+  "lang": "fr",
+  "phrase": "quel jour était le 14/07/1998",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h2-jour-semaine-2",
+  "lang": "fr",
+  "phrase": "jour de la semaine du 25 décembre 2027",
+  "expected": {
+   "weekday": 6
+  }
+ },
+ {
+  "id": "h2-jour-semaine-3",
+  "lang": "fr",
+  "phrase": "le 1er janvier 2030 tombe quel jour ?",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h2-jour-semaine-4",
+  "lang": "fr",
+  "phrase": "03/05/1985 c'était un quel jour",
+  "expected": {
+   "weekday": 5
+  }
+ },
+ {
+  "id": "h2-jour-semaine-5",
+  "lang": "fr",
+  "phrase": "quel jour sera le 29 février 2028",
+  "expected": {
+   "weekday": 2
+  }
+ },
+ {
+  "id": "h2-jour-semaine-6",
+  "lang": "fr",
+  "phrase": "jour 21 juin 2027",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h2-jour-semaine-8",
+  "lang": "fr",
+  "phrase": "né un quel jour le 17 août 2001",
+  "expected": {
+   "weekday": 5
+  }
+ },
+ {
+  "id": "h2-jour-semaine-9",
+  "lang": "en",
+  "phrase": "what day of the week is 25 December 2028",
+  "expected": {
+   "weekday": 1
+  }
+ },
+ {
+  "id": "h2-jour-semaine-10",
+  "lang": "en",
+  "phrase": "weekday of March 31, 2030",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h2-jour-semaine-11",
+  "lang": "en",
+  "phrase": "which day was 4 July 1976",
+  "expected": {
+   "weekday": 7
+  }
+ },
+ {
+  "id": "h2-jour-semaine-12",
+  "lang": "en",
+  "phrase": "day of week 15/08/2029",
+  "expected": {
+   "weekday": 3
+  }
  }
 ]

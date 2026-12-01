@@ -214,5 +214,101 @@
   "expected": {
    "minutes": 90.0
   }
+ },
+ {
+  "id": "h2-trajet-1",
+  "lang": "fr",
+  "phrase": "120 km à 80 km/h combien de temps",
+  "expected": {
+   "minutes": 90.0
+  }
+ },
+ {
+  "id": "h2-trajet-2",
+  "lang": "fr",
+  "phrase": "vitesse moyenne 150 km en 2h",
+  "expected": {
+   "kmh": 75.0
+  }
+ },
+ {
+  "id": "h2-trajet-3",
+  "lang": "fr",
+  "phrase": "à 90 km/h pendant 1h20 quelle distance",
+  "expected": {
+   "km": 120.0
+  }
+ },
+ {
+  "id": "h2-trajet-4",
+  "lang": "fr",
+  "phrase": "300 km en 3h30 vitesse moyenne",
+  "expected": {
+   "kmh": 85.7143
+  }
+ },
+ {
+  "id": "h2-trajet-5",
+  "lang": "fr",
+  "phrase": "durée du trajet 45 km à 30 km/h",
+  "expected": {
+   "minutes": 90.0
+  }
+ },
+ {
+  "id": "h2-trajet-6",
+  "lang": "fr",
+  "phrase": "distance parcourue à 4,5 km/h en 3 h",
+  "expected": {
+   "km": 13.5
+  }
+ },
+ {
+  "id": "h2-trajet-7",
+  "lang": "fr",
+  "phrase": "25 km à vélo à 20 km/h, ça dure ?",
+  "expected": {
+   "minutes": 75.0
+  }
+ },
+ {
+  "id": "h2-trajet-8",
+  "lang": "fr",
+  "phrase": "50 km en 40 min, ma vitesse ?",
+  "expected": {
+   "kmh": 75.0
+  }
+ },
+ {
+  "id": "h2-trajet-9",
+  "lang": "en",
+  "phrase": "how far at 60 km/h in 2.5 hours",
+  "expected": {
+   "km": 150.0
+  }
+ },
+ {
+  "id": "h2-trajet-10",
+  "lang": "en",
+  "phrase": "speed: 90 km in 1h15",
+  "expected": {
+   "kmh": 72.0
+  }
+ },
+ {
+  "id": "h2-trajet-11",
+  "lang": "en",
+  "phrase": "time for 210 km at 70 km/h",
+  "expected": {
+   "minutes": 180.0
+  }
+ },
+ {
+  "id": "h2-trajet-12",
+  "lang": "en",
+  "phrase": "average speed 42 km in 30 min",
+  "expected": {
+   "kmh": 84.0
+  }
  }
 ]

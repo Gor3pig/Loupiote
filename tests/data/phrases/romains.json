@@ -214,5 +214,101 @@
   "expected": {
    "value": "DCCCLXXXVIII"
   }
+ },
+ {
+  "id": "h2-romains-1",
+  "lang": "fr",
+  "phrase": "XLII en chiffres arabes",
+  "expected": {
+   "value": 42
+  }
+ },
+ {
+  "id": "h2-romains-2",
+  "lang": "fr",
+  "phrase": "MCMXC en nombre",
+  "expected": {
+   "value": 1990
+  }
+ },
+ {
+  "id": "h2-romains-3",
+  "lang": "fr",
+  "phrase": "valeur de DCCLXXXIX",
+  "expected": {
+   "value": 789
+  }
+ },
+ {
+  "id": "h2-romains-4",
+  "lang": "fr",
+  "phrase": "convertir MMXXVII",
+  "expected": {
+   "value": 2027
+  }
+ },
+ {
+  "id": "h2-romains-5",
+  "lang": "fr",
+  "phrase": "XXIV romain en décimal",
+  "expected": {
+   "value": 24
+  }
+ },
+ {
+  "id": "h2-romains-6",
+  "lang": "fr",
+  "phrase": "chiffre romain CDXLIV c'est quoi",
+  "expected": {
+   "value": 444
+  }
+ },
+ {
+  "id": "h2-romains-7",
+  "lang": "fr",
+  "phrase": "2027 en chiffres romains",
+  "expected": {
+   "value": "MMXXVII"
+  }
+ },
+ {
+  "id": "h2-romains-8",
+  "lang": "fr",
+  "phrase": "1984 en romain",
+  "expected": {
+   "value": "MCMLXXXIV"
+  }
+ },
+ {
+  "id": "h2-romains-9",
+  "lang": "en",
+  "phrase": "XIX to number",
+  "expected": {
+   "value": 19
+  }
+ },
+ {
+  "id": "h2-romains-10",
+  "lang": "en",
+  "phrase": "roman numeral MMMCMXCIX",
+  "expected": {
+   "value": 3999
+  }
+ },
+ {
+  "id": "h2-romains-11",
+  "lang": "en",
+  "phrase": "what is CXXIII in arabic numerals",
+  "expected": {
+   "value": 123
+  }
+ },
+ {
+  "id": "h2-romains-12",
+  "lang": "en",
+  "phrase": "13 in roman numerals",
+  "expected": {
+   "value": "XIII"
+  }
  }
 ]

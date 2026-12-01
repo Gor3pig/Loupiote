@@ -241,5 +241,113 @@
    "value": 180.0,
    "unit": "kJ"
   }
+ },
+ {
+  "id": "h2-energie-1",
+  "lang": "fr",
+  "phrase": "1 kWh en kJ",
+  "expected": {
+   "value": 3600.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h2-energie-2",
+  "lang": "fr",
+  "phrase": "500 kcal en kJ",
+  "expected": {
+   "value": 2092.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h2-energie-3",
+  "lang": "fr",
+  "phrase": "2 100 kJ en kcal",
+  "expected": {
+   "value": 501.912,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h2-energie-4",
+  "lang": "fr",
+  "phrase": "100 Wh en J",
+  "expected": {
+   "value": 360000.0,
+   "unit": "J"
+  }
+ },
+ {
+  "id": "h2-energie-5",
+  "lang": "fr",
+  "phrase": "3600 J en Wh",
+  "expected": {
+   "value": 1.0,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h2-energie-6",
+  "lang": "fr",
+  "phrase": "250 kcal c'est combien de Wh",
+  "expected": {
+   "value": 290.5556,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h2-energie-7",
+  "lang": "fr",
+  "phrase": "1,5 kWh → kcal",
+  "expected": {
+   "value": 1290.631,
+   "unit": "kcal"
+  }
+ },
+ {
+  "id": "h2-energie-8",
+  "lang": "fr",
+  "phrase": "8000 J en kJ",
+  "expected": {
+   "value": 8.0,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h2-energie-9",
+  "lang": "en",
+  "phrase": "100 kcal to kJ",
+  "expected": {
+   "value": 418.4,
+   "unit": "kJ"
+  }
+ },
+ {
+  "id": "h2-energie-10",
+  "lang": "en",
+  "phrase": "2 kWh to Wh",
+  "expected": {
+   "value": 2000.0,
+   "unit": "Wh"
+  }
+ },
+ {
+  "id": "h2-energie-11",
+  "lang": "en",
+  "phrase": "1000 kJ in kWh",
+  "expected": {
+   "value": 0.2778,
+   "unit": "kWh"
+  }
+ },
+ {
+  "id": "h2-energie-12",
+  "lang": "en",
+  "phrase": "50 Wh to kJ",
+  "expected": {
+   "value": 180.0,
+   "unit": "kJ"
+  }
  }
 ]

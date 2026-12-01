@@ -214,5 +214,101 @@
   "expected": {
    "value": 21.6
   }
+ },
+ {
+  "id": "h2-regle-de-trois-1",
+  "lang": "fr",
+  "phrase": "si 3 kg coûtent 12 €, 5 kg coûtent ?",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-2",
+  "lang": "fr",
+  "phrase": "règle de trois 4 -> 10, 6 -> ?",
+  "expected": {
+   "value": 15.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-3",
+  "lang": "fr",
+  "phrase": "5 pommes pour 2 € combien pour 12 pommes",
+  "expected": {
+   "value": 4.8
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-4",
+  "lang": "fr",
+  "phrase": "7 heures = 280 €, 10 heures = ?",
+  "expected": {
+   "value": 400.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-5",
+  "lang": "fr",
+  "phrase": "3 est à 12 comme 5 est à ?",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-6",
+  "lang": "fr",
+  "phrase": "2 L pour 30 m², combien de litres pour 75 m² ?",
+  "expected": {
+   "value": 5.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-7",
+  "lang": "fr",
+  "phrase": "produit en croix 8 → 36 et 14 → ?",
+  "expected": {
+   "value": 63.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-8",
+  "lang": "fr",
+  "phrase": "150 g de farine pour 4 personnes, pour 10 personnes ?",
+  "expected": {
+   "value": 375.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-9",
+  "lang": "en",
+  "phrase": "if 4 apples cost 3, how much for 10",
+  "expected": {
+   "value": 7.5
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-10",
+  "lang": "en",
+  "phrase": "rule of three 6:9 = 14:?",
+  "expected": {
+   "value": 21.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-11",
+  "lang": "en",
+  "phrase": "3 hours covers 150 km, 5 hours covers?",
+  "expected": {
+   "value": 250.0
+  }
+ },
+ {
+  "id": "h2-regle-de-trois-12",
+  "lang": "en",
+  "phrase": "if 12 items cost 30 then 20 items cost",
+  "expected": {
+   "value": 50.0
+  }
  }
 ]

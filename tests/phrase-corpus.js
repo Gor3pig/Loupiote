@@ -55,8 +55,19 @@ export async function corpusProvider(locale = 'fr-FR') {
 // Texts are compared without case, accents, spaces or hyphens.
 const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\s-]/g, '');
 
+// The names a unit goes by, one key each: a unit read as "nœuds" or as "kn" is the same.
+const UNIT_ALIASES = {noeuds: 'kn', 'nœuds': 'kn', 'nœud': 'kn', noeud: 'kn', knots: 'kn', knot: 'kn', kt: 'kn', hectare: 'ha', hectares: 'ha', ares: 'a', are: 'a', acres: 'acre', pascals: 'pa', pascal: 'pa',
+    joules: 'j', joule: 'j', kilojoules: 'kj', kilojoule: 'kj', calories: 'cal', calorie: 'cal', kilocalories: 'kcal', kilocalorie: 'kcal', milesparheure: 'mph', kmh: 'km/h',
+    kph: 'km/h', 'm/s': 'm/s', bars: 'bar', atmospheres: 'atm', atmosphere: 'atm', m2: 'm2', km2: 'km2', ft2: 'ft2', piedscarres: 'ft2', sqft: 'ft2'};
+const unitKey = text => {
+    const key = plain(text);
+    return UNIT_ALIASES[key] ?? key;
+};
+
 /** True when a value read is the one expected: numbers within 0.5 % (or 0.01), texts as said above. */
-export function sameValue(found, expected) {
+export function sameValue(found, expected, field = '') {
+    if (field === 'unit')
+        return found !== undefined && found !== null && unitKey(found) === unitKey(expected);
     if (typeof expected === 'number')
         return typeof found === 'number' && Math.abs(found - expected) <= Math.max(0.01, Math.abs(expected) * 0.005);
     return found !== undefined && found !== null && plain(found) === plain(expected);
@@ -68,7 +79,7 @@ export function sameValue(found, expected) {
  */
 export function verdict(entry, readings) {
     const mine = readings.filter(reading => reading.calc === entry.calc);
-    if (mine.some(reading => Object.entries(entry.expected).every(([key, value]) => sameValue(reading[key], value))))
+    if (mine.some(reading => Object.entries(entry.expected).every(([key, value]) => sameValue(reading[key], value, key))))
         return 'right';
     return mine.length > 0 ? 'wrong' : 'missed';
 }

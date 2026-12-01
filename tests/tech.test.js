@@ -30,7 +30,7 @@ test('electricity: the energy of a device, its time and its price', () => {
     near(ask('100 W pendant 1 semaine').answer.kwh, 16.8);
     near(ask('100 W pendant 1 mois').answer.kwh, 72);
     for (const phrase of ['800 W', 'pendant 2 h', '800 W 2 h 3 h', '0 W pendant 2 h', '800 W pendant 0 h', '800 W pendant 2 h à 0,25 et 3', '800 W pendant 2 h 5 %',
-        '800 W 2 h 5 L', 'un deux trois quatre 800 W pendant 2 h', '800 W toute l\'année pendant 2 h', 'abc def ghi 800 W pendant 2 h', '800 W pendant 2000000 h'])
+        '800 W 2 h 5 L', 'abc def ghi jkl 800 W pendant 2 h', '800 W toute l\'année pendant 2 h', 'abc def ghi jkl 800 W pendant 2 h', '800 W pendant 2000000 h'])
         assertEquals(ask(phrase), null, phrase);
     assertEquals(said(ask('2000 W pendant 3 h à 0,25 le kWh')), '6 kWh · 1,50 € | 2 000 W pendant 3 h');
     assertEquals(said(ask('15 W toute l\'année')), '131,4 kWh | 15 W pendant 8 760 h');

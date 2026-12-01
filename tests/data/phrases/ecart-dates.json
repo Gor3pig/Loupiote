@@ -214,5 +214,101 @@
   "expected": {
    "days": 134
   }
+ },
+ {
+  "id": "h2-ecart-dates-1",
+  "lang": "fr",
+  "phrase": "jours entre le 12/03/2027 et le 30/06/2027",
+  "expected": {
+   "days": 110
+  }
+ },
+ {
+  "id": "h2-ecart-dates-2",
+  "lang": "fr",
+  "phrase": "combien de jours du 1er janvier 2026 au 14 juillet 2026 ?",
+  "expected": {
+   "days": 194
+  }
+ },
+ {
+  "id": "h2-ecart-dates-3",
+  "lang": "fr",
+  "phrase": "15 avril → 2 juin",
+  "expected": {
+   "days": 48
+  }
+ },
+ {
+  "id": "h2-ecart-dates-4",
+  "lang": "fr",
+  "phrase": "nb jours 03/11/2025 -> 21/02/2026",
+  "expected": {
+   "days": 110
+  }
+ },
+ {
+  "id": "h2-ecart-dates-5",
+  "lang": "fr",
+  "phrase": "du 20 décembre au 6 janvier combien de jours",
+  "expected": {
+   "days": 17
+  }
+ },
+ {
+  "id": "h2-ecart-dates-6",
+  "lang": "fr",
+  "phrase": "écart en jours 5 août 2024 / 17 mars 2027",
+  "expected": {
+   "days": 954
+  }
+ },
+ {
+  "id": "h2-ecart-dates-7",
+  "lang": "fr",
+  "phrase": "il y a combien de jours entre le 1er mai et le 14 juillet",
+  "expected": {
+   "days": 74
+  }
+ },
+ {
+  "id": "h2-ecart-dates-8",
+  "lang": "fr",
+  "phrase": "31/12/2026 à 01/03/2027 nombre de jours",
+  "expected": {
+   "days": 60
+  }
+ },
+ {
+  "id": "h2-ecart-dates-9",
+  "lang": "en",
+  "phrase": "days between 3 June 2026 and 25 December 2026",
+  "expected": {
+   "days": 205
+  }
+ },
+ {
+  "id": "h2-ecart-dates-10",
+  "lang": "en",
+  "phrase": "how many days from March 20 to April 30",
+  "expected": {
+   "days": 41
+  }
+ },
+ {
+  "id": "h2-ecart-dates-11",
+  "lang": "en",
+  "phrase": "days from 14/09/2025 to 28/01/2026",
+  "expected": {
+   "days": 136
+  }
+ },
+ {
+  "id": "h2-ecart-dates-12",
+  "lang": "en",
+  "phrase": "number of days between 2 Feb 2028 and 29 Feb 2028",
+  "expected": {
+   "days": 27
+  }
  }
 ]

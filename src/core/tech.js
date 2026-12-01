@@ -20,7 +20,7 @@ const HOURS_IN_YEAR = 8760;
 
 // --- Electricity -----------------------------------------------------------------------------
 
-const POWER_WORDS = set('pendant', 'a', 'le', 'par', 'per', 'for', 'at', 'toute', 'all', 'year', 'annee', 'an', 'sur', 'over', 'jour', 'day', 'kwh', 'prix',
+const POWER_WORDS = set('tout', 'temps', 'allume', 'allumee', 'toujours', 'jour', 'pendant', 'un', 'an', 'par', 'sur', 'pendant', 'a', 'le', 'par', 'per', 'for', 'at', 'toute', 'all', 'year', 'annee', 'an', 'sur', 'over', 'jour', 'day', 'kwh', 'prix',
     'price', 'cout', 'coute', 'combien', 'consommation', 'energie', 'energy', 'cost', 'of', 'running', 'how', 'much', 'consume', 'consomme', 'consumes',
     'de', 'un', 'une', 'appareil', 'device', 'electrique', 'electricity', 'electricite', 'facture', 'bill', 'euros', 'tarif', 'rate', 'heure', 'heures',
     'mois', 'month', 'semaine', 'week', 'allume', 'on', 'tous', 'les', 'chaque', 'each', 'every', 'toujours', 'always', 'continuously', 'en', 'continu',
@@ -37,17 +37,19 @@ function electricity(tokens, ctx) {
         return null;
     const lasting = tokens.filter(token => token.type === 'dur' || token.type === 'qty' && token.unit.kind === 'time');
     const allYear = hasWord(tokens, YEAR_WORDS) && hasWord(tokens, YEAR_CUES);
-    if (lasting.length + (allYear ? 1 : 0) !== 1)
+    // "5 h par jour pendant 30 jours": hours a day, for some days.
+    const daily = lasting.length === 2 && lasting[0].type === 'dur' && lasting[0].seconds <= 86400 && lasting[1].type === 'qty' && lasting[1].unit.size >= 86400 && hasWord(tokens, set('par', 'per'));
+    if (!daily && lasting.length + (allYear ? 1 : 0) !== 1)
         return null;
     const power = powers[0].token.v * powers[0].token.unit.size;
-    const hours = allYear ? HOURS_IN_YEAR : (lasting[0].type === 'dur' ? lasting[0].seconds : lasting[0].v * lasting[0].unit.size) / 3600;
+    const hours = daily ? lasting[0].seconds / 3600 * lasting[1].v * lasting[1].unit.size / 86400 : allYear ? HOURS_IN_YEAR : (lasting[0].type === 'dur' ? lasting[0].seconds : lasting[0].v * lasting[0].unit.size) / 3600;
     // The price of a kilowatt-hour: the only number left.
     const left = tokens.filter(token => isNumber(token));
     if (left.length > 1 || !(power > 0 && hours > 0))
         return null;
     // Words that belong to the device (up to two), the others must be known.
     const unknown = tokens.filter(token => token.type === 'word' && !POWER_WORDS.has(token.w) && onlyWords([token], set()) === false);
-    if (unknown.length > 2 || unknown.some(token => !/^\p{L}/u.test(token.w)) || hours > 1e6)
+    if (unknown.length > 3 || unknown.some(token => !/^\p{L}/u.test(token.w)) || hours > 1e6)
         return null;
     const kwh = power * hours / 1000;
     const {locale, _} = ctx;
@@ -59,7 +61,7 @@ function electricity(tokens, ctx) {
 
 // --- Ohm's law -------------------------------------------------------------------------------
 
-const OHM_WORDS = set('dans', 'through', 'sur', 'across', 'd', 'un', 'une', 'appareil', 'intensite', 'tension', 'power', 'current', 'loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
+const OHM_WORDS = set('resistance', 'tension', 'intensite', 'courant', 'dans', 'through', 'sur', 'across', 'd', 'un', 'une', 'appareil', 'intensite', 'tension', 'power', 'current', 'loi', 'ohm\'', 'ohm', 's', 'puissance', 'intensite', 'resistance', 'tension', 'courant', 'current', 'voltage', 'power', 'law',
     'pour', 'en', 'at', 'de', 'calcul', 'calculer', 'watts', 'amperes', 'volts', 'ohms', 'for', 'and', 'et', 'with', 'avec', 'sous', 'under', 'a',
     'combien', 'how', 'much', 'quelle', 'quel', 'quelles', 'what', 'electrique', 'electrical', 'circuit', 'appareil', 'device');
 
@@ -72,7 +74,10 @@ function ohm(tokens, ctx) {
     let rest = [];
     for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i];
-        if (electric && isNumber(token) && wordOf(tokens[i + 1]) === 'a' && !isNumber(tokens[i + 2])) {
+        const glued = electric && wordOf(token) && /^(\d+(?:[.,]\d+)?)a$/.exec(token.w);
+        if (glued) {
+            items.push({kind: 'current', v: Number(glued[1].replace(',', '.'))});
+        } else if (electric && isNumber(token) && wordOf(tokens[i + 1]) === 'a' && !isNumber(tokens[i + 2])) {
             items.push({kind: 'current', v: token.v});
             i++;
         } else if (token.type === 'qty' && ['voltage', 'current', 'resistance', 'power'].includes(token.unit.kind)) {
@@ -113,7 +118,7 @@ function ohm(tokens, ctx) {
 
 // --- Pixels per inch -------------------------------------------------------------------------
 
-const SCREEN_WORDS = set('ppp', 'ppi', 'dpi', 'pixels', 'pixel', 'par', 'pouce', 'densite', 'ecran', 'resolution', 'screen', 'density', 'of', 'a', 'de',
+const SCREEN_WORDS = set('densite', 'density', 'ppp', 'ppi', 'dpi', 'pixels', 'pixel', 'par', 'pouce', 'densite', 'ecran', 'resolution', 'screen', 'density', 'of', 'a', 'de',
     'un', 'display', 'monitor', 'inch', 'inches', 'per', 'full', 'hd', 'fhd', 'qhd', 'wqhd', 'uhd', 'calculer', 'calcul', 'combien', 'how', 'many',
     'sharpness', 'nettete', 'dalle', 'panel', 'laptop', 'portable', 'telephone', 'phone', 'moniteur', 'et', 'and', 'en', 'in', 'with');
 const RESOLUTIONS = {hd: [1280, 720], fhd: [1920, 1080], '1080p': [1920, 1080], '720p': [1280, 720], '1440p': [2560, 1440], '2160p': [3840, 2160], qhd: [2560, 1440], wqhd: [2560, 1440], uhd: [3840, 2160]};
@@ -195,6 +200,15 @@ function raid(tokens, ctx) {
             used.add(i);
         }
     });
+    // A number of disks in a word: "raid 10 six 4 TB drives".
+    const NUMBER_WORDS = {un: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, two: 2, three: 3, four: 4, five: 5, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12};
+    if (count === null) {
+        const word = tokens.findIndex((token, i) => !used.has(i) && Object.hasOwn(NUMBER_WORDS, wordOf(token) ?? '') && ['disques', 'disks', 'drives', 'disk', 'disque', 'drive'].includes(wordOf(tokens[i + 1]) ?? wordOf(tokens[i + 2])));
+        if (word >= 0) {
+            count = NUMBER_WORDS[tokens[word].w];
+            used.add(word);
+        }
+    }
     if (count === null) {
         const at = tokens.findIndex((token, i) => isNumber(token) && !used.has(i) && ['disques', 'disks', 'drives', 'disk', 'disque', 'drive', 'lecteurs'].includes(wordOf(tokens[i + 1])));
         if (at >= 0) {
@@ -227,7 +241,7 @@ function raid(tokens, ctx) {
 
 // --- Batteries -------------------------------------------------------------------------------
 
-const BATTERY_WORDS = set('heures', 'avec', 'appareil', 'device', 'un', 'une', 'hours', 'd', 'combien', 'autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
+const BATTERY_WORDS = set('conso', 'load', 'runtime', 'battery', 'watt', 'heures', 'watts', 'wh', 'hours', 'combien', 'heures', 'avec', 'appareil', 'device', 'un', 'une', 'hours', 'd', 'combien', 'autonomie', 'batterie', 'battery', 'life', 'runtime', 'a', 'pour', 'at', 'for', 'en', 'in', 'wh', 'combien', 'de', 'temps', 'consommation',
     'how', 'long', 'will', 'last', 'lasts', 'energie', 'energy', 'capacite', 'capacity', 'tient', 'dure', 'duree', 'the', 'my', 'ma', 'mon', 'powerbank', 'pack',
     'smartphone', 'telephone', 'phone', 'laptop', 'portable', 'draws', 'consomme', 'sous', 'under', 'cell', 'cellule', 'tension', 'voltage');
 

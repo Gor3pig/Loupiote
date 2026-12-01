@@ -214,5 +214,101 @@
   "expected": {
    "words": "three thousand fifty"
   }
+ },
+ {
+  "id": "h2-en-lettres-1",
+  "lang": "fr",
+  "phrase": "1990 en lettres",
+  "expected": {
+   "words": "mille neuf cent quatre-vingt-dix"
+  }
+ },
+ {
+  "id": "h2-en-lettres-2",
+  "lang": "fr",
+  "phrase": "écris 71 en toutes lettres",
+  "expected": {
+   "words": "soixante et onze"
+  }
+ },
+ {
+  "id": "h2-en-lettres-3",
+  "lang": "fr",
+  "phrase": "en lettres 1 250 000",
+  "expected": {
+   "words": "un million deux cent cinquante mille"
+  }
+ },
+ {
+  "id": "h2-en-lettres-4",
+  "lang": "fr",
+  "phrase": "380 en lettres",
+  "expected": {
+   "words": "trois cent quatre-vingts"
+  }
+ },
+ {
+  "id": "h2-en-lettres-5",
+  "lang": "fr",
+  "phrase": "comment écrire 2012 en toutes lettres ?",
+  "expected": {
+   "words": "deux mille douze"
+  }
+ },
+ {
+  "id": "h2-en-lettres-6",
+  "lang": "fr",
+  "phrase": "99 en lettres",
+  "expected": {
+   "words": "quatre-vingt-dix-neuf"
+  }
+ },
+ {
+  "id": "h2-en-lettres-7",
+  "lang": "fr",
+  "phrase": "12345 en lettres",
+  "expected": {
+   "words": "douze mille trois cent quarante-cinq"
+  }
+ },
+ {
+  "id": "h2-en-lettres-8",
+  "lang": "fr",
+  "phrase": "3 000 000 000 en toutes lettres",
+  "expected": {
+   "words": "trois milliards"
+  }
+ },
+ {
+  "id": "h2-en-lettres-9",
+  "lang": "en",
+  "phrase": "1990 in words",
+  "expected": {
+   "words": "one thousand nine hundred ninety"
+  }
+ },
+ {
+  "id": "h2-en-lettres-10",
+  "lang": "en",
+  "phrase": "write 342 in words",
+  "expected": {
+   "words": "three hundred forty-two"
+  }
+ },
+ {
+  "id": "h2-en-lettres-11",
+  "lang": "en",
+  "phrase": "spell out 2,027",
+  "expected": {
+   "words": "two thousand twenty-seven"
+  }
+ },
+ {
+  "id": "h2-en-lettres-12",
+  "lang": "en",
+  "phrase": "1000000 in words",
+  "expected": {
+   "words": "one million"
+  }
  }
 ]

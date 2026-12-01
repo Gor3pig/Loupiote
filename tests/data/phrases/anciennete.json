@@ -268,5 +268,125 @@
    "months": 1,
    "days": 17
   }
+ },
+ {
+  "id": "h2-anciennete-1",
+  "lang": "fr",
+  "phrase": "quel âge si né le 14/05/1990",
+  "expected": {
+   "years": 36,
+   "months": 9,
+   "days": 23
+  }
+ },
+ {
+  "id": "h2-anciennete-2",
+  "lang": "fr",
+  "phrase": "ancienneté depuis le 1er septembre 2019",
+  "expected": {
+   "years": 7,
+   "months": 6,
+   "days": 8
+  }
+ },
+ {
+  "id": "h2-anciennete-3",
+  "lang": "fr",
+  "phrase": "depuis le 02/03/2020 ça fait combien de temps",
+  "expected": {
+   "years": 7,
+   "months": 0,
+   "days": 7
+  }
+ },
+ {
+  "id": "h2-anciennete-4",
+  "lang": "fr",
+  "phrase": "je suis né le 9 mars 1985, j'ai quel âge",
+  "expected": {
+   "years": 42,
+   "months": 0,
+   "days": 0
+  }
+ },
+ {
+  "id": "h2-anciennete-5",
+  "lang": "fr",
+  "phrase": "âge né 12/11/2001",
+  "expected": {
+   "years": 25,
+   "months": 3,
+   "days": 25
+  }
+ },
+ {
+  "id": "h2-anciennete-6",
+  "lang": "fr",
+  "phrase": "embauché le 15 janvier 2024 : ancienneté ?",
+  "expected": {
+   "years": 3,
+   "months": 1,
+   "days": 22
+  }
+ },
+ {
+  "id": "h2-anciennete-7",
+  "lang": "fr",
+  "phrase": "temps écoulé depuis le 28/02/2021",
+  "expected": {
+   "years": 6,
+   "months": 0,
+   "days": 9
+  }
+ },
+ {
+  "id": "h2-anciennete-8",
+  "lang": "fr",
+  "phrase": "mariés depuis le 10 juin 2012",
+  "expected": {
+   "years": 14,
+   "months": 8,
+   "days": 27
+  }
+ },
+ {
+  "id": "h2-anciennete-9",
+  "lang": "en",
+  "phrase": "age if born 23 June 1985",
+  "expected": {
+   "years": 41,
+   "months": 8,
+   "days": 14
+  }
+ },
+ {
+  "id": "h2-anciennete-10",
+  "lang": "en",
+  "phrase": "seniority since 15 January 2021",
+  "expected": {
+   "years": 6,
+   "months": 1,
+   "days": 22
+  }
+ },
+ {
+  "id": "h2-anciennete-11",
+  "lang": "en",
+  "phrase": "how long since 28/09/2022",
+  "expected": {
+   "years": 4,
+   "months": 5,
+   "days": 9
+  }
+ },
+ {
+  "id": "h2-anciennete-12",
+  "lang": "en",
+  "phrase": "how old is someone born on 8 March 2000",
+  "expected": {
+   "years": 27,
+   "months": 0,
+   "days": 1
+  }
  }
 ]

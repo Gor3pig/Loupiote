@@ -214,5 +214,101 @@
   "expected": {
    "minutes": 30
   }
+ },
+ {
+  "id": "h2-temps-restant-1",
+  "lang": "fr",
+  "phrase": "combien de temps avant 18h",
+  "expected": {
+   "minutes": 220
+  }
+ },
+ {
+  "id": "h2-temps-restant-2",
+  "lang": "fr",
+  "phrase": "temps restant jusqu'à 17h45",
+  "expected": {
+   "minutes": 205
+  }
+ },
+ {
+  "id": "h2-temps-restant-3",
+  "lang": "fr",
+  "phrase": "dans combien de temps il sera 14h",
+  "expected": {
+   "minutes": 1420
+  }
+ },
+ {
+  "id": "h2-temps-restant-4",
+  "lang": "fr",
+  "phrase": "jusqu'à midi",
+  "expected": {
+   "minutes": 1300
+  }
+ },
+ {
+  "id": "h2-temps-restant-5",
+  "lang": "fr",
+  "phrase": "il reste combien avant minuit ?",
+  "expected": {
+   "minutes": 580
+  }
+ },
+ {
+  "id": "h2-temps-restant-6",
+  "lang": "fr",
+  "phrase": "encore combien de temps jusqu'à 23h30",
+  "expected": {
+   "minutes": 550
+  }
+ },
+ {
+  "id": "h2-temps-restant-7",
+  "lang": "fr",
+  "phrase": "compte à rebours 8h30",
+  "expected": {
+   "minutes": 1090
+  }
+ },
+ {
+  "id": "h2-temps-restant-8",
+  "lang": "fr",
+  "phrase": "reste combien jusqu'à 15h",
+  "expected": {
+   "minutes": 40
+  }
+ },
+ {
+  "id": "h2-temps-restant-9",
+  "lang": "en",
+  "phrase": "time until 6pm",
+  "expected": {
+   "minutes": 220
+  }
+ },
+ {
+  "id": "h2-temps-restant-10",
+  "lang": "en",
+  "phrase": "how long until 9am",
+  "expected": {
+   "minutes": 1120
+  }
+ },
+ {
+  "id": "h2-temps-restant-11",
+  "lang": "en",
+  "phrase": "time left until 15:00",
+  "expected": {
+   "minutes": 40
+  }
+ },
+ {
+  "id": "h2-temps-restant-12",
+  "lang": "en",
+  "phrase": "how many hours until midnight",
+  "expected": {
+   "minutes": 580
+  }
  }
 ]

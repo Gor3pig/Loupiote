@@ -214,5 +214,101 @@
   "expected": {
    "value": 166.67
   }
+ },
+ {
+  "id": "h2-partage-1",
+  "lang": "fr",
+  "phrase": "240 € à partager entre 5",
+  "expected": {
+   "value": 48.0
+  }
+ },
+ {
+  "id": "h2-partage-2",
+  "lang": "fr",
+  "phrase": "diviser 100 par 3 personnes",
+  "expected": {
+   "value": 33.3333
+  }
+ },
+ {
+  "id": "h2-partage-3",
+  "lang": "fr",
+  "phrase": "addition 187,60 à 4",
+  "expected": {
+   "value": 46.9
+  }
+ },
+ {
+  "id": "h2-partage-4",
+  "lang": "fr",
+  "phrase": "répartir 1 000 euros entre 8",
+  "expected": {
+   "value": 125.0
+  }
+ },
+ {
+  "id": "h2-partage-5",
+  "lang": "fr",
+  "phrase": "125 € / 6 personnes",
+  "expected": {
+   "value": 20.8333
+  }
+ },
+ {
+  "id": "h2-partage-6",
+  "lang": "fr",
+  "phrase": "facture de 63 € on est 3, ça fait combien chacun ?",
+  "expected": {
+   "value": 21.0
+  }
+ },
+ {
+  "id": "h2-partage-7",
+  "lang": "fr",
+  "phrase": "partage 15,90 entre 2",
+  "expected": {
+   "value": 7.95
+  }
+ },
+ {
+  "id": "h2-partage-8",
+  "lang": "fr",
+  "phrase": "chacun paie combien : 312 euros pour 12",
+  "expected": {
+   "value": 26.0
+  }
+ },
+ {
+  "id": "h2-partage-9",
+  "lang": "en",
+  "phrase": "split 84 between 3 people",
+  "expected": {
+   "value": 28.0
+  }
+ },
+ {
+  "id": "h2-partage-10",
+  "lang": "en",
+  "phrase": "bill 156.40 for 4 people, each pays?",
+  "expected": {
+   "value": 39.1
+  }
+ },
+ {
+  "id": "h2-partage-11",
+  "lang": "en",
+  "phrase": "divide 200 € among 8",
+  "expected": {
+   "value": 25.0
+  }
+ },
+ {
+  "id": "h2-partage-12",
+  "lang": "en",
+  "phrase": "split the bill 75 euros 5 ways",
+  "expected": {
+   "value": 15.0
+  }
  }
 ]

@@ -44,6 +44,8 @@ export function normalize(text) {
     s = s.replace(/\b([ap])\.m\.?(?=\s|$)/g, '$1m');
     // "2027-01-13" is written day first like the others.
     s = s.replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g, '$3/$2/$1');
+    // An arrow, however it is drawn, says "to".
+    s = s.replace(/[\u2192\u21d2\u27f6\u2794]|-+>|=>/g, ' vers ');
     s = s.replace(/([a-z])'/g, '$1\' ');
     // A comma between digits is a decimal comma; any other is a pause.
     s = s.replace(/(?<!\d),|,(?!\d)/g, ' ').replace(/[;!?"«»()[\]]/g, ' ');
@@ -226,8 +228,10 @@ function readQuantity(words, i) {
     const next = words[i + 1];
     if (MINUTE_WORDS.has(next))
         return [{type: 'min', minutes: number(word)}, 2];
-    if (next === '%')
+    if (next === '%' || ['pourcent', 'percent'].includes(next))
         return [{type: 'pct', v: number(word)}, 2];
+    if (next === 'pour' && words[i + 2] === 'cent')
+        return [{type: 'pct', v: number(word)}, 3];
     if (isInteger(word) && ['jours', 'jour', 'j'].includes(next) && BUSINESS.has(words[i + 2]))
         return [{type: 'biz', n: Number(word)}, 3];
     if (isInteger(word) && ['jours', 'jour'].includes(next) && words[i + 2] === 'de' && words[i + 3] === 'travail')
@@ -301,7 +305,7 @@ export function tokenize(text, {monthFirst = false} = {}) {
 }
 
 // Words that say nothing about what is asked, in French or in English.
-const FILLERS = new Set([
+const FILLERS = new Set(['vers', 
     'combien', 'il', 'y', 'a', 'ca', 'c\'', 'c', 'ce', 'cest', 'est', 'fait', 'font', 'quel', 'quelle', 'quels',
     'quelles', 'le', 'la', 'les', 'l\'', 'l', 'du', 'de', 'des', 'd\'', 'd', 'un', 'une', 'en', 'on', 'sera',
     'sera-t-il', 'etait', 'tombe', 'tombera', 'si', 'j\'', 'j', 'ai', 'the', 'of', 'is', 'it', 'it\'', 's', 'what',

@@ -214,5 +214,101 @@
   "expected": {
    "bits_per_second": 4629629.63
   }
+ },
+ {
+  "id": "h2-volume-donnees-1",
+  "lang": "fr",
+  "phrase": "10 Mo/s pendant 5 minutes",
+  "expected": {
+   "bytes": 3000000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-2",
+  "lang": "fr",
+  "phrase": "débit 100 Mbit/s pendant 1 h",
+  "expected": {
+   "bytes": 45000000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-3",
+  "lang": "fr",
+  "phrase": "20 Mb/s pendant 30 min ça fait combien d'octets",
+  "expected": {
+   "bytes": 4500000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-4",
+  "lang": "fr",
+  "phrase": "combien de données à 5 Mo/s pendant 2h",
+  "expected": {
+   "bytes": 36000000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-5",
+  "lang": "fr",
+  "phrase": "1 Gbit/s pendant 10 s",
+  "expected": {
+   "bytes": 1250000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-6",
+  "lang": "fr",
+  "phrase": "quel débit pour 50 Go par mois",
+  "expected": {
+   "bits_per_second": 154320.9877
+  }
+ },
+ {
+  "id": "h2-volume-donnees-7",
+  "lang": "fr",
+  "phrase": "200 Go par semaine débit nécessaire",
+  "expected": {
+   "bits_per_second": 2645502.6455
+  }
+ },
+ {
+  "id": "h2-volume-donnees-8",
+  "lang": "fr",
+  "phrase": "300 Go par jour, quel débit moyen ?",
+  "expected": {
+   "bits_per_second": 27777777.7778
+  }
+ },
+ {
+  "id": "h2-volume-donnees-9",
+  "lang": "en",
+  "phrase": "5 MB/s for 10 minutes",
+  "expected": {
+   "bytes": 3000000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-10",
+  "lang": "en",
+  "phrase": "how much data at 50 Mbps for 1 hour",
+  "expected": {
+   "bytes": 22500000000.0
+  }
+ },
+ {
+  "id": "h2-volume-donnees-11",
+  "lang": "en",
+  "phrase": "200 GB per month bandwidth",
+  "expected": {
+   "bits_per_second": 617283.9506
+  }
+ },
+ {
+  "id": "h2-volume-donnees-12",
+  "lang": "en",
+  "phrase": "100 GB per day required bitrate",
+  "expected": {
+   "bits_per_second": 9259259.2593
+  }
  }
 ]

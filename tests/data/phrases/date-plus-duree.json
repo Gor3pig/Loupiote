@@ -214,5 +214,101 @@
   "expected": {
    "date": "2027-04-01"
   }
+ },
+ {
+  "id": "h2-date-plus-duree-1",
+  "lang": "fr",
+  "phrase": "dans 45 jours",
+  "expected": {
+   "date": "2027-04-23"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-2",
+  "lang": "fr",
+  "phrase": "31/01/2027 + 1 mois",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-3",
+  "lang": "fr",
+  "phrase": "date dans 6 mois",
+  "expected": {
+   "date": "2027-09-09"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-4",
+  "lang": "fr",
+  "phrase": "15/03/2027 plus 90 jours",
+  "expected": {
+   "date": "2027-06-13"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-5",
+  "lang": "fr",
+  "phrase": "il y a 3 semaines c'était quel jour",
+  "expected": {
+   "date": "2027-02-16"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-6",
+  "lang": "fr",
+  "phrase": "1er décembre 2027 moins 100 jours",
+  "expected": {
+   "date": "2027-08-23"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-7",
+  "lang": "fr",
+  "phrase": "12 mai 2026 - 2 ans",
+  "expected": {
+   "date": "2024-05-12"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-8",
+  "lang": "fr",
+  "phrase": "dans 2 ans et 3 mois",
+  "expected": {
+   "date": "2029-06-09"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-9",
+  "lang": "en",
+  "phrase": "date in 100 days",
+  "expected": {
+   "date": "2027-06-17"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-10",
+  "lang": "en",
+  "phrase": "March 30 2027 + 3 weeks",
+  "expected": {
+   "date": "2027-04-20"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-11",
+  "lang": "en",
+  "phrase": "31/12/2026 plus 2 months",
+  "expected": {
+   "date": "2027-02-28"
+  }
+ },
+ {
+  "id": "h2-date-plus-duree-12",
+  "lang": "en",
+  "phrase": "what is the date 8 weeks ago",
+  "expected": {
+   "date": "2027-01-12"
+  }
  }
 ]

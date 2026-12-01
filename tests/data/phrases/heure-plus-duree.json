@@ -259,5 +259,113 @@
    "time": "00:50",
    "day_offset": 1
   }
+ },
+ {
+  "id": "h2-heure-plus-duree-1",
+  "lang": "fr",
+  "phrase": "il sera quelle heure si je pars à 14h30 et roule 2h45",
+  "expected": {
+   "time": "17:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-2",
+  "lang": "fr",
+  "phrase": "dans 3 h",
+  "expected": {
+   "time": "17:20",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-3",
+  "lang": "fr",
+  "phrase": "quelle heure sera-t-il dans 12h30 ?",
+  "expected": {
+   "time": "02:50",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-4",
+  "lang": "fr",
+  "phrase": "départ 22h15 plus 3h : arrivée ?",
+  "expected": {
+   "time": "01:15",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-5",
+  "lang": "fr",
+  "phrase": "dans 45 min il est quelle heure",
+  "expected": {
+   "time": "15:05",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-6",
+  "lang": "fr",
+  "phrase": "1h10 moins 2h quelle heure",
+  "expected": {
+   "time": "23:10",
+   "day_offset": -1
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-7",
+  "lang": "fr",
+  "phrase": "midi + 4h15",
+  "expected": {
+   "time": "16:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-8",
+  "lang": "fr",
+  "phrase": "heure dans 1h50",
+  "expected": {
+   "time": "16:10",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-9",
+  "lang": "en",
+  "phrase": "what time will it be in 2 hours 15 minutes",
+  "expected": {
+   "time": "16:35",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-10",
+  "lang": "en",
+  "phrase": "5:45pm + 3h30 what time",
+  "expected": {
+   "time": "21:15",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-11",
+  "lang": "en",
+  "phrase": "time in 10 hours",
+  "expected": {
+   "time": "00:20",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "h2-heure-plus-duree-12",
+  "lang": "en",
+  "phrase": "8am minus 9 hours, what time is it",
+  "expected": {
+   "time": "23:00",
+   "day_offset": -1
+  }
  }
 ]

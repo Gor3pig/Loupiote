@@ -229,5 +229,107 @@
    "seconds_per_km": 315.0,
    "kmh": 11.4286
   }
+ },
+ {
+  "id": "h2-allure-1",
+  "lang": "fr",
+  "phrase": "10 km en 52 min allure",
+  "expected": {
+   "seconds_per_km": 312.0,
+   "kmh": 11.5385
+  }
+ },
+ {
+  "id": "h2-allure-2",
+  "lang": "fr",
+  "phrase": "5 km en 24:30 ça fait quelle allure",
+  "expected": {
+   "seconds_per_km": 294.0,
+   "kmh": 12.2449
+  }
+ },
+ {
+  "id": "h2-allure-3",
+  "lang": "fr",
+  "phrase": "semi à 5'30 au km, temps final ?",
+  "expected": {
+   "seconds": 6962.175
+  }
+ },
+ {
+  "id": "h2-allure-4",
+  "lang": "fr",
+  "phrase": "marathon à 5:00/km",
+  "expected": {
+   "seconds": 12658.5
+  }
+ },
+ {
+  "id": "h2-allure-5",
+  "lang": "fr",
+  "phrase": "21,1 km en 1h58 allure",
+  "expected": {
+   "seconds_per_km": 335.545,
+   "kmh": 10.7288
+  }
+ },
+ {
+  "id": "h2-allure-6",
+  "lang": "fr",
+  "phrase": "10 km à 6'15 par km",
+  "expected": {
+   "seconds": 3750
+  }
+ },
+ {
+  "id": "h2-allure-7",
+  "lang": "fr",
+  "phrase": "5 km allure 4:45 /km temps",
+  "expected": {
+   "seconds": 1425
+  }
+ },
+ {
+  "id": "h2-allure-8",
+  "lang": "fr",
+  "phrase": "42,195 km en 3h30 allure moyenne",
+  "expected": {
+   "seconds_per_km": 298.6136,
+   "kmh": 12.0557
+  }
+ },
+ {
+  "id": "h2-allure-9",
+  "lang": "en",
+  "phrase": "pace for 10 km in 55 minutes",
+  "expected": {
+   "seconds_per_km": 330.0,
+   "kmh": 10.9091
+  }
+ },
+ {
+  "id": "h2-allure-10",
+  "lang": "en",
+  "phrase": "marathon at 6:00/km finish time",
+  "expected": {
+   "seconds": 15190.2
+  }
+ },
+ {
+  "id": "h2-allure-11",
+  "lang": "en",
+  "phrase": "half marathon at 5:15 per km",
+  "expected": {
+   "seconds": 6645.7125
+  }
+ },
+ {
+  "id": "h2-allure-12",
+  "lang": "en",
+  "phrase": "5 km in 22:30 pace",
+  "expected": {
+   "seconds_per_km": 270.0,
+   "kmh": 13.3333
+  }
  }
 ]

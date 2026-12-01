@@ -214,5 +214,101 @@
   "expected": {
    "percent": 20.0
   }
+ },
+ {
+  "id": "h2-part-pourcentage-1",
+  "lang": "fr",
+  "phrase": "45 sur 60 en %",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-2",
+  "lang": "fr",
+  "phrase": "12 est quel pourcentage de 80",
+  "expected": {
+   "percent": 15.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-3",
+  "lang": "fr",
+  "phrase": "quelle part représente 350 de 2 000 ?",
+  "expected": {
+   "percent": 17.5
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-4",
+  "lang": "fr",
+  "phrase": "30 sur 250 en pourcent",
+  "expected": {
+   "percent": 12.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-5",
+  "lang": "fr",
+  "phrase": "7 sur 28 ça correspond à combien de %",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-6",
+  "lang": "fr",
+  "phrase": "18/24 en pourcentage",
+  "expected": {
+   "percent": 75.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-7",
+  "lang": "fr",
+  "phrase": "pourcentage de 9 par rapport à 45",
+  "expected": {
+   "percent": 20.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-8",
+  "lang": "fr",
+  "phrase": "160 c'est quoi en % de 640",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-9",
+  "lang": "en",
+  "phrase": "what percent is 9 of 36",
+  "expected": {
+   "percent": 25.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-10",
+  "lang": "en",
+  "phrase": "15 out of 40 as a percentage",
+  "expected": {
+   "percent": 37.5
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-11",
+  "lang": "en",
+  "phrase": "42 is what % of 150",
+  "expected": {
+   "percent": 28.0
+  }
+ },
+ {
+  "id": "h2-part-pourcentage-12",
+  "lang": "en",
+  "phrase": "3 of 8 in percent",
+  "expected": {
+   "percent": 37.5
+  }
  }
 ]

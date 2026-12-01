@@ -214,5 +214,101 @@
   "expected": {
    "final": 338144.48
   }
+ },
+ {
+  "id": "h2-epargne-1",
+  "lang": "fr",
+  "phrase": "placer 10 000 € à 3 % pendant 10 ans",
+  "expected": {
+   "final": 13439.1638
+  }
+ },
+ {
+  "id": "h2-epargne-2",
+  "lang": "fr",
+  "phrase": "capital 25000 taux 1,5% 8 ans",
+  "expected": {
+   "final": 28162.3147
+  }
+ },
+ {
+  "id": "h2-epargne-3",
+  "lang": "fr",
+  "phrase": "épargne 200 € par mois à 2,5 % pendant 15 ans",
+  "expected": {
+   "final": 43527.5534
+  }
+ },
+ {
+  "id": "h2-epargne-4",
+  "lang": "fr",
+  "phrase": "5 000 € à 4 % sur 20 ans avec 150 €/mois",
+  "expected": {
+   "final": 65531.8751
+  }
+ },
+ {
+  "id": "h2-epargne-5",
+  "lang": "fr",
+  "phrase": "livret : 1 500 € à 3% sur 3 ans",
+  "expected": {
+   "final": 1639.0905
+  }
+ },
+ {
+  "id": "h2-epargne-6",
+  "lang": "fr",
+  "phrase": "combien j'aurai si je mets 300 € par mois pendant 10 ans à 3 %",
+  "expected": {
+   "final": 41834.399
+  }
+ },
+ {
+  "id": "h2-epargne-7",
+  "lang": "fr",
+  "phrase": "versement mensuel 80€ taux 1% durée 6 ans",
+  "expected": {
+   "final": 5932.9547
+  }
+ },
+ {
+  "id": "h2-epargne-8",
+  "lang": "fr",
+  "phrase": "50000 à 2,2% pendant 12 ans",
+  "expected": {
+   "final": 64920.3353
+  }
+ },
+ {
+  "id": "h2-epargne-9",
+  "lang": "en",
+  "phrase": "invest 8000 at 5% for 7 years",
+  "expected": {
+   "final": 11256.8034
+  }
+ },
+ {
+  "id": "h2-epargne-10",
+  "lang": "en",
+  "phrase": "save 250 a month at 4% for 20 years",
+  "expected": {
+   "final": 90960.4323
+  }
+ },
+ {
+  "id": "h2-epargne-11",
+  "lang": "en",
+  "phrase": "10,000 at 3.5% for 10 years plus 100 per month",
+  "expected": {
+   "final": 28408.086
+  }
+ },
+ {
+  "id": "h2-epargne-12",
+  "lang": "en",
+  "phrase": "compound 2000 at 6% over 15 years",
+  "expected": {
+   "final": 4793.1164
+  }
  }
 ]

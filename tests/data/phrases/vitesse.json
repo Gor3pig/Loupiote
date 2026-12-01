@@ -241,5 +241,113 @@
    "value": 29.157667,
    "unit": "kn"
   }
+ },
+ {
+  "id": "h2-vitesse-1",
+  "lang": "fr",
+  "phrase": "100 km/h en m/s",
+  "expected": {
+   "value": 27.7778,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h2-vitesse-2",
+  "lang": "fr",
+  "phrase": "30 m/s en km/h",
+  "expected": {
+   "value": 108.0,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h2-vitesse-3",
+  "lang": "fr",
+  "phrase": "60 mph en km/h",
+  "expected": {
+   "value": 96.5606,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h2-vitesse-4",
+  "lang": "fr",
+  "phrase": "20 nœuds en km/h",
+  "expected": {
+   "value": 37.04,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h2-vitesse-5",
+  "lang": "fr",
+  "phrase": "50 km/h → mph",
+  "expected": {
+   "value": 31.0686,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h2-vitesse-6",
+  "lang": "fr",
+  "phrase": "10 m/s en mph",
+  "expected": {
+   "value": 22.3694,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h2-vitesse-7",
+  "lang": "fr",
+  "phrase": "130 km/h en nœuds",
+  "expected": {
+   "value": 70.1944,
+   "unit": "nœuds"
+  }
+ },
+ {
+  "id": "h2-vitesse-8",
+  "lang": "fr",
+  "phrase": "15 nœuds c'est combien en m/s",
+  "expected": {
+   "value": 7.7167,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h2-vitesse-9",
+  "lang": "en",
+  "phrase": "70 mph in km/h",
+  "expected": {
+   "value": 112.6541,
+   "unit": "km/h"
+  }
+ },
+ {
+  "id": "h2-vitesse-10",
+  "lang": "en",
+  "phrase": "25 m/s to mph",
+  "expected": {
+   "value": 55.9234,
+   "unit": "mph"
+  }
+ },
+ {
+  "id": "h2-vitesse-11",
+  "lang": "en",
+  "phrase": "convert 90 km/h to m/s",
+  "expected": {
+   "value": 25.0,
+   "unit": "m/s"
+  }
+ },
+ {
+  "id": "h2-vitesse-12",
+  "lang": "en",
+  "phrase": "12 knots to km/h",
+  "expected": {
+   "value": 22.224,
+   "unit": "km/h"
+  }
  }
 ]

@@ -22,7 +22,7 @@ const SYMBOLS = {
     j: 'J', kj: 'kJ', cal: 'cal', kcal: 'kcal', wh: 'Wh', kwh: 'kWh',
 };
 
-const CONVERSION_WORDS = set('en', 'to', 'in', 'combien', 'font', 'convertir', 'convert', 'que', 'vaut', 'equivalent', 'pression', 'pneus', 'surface',
+const CONVERSION_WORDS = set('vers', 'en', 'to', 'in', 'combien', 'font', 'convertir', 'convert', 'que', 'vaut', 'equivalent', 'pression', 'pneus', 'surface',
     'vitesse', 'speed', 'tire', 'pressure', 'dans', 'inconnue', 'conversion', 'equivaut', 'equals', 'energie', 'energy', 'area', 'quelle', 'quel', 'what',
     'is', 'ca', 'fait', 'de', 'd', 'l', 'un', 'une', 'a', 'as', 'into', 'pour', 'for', 'terrain', 'jardin', 'garden', 'plot', 'tires', 'pneu', 'par',
     'per', 'heure', 'hour', 'miles', 'mile', 'squared', 'carre', 'carres');
@@ -61,7 +61,7 @@ export function evaluateConversions(tokens, ctx) {
     if (!destination)
         return null;
     const rest = tokens.filter((token, i) => token !== source && !destination.indices.includes(i));
-    if (!onlyWords(rest.filter(token => token.type === 'word'), CONVERSION_WORDS) || rest.some(token => token.type !== 'word' && !(token.type === 'op' && token.op === '=')))
+    if (!onlyWords(rest.filter(token => token.type === 'word'), CONVERSION_WORDS) || rest.some(token => token.type !== 'word' && !(token.type === 'op' && ['=', '>'].includes(token.op))))
         return null;
     const value = source.v * source.unit.size / destination.size;
     if (!Number.isFinite(value))

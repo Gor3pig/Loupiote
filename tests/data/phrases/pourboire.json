@@ -241,5 +241,113 @@
    "tip": 14.12,
    "total": 78.32
   }
+ },
+ {
+  "id": "h2-pourboire-1",
+  "lang": "fr",
+  "phrase": "pourboire 10 % sur 45",
+  "expected": {
+   "tip": 4.5,
+   "total": 49.5
+  }
+ },
+ {
+  "id": "h2-pourboire-2",
+  "lang": "fr",
+  "phrase": "addition 78 € pourboire 12 %",
+  "expected": {
+   "tip": 9.36,
+   "total": 87.36
+  }
+ },
+ {
+  "id": "h2-pourboire-3",
+  "lang": "fr",
+  "phrase": "30 euros + 15% de pourboire",
+  "expected": {
+   "tip": 4.5,
+   "total": 34.5
+  }
+ },
+ {
+  "id": "h2-pourboire-4",
+  "lang": "fr",
+  "phrase": "combien de pourboire à 18 % pour 120 ?",
+  "expected": {
+   "tip": 21.6,
+   "total": 141.6
+  }
+ },
+ {
+  "id": "h2-pourboire-5",
+  "lang": "fr",
+  "phrase": "pourboire de 5% sur 64,50",
+  "expected": {
+   "tip": 3.225,
+   "total": 67.725
+  }
+ },
+ {
+  "id": "h2-pourboire-6",
+  "lang": "fr",
+  "phrase": "restaurant 92 € je laisse 8 % de pourboire",
+  "expected": {
+   "tip": 7.36,
+   "total": 99.36
+  }
+ },
+ {
+  "id": "h2-pourboire-7",
+  "lang": "fr",
+  "phrase": "pourboire 20 pour cent 37,40",
+  "expected": {
+   "tip": 7.48,
+   "total": 44.88
+  }
+ },
+ {
+  "id": "h2-pourboire-8",
+  "lang": "fr",
+  "phrase": "le total avec un pourboire à 10% de 210",
+  "expected": {
+   "tip": 21.0,
+   "total": 231.0
+  }
+ },
+ {
+  "id": "h2-pourboire-9",
+  "lang": "en",
+  "phrase": "15% tip on 48",
+  "expected": {
+   "tip": 7.2,
+   "total": 55.2
+  }
+ },
+ {
+  "id": "h2-pourboire-10",
+  "lang": "en",
+  "phrase": "tip 20 percent of 85",
+  "expected": {
+   "tip": 17.0,
+   "total": 102.0
+  }
+ },
+ {
+  "id": "h2-pourboire-11",
+  "lang": "en",
+  "phrase": "how much to tip 18% on 132.50",
+  "expected": {
+   "tip": 23.85,
+   "total": 156.35
+  }
+ },
+ {
+  "id": "h2-pourboire-12",
+  "lang": "en",
+  "phrase": "bill 54 with 10% tip",
+  "expected": {
+   "tip": 5.4,
+   "total": 59.4
+  }
  }
 ]

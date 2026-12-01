@@ -268,7 +268,10 @@ test('the Moon: the phases of reference, within the minute asked ("to the hour")
 
 test('the Moon asked in a sentence', () => {
     assertEquals(ask('prochaine pleine lune').answer, {calc: 'lune', kind: 'next-full'});
-    assertEquals(ask('nouvelle lune').answer.kind, 'next-new');
+    assertEquals(ask('quand est la nouvelle lune').answer.kind, 'next-new');
+    assertEquals(ask('nouvelle lune'), null, 'a name alone is a name to look for');
+    assertEquals(ask('pleine lune'), null);
+    assertEquals(ask('new moon', 'en-US'), null);
     assertEquals(ask('prochain premier quartier').answer.kind, 'next-first-quarter');
     assertEquals(ask('dernier quartier de lune').answer.kind, 'next-last-quarter');
     assertEquals(ask('next full moon').answer.kind, 'next-full');
@@ -280,7 +283,7 @@ test('the Moon asked in a sentence', () => {
     assertEquals(ask('moon phase on 31 October 2027').answer.on, '2027-10-31');
     assertEquals(ask('phase de la lune le 14 juillet 2027').answer.on, '2027-07-14');
     assertEquals(said(ask('prochaine pleine lune')), 'lundi 22 mars 2027 11:43 | Pleine lune · dans 13 jours');
-    assertEquals(said(ask('new moon', 'en-US')).split(' | ')[1], 'New moon · in 29 days');
+    assertEquals(said(ask('next new moon', 'en-US')).split(' | ')[1], 'New moon · in 29 days');
     assertEquals(plain(ask('lune le 22/03/2027').result), 'Pleine lune · 11:43');
     assertEquals(plain(ask('lune le 23/03/2027').result).startsWith('Lune gibbeuse décroissante'), true);
     for (const phrase of ['lune', 'pleine', 'nouvelle', 'pleine lune le 24/12', 'lune le 24/12 le 25/12', 'lune 5 kg', 'lune le 31/02', 'lune chat', 'a b c d e f g h lune le 24/12', 'quartier', 'lune le 1/1/9999'])

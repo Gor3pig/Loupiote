@@ -229,5 +229,107 @@
    "kwh": 394.2,
    "cost": 86.72
   }
+ },
+ {
+  "id": "h2-electricite-1",
+  "lang": "fr",
+  "phrase": "radiateur 1500 W 8 heures",
+  "expected": {
+   "kwh": 12.0
+  }
+ },
+ {
+  "id": "h2-electricite-2",
+  "lang": "fr",
+  "phrase": "four 2200 W pendant 1h30 à 0,25 €/kWh",
+  "expected": {
+   "kwh": 3.3,
+   "cost": 0.825
+  }
+ },
+ {
+  "id": "h2-electricite-3",
+  "lang": "fr",
+  "phrase": "ampoule 10 W allumée tout le temps pendant un an",
+  "expected": {
+   "kwh": 87.6
+  }
+ },
+ {
+  "id": "h2-electricite-4",
+  "lang": "fr",
+  "phrase": "frigo 150 W toute l'année à 0,2 € le kWh",
+  "expected": {
+   "kwh": 1314.0,
+   "cost": 262.8
+  }
+ },
+ {
+  "id": "h2-electricite-5",
+  "lang": "fr",
+  "phrase": "PC 300W 5h par jour pendant 30 jours",
+  "expected": {
+   "kwh": 45.0
+  }
+ },
+ {
+  "id": "h2-electricite-6",
+  "lang": "fr",
+  "phrase": "TV 120 W 4 h combien de kWh",
+  "expected": {
+   "kwh": 0.48
+  }
+ },
+ {
+  "id": "h2-electricite-7",
+  "lang": "fr",
+  "phrase": "sèche-linge 2500 W 2h prix kWh 0,2276",
+  "expected": {
+   "kwh": 5.0,
+   "cost": 1.138
+  }
+ },
+ {
+  "id": "h2-electricite-8",
+  "lang": "fr",
+  "phrase": "box internet 15 W pendant 1 an à 0,25 €",
+  "expected": {
+   "kwh": 131.4,
+   "cost": 32.85
+  }
+ },
+ {
+  "id": "h2-electricite-9",
+  "lang": "en",
+  "phrase": "heater 2000 W for 6 hours",
+  "expected": {
+   "kwh": 12.0
+  }
+ },
+ {
+  "id": "h2-electricite-10",
+  "lang": "en",
+  "phrase": "kettle 1800W 10 minutes at 0.30 per kWh",
+  "expected": {
+   "kwh": 0.3,
+   "cost": 0.09
+  }
+ },
+ {
+  "id": "h2-electricite-11",
+  "lang": "en",
+  "phrase": "a 60 W bulb on for 100 hours",
+  "expected": {
+   "kwh": 6.0
+  }
+ },
+ {
+  "id": "h2-electricite-12",
+  "lang": "en",
+  "phrase": "laptop 65W 8h cost at 0.18 per kWh",
+  "expected": {
+   "kwh": 0.52,
+   "cost": 0.0936
+  }
  }
 ]

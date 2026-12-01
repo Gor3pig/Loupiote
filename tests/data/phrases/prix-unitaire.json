@@ -214,5 +214,101 @@
   "expected": {
    "value": 3.91
   }
+ },
+ {
+  "id": "h2-prix-unitaire-1",
+  "lang": "fr",
+  "phrase": "2,5 kg à 7,90 € prix au kg",
+  "expected": {
+   "value": 3.16
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-2",
+  "lang": "fr",
+  "phrase": "750 g 3,60 € au kilo",
+  "expected": {
+   "value": 4.8
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-3",
+  "lang": "fr",
+  "phrase": "bouteille 1,5 L 2,10 € prix au litre",
+  "expected": {
+   "value": 1.4
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-4",
+  "lang": "fr",
+  "phrase": "33 cl à 0,89 € ça fait combien au litre",
+  "expected": {
+   "value": 2.697
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-5",
+  "lang": "fr",
+  "phrase": "paquet 500 g à 2,35 € le kilo ?",
+  "expected": {
+   "value": 4.7
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-6",
+  "lang": "fr",
+  "phrase": "huile 75cl 6,40 € prix au litre",
+  "expected": {
+   "value": 8.5333
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-7",
+  "lang": "fr",
+  "phrase": "250 ml 1,80 prix du litre",
+  "expected": {
+   "value": 7.2
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-8",
+  "lang": "fr",
+  "phrase": "lessive 3 L 11,90 € au litre",
+  "expected": {
+   "value": 3.9667
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-9",
+  "lang": "en",
+  "phrase": "price per kg 800 g 4.60",
+  "expected": {
+   "value": 5.75
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-10",
+  "lang": "en",
+  "phrase": "2 liters 3.30 price per liter",
+  "expected": {
+   "value": 1.65
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-11",
+  "lang": "en",
+  "phrase": "per litre 330 ml 1.20",
+  "expected": {
+   "value": 3.6364
+  }
+ },
+ {
+  "id": "h2-prix-unitaire-12",
+  "lang": "en",
+  "phrase": "cost per kg: 1.5 kg for 9",
+  "expected": {
+   "value": 6.0
+  }
  }
 ]

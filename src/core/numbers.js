@@ -129,11 +129,17 @@ const STATS = {
     average: ['moyenne', 'average', 'mean', 'moyen'], sum: ['somme', 'sum', 'total'], median: ['mediane', 'median'],
     min: ['min', 'minimum', 'plus-petit'], max: ['max', 'maximum', 'plus-grand'],
 };
-const STATS_WORDS = set('de', 'des', 'notes', 'calcule', 'la', 'of', 'le', 'les', 'valeurs', 'values', 'numbers', 'nombres', 'et', 'and', 'virgule', 'liste', 'list',
+const STATS_WORDS = set('plus', 'petit', 'grand', 'petite', 'grande', 'smallest', 'largest', 'highest', 'lowest', 'biggest', 'de', 'des', 'notes', 'calcule', 'la', 'of', 'le', 'les', 'valeurs', 'values', 'numbers', 'nombres', 'et', 'and', 'virgule', 'liste', 'list',
     'ces', 'these', 'the', 'pour', 'for', 'temperatures', 'prix', 'prices', 'montants', 'depenses', 'ventes', 'scores', 'age', 'ages', 'poids');
 
 function statistics(tokens, ctx) {
-    const kind = Object.keys(STATS).find(name => hasWord(tokens, new Set(STATS[name])));
+    let kind = Object.keys(STATS).find(name => hasWord(tokens, new Set(STATS[name])));
+    // "plus petit", "plus grand": two words for the minimum and the maximum.
+    const adjacent = (a, b) => tokens.some((token, i) => wordOf(token) === a && wordOf(tokens[i + 1]) === b);
+    if (!kind && (adjacent('plus', 'petit') || adjacent('plus', 'petite')))
+        kind = 'min';
+    if (!kind && (adjacent('plus', 'grand') || adjacent('plus', 'grande')))
+        kind = 'max';
     if (!kind)
         return null;
     // Groups of three digits are numbers of a list here: "120 450 780".
@@ -188,7 +194,7 @@ export function fromRoman(text) {
     return rest === '' && value >= 1 && value <= 3999 && toRoman(value) === text ? value : null;
 }
 
-const ROMAN_CUES = set('nombre', 'numbers', 'for', 'pour', 'en', 'nombres', 'chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
+const ROMAN_CUES = set('c\'est', 'c\'', 'est', 'quoi', 'decimal', 'decimale', 'quoi', 'c', 'valeur', 'vaut', 'que', 'arabes', 'nombre', 'numbers', 'for', 'pour', 'en', 'nombres', 'chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'en', 'in', 'to', 'convertir', 'convert', 'ecrire', 'write',
     'ecris', 'comment', 'what', 'is', 'que', 'vaut', 'valeur', 'arabes', 'arabe', 'arabic', 'nombre', 'number', 'numbers', 'digits', 'chiffres', 'as', 'a', 'the',
     'quel', 'quelle', 'est', 'l', 'equivalent', 'de', 'combien', 'fait', 'ca', 'sont', 'font');
 
@@ -204,7 +210,7 @@ function roman(text, ctx) {
         const value = raw[0].length >= 4 ? fromRoman(raw[0]) : null;
         return value === null ? null : answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: raw[0]}));
     }
-    const cue = folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers'].includes(word)) ||
+    const cue = folded.some(word => ['chiffres', 'chiffre', 'romain', 'romains', 'roman', 'numerals', 'numeral', 'arabes', 'arabe', 'arabic', 'vaut', 'convertir', 'convert', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'decimal', 'decimale'].includes(word)) ||
         folded.join(' ').startsWith('what is');
     const numeral = raw.filter(word => /^[MDCLXVI]+$/.test(word) && fromRoman(word) !== null);
     const lowerNumeral = raw.filter((word, i) => /^[mdclxvi]+$/.test(folded[i]) && !ROMAN_CUES.has(folded[i]) && fromRoman(folded[i].toUpperCase()) !== null);
@@ -213,7 +219,8 @@ function roman(text, ctx) {
     const romanAsked = folded.some(word => ['romain', 'romains', 'roman', 'numerals', 'numeral'].includes(word));
     // Roman to Arabic: "convertir XLII", "XVI en chiffres", "what is XLIX".
     if (cue && digits.length === 0 && (numeral.length === 1 || numeral.length === 0 && lowerNumeral.length === 1 && !romanAsked) && others.every(word => ROMAN_CUES.has(word)) &&
-        (!romanAsked || folded.findIndex(word => ['romain', 'romains', 'roman'].includes(word)) < raw.indexOf(numeral[0]))) {
+        (!romanAsked || folded.findIndex(word => ['romain', 'romains', 'roman'].includes(word)) < raw.indexOf(numeral[0]) ||
+            folded.some(word => ['decimal', 'decimale', 'arabes', 'arabe', 'arabic', 'nombre', 'nombres', 'number', 'numbers', 'valeur', 'vaut'].includes(word)))) {
         const word = numeral[0] ?? lowerNumeral[0];
         const value = fromRoman(word.toUpperCase());
         return answer('romains', {value}, plainNumber(value, locale, 0), fill(_('{numeral} in Arabic numerals'), {numeral: word.toUpperCase()}));
@@ -274,14 +281,16 @@ function aspectRatio(tokens, ctx) {
 
 // --- Body mass index -------------------------------------------------------------------------
 
-const BMI_WORDS = set('imc', 'bmi', 'indice', 'de', 'masse', 'corporelle', 'body', 'mass', 'index', 'mon', 'my', 'pour', 'for', 'calcul', 'calcule', 'et', 'and',
+const BMI_WORDS = set('pese', 'mesure', 'pesant', 'tall', 'weigh', 'weighs', 'je', 'et', 'suis', 'ma', 'mon', 'pour', 'vers', 'imc', 'bmi', 'indice', 'de', 'masse', 'corporelle', 'body', 'mass', 'index', 'mon', 'my', 'pour', 'for', 'calcul', 'calcule', 'et', 'and',
     'kilos', 'kilo', 'mesure', 'taille', 'poids', 'weight', 'height', 'avec', 'with', 'suis', 'am', 'i', 'je', 'quel', 'what', 'is', 'est', 'm', 'cm', 'normal', 'un',
     'une', 'a', 'of', 'the');
 const BMI_CUES = set('imc', 'bmi', 'indice', 'index');
 
-function bodyMassIndex(tokens, ctx) {
-    if (!hasWord(tokens, BMI_CUES))
+function bodyMassIndex(allTokens, ctx) {
+    // "je pèse 60 kg et je mesure 1,65 m" asks as well as the word "imc" does; a slash between the two only joins them.
+    if (!hasWord(allTokens, BMI_CUES) && !(hasWord(allTokens, set('pese', 'weigh', 'weighs')) && hasWord(allTokens, set('mesure', 'tall'))))
         return null;
+    const tokens = allTokens.filter(token => !(token.type === 'op' && token.op === '/'));
     // "1m65" and "1 m 78" are heights written in two parts.
     const split = [];
     for (let i = 0; i < tokens.length; i++) {

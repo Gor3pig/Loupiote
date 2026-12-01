@@ -177,10 +177,10 @@ function weeksAndDays(days, ctx) {
 
 // --- Days between two dates -------------------------------------------------------------------
 
-const BETWEEN_WORDS = set('entre', 'between', 'du', 'from', 'to', 'jusqu\'', 'jours', 'jour', 'days', 'day', 'ecart',
+const BETWEEN_WORDS = set('vers', 'en', 'nb', 'nombre', 'entre', 'between', 'du', 'from', 'to', 'jusqu\'', 'jours', 'jour', 'days', 'day', 'ecart',
     'difference', 'until', 'duree', 'temps', 'time', 'long', 'semaines', 'weeks', 'avant', 'before', 'reste', 'restant', 'left',
     'till', 'separent', 'between', 'il', 'compris', 'inclus');
-const BETWEEN_ASKED = set('entre', 'between', 'du', 'from', 'jours', 'days', 'ecart', 'difference', 'semaines', 'weeks');
+const BETWEEN_ASKED = set('vers', 'entre', 'between', 'du', 'from', 'jours', 'days', 'ecart', 'difference', 'semaines', 'weeks');
 const UNTIL_ASKED = set('jusqu\'', 'until', 'till', 'avant', 'before');
 
 // Two dates in order: the first one to come, then the second from the first on.
@@ -198,7 +198,9 @@ function twoDates([a, b], ctx) {
     return near(start, ctx.today) && near(end, ctx.today) ? [start, end] : null;
 }
 
-function daysBetween(tokens, ctx) {
+function daysBetween(allTokens, ctx) {
+    // (A sign, a slash or an arrow between two dates only joins them.)
+    const tokens = allTokens.filter(token => !(token.type === 'op' && ['-', '/', '>'].includes(token.op)));
     const kept = meaningful(tokens);
     // "combien de jours jusqu'au 14 juillet": from today.
     if (kept.length === 1 && kept[0].type === 'date' && hasWord(tokens, UNTIL_ASKED) && hasWord(tokens, set('jours', 'days', 'semaines', 'weeks')))
@@ -218,7 +220,7 @@ function daysBetween(tokens, ctx) {
 
 // --- The day of the week, the week of a day ---------------------------------------------------
 
-const WEEKDAY_WORDS = set('jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
+const WEEKDAY_WORDS = set('ne', 'nee', 'un', 'born', 'jour', 'semaine', 'tombe', 'day', 'weekday', 'which', 'week', 'on', 'tombait', 'falls', 'fall',
     'nom', 'name', 'sommes-nous', 'sera-t-on');
 const WEEKDAY_ASKED = set('jour', 'day', 'weekday');
 
@@ -244,7 +246,7 @@ function weekdayAnswer(token, ctx) {
     return answer('jour-semaine', {weekday: weekday(day)}, longDate(day, ctx), detail);
 }
 
-const WEEK_WORDS = set('semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
+const WEEK_WORDS = set('date', 'semaine', 'sem', 'week', 'on', 'quand', 'when', 'which', 'du', 'le', 'sommes-nous', 'sommes', 'nous',
     'actuelle', 'courante', 'cours', 'cette', 'current', 'this', 'we', 'are', 'in', 'lundi', 'monday', 'debut', 'start', 'iso',
     'commence', 'starts', 'begins', 'today');
 const WEEK_ASKED = set('semaine', 'sem', 'week');
@@ -345,7 +347,7 @@ function shifted(tokens, ctx) {
 
 // --- Age and time since a date ----------------------------------------------------------------
 
-const SINCE_WORDS = set('depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
+const SINCE_WORDS = set('suis', 'maries', 'marie', 'mariage', 'married', 'pacse', 'pacses', 'embauche', 'arrive', 'arrivee', 'depuis', 'depuis', 'since', 'age', 'ne', 'nee', 'born', 'on', 'anciennete', 'temps', 'ecoule', 'old', 'long',
     'time', 'if', 'am', 'i', 'mon', 'my', 'seniority', 'le', 'annees', 'years', 'ans', 'mois', 'months', 'jours', 'days', 'embauche',
     'hired', 'debut', 'started', 'naissance', 'birth', 'date', 'passe', 'passed', 'elapsed', 'ai-je', 'have', 'has', 'been',
     'il', 'today', 'aujourd\'', 'hui', 'aurais', 'mariage', 'married', 'personne', 'someone', 'quelqu\'', 'un', 'person', 'you', 'je');
@@ -380,13 +382,15 @@ function sinceDate(tokens, ctx) {
 
 // --- Working days -----------------------------------------------------------------------------
 
-const WORKING_WORDS = set('jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
+const WORKING_WORDS = set('date', 'vers', 'jours', 'jour', 'ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'entre', 'du',
     'working', 'business', 'work', 'days', 'day', 'between', 'from', 'to', 'after', 'apres', 'partir', 'jusqu\'', 'until',
     'date', 'dans', 'in', 'mois', 'month', 'le', 'starting', 'annee', 'year', 'restants', 'remaining', 'travailles', 'worked',
     'compris', 'inclus', 'included', 'semaine', 'week');
 const WORKING_ASKED = set('ouvres', 'ouvrables', 'ouvre', 'ouvrable', 'travail', 'travailles', 'working', 'business', 'work');
 
-function workingDays(tokens, ctx) {
+function workingDays(allTokens, ctx) {
+    // ("date + 45 jours ouvrés": the plus says nothing.)
+    const tokens = allTokens.some(token => token.type === 'biz') ? allTokens.filter(token => !(token.type === 'op' && token.op === '+')) : allTokens;
     const kept = meaningful(tokens);
     const business = ofType(kept, 'biz');
     if (!onlyWords(tokens, WORKING_WORDS) || !(business.length === 1 || hasWord(tokens, WORKING_ASKED)))
@@ -455,7 +459,7 @@ const HOLIDAY_NAMES = Object.freeze({
 const HOLIDAY_DATE_WORDS = set('date', 'quand', 'when', 'is', 'in', 'day', 'tombe', 'cette', 'annee', 'this', 'year', 'next', 'prochain',
     'prochaine', 'jour', 'quel', 'weekday', 'falls', 'fall', 'on', 'tombera', 'sera', 'est', 'jeudi', 'lundi', 'dimanche', 'thursday',
     'monday', 'sunday', 'what', 'which', 'fete', 'celebre', 'ferie', 'holiday');
-const COUNT_WORDS = set('tombant', 'tombent', 'falling', 'feries', 'ferie', 'jours', 'jour', 'holidays', 'holiday', 'public', 'bank', 'french', 'france', 'en',
+const COUNT_WORDS = set('qui', 'tombent', 'un', 'ouvres', 'ouvre', 'ouvrables', 'weekday', 'tombant', 'tombent', 'falling', 'feries', 'ferie', 'jours', 'jour', 'holidays', 'holiday', 'public', 'bank', 'french', 'france', 'en',
     'semaine', 'in', 'week', 'weekdays', 'weekday', 'on', 'liste', 'list', 'cette', 'annee', 'this', 'year', 'tombent', 'fall');
 const HOLIDAY_ASKED = set('date', 'quand', 'when', 'jour', 'day', 'quel', 'quelle', 'what', 'tombe', 'falls');
 const COUNT_ASKED = set('feries', 'ferie', 'holidays');
