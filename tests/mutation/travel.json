@@ -1,5 +1,5 @@
 {
- "description": "Mutants for the calculations on trips, transfers and fuel (travel.js, answers.js): operators, comparisons and limits of each line, all killed by tests/travel.test.js. Not listed because equivalent or redundant: guards a later check repeats, the limit on the number of tokens (a longer sentence holds a word that is refused anyway), the check of a unit that the unit table already refuses, the order of a currency sign and a number. Checked one by one.",
+ "description": "Mutants for the calculations on trips, transfers, fuel, electricity and hardware (travel.js, tech.js, conversions.js): all killed by tests/travel.test.js, tests/tech.test.js and tests/numbers.test.js. Not listed because equivalent or redundant: guards a later check repeats, the limit on the number of tokens, the unit table's own refusals.",
  "command": [
   "gjs",
   "-m",
@@ -302,61 +302,61 @@
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:114 1000 -> 1001",
+   "label": "travel.js:113 1000 -> 1001",
    "old": "1000",
    "new": "1001"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:114 1000 -> 999",
+   "label": "travel.js:113 1000 -> 999",
    "old": "1000",
    "new": "999"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:118 === -> !==",
+   "label": "travel.js:117 === -> !==",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
    "new": "    const distances = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'length' "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:118 === -> !==",
+   "label": "travel.js:117 === -> !==",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
    "new": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'length' "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:118 && -> ||",
+   "label": "travel.js:117 && -> ||",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length' ",
    "new": "    const distances = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'length' "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:118 && -> ||",
+   "label": "travel.js:117 && -> ||",
    "old": "h' && ",
    "new": "h' || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:119 === -> !==",
+   "label": "travel.js:118 === -> !==",
    "old": "ds = tokens.filter(token => token.type === ",
    "new": "ds = tokens.filter(token => token.type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:119 === -> !==",
+   "label": "travel.js:118 === -> !==",
    "old": "ds = tokens.filter(token => token.type === 'qty' && token.unit.kind === ",
    "new": "ds = tokens.filter(token => token.type === 'qty' && token.unit.kind !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:119 && -> ||",
+   "label": "travel.js:118 && -> ||",
    "old": "ds = tokens.filter(token => token.type === 'qty' && ",
    "new": "ds = tokens.filter(token => token.type === 'qty' || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:120 * -> /",
+   "label": "travel.js:119 * -> /",
    "old": "00 * ",
    "new": "00 / "
   },
@@ -387,8 +387,8 @@
   {
    "file": "src/core/travel.js",
    "label": "travel.js:131 === -> !==",
-   "old": "es.length === 1 && speeds.length === ",
-   "new": "es.length === 1 && speeds.length !== "
+   "old": "(distances.length === 1 && speeds.length === ",
+   "new": "(distances.length === 1 && speeds.length !== "
   },
   {
    "file": "src/core/travel.js",
@@ -591,8 +591,8 @@
   {
    "file": "src/core/travel.js",
    "label": "travel.js:171 + -> -",
-   "old": "a * 60 + ",
-   "new": "a * 60 - "
+   "old": "n.a * 60 + ",
+   "new": "n.a * 60 - "
   },
   {
    "file": "src/core/travel.js",
@@ -645,8 +645,8 @@
   {
    "file": "src/core/travel.js",
    "label": "travel.js:191 === -> !==",
-   "old": "[1]) === ",
-   "new": "[1]) !== "
+   "old": "]) === ",
+   "new": "]) !== "
   },
   {
    "file": "src/core/travel.js",
@@ -692,477 +692,2079 @@
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:199 === -> !==",
-   "old": " 1]) === ",
-   "new": " 1]) !== "
+   "label": "travel.js:201 === -> !==",
+   "old": "  token.type === ",
+   "new": "  token.type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:199 || -> &&",
-   "old": "ES) || ",
-   "new": "ES) && "
+   "label": "travel.js:201 === -> !==",
+   "old": "n.op === ",
+   "new": "n.op !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:199 + -> -",
-   "old": "n)) && wordOf(tokens[i + ",
-   "new": "n)) && wordOf(tokens[i - "
+   "label": "travel.js:201 + -> -",
+   "old": "o'].includes(wordOf(tokens[i + ",
+   "new": "o'].includes(wordOf(tokens[i - "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:200 === -> !==",
+   "label": "travel.js:202 === -> !==",
    "old": "    if (meters === null && k",
    "new": "    if (meters !== null && k"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:200 && -> ||",
+   "label": "travel.js:202 && -> ||",
    "old": "    if (meters === null && k",
    "new": "    if (meters === null || k"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:200 && -> ||",
+   "label": "travel.js:202 && -> ||",
    "old": "k && ",
    "new": "k || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:201 * -> /",
+   "label": "travel.js:203 * -> /",
    "old": "w * ",
    "new": "w / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:202 === -> !==",
+   "label": "travel.js:204 === -> !==",
    "old": "    if (meters === null && l",
    "new": "    if (meters !== null && l"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:202 === -> !==",
+   "label": "travel.js:204 === -> !==",
    "old": "hs.length === ",
    "new": "hs.length !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:202 && -> ||",
+   "label": "travel.js:204 && -> ||",
    "old": "    if (meters === null && l",
    "new": "    if (meters === null || l"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:202 && -> ||",
+   "label": "travel.js:204 && -> ||",
    "old": "hs.length === 1 && ",
    "new": "hs.length === 1 || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:203 * -> /",
+   "label": "travel.js:205 * -> /",
    "old": "hs[0].v * ",
    "new": "hs[0].v / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:204 > -> >=",
+   "label": "travel.js:206 > -> >=",
    "old": "    if (!(meters > 0)",
    "new": "    if (!(meters >= 0)"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:206 !== -> ===",
+   "label": "travel.js:208 !== -> ===",
    "old": "x) !== ",
    "new": "x) === "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:207 !== -> ===",
+   "label": "travel.js:209 !== -> ===",
    "old": "t.length !== ",
    "new": "t.length === "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:211 - -> +",
+   "label": "travel.js:213 - -> +",
    "old": "ex - ",
    "new": "ex + "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:212 === -> !==",
+   "label": "travel.js:214 === -> !==",
    "old": "l = tokens[index].type === ",
    "new": "l = tokens[index].type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:212 && -> ||",
+   "label": "travel.js:214 && -> ||",
    "old": "].type === 'ratio' && ",
    "new": "].type === 'ratio' || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:213 + -> -",
+   "label": "travel.js:216 && -> ||",
+   "old": "s / (meters / KM) >= 150 && ",
+   "new": "s / (meters / KM) >= 150 || "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:217 + -> -",
    "old": "00 + ",
    "new": "00 - "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:213 * -> /",
-   "old": "].a * ",
-   "new": "].a / "
+   "label": "travel.js:217 + -> -",
+   "old": "].a * 60 + ",
+   "new": "].a * 60 - "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:213 * -> /",
+   "label": "travel.js:217 * -> /",
+   "old": "[tokens[index].a * ",
+   "new": "[tokens[index].a / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:217 * -> /",
    "old": "b * ",
    "new": "b / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:215 === -> !==",
+   "label": "travel.js:217 * -> /",
+   "old": " tokens[index].a * ",
+   "new": " tokens[index].a / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:220 === -> !==",
    "old": "n = tokens[index].type === ",
    "new": "n = tokens[index].type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:216 && -> ||",
-   "old": "n && ",
-   "new": "n || "
+   "label": "travel.js:222 && -> ||",
+   "old": "n >= 150 && ",
+   "new": "n >= 150 || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:216 && -> ||",
-   "old": "e) && ",
-   "new": "e) || "
+   "label": "travel.js:224 && -> ||",
+   "old": "]?.type === 'op' && ",
+   "new": "]?.type === 'op' || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:216 || -> &&",
+   "label": "travel.js:225 || -> &&",
    "old": "l || ",
    "new": "l && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:219 * -> /",
+   "label": "travel.js:225 || -> &&",
+   "old": "e) || ",
+   "new": "e) && "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "travel.js:228 * -> /",
    "old": "/ given * ",
    "new": "/ given / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:222 * -> /",
+   "label": "travel.js:231 * -> /",
    "old": "= given * ",
    "new": "= given / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:237 === -> !==",
+   "label": "travel.js:246 === -> !==",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
    "new": "    const distances = tokens.filter(token => token.type !== 'qty' && token.unit.kind === 'length')"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:237 === -> !==",
+   "label": "travel.js:246 === -> !==",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
    "new": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind !== 'length')"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:237 && -> ||",
+   "label": "travel.js:246 && -> ||",
    "old": "    const distances = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'length')",
    "new": "    const distances = tokens.filter(token => token.type === 'qty' || token.unit.kind === 'length')"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 !== -> ===",
+   "label": "travel.js:248 !== -> ===",
    "old": "mes.length !== ",
    "new": "mes.length === "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 > -> >=",
+   "label": "travel.js:248 > -> >=",
    "old": "es.length > ",
    "new": "es.length >= "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 < -> <=",
+   "label": "travel.js:248 < -> <=",
    "old": "h < ",
    "new": "h <= "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 || -> &&",
+   "label": "travel.js:248 || -> &&",
    "old": "< 1 || ",
    "new": "< 1 && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 || -> &&",
+   "label": "travel.js:248 || -> &&",
    "old": "mes.length !== 1 || ",
    "new": "mes.length !== 1 && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 2 -> 3",
-   "old": "> 2",
-   "new": "> 3"
+   "label": "travel.js:248 2 -> 3",
+   "old": "es.length > 2",
+   "new": "es.length > 3"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:239 2 -> 1",
-   "old": "> 2",
-   "new": "> 1"
+   "label": "travel.js:248 2 -> 1",
+   "old": "es.length > 2",
+   "new": "es.length > 1"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:243 + -> -",
+   "label": "travel.js:252 + -> -",
    "old": "t = tokens[at + ",
    "new": "t = tokens[at - "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:244 + -> -",
+   "label": "travel.js:253 + -> -",
    "old": "d = tokens[at + ",
    "new": "d = tokens[at - "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:245 === -> !==",
-   "old": "t?.type === ",
-   "new": "t?.type !== "
-  },
-  {
-   "file": "src/core/travel.js",
-   "label": "travel.js:245 === -> !==",
-   "old": "p === ",
-   "new": "p !== "
-  },
-  {
-   "file": "src/core/travel.js",
-   "label": "travel.js:245 || -> &&",
-   "old": "' || ",
-   "new": "' && "
-  },
-  {
-   "file": "src/core/travel.js",
-   "label": "travel.js:246 === -> !==",
+   "label": "travel.js:255 === -> !==",
    "old": "= hundred?.type === ",
    "new": "= hundred?.type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 === -> !==",
+   "label": "travel.js:255 === -> !==",
    "old": "m' && hundred.v === ",
    "new": "m' && hundred.v !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 === -> !==",
+   "label": "travel.js:255 === -> !==",
    "old": "| hundred?.type === ",
    "new": "| hundred?.type !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 === -> !==",
+   "label": "travel.js:255 === -> !==",
    "old": "y' && hundred.v === ",
    "new": "y' && hundred.v !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 === -> !==",
+   "label": "travel.js:255 === -> !==",
    "old": "d.unit.kind === ",
    "new": "d.unit.kind !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 || -> &&",
+   "label": "travel.js:255 || -> &&",
    "old": "0 || ",
    "new": "0 && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 100 -> 101",
+   "label": "travel.js:255 100 -> 101",
    "old": "m' && hundred.v === 100",
    "new": "m' && hundred.v === 101"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 100 -> 99",
+   "label": "travel.js:255 100 -> 99",
    "old": "m' && hundred.v === 100",
    "new": "m' && hundred.v === 99"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 100 -> 101",
+   "label": "travel.js:255 100 -> 101",
    "old": "y' && hundred.v === 100",
    "new": "y' && hundred.v === 101"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:246 100 -> 99",
+   "label": "travel.js:255 100 -> 99",
    "old": "y' && hundred.v === 100",
    "new": "y' && hundred.v === 99"
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:247 || -> &&",
+   "label": "travel.js:256 || -> &&",
    "old": "ted || ",
    "new": "ted && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:250 !== -> ===",
+   "label": "travel.js:259 !== -> ===",
    "old": "> token !== ",
    "new": "> token === "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:251 > -> >=",
+   "label": "travel.js:260 > -> >=",
    "old": "ed > ",
    "new": "ed >= "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:251 || -> &&",
+   "label": "travel.js:260 || -> &&",
    "old": "e || ",
    "new": "e && "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:253 * -> /",
+   "label": "travel.js:262 * -> /",
    "old": "e.v * ",
    "new": "e.v / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:254 * -> /",
+   "label": "travel.js:263 * -> /",
    "old": "eters * ",
    "new": "eters / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:256 === -> !==",
+   "label": "travel.js:265 === -> !==",
    "old": "n === ",
    "new": "n !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:256 !== -> ===",
+   "label": "travel.js:265 !== -> ===",
    "old": "& token !== ",
    "new": "& token === "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:256 && -> ||",
+   "label": "travel.js:265 && -> ||",
    "old": "n) && ",
    "new": "n) || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:256 && -> ||",
+   "label": "travel.js:265 && -> ||",
    "old": "d && ",
    "new": "d || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:256 && -> ||",
+   "label": "travel.js:265 && -> ||",
    "old": "x > 0 && ",
    "new": "x > 0 || "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:257 === -> !==",
+   "label": "travel.js:266 === -> !==",
    "old": "t.length === ",
    "new": "t.length !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:258 > -> >=",
+   "label": "travel.js:267 > -> >=",
    "old": "t.length > ",
    "new": "t.length >= "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:262 === -> !==",
+   "label": "travel.js:271 === -> !==",
    "old": "s = price === ",
    "new": "s = price !== "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:262 * -> /",
+   "label": "travel.js:271 * -> /",
    "old": " liters * ",
    "new": " liters / "
   },
   {
    "file": "src/core/travel.js",
-   "label": "travel.js:263 === -> !==",
+   "label": "travel.js:272 === -> !==",
    "old": "t = price === ",
    "new": "t = price !== "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:17 === -> !==",
+   "file": "src/core/tech.js",
+   "label": "tech.js:18 === -> !==",
+   "old": "n?.type === ",
+   "new": "n?.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:19 8760 -> 8761",
+   "old": "8760",
+   "new": "8761"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:19 8760 -> 8759",
+   "old": "8760",
+   "new": "8759"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:33 !== -> ===",
+   "old": "rs.length !== ",
+   "new": "rs.length === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:33 || -> &&",
+   "old": "rs.length !== 1 || ",
+   "new": "rs.length !== 1 && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:38 === -> !==",
+   "old": "g = tokens.filter(token => token.type === ",
+   "new": "g = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:38 === -> !==",
+   "old": "r' || token.type === ",
+   "new": "r' || token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:38 === -> !==",
+   "old": "| token.type === 'qty' && token.unit.kind === ",
+   "new": "| token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:38 && -> ||",
+   "old": "| token.type === 'qty' && ",
+   "new": "| token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:38 || -> &&",
+   "old": "r' || ",
+   "new": "r' && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:39 && -> ||",
+   "old": "S) && ",
+   "new": "S) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 === -> !==",
+   "old": "g.length === ",
+   "new": "g.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 === -> !==",
+   "old": " lasting[0].type === ",
+   "new": " lasting[0].type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 === -> !==",
+   "old": "1].type === ",
+   "new": "1].type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 >= -> >",
+   "old": "e >= ",
+   "new": "e > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 && -> ||",
+   "old": "2 && ",
+   "new": "2 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 && -> ||",
+   "old": "dur' && ",
+   "new": "dur' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 && -> ||",
+   "old": "<= 86400 && ",
+   "new": "<= 86400 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 && -> ||",
+   "old": "].type === 'qty' && ",
+   "new": "].type === 'qty' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 && -> ||",
+   "old": ">= 86400 && ",
+   "new": ">= 86400 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 2 -> 3",
+   "old": "=== 2",
+   "new": "=== 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:41 2 -> 1",
+   "old": "=== 2",
+   "new": "=== 1"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:42 !== -> ===",
+   "old": ") !== ",
+   "new": ") === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:42 && -> ||",
+   "old": "y && ",
+   "new": "y || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:42 + -> -",
+   "old": "gth + ",
+   "new": "gth - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:44 * -> /",
+   "old": "s[0].token.v * ",
+   "new": "s[0].token.v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:45 === -> !==",
+   "old": "(lasting[0].type === ",
+   "new": "(lasting[0].type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:45 * -> /",
+   "old": "s / 3600 * ",
+   "new": "s / 3600 / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:45 * -> /",
+   "old": "1].v * ",
+   "new": "1].v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:45 * -> /",
+   "old": "0].v * ",
+   "new": "0].v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:48 > -> >=",
+   "old": "t.length > ",
+   "new": "t.length >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:48 > -> >=",
+   "old": "r > ",
+   "new": "r >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:48 > -> >=",
+   "old": "& hours > ",
+   "new": "& hours >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:48 && -> ||",
+   "old": "r > 0 && ",
+   "new": "r > 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:48 || -> &&",
+   "old": "t.length > 1 || ",
+   "new": "t.length > 1 && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:51 === -> !==",
+   "old": "n = tokens.filter(token => token.type === ",
+   "new": "n = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:51 === -> !==",
+   "old": ")) === ",
+   "new": ")) !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:51 && -> ||",
+   "old": "rd' && ",
+   "new": "rd' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:51 && -> ||",
+   "old": "w) && ",
+   "new": "w) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:52 || -> &&",
+   "old": "3 || ",
+   "new": "3 && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:52 || -> &&",
+   "old": "w)) || ",
+   "new": "w)) && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:52 3 -> 4",
+   "old": "> 3",
+   "new": "> 4"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:54 * -> /",
+   "old": "r * ",
+   "new": "r / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:57 === -> !==",
+   "old": "s = left.length === ",
+   "new": "s = left.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:57 * -> /",
+   "old": " kwh * ",
+   "new": " kwh / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:58 === -> !==",
+   "old": "t = left.length === ",
+   "new": "t = left.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:72 === -> !==",
+   "old": "c = tokens.some(token => token.type === ",
+   "new": "c = tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:72 && -> ||",
+   "old": "= tokens.some(token => token.type === 'qty' && ",
+   "new": "= tokens.some(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:75 < -> <=",
+   "old": "; i < ",
+   "new": "; i <= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:77 && -> ||",
+   "old": " electric && ",
+   "new": " electric || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:77 && -> ||",
+   "old": "& wordOf(token) && ",
+   "new": "& wordOf(token) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:80 === -> !==",
+   "old": "s[i + 1]) === ",
+   "new": "s[i + 1]) !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:80 && -> ||",
+   "old": "(electric && ",
+   "new": "(electric || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:80 && -> ||",
+   "old": "& isNumber(token) && ",
+   "new": "& isNumber(token) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:80 && -> ||",
+   "old": "a' && ",
+   "new": "a' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:84 * -> /",
+   "old": ": token.v * ",
+   "new": ": token.v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:89 === -> !==",
+   "old": "' && !(token.type === ",
+   "new": "' && !(token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:89 === -> !==",
+   "old": "n.op === ",
+   "new": "n.op !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:89 !== -> ===",
+   "old": "r(token => token.type !== ",
+   "new": "r(token => token.type === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 === -> !==",
+   "old": "].kind === ",
+   "new": "].kind !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 !== -> ===",
+   "old": "ms.length !== ",
+   "new": "ms.length === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 !== -> ===",
+   "old": "M_WORDS) || rest.some(token => token.type !== ",
+   "new": "M_WORDS) || rest.some(token => token.type === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 > -> >=",
+   "old": "v > ",
+   "new": "v >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 || -> &&",
+   "old": " 2 || ",
+   "new": " 2 && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 || -> &&",
+   "old": "d || ",
+   "new": "d && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 || -> &&",
+   "old": "M_WORDS) || ",
+   "new": "M_WORDS) && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 || -> &&",
+   "old": "S) || rest.some(token => token.type !== 'word') || ",
+   "new": "S) || rest.some(token => token.type !== 'word') && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 2 -> 3",
+   "old": "!== 2",
+   "new": "!== 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:90 2 -> 1",
+   "old": "!== 2",
+   "new": "!== 1"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:94 !== -> ===",
+   "old": "  if (volts !== ",
+   "new": "  if (volts === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:94 !== -> ===",
+   "old": "lts !== undefined && amps !== ",
+   "new": "lts !== undefined && amps === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:94 && -> ||",
+   "old": "  if (volts !== undefined && ",
+   "new": "  if (volts !== undefined || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:96 * -> /",
+   "old": "        watts = volts * a",
+   "new": "        watts = volts / a"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:97 !== -> ===",
+   "old": "e if (volts !== ",
+   "new": "e if (volts === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:97 !== -> ===",
+   "old": "ts !== undefined && ohms !== ",
+   "new": "ts !== undefined && ohms === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:97 && -> ||",
+   "old": "e if (volts !== undefined && ",
+   "new": "e if (volts !== undefined || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:99 * -> /",
+   "old": "        watts = volts * v",
+   "new": "        watts = volts / v"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:100 !== -> ===",
+   "old": "(amps !== ",
+   "new": "(amps === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:100 !== -> ===",
+   "old": "ps !== undefined && ohms !== ",
+   "new": "ps !== undefined && ohms === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:100 && -> ||",
+   "old": "ps !== undefined && ",
+   "new": "ps !== undefined || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:101 * -> /",
+   "old": "lts = amps * ",
+   "new": "lts = amps / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:102 * -> /",
+   "old": "tts = amps * ",
+   "new": "tts = amps / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:102 * -> /",
+   "old": "* amps * ",
+   "new": "* amps / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:103 !== -> ===",
+   "old": "    } else if (watts !== undefined && v",
+   "new": "    } else if (watts === undefined && v"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:103 !== -> ===",
+   "old": " volts !== ",
+   "new": " volts === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:103 && -> ||",
+   "old": "    } else if (watts !== undefined && v",
+   "new": "    } else if (watts !== undefined || v"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:105 * -> /",
+   "old": "ms = volts * ",
+   "new": "ms = volts / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:106 !== -> ===",
+   "old": "    } else if (watts !== undefined && a",
+   "new": "    } else if (watts === undefined && a"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:106 !== -> ===",
+   "old": "tts !== undefined && amps !== ",
+   "new": "tts !== undefined && amps === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:106 && -> ||",
+   "old": "    } else if (watts !== undefined && a",
+   "new": "    } else if (watts !== undefined || a"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:108 * -> /",
+   "old": "(amps * ",
+   "new": "(amps / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:110 * -> /",
+   "old": "tts * ",
+   "new": "tts / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:128 === -> !==",
+   "old": "| tokens.some(token => token.type === ",
+   "new": "| tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:128 !== -> ===",
+   "old": "es.length !== ",
+   "new": "es.length === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:128 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:128 && -> ||",
+   "old": "| tokens.some(token => token.type === 'qty' && ",
+   "new": "| tokens.some(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:130 === -> !==",
+   "old": "l = tokens.filter(token => token.type === ",
+   "new": "l = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:131 === -> !==",
+   "old": "| tokens.filter(token => token.type === ",
+   "new": "| tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:131 > -> >=",
+   "old": "l.length > ",
+   "new": "l.length >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:131 > -> >=",
+   "old": ").length > ",
+   "new": ").length >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:131 || -> &&",
+   "old": "l.length > 1 || ",
+   "new": "l.length > 1 && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:137 === -> !==",
+   "old": "        if (token.type === 'dims' |",
+   "new": "        if (token.type !== 'dims' |"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:137 === -> !==",
+   "old": "s' || token.type === ",
+   "new": "s' || token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:137 || -> &&",
+   "old": "s' || ",
+   "new": "s' && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 === -> !==",
+   "old": "  if (!size && token.type === ",
+   "new": "  if (!size && token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 === -> !==",
+   "old": "  if (!size && token.type === 'num' && token.k && token.raw === ",
+   "new": "  if (!size && token.type === 'num' && token.k && token.raw !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 && -> ||",
+   "old": "  if (!size && ",
+   "new": "  if (!size || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 && -> ||",
+   "old": "  if (!size && token.type === 'num' && ",
+   "new": "  if (!size && token.type === 'num' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 && -> ||",
+   "old": "  if (!size && token.type === 'num' && token.k && ",
+   "new": "  if (!size && token.type === 'num' && token.k || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 4 -> 5",
+   "old": "== 4",
+   "new": "== 5"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:140 4 -> 3",
+   "old": "== 4",
+   "new": "== 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 === -> !==",
+   "old": "e if (!size && token.type === ",
+   "new": "e if (!size && token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 === -> !==",
+   "old": "e if (!size && token.type === 'num' && token.k && token.raw === ",
+   "new": "e if (!size && token.type === 'num' && token.k && token.raw !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 && -> ||",
+   "old": "        else if (!size && t",
+   "new": "        else if (!size || t"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 && -> ||",
+   "old": "e if (!size && token.type === 'num' && ",
+   "new": "e if (!size && token.type === 'num' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 && -> ||",
+   "old": "e if (!size && token.type === 'num' && token.k && ",
+   "new": "e if (!size && token.type === 'num' && token.k || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 8 -> 9",
+   "old": "== 8",
+   "new": "== 9"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:142 8 -> 7",
+   "old": "== 8",
+   "new": "== 7"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:144 === -> !==",
+   "old": "rd === ",
+   "new": "rd !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:144 === -> !==",
+   "old": "- 1]) === ",
+   "new": "- 1]) !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:144 && -> ||",
+   "old": "        else if (!size && word =",
+   "new": "        else if (!size || word ="
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:144 && -> ||",
+   "old": "hd' && ",
+   "new": "hd' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:144 - -> +",
+   "old": "i - ",
+   "new": "i + "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:146 && -> ||",
+   "old": "        else if (!size && word &",
+   "new": "        else if (!size || word &"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:146 && -> ||",
+   "old": "rd && ",
+   "new": "rd || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:148 && -> ||",
+   "old": "(token.type === 'num' && ",
+   "new": "(token.type === 'num' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:153 !== -> ===",
+   "old": "0) || rest.some(token => token.type !== ",
+   "new": "0) || rest.some(token => token.type === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:153 && -> ||",
+   "old": "] > 0 && ",
+   "new": "] > 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:153 || -> &&",
+   "old": "s || ",
+   "new": "s && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:153 || -> &&",
+   "old": ": 0) || ",
+   "new": ": 0) && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:153 || -> &&",
+   "old": "0) || rest.some(token => token.type !== 'word') || ",
+   "new": "0) || rest.some(token => token.type !== 'word') && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:156 > -> >=",
+   "old": "l > ",
+   "new": "l >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:177 && -> ||",
+   "old": "        const glued = wordOf(token) && /^r",
+   "new": "        const glued = wordOf(token) || /^r"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:181 === -> !==",
+   "old": "n) === ",
+   "new": "n) !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:181 && -> ||",
+   "old": ") === 'raid' && ",
+   "new": ") === 'raid' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:181 && -> ||",
+   "old": "]) && ",
+   "new": "]) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:181 + -> -",
+   "old": " isNumber(tokens[i + ",
+   "new": " isNumber(tokens[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:181 + -> -",
+   "old": "es(tokens[i + ",
+   "new": "es(tokens[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:182 + -> -",
+   "old": " tokens[i + ",
+   "new": " tokens[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:183 + -> -",
+   "old": "v;\n            used.add(i + 1);",
+   "new": "v;\n            used.add(i - 1);"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:186 === -> !==",
+   "old": "    if (level === n",
+   "new": "    if (level !== n"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:193 === -> !==",
+   "old": "        if (token.type === 'dims' &",
+   "new": "        if (token.type !== 'dims' &"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:193 + -> -",
+   "old": "ts(wordOf(tokens[i + ",
+   "new": "ts(wordOf(tokens[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:195 + -> -",
+   "old": "ts(tokens[i + ",
+   "new": "ts(tokens[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:195 * -> /",
+   "old": "b * ",
+   "new": "b / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:197 + -> -",
+   "old": ");\n            used.add(i + 1);",
+   "new": ");\n            used.add(i - 1);"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:198 === -> !==",
+   "old": "        } else if (token.type === 'qty' && ['b",
+   "new": "        } else if (token.type !== 'qty' && ['b"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:198 && -> ||",
+   "old": "        } else if (token.type === 'qty' && ['b",
+   "new": "        } else if (token.type === 'qty' || ['b"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:200 === -> !==",
+   "old": "= sizeTb === ",
+   "new": "= sizeTb !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:200 * -> /",
+   "old": "? token.v * ",
+   "new": "? token.v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:206 === -> !==",
+   "old": ";\n    if (count === null) {",
+   "new": ";\n    if (count !== null) {"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:213 === -> !==",
+   "old": "}\n    if (count === null) {",
+   "new": "}\n    if (count !== null) {"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:220 === -> !==",
+   "old": ") && !(token.type === ",
+   "new": ") && !(token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:220 && -> ||",
+   "old": "r((token, i) => !used.has(i) && ",
+   "new": "r((token, i) => !used.has(i) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:221 !== -> ===",
+   "old": "D_WORDS) || rest.some(token => token.type !== ",
+   "new": "D_WORDS) || rest.some(token => token.type === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:221 > -> >=",
+   "old": "b > ",
+   "new": "b >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:221 && -> ||",
+   "old": "w === 'raid' && ",
+   "new": "w === 'raid' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:225 === -> !==",
+   "old": "    if (level === 0",
+   "new": "    if (level !== 0"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:225 >= -> >",
+   "old": " 0 && count >= ",
+   "new": " 0 && count > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:225 && -> ||",
+   "old": "l === 0 && ",
+   "new": "l === 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:225 2 -> 3",
+   "old": "0 && count >= 2",
+   "new": "0 && count >= 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:225 2 -> 1",
+   "old": "0 && count >= 2",
+   "new": "0 && count >= 1"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:226 * -> /",
+   "old": "t * ",
+   "new": "t / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:227 === -> !==",
+   "old": "    } else if (level === 1 ",
+   "new": "    } else if (level !== 1 "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:227 >= -> >",
+   "old": "1 && count >= ",
+   "new": "1 && count > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:227 && -> ||",
+   "old": "l === 1 && ",
+   "new": "l === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:227 2 -> 3",
+   "old": "1 && count >= 2",
+   "new": "1 && count >= 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:227 2 -> 1",
+   "old": "1 && count >= 2",
+   "new": "1 && count >= 1"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:228 - -> +",
+   "old": " count - ",
+   "new": " count + "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 === -> !==",
+   "old": "    } else if (level === 5",
+   "new": "    } else if (level !== 5"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 >= -> >",
+   "old": "5 && count >= ",
+   "new": "5 && count > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 && -> ||",
+   "old": "5 && ",
+   "new": "5 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 5 -> 6",
+   "old": "= 5",
+   "new": "= 6"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 5 -> 4",
+   "old": "= 5",
+   "new": "= 4"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 3 -> 4",
+   "old": ">= 3",
+   "new": ">= 4"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:229 3 -> 2",
+   "old": ">= 3",
+   "new": ">= 2"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:230 - -> +",
+   "old": "        [usable, failures] = [(count - 1",
+   "new": "        [usable, failures] = [(count + 1"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:230 * -> /",
+   "old": "1) * ",
+   "new": "1) / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 === -> !==",
+   "old": "    } else if (level === 6",
+   "new": "    } else if (level !== 6"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 >= -> >",
+   "old": "6 && count >= ",
+   "new": "6 && count > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 && -> ||",
+   "old": "6 && ",
+   "new": "6 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 6 -> 7",
+   "old": "= 6",
+   "new": "= 7"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 6 -> 5",
+   "old": "= 6",
+   "new": "= 5"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 4 -> 5",
+   "old": "6 && count >= 4",
+   "new": "6 && count >= 5"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:231 4 -> 3",
+   "old": "6 && count >= 4",
+   "new": "6 && count >= 3"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:232 - -> +",
+   "old": "        [usable, failures] = [(count - 2",
+   "new": "        [usable, failures] = [(count + 2"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:232 * -> /",
+   "old": "2) * ",
+   "new": "2) / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 === -> !==",
+   "old": "    } else if (level === 10",
+   "new": "    } else if (level !== 10"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 === -> !==",
+   "old": "2 === ",
+   "new": "2 !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 >= -> >",
+   "old": "10 && count >= ",
+   "new": "10 && count > "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 && -> ||",
+   "old": "10 && ",
+   "new": "10 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 && -> ||",
+   "old": "4 && ",
+   "new": "4 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 10 -> 11",
+   "old": "= 10",
+   "new": "= 11"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 10 -> 9",
+   "old": "= 10",
+   "new": "= 9"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:233 4 -> 5",
+   "old": "0 && count >= 4",
+   "new": "0 && count >= 5"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:234 * -> /",
+   "old": "2 * ",
+   "new": "2 / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:256 === -> !==",
+   "old": "s = tokens.filter(token => token.type === ",
+   "new": "s = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 === -> !==",
+   "old": "(charge.length === ",
+   "new": "(charge.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 === -> !==",
+   "old": "1 && volts.length === ",
+   "new": "1 && volts.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 === -> !==",
+   "old": "& energy.length === ",
+   "new": "& energy.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 === -> !==",
+   "old": "0 && power.length === ",
+   "new": "0 && power.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 && -> ||",
+   "old": "e.length === 1 && ",
+   "new": "e.length === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 && -> ||",
+   "old": "ts.length === 1 && ",
+   "new": "ts.length === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:262 && -> ||",
+   "old": "y.length === 0 && ",
+   "new": "y.length === 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:263 * -> /",
+   "old": "e[0].token.v * ",
+   "new": "e[0].token.v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:263 * -> /",
+   "old": "e / 3600 * ",
+   "new": "e / 3600 / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 === -> !==",
+   "old": "(energy.length === ",
+   "new": "(energy.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 === -> !==",
+   "old": "(energy.length === 1 && power.length === ",
+   "new": "(energy.length === 1 && power.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 === -> !==",
+   "old": " charge.length === ",
+   "new": " charge.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 === -> !==",
+   "old": "0 && volts.length === ",
+   "new": "0 && volts.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 && -> ||",
+   "old": "(energy.length === 1 && ",
+   "new": "(energy.length === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 && -> ||",
+   "old": "r.length === 1 && ",
+   "new": "r.length === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:267 && -> ||",
+   "old": "e.length === 0 && ",
+   "new": "e.length === 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:268 * -> /",
+   "old": "y[0].token.v * ",
+   "new": "y[0].token.v / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:270 > -> >=",
+   "old": "ts > ",
+   "new": "ts >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:273 * -> /",
+   "old": "rs * ",
+   "new": "rs / "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:285 > -> >=",
+   "old": "    if (tokens.length > 8",
+   "new": "    if (tokens.length >= 8"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:285 8 -> 7",
+   "old": "> 8",
+   "new": "> 7"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:292 && -> ||",
+   "old": "        const glued = wordOf(token) && /^(",
+   "new": "        const glued = wordOf(token) || /^("
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:294 && -> ||",
+   "old": "n = wordOf(token) && ",
+   "new": "n = wordOf(token) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:296 + -> -",
+   "old": ") + ",
+   "new": ") - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 === -> !==",
+   "old": ") => token.type === ",
+   "new": ") => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 === -> !==",
+   "old": "> token.type === 'qty' && token.unit.kind === ",
+   "new": "> token.type === 'qty' && token.unit.kind !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 === -> !==",
+   "old": "t[i + 1]) === ",
+   "new": "t[i + 1]) !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 && -> ||",
+   "old": ") => token.type === 'qty' && ",
+   "new": ") => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 && -> ||",
+   "old": "| isNumber(token) && ",
+   "new": "| isNumber(token) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 || -> &&",
+   "old": "e' || ",
+   "new": "e' && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:299 + -> -",
+   "old": "f(split[i + ",
+   "new": "f(split[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:300 && -> ||",
+   "old": ")) && ",
+   "new": ")) || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:300 + -> -",
+   "old": "r(split[i + ",
+   "new": "r(split[i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:300 + -> -",
+   "old": " i + ",
+   "new": " i - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:304 === -> !==",
+   "old": "t.some(token => token.type === ",
+   "new": "t.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:304 && -> ||",
+   "old": "e(token => token.type === 'num' && ",
+   "new": "e(token => token.type === 'num' || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:308 > -> >=",
+   "old": "us > ",
+   "new": "us >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:312 === -> !==",
+   "old": "(marks.length === ",
+   "new": "(marks.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:312 === -> !==",
+   "old": " temperatures.length === ",
+   "new": " temperatures.length !== "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:312 && -> ||",
+   "old": "ks.length === 1 && ",
+   "new": "ks.length === 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:321 < -> <=",
+   "old": "& i < ",
+   "new": "& i <= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:321 && -> ||",
+   "old": "- 1 && ",
+   "new": "- 1 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:321 + -> -",
+   "old": " at + ",
+   "new": " at - "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:321 - -> +",
+   "old": " at - ",
+   "new": " at + "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 !== -> ===",
+   "old": "s.some(token => token.type !== ",
+   "new": "s.some(token => token.type === "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 <= -> <",
+   "old": "h <= ",
+   "new": "h < "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 > -> >=",
+   "old": "(th > ",
+   "new": "(th >= "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 && -> ||",
+   "old": "h > 0 && ",
+   "new": "h > 0 || "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 || -> &&",
+   "old": "N_WORDS) || ",
+   "new": "N_WORDS) && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 || -> &&",
+   "old": "s.some(token => token.type !== 'word') || ",
+   "new": "s.some(token => token.type !== 'word') && "
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 15 -> 16",
+   "old": " 15",
+   "new": " 16"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:322 15 -> 14",
+   "old": " 15",
+   "new": " 14"
+  },
+  {
+   "file": "src/core/tech.js",
+   "label": "tech.js:324 * -> /",
+   "old": " th * ",
+   "new": " th / "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 === -> !==",
    "old": "?.type === ",
    "new": "?.type !== "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:20 === -> !==",
-   "old": "n.type === ",
-   "new": "n.type !== "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 === -> !==",
+   "old": "p === ",
+   "new": "p !== "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:20 === -> !==",
-   "old": "d === ",
-   "new": "d !== "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 && -> ||",
+   "old": "?.type === 'op' && ",
+   "new": "?.type === 'op' || "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:20 && -> ||",
-   "old": "' && ",
-   "new": "' || "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": "= tokens[i + ",
+   "new": "= tokens[i - "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:28 > -> >=",
-   "old": "rs > ",
-   "new": "rs >= "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": "& tokens[i + ",
+   "new": "& tokens[i - "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:29 === -> !==",
-   "old": "es === ",
-   "new": "es !== "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:37 + -> -",
+   "old": " wordOf(tokens[i + ",
+   "new": " wordOf(tokens[i - "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:29 === -> !==",
-   "old": "& seconds === ",
-   "new": "& seconds !== "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": "        if (kind === 'speed' && u",
+   "new": "        if (kind !== 'speed' && u"
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:29 && -> ||",
-   "old": "0 && ",
-   "new": "0 || "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": " unit?.kind === ",
+   "new": " unit?.kind !== "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:31 === -> !==",
-   "old": "n seconds === ",
-   "new": "n seconds !== "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 === -> !==",
+   "old": "Unit?.kind === ",
+   "new": "Unit?.kind !== "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:33 > -> >=",
-   "old": "es > ",
-   "new": "es >= "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 <= -> <",
+   "old": " <= ",
+   "new": " < "
   },
   {
-   "file": "src/core/answers.js",
-   "label": "answers.js:41 >= -> >",
-   "old": "d >= ",
-   "new": "d > "
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "        if (kind === 'speed' && u",
+   "new": "        if (kind === 'speed' || u"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "h' && ",
+   "new": "h' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 && -> ||",
+   "old": "e' && ",
+   "new": "e' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:39 3600 -> 3599",
+   "old": "= 3600",
+   "new": "= 3599"
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:40 + -> -",
+   "old": "`, indices: [i, i + ",
+   "new": "`, indices: [i, i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:40 + -> -",
+   "old": "`, indices: [i, i + 1, i + ",
+   "new": "`, indices: [i, i + 1, i - "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:43 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:43 && -> ||",
+   "old": "!(kind === 'speed' && ",
+   "new": "!(kind === 'speed' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:56 === -> !==",
+   "old": "s.filter(token => token.type === ",
+   "new": "s.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:56 && -> ||",
+   "old": "r(token => token.type === 'qty' && ",
+   "new": "r(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 === -> !==",
+   "old": "e(token => token.type === ",
+   "new": "e(token => token.type !== "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 !== -> ===",
+   "old": "h !== ",
+   "new": "h === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 !== -> ===",
+   "old": "& token !== ",
+   "new": "& token === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:57 && -> ||",
+   "old": "e(token => token.type === 'qty' && ",
+   "new": "e(token => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:63 !== -> ===",
+   "old": "> token !== ",
+   "new": "> token === "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:63 && -> ||",
+   "old": "e && ",
+   "new": "e || "
+  },
+  {
+   "file": "src/core/conversions.js",
+   "label": "conversions.js:66 * -> /",
+   "old": "v * ",
+   "new": "v / "
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "description": "Mutants for the calculations on money and amounts (money.js, quantity.js): operators, comparisons and limits of each line, all killed by tests/money.test.js and tests/phrases.test.js. Not listed because equivalent or redundant: guards that a later check repeats (a sentence refused by two conditions at once), a limit only a value the tokens cannot hold would reach, a test of the same word list from both sides, the bounds of the digits of a group of numbers that the number pattern already holds. Checked one by one.",
+ "description": "Mutants for the calculations on money and amounts (money.js, quantity.js, answers.js): operators, comparisons and limits of each line, all killed by tests/money.test.js and tests/phrases.test.js. Not listed because equivalent or redundant: guards that a later check repeats, a limit only a value the tokens cannot hold would reach, the bounds of the digits of a group that the number pattern already holds.",
  "command": [
   "gjs",
   "-m",
@@ -39,2156 +39,2600 @@
   {
    "file": "src/core/money.js",
    "label": "money.js:33 !== -> ===",
-   "old": "].type !== ",
-   "new": "].type === "
+   "old": "i].type !== ",
+   "new": "i].type === "
   },
   {
    "file": "src/core/money.js",
    "label": "money.js:39 - -> +",
-   "old": "f(tokens[index - ",
-   "new": "f(tokens[index + "
+   "old": " wordOf(tokens[index - ",
+   "new": " wordOf(tokens[index + "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:52 || -> &&",
+   "label": "money.js:53 || -> &&",
    "old": "T_CUES) || ",
    "new": "T_CUES) && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:54 === -> !==",
+   "label": "money.js:53 || -> &&",
+   "old": "X_ASKED)) || ",
+   "new": "X_ASKED)) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:55 === -> !==",
    "old": "l;\n    const percents = tokens.filter(token => token.type === 'pct');",
    "new": "l;\n    const percents = tokens.filter(token => token.type !== 'pct');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:57 === -> !==",
+   "label": "money.js:58 === -> !==",
    "old": "= percents.length === ",
    "new": "= percents.length !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:59 === -> !==",
+   "label": "money.js:60 === -> !==",
    "old": "(rate === ",
    "new": "(rate !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:63 !== -> ===",
+   "label": "money.js:63 && -> ||",
+   "old": "100 && ",
+   "new": "100 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:67 !== -> ===",
    "old": "m !== ",
    "new": "m === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:66 !== -> ===",
+   "label": "money.js:70 !== -> ===",
    "old": "1 || amounts.length !== ",
    "new": "1 || amounts.length === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:66 > -> >=",
+   "label": "money.js:70 > -> >=",
    "old": "ts.length > ",
    "new": "ts.length >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:66 || -> &&",
+   "label": "money.js:70 || -> &&",
    "old": "h > 1 || ",
    "new": "h > 1 && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:68 20 -> 21",
+   "label": "money.js:72 20 -> 21",
    "old": "= 20",
    "new": "= 21"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:68 20 -> 19",
+   "label": "money.js:72 20 -> 19",
    "old": "= 20",
    "new": "= 19"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:69 >= -> >",
+   "label": "money.js:73 >= -> >",
    "old": "(!(rate >= ",
    "new": "(!(rate > "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:69 <= -> <",
+   "label": "money.js:73 <= -> <",
    "old": "e <= ",
    "new": "e < "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:69 && -> ||",
+   "label": "money.js:73 && -> ||",
    "old": "(!(rate >= 0 && ",
    "new": "(!(rate >= 0 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:69 100 -> 101",
-   "old": "= 100",
-   "new": "= 101"
+   "label": "money.js:73 100 -> 101",
+   "old": "e <= 100",
+   "new": "e <= 101"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:69 100 -> 99",
-   "old": "= 100",
-   "new": "= 99"
+   "label": "money.js:73 100 -> 99",
+   "old": "e <= 100",
+   "new": "e <= 99"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:79 === -> !==",
+   "label": "money.js:83 === -> !==",
+   "old": "r) === ",
+   "new": "r) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:83 === -> !==",
+   "old": "| other.type === ",
+   "new": "| other.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:83 === -> !==",
+   "old": "| other.type === 'op' && other.op === ",
+   "new": "| other.type === 'op' && other.op !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:83 || -> &&",
+   "old": "rs' || ",
+   "new": "rs' && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:84 + -> -",
+   "old": "w + ",
+   "new": "w - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:84 - -> +",
+   "old": "w - ",
+   "new": "w + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:85 && -> ||",
+   "old": "es && ",
+   "new": "es || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:87 && -> ||",
+   "old": "x && ",
+   "new": "x || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:99 === -> !==",
    "old": "    else if (before === 'h",
    "new": "    else if (before !== 'h"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:81 === -> !==",
+   "label": "money.js:101 === -> !==",
    "old": "    else if (before === 't",
    "new": "    else if (before !== 't"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:89 === -> !==",
+   "label": "money.js:109 === -> !==",
    "old": "] = tag === ",
    "new": "] = tag !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:89 + -> -",
+   "label": "money.js:109 + -> -",
    "old": "v * (1 + ",
    "new": "v * (1 - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:89 + -> -",
+   "label": "money.js:109 + -> -",
    "old": "/ (1 + ",
    "new": "/ (1 - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:89 * -> /",
+   "label": "money.js:109 * -> /",
    "old": "n.v * ",
    "new": "n.v / "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:91 === -> !==",
+   "label": "money.js:111 === -> !==",
    "old": "t = tag === ",
    "new": "t = tag !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:103 === -> !==",
+   "label": "money.js:123 === -> !==",
    "old": "t(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
    "new": "t(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:104 === -> !==",
+   "label": "money.js:124 === -> !==",
    "old": "t(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type === 'pct');",
    "new": "t(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type !== 'pct');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:105 !== -> ===",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !o",
-   "new": "    if (list.length === 1 || percents.length !== 1 || !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:105 !== -> ===",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !o",
-   "new": "    if (list.length !== 1 || percents.length === 1 || !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:109 === -> !==",
+   "label": "money.js:127 === -> !==",
    "old": "]?.type === ",
    "new": "]?.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:109 === -> !==",
+   "label": "money.js:127 === -> !==",
    "old": "].op === ",
    "new": "].op !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:109 && -> ||",
+   "label": "money.js:127 && -> ||",
    "old": "]?.type === 'op' && ",
    "new": "]?.type === 'op' || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:109 - -> +",
+   "label": "money.js:127 - -> +",
    "old": "= tokens[at - ",
    "new": "= tokens[at + "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:109 - -> +",
+   "label": "money.js:127 - -> +",
    "old": "& tokens[at - ",
    "new": "& tokens[at + "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:110 && -> ||",
+   "label": "money.js:129 !== -> ===",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !o",
+   "new": "    if (list.length === 1 || percents.length !== 1 || !o"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:129 !== -> ===",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !o",
+   "new": "    if (list.length !== 1 || percents.length === 1 || !o"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:131 && -> ||",
    "old": "ned && ",
    "new": "ned || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:113 - -> +",
+   "label": "money.js:134 - -> +",
    "old": "* (1 - ",
    "new": "* (1 + "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:113 * -> /",
+   "label": "money.js:134 * -> /",
    "old": "value = amount * ",
    "new": "value = amount / "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:114 > -> >=",
+   "label": "money.js:135 > -> >=",
    "old": "v > ",
    "new": "v >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:114 100 -> 101",
+   "label": "money.js:135 100 -> 101",
    "old": "v > 100",
    "new": "v > 101"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:114 100 -> 99",
+   "label": "money.js:135 100 -> 99",
    "old": "v > 100",
    "new": "v > 99"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:126 === -> !==",
+   "label": "money.js:147 === -> !==",
    "old": "s) {\n    const list = tokens.filter(token => token.type === 'num');",
    "new": "s) {\n    const list = tokens.filter(token => token.type !== 'num');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:127 === -> !==",
+   "label": "money.js:148 === -> !==",
    "old": "s) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type === 'pct');",
    "new": "s) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type !== 'pct');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:128 === -> !==",
+   "label": "money.js:149 === -> !==",
    "old": "n percents.length === ",
    "new": "n percents.length !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:128 === -> !==",
-   "old": "t.length === ",
-   "new": "t.length !== "
+   "label": "money.js:149 === -> !==",
+   "old": "1 && list.length === ",
+   "new": "1 && list.length !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:128 && -> ||",
-   "old": "ts.length === 1 && ",
-   "new": "ts.length === 1 || "
+   "label": "money.js:149 && -> ||",
+   "old": "s.length === 1 && ",
+   "new": "s.length === 1 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:128 && -> ||",
+   "label": "money.js:149 && -> ||",
    "old": "t.length === 1 && ",
    "new": "t.length === 1 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:138 || -> &&",
-   "old": "D) || ",
-   "new": "D) && "
+   "label": "money.js:159 || -> &&",
+   "old": "T_ASKED) || ",
+   "new": "T_ASKED) && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:139 === -> !==",
+   "label": "money.js:160 === -> !==",
    "old": "| tokens.filter(token => token.type === ",
    "new": "| tokens.filter(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:139 !== -> ===",
+   "label": "money.js:160 !== -> ===",
    "old": "    if (list.length !== 2 || !a",
    "new": "    if (list.length === 2 || !a"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:139 > -> >=",
+   "label": "money.js:160 > -> >=",
    "old": ").length > ",
    "new": ").length >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:139 2 -> 3",
+   "label": "money.js:160 2 -> 3",
    "old": "    if (list.length !== 2 || !a",
    "new": "    if (list.length !== 3 || !a"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:139 2 -> 1",
+   "label": "money.js:160 2 -> 1",
    "old": "    if (list.length !== 2 || !a",
    "new": "    if (list.length !== 1 || !a"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:142 === -> !==",
+   "label": "money.js:163 === -> !==",
    "old": ").filter(token => token.type === ",
    "new": ").filter(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:142 + -> -",
+   "label": "money.js:163 + -> -",
    "old": ") + ",
    "new": ") - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:145 * -> /",
+   "label": "money.js:174 * -> /",
    "old": "1].v * ",
    "new": "1].v / "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:159 !== -> ===",
-   "old": "    if (list.length !== 2 || !o",
-   "new": "    if (list.length === 2 || !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:159 || -> &&",
-   "old": "    if (list.length !== 2 || !o",
-   "new": "    if (list.length !== 2 && !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:159 2 -> 3",
-   "old": "    if (list.length !== 2 || !o",
-   "new": "    if (list.length !== 3 || !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:159 2 -> 1",
-   "old": "    if (list.length !== 2 || !o",
-   "new": "    if (list.length !== 1 || !o"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:161 !== -> ===",
+   "label": "money.js:190 !== -> ===",
    "old": "d(token => token.type !== ",
    "new": "d(token => token.type === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:163 && -> ||",
-   "old": "> token.type === 'op' && ",
-   "new": "> token.type === 'op' || "
+   "label": "money.js:192 && -> ||",
+   "old": "= tokens.some(token => token.type === 'op' && ",
+   "new": "= tokens.some(token => token.type === 'op' || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:164 === -> !==",
+   "label": "money.js:193 === -> !==",
    "old": "0].v === ",
    "new": "0].v !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:164 || -> &&",
+   "label": "money.js:193 || -> &&",
    "old": "g || ",
    "new": "g && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:164 || -> &&",
+   "label": "money.js:193 || -> &&",
    "old": "w || ",
    "new": "w && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:164 || -> &&",
-   "old": "D)) || ",
-   "new": "D)) && "
+   "label": "money.js:193 || -> &&",
+   "old": "E_ASKED)) || ",
+   "new": "E_ASKED)) && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:167 === -> !==",
+   "label": "money.js:196 === -> !==",
    "old": "f (tokens.some(token => token.type === ",
    "new": "f (tokens.some(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:167 !== -> ===",
+   "label": "money.js:196 !== -> ===",
    "old": "n !== ",
    "new": "n === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:167 && -> ||",
+   "label": "money.js:196 && -> ||",
    "old": "t' && ",
    "new": "t' || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:169 - -> +",
+   "label": "money.js:198 - -> +",
    "old": "v - ",
    "new": "v + "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:169 * -> /",
+   "label": "money.js:198 * -> /",
    "old": "t[0].v * ",
    "new": "t[0].v / "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:189 === -> !==",
+   "label": "money.js:218 === -> !==",
    "old": "l(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
    "new": "l(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 === -> !==",
+   "label": "money.js:219 === -> !==",
    "old": "2 || tokens.some(token => token.type === ",
    "new": "2 || tokens.some(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 === -> !==",
+   "label": "money.js:219 === -> !==",
    "old": "2 || tokens.some(token => token.type === 'pct' || token.type === ",
    "new": "2 || tokens.some(token => token.type === 'pct' || token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 === -> !==",
+   "label": "money.js:219 === -> !==",
    "old": "t' || token.type === 'qty' || token.type === ",
    "new": "t' || token.type === 'qty' || token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 !== -> ===",
+   "label": "money.js:219 !== -> ===",
    "old": "    if (list.length !== 2 || t",
    "new": "    if (list.length === 2 || t"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 2 -> 3",
+   "label": "money.js:219 2 -> 3",
    "old": "    if (list.length !== 2 || t",
    "new": "    if (list.length !== 3 || t"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:190 2 -> 1",
+   "label": "money.js:219 2 -> 1",
    "old": "    if (list.length !== 2 || t",
    "new": "    if (list.length !== 1 || t"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 > -> >=",
+   "label": "money.js:221 === -> !==",
+   "old": "| tokens.some((token, i) => token.w === ",
+   "new": "| tokens.some((token, i) => token.w !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:221 === -> !==",
+   "old": "on' && tokens[i + 1]?.w === ",
+   "new": "on' && tokens[i + 1]?.w !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:221 || -> &&",
+   "old": "E_CUES) || ",
+   "new": "E_CUES) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:221 + -> -",
+   "old": "on' && tokens[i + ",
+   "new": "on' && tokens[i - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:224 && -> ||",
+   "old": " cued && ",
+   "new": " cued || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:224 && -> ||",
+   "old": "nd && ",
+   "new": "nd || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:224 && -> ||",
+   "old": "t) && ",
+   "new": "t) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:225 > -> >=",
    "old": "e > ",
    "new": "e >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 > -> >=",
+   "label": "money.js:225 > -> >=",
    "old": "unt > ",
    "new": "unt >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 < -> <=",
+   "label": "money.js:225 < -> <=",
    "old": "le < ",
    "new": "le <= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 || -> &&",
-   "old": "le) || ",
-   "new": "le) && "
+   "label": "money.js:225 || -> &&",
+   "old": "ple) || ",
+   "new": "ple) && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 || -> &&",
+   "label": "money.js:225 || -> &&",
    "old": "< 2 || ",
    "new": "< 2 && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 || -> &&",
+   "label": "money.js:225 || -> &&",
    "old": "1000 || ",
    "new": "1000 && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 2 -> 3",
+   "label": "money.js:225 2 -> 3",
    "old": "e < 2",
    "new": "e < 3"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 2 -> 1",
+   "label": "money.js:225 2 -> 1",
    "old": "e < 2",
    "new": "e < 1"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 1000 -> 1001",
+   "label": "money.js:225 1000 -> 1001",
    "old": "> 1000",
    "new": "> 1001"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:193 1000 -> 999",
+   "label": "money.js:225 1000 -> 999",
    "old": "> 1000",
    "new": "> 999"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:196 === -> !==",
+   "label": "money.js:227 === -> !==",
    "old": "ds = tokens.filter(token => token.type === ",
    "new": "ds = tokens.filter(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:198 !== -> ===",
+   "label": "money.js:230 !== -> ===",
    "old": "r(token => token.type !== ",
    "new": "r(token => token.type === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:199 === -> !==",
-   "old": "]) || tokens.some(token => token.type === ",
-   "new": "]) || tokens.some(token => token.type !== "
+   "label": "money.js:232 === -> !==",
+   "old": "d)) || tokens.some(token => token.type === ",
+   "new": "d)) || tokens.some(token => token.type !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:199 && -> ||",
-   "old": "h >= 1 && ",
-   "new": "h >= 1 || "
+   "label": "money.js:232 || -> &&",
+   "old": "as(word)) || ",
+   "new": "as(word)) && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:199 || -> &&",
-   "old": "]) || ",
-   "new": "]) && "
+   "label": "money.js:232 || -> &&",
+   "old": "en.type === 'cur') || ",
+   "new": "en.type === 'cur') && "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:199 || -> &&",
-   "old": "cur') || ",
-   "new": "cur') && "
+   "label": "money.js:233 === -> !==",
+   "old": "- 1]) === ",
+   "new": "- 1]) !== "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:200 === -> !==",
-   "old": "2]) === ",
-   "new": "2]) !== "
+   "label": "money.js:233 >= -> >",
+   "old": "ast >= ",
+   "new": "ast > "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:200 === -> !==",
-   "old": " 1] === ",
-   "new": " 1] !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 >= -> >",
-   "old": "n.length >= ",
-   "new": "n.length > "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 <= -> <",
-   "old": "h <= ",
-   "new": "h < "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 && -> ||",
-   "old": "3 && ",
-   "new": "3 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 && -> ||",
-   "old": "4 && ",
-   "new": "4 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 && -> ||",
-   "old": "]) === 'a' && ",
-   "new": "]) === 'a' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 - -> +",
-   "old": "(plain[plain.length - ",
-   "new": "(plain[plain.length + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 - -> +",
-   "old": "& plain[plain.length - ",
-   "new": "& plain[plain.length + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 3 -> 4",
-   "old": ">= 3",
-   "new": ">= 4"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:200 4 -> 3",
-   "old": "= 4",
-   "new": "= 3"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 === -> !==",
-   "old": "3] === ",
-   "new": "3] !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 && -> ||",
-   "old": "] && ",
-   "new": "] || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 && -> ||",
-   "old": "* 2 && ",
-   "new": "* 2 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 - -> +",
-   "old": "  plain[plain.length - ",
-   "new": "  plain[plain.length + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 * -> /",
-   "old": "e * ",
-   "new": "e / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:203 || -> &&",
-   "old": "E_WORDS) || ",
-   "new": "E_WORDS) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:203 || -> &&",
-   "old": "0] === 'a' || ",
-   "new": "0] === 'a' && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:203 || -> &&",
-   "old": "1] === 'a' || ",
-   "new": "1] === 'a' && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:203 2 -> 3",
-   "old": "h === 2",
-   "new": "h === 3"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:203 2 -> 1",
-   "old": "h === 2",
-   "new": "h === 1"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:217 === -> !==",
-   "old": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
-   "new": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:218 === -> !==",
-   "old": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type === 'pct');",
-   "new": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type !== 'pct');"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:219 !== -> ===",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
-   "new": "    if (list.length === 1 || percents.length !== 1 || !h"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:219 !== -> ===",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
-   "new": "    if (list.length !== 1 || percents.length === 1 || !h"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:219 || -> &&",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
-   "new": "    if (list.length !== 1 && percents.length !== 1 || !h"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:219 || -> &&",
-   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
-   "new": "    if (list.length !== 1 || percents.length !== 1 && !h"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:219 || -> &&",
-   "old": "P_CUES) || ",
-   "new": "P_CUES) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:225 * -> /",
-   "old": "Value = amount * ",
-   "new": "Value = amount / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:226 + -> -",
-   "old": " amount + ",
-   "new": " amount - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:227 + -> -",
-   "old": "(amount + ",
-   "new": "(amount - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 === -> !==",
-   "old": "n.w === ",
-   "new": "n.w !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 === -> !==",
-   "old": "1]?.w === ",
-   "new": "1]?.w !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 === -> !==",
-   "old": "2]?.w === ",
-   "new": "2]?.w !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 && -> ||",
-   "old": "n' && ",
-   "new": "n' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 && -> ||",
-   "old": "w === 'par' && ",
-   "new": "w === 'par' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 + -> -",
-   "old": "n' && tokens[i + ",
-   "new": "n' && tokens[i - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:238 + -> -",
-   "old": "r' && tokens[i + ",
-   "new": "r' && tokens[i - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:243 === -> !==",
-   "old": "d = tokens.filter((token, index) => token.type === ",
-   "new": "d = tokens.filter((token, index) => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:243 === -> !==",
-   "old": "n.unit.kind === ",
-   "new": "n.unit.kind !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:243 && -> ||",
-   "old": ") => token.type === 'qty' && ",
-   "new": ") => token.type === 'qty' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:243 && -> ||",
-   "old": "me' && ",
-   "new": "me' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:244 === -> !==",
-   "old": "n.v === ",
-   "new": "n.v !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:244 === -> !==",
-   "old": "n.unit.size === ",
-   "new": "n.unit.size !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:244 - -> +",
-   "old": "r(tokens[index - ",
-   "new": "r(tokens[index + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:244 2592000 -> 2592001",
-   "old": "n.unit.size === 2592000",
-   "new": "n.unit.size === 2592001"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:244 2592000 -> 2591999",
-   "old": "n.unit.size === 2592000",
-   "new": "n.unit.size === 2591999"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:245 === -> !==",
-   "old": "d.length === ",
-   "new": "d.length !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:245 === -> !==",
-   "old": "].unit.size === ",
-   "new": "].unit.size !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:245 * -> /",
-   "old": "d[0].v * ",
-   "new": "d[0].v / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:245 31536000 -> 31536001",
-   "old": " 31536000",
-   "new": " 31536001"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:245 31536000 -> 31535999",
-   "old": " 31536000",
-   "new": " 31535999"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:250 === -> !==",
-   "old": "{\n    const percents = tokens.filter(token => token.type === 'pct');",
-   "new": "{\n    const percents = tokens.filter(token => token.type !== 'pct');"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:251 === -> !==",
-   "old": "(percents.length === ",
-   "new": "(percents.length !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:253 === -> !==",
-   "old": "at = tokens.findIndex(token => token.type === ",
-   "new": "at = tokens.findIndex(token => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:253 && -> ||",
-   "old": "at = tokens.findIndex(token => token.type === 'word' && ",
-   "new": "at = tokens.findIndex(token => token.type === 'word' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:258 || -> &&",
-   "old": "(hasWord(tokens, LOAN_CUES) || ",
-   "new": "(hasWord(tokens, LOAN_CUES) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:258 || -> &&",
-   "old": "s)) || ",
-   "new": "s)) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:262 === -> !==",
-   "old": "At = tokens.findIndex(token => token.type === ",
-   "new": "At = tokens.findIndex(token => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:262 && -> ||",
-   "old": "At = tokens.findIndex(token => token.type === 'word' && ",
-   "new": "At = tokens.findIndex(token => token.type === 'word' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:263 === -> !==",
-   "old": "s = tokens.filter((token, index) => token.type === ",
-   "new": "s = tokens.filter((token, index) => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:263 === -> !==",
-   "old": "x === ",
-   "new": "x !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:263 && -> ||",
-   "old": "m' && ",
-   "new": "m' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:263 && -> ||",
-   "old": "At >= 0 && ",
-   "new": "At >= 0 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:263 + -> -",
-   "old": "At + ",
-   "new": "At - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 === -> !==",
-   "old": "    if (months === null || rate === null || a",
-   "new": "    if (months !== null || rate === null || a"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 === -> !==",
-   "old": "    if (months === null || rate === null || a",
-   "new": "    if (months === null || rate !== null || a"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 !== -> ===",
-   "old": "l || amounts.length !== ",
-   "new": "l || amounts.length === "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 >= -> >",
-   "old": "1 || months <= 0 || months > 1200 || !(rate >= ",
-   "new": "1 || months <= 0 || months > 1200 || !(rate > "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 > -> >=",
-   "old": "1 || months <= 0 || months > ",
-   "new": "1 || months <= 0 || months >= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 < -> <=",
-   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < ",
-   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate <= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 && -> ||",
-   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && ",
-   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "    if (months === null || rate === null || a",
-   "new": "    if (months === null && rate === null || a"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "    if (months === null || rate === null || a",
-   "new": "    if (months === null || rate === null && a"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "unts.length !== 1 || ",
-   "new": "unts.length !== 1 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "1 || months <= 0 || ",
-   "new": "1 || months <= 0 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "1 || months <= 0 || months > 1200 || ",
-   "new": "1 || months <= 0 || months > 1200 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 || -> &&",
-   "old": "0) || ",
-   "new": "0) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 1200 -> 1199",
-   "old": "1 || months <= 0 || months > 1200",
-   "new": "1 || months <= 0 || months > 1199"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:264 100 -> 101",
-   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100",
-   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < 101"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:268 === -> !==",
-   "old": "= monthlyRate === ",
-   "new": "= monthlyRate !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:268 + -> -",
-   "old": "- (1 + ",
-   "new": "- (1 - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:268 - -> +",
-   "old": "/ (1 - ",
-   "new": "/ (1 + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:268 * -> /",
-   "old": "pal * ",
-   "new": "pal / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:269 - -> +",
-   "old": " * months - ",
-   "new": " * months + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:269 * -> /",
-   "old": "= monthly * ",
-   "new": "= monthly / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 === -> !==",
-   "old": "    if (months === null || rate === null || m",
-   "new": "    if (months !== null || rate === null || m"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 === -> !==",
-   "old": "    if (months === null || rate === null || m",
-   "new": "    if (months === null || rate !== null || m"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 >= -> >",
-   "old": "l || months <= 0 || months > 1200 || !(rate >= ",
-   "new": "l || months <= 0 || months > 1200 || !(rate > "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 || -> &&",
-   "old": "    if (months === null || rate === null || m",
-   "new": "    if (months === null && rate === null || m"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 || -> &&",
-   "old": "    if (months === null || rate === null || m",
-   "new": "    if (months === null || rate === null && m"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 || -> &&",
-   "old": "l || months <= 0 || ",
-   "new": "l || months <= 0 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:287 || -> &&",
-   "old": "l || months <= 0 || months > 1200 || ",
-   "new": "l || months <= 0 || months > 1200 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:295 !== -> ===",
-   "old": "(token.type !== ",
-   "new": "(token.type === "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:298 !== -> ===",
-   "old": "r.type !== ",
-   "new": "r.type === "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:298 + -> -",
-   "old": "(index + ",
-   "new": "(index - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:300 === -> !==",
-   "old": "= wordOf(next) === ",
-   "new": "= wordOf(next) !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:300 === -> !==",
-   "old": "ar' && wordOf(rest[1]) === ",
-   "new": "ar' && wordOf(rest[1]) !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:300 === -> !==",
-   "old": "' || wordOf(next) === ",
-   "new": "' || wordOf(next) !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:300 === -> !==",
-   "old": "er' && wordOf(rest[1]) === ",
-   "new": "er' && wordOf(rest[1]) !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:300 || -> &&",
-   "old": "is' || ",
-   "new": "is' && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:301 || -> &&",
-   "old": "2000 || ",
-   "new": "2000 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:301 2592000 -> 2592001",
-   "old": "t.unit.size === 2592000",
-   "new": "t.unit.size === 2592001"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:301 2592000 -> 2591999",
-   "old": "t.unit.size === 2592000",
-   "new": "t.unit.size === 2591999"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 === -> !==",
-   "old": " deposits === ",
-   "new": " deposits !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 > -> >=",
-   "old": "ls > ",
-   "new": "ls >= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 > -> >=",
-   "old": "ts > ",
-   "new": "ts >= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 || -> &&",
-   "old": "ls > 1 || ",
-   "new": "ls > 1 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 || -> &&",
-   "old": "ts > 1 || ",
-   "new": "ts > 1 && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:318 + -> -",
-   "old": "s + ",
-   "new": "s - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:322 + -> -",
-   "old": "= (1 + ",
-   "new": "= (1 - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:322 - -> +",
-   "old": "2) - ",
-   "new": "2) + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:323 + -> -",
-   "old": "l * (1 + ",
-   "new": "l * (1 - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:323 * -> /",
-   "old": "tal * ",
-   "new": "tal / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 === -> !==",
-   "old": "y === ",
-   "new": "y !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 === -> !==",
-   "old": ": monthlyRate === ",
-   "new": ": monthlyRate !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 + -> -",
-   "old": "((1 + ",
-   "new": "((1 - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 - -> +",
-   "old": "** months - ",
-   "new": "** months + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 * -> /",
-   "old": "? monthly * ",
-   "new": "? monthly / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:324 * -> /",
-   "old": ": monthly * ",
-   "new": ": monthly / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:325 + -> -",
-   "old": "n + ",
-   "new": "n - "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:330 - -> +",
-   "old": "l - ",
-   "new": "l + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:341 === -> !==",
-   "old": "e(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
-   "new": "e(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:342 === -> !==",
-   "old": "es = tokens.filter(token => token.type === ",
-   "new": "es = tokens.filter(token => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:342 && -> ||",
-   "old": "n => token.type === 'qty' && ",
-   "new": "n => token.type === 'qty' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:343 === -> !==",
-   "old": "1 || tokens.some(token => token.type === ",
-   "new": "1 || tokens.some(token => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:343 === -> !==",
-   "old": "1 || tokens.some(token => token.type === 'pct' || token.type === ",
-   "new": "1 || tokens.some(token => token.type === 'pct' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:343 !== -> ===",
-   "old": "    if (list.length !== 1 || s",
-   "new": "    if (list.length === 1 || s"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:343 !== -> ===",
-   "old": "es.length !== ",
-   "new": "es.length === "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:346 * -> /",
-   "old": "s[0].v * ",
-   "new": "s[0].v / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:348 === -> !==",
-   "old": "s.map(token => (token.type === ",
-   "new": "s.map(token => (token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:348 === -> !==",
-   "old": "?.kind === ",
-   "new": "?.kind !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:349 > -> >=",
-   "old": "y > ",
-   "new": "y >= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:349 || -> &&",
-   "old": "med || ",
-   "new": "med && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:354 === -> !==",
-   "old": "].unit.kind === ",
-   "new": "].unit.kind !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:361 === -> !==",
-   "old": "    const list = tokens.filter(token => token.type === 'num' ",
-   "new": "    const list = tokens.filter(token => token.type !== 'num' "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:361 === -> !==",
-   "old": "m' || token.type === ",
-   "new": "m' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:361 === -> !==",
-   "old": "m' || token.type === 'qty' || token.type === ",
-   "new": "m' || token.type === 'qty' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:361 || -> &&",
-   "old": "n.type === 'num' || ",
-   "new": "n.type === 'num' && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:361 || -> &&",
-   "old": "m' || token.type === 'qty' || ",
-   "new": "m' || token.type === 'qty' && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 === -> !==",
-   "old": "3 || tokens.some(token => token.type === ",
-   "new": "3 || tokens.some(token => token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 === -> !==",
-   "old": "3 || tokens.some(token => token.type === 'pct' || token.type === ",
-   "new": "3 || tokens.some(token => token.type === 'pct' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 === -> !==",
-   "old": "o' || token.type === ",
-   "new": "o' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 === -> !==",
-   "old": "s' || token.type === ",
-   "new": "s' || token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 !== -> ===",
-   "old": "    if (list.length !== 3",
-   "new": "    if (list.length === 3"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 3 -> 4",
-   "old": "!== 3",
-   "new": "!== 4"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:362 3 -> 2",
-   "old": "!== 3",
-   "new": "!== 2"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:365 === -> !==",
-   "old": "  token.type === ",
-   "new": "  token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:365 && -> ||",
-   "old": "  token.type === 'op' && ",
-   "new": "  token.type === 'op' || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 >= -> >",
-   "old": "s >= ",
-   "new": "s > "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 < -> <=",
-   "old": "s < ",
-   "new": "s <= "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 && -> ||",
-   "old": "< 2 && ",
-   "new": "< 2 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 && -> ||",
-   "old": "s >= 1 && ",
-   "new": "s >= 1 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 || -> &&",
-   "old": "d) || ",
-   "new": "d) && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 2 -> 3",
-   "old": "s < 2",
-   "new": "s < 3"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:367 2 -> 1",
-   "old": "s < 2",
-   "new": "s < 1"
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:369 === -> !==",
-   "old": "t.map(token => (token.type === ",
-   "new": "t.map(token => (token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:372 - -> +",
-   "old": "]) - ",
-   "new": "]) + "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:375 || -> &&",
-   "old": "s || ",
-   "new": "s && "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:376 * -> /",
-   "old": "b * ",
-   "new": "b / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:376 * -> /",
-   "old": "a * ",
-   "new": "a / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:377 === -> !==",
-   "old": "a === ",
-   "new": "a !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:377 === -> !==",
-   "old": "b === ",
-   "new": "b !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:377 && -> ||",
-   "old": "a === 0 && ",
-   "new": "a === 0 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:377 && -> ||",
-   "old": "b === 0 && ",
-   "new": "b === 0 || "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:393 === -> !==",
-   "old": " tokens.filter(token => !(token.type === ",
-   "new": " tokens.filter(token => !(token.type !== "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:393 && -> ||",
-   "old": "(token.type === 'word' && ",
-   "new": "(token.type === 'word' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:97 === -> !==",
-   "old": "x === ",
-   "new": "x !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:97 && -> ||",
-   "old": "() && ",
-   "new": "() || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:97 && -> ||",
-   "old": "k' && ",
-   "new": "k' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:130 + -> -",
-   "old": "3}$/.test(words[i + ",
-   "new": "3}$/.test(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:131 + -> -",
-   "old": "+= words[i + ",
-   "new": "+= words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:143 && -> ||",
-   "old": "h && ",
-   "new": "h || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:144 + -> -",
-   "old": "0 + ",
-   "new": "0 - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:144 * -> /",
-   "old": "[Number(match[1]) * ",
-   "new": "[Number(match[1]) / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:144 * -> /",
-   "old": "[2]) * ",
-   "new": "[2]) / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:150 + -> -",
-   "old": "it = UNITS.get(words[i + ",
-   "new": "it = UNITS.get(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:151 !== -> ===",
-   "old": "nd !== ",
-   "new": "nd === "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:151 > -> >=",
-   "old": "e > ",
-   "new": "e >= "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:151 || -> &&",
-   "old": "it || ",
-   "new": "it && "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:151 || -> &&",
-   "old": "e' || ",
-   "new": "e' && "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:151 3600 -> 3599",
-   "old": "> 3600",
-   "new": "> 3599"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:153 * -> /",
-   "old": "d) * ",
-   "new": "d) / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:156 >= -> >",
-   "old": " >= ",
-   "new": " > "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:156 + -> -",
-   "old": "2}$/.test(words[i + ",
-   "new": "2}$/.test(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:156 + -> -",
-   "old": "& Number(words[i + ",
-   "new": "& Number(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:156 60 -> 61",
-   "old": "= 60",
-   "new": "= 61"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:158 === -> !==",
-   "old": "it.size === ",
-   "new": "it.size !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:158 3600 -> 3601",
-   "old": "== 3600",
-   "new": "== 3601"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:158 3600 -> 3599",
-   "old": "== 3600",
-   "new": "== 3599"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:159 === -> !==",
-   "old": "xt.kind === ",
-   "new": "xt.kind !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:159 === -> !==",
-   "old": "xt.size === ",
-   "new": "xt.size !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:159 || -> &&",
-   "old": "xt || ",
-   "new": "xt && "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:160 + -> -",
-   "old": "= Number(words[i + ",
-   "new": "= Number(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:160 * -> /",
-   "old": " 2]) * ",
-   "new": " 2]) / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:175 !== -> ===",
-   "old": "t !== ",
-   "new": "t === "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:175 || -> &&",
-   "old": "g' || ",
-   "new": "g' && "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:177 !== -> ===",
-   "old": "rd !== ",
-   "new": "rd === "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:178 === -> !==",
-   "old": "h === ",
-   "new": "h !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:181 < -> <=",
-   "old": "    for (let i = 0; i < w",
-   "new": "    for (let i = 0; i <= w"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:196 * -> /",
-   "old": " toNumber(match[1]) * ",
-   "new": " toNumber(match[1]) / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:201 && -> ||",
-   "old": ")) && ",
-   "new": ")) || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:205 + -> -",
-   "old": " = words[i + ",
-   "new": " = words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:209 + -> -",
-   "old": "e});\n                i += used + 1;",
-   "new": "e});\n                i += used - 1;"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:210 === -> !==",
-   "old": "t === ",
-   "new": "t !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:210 === -> !==",
-   "old": "] === ",
-   "new": "] !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:210 && -> ||",
-   "old": "r' && ",
-   "new": "r' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:210 + -> -",
-   "old": "& words[i + ",
-   "new": "& words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:210 + -> -",
-   "old": "] + ",
-   "new": "] - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:212 + -> -",
-   "old": "                i += used + 2",
-   "new": "                i += used - 2"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:215 + -> -",
-   "old": ")});\n                i += used + 1;",
-   "new": ")});\n                i += used - 1;"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:224 === -> !==",
-   "old": ": word === ",
-   "new": ": word !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:227 + -> -",
-   "old": ": UNITS.get(words[i + ",
-   "new": ": UNITS.get(words[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:240 < -> <=",
-   "old": "    for (let i = 0; i < tokens.length;",
-   "new": "    for (let i = 0; i <= tokens.length;"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 === -> !==",
-   "old": "]?.type === ",
-   "new": "]?.type !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 === -> !==",
-   "old": "?.type === 'op' && tokens[i + 1].op === ",
-   "new": "?.type === 'op' && tokens[i + 1].op !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 && -> ||",
-   "old": "?.type === 'op' && ",
-   "new": "?.type === 'op' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 + -> -",
-   "old": "= tokens[i + ",
-   "new": "= tokens[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 + -> -",
-   "old": "?.type === 'op' && tokens[i + ",
-   "new": "?.type === 'op' && tokens[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:242 + -> -",
-   "old": "? tokens[i + ",
-   "new": "? tokens[i - "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 === -> !==",
-   "old": "  if (token.type === ",
-   "new": "  if (token.type !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 === -> !==",
-   "old": "  if (token.type === 'qty' && per?.type === ",
-   "new": "  if (token.type === 'qty' && per?.type !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 === -> !==",
-   "old": "d?.kind === ",
-   "new": "d?.kind !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 === -> !==",
-   "old": "it.kind === ",
-   "new": "it.kind !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 <= -> <",
-   "old": "e <= ",
-   "new": "e < "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 && -> ||",
-   "old": "  if (token.type === 'qty' && ",
-   "new": "  if (token.type === 'qty' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 && -> ||",
-   "old": "  if (token.type === 'qty' && per?.type === 'word' && ",
-   "new": "  if (token.type === 'qty' && per?.type === 'word' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 && -> ||",
-   "old": "?.kind === 'time' && ",
-   "new": "?.kind === 'time' || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 && -> ||",
-   "old": "00 && ",
-   "new": "00 || "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:244 3600 -> 3599",
-   "old": "<= 3600",
-   "new": "<= 3599"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:263 - -> +",
-   "old": " - ",
-   "new": " + "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:264 === -> !==",
-   "old": "i].type === ",
-   "new": "i].type !== "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:272 2 -> 3",
-   "old": "s = 2",
-   "new": "s = 3"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:272 2 -> 1",
-   "old": "s = 2",
-   "new": "s = 1"
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:273 * -> /",
-   "old": "s}).format(Math.round(value * ",
-   "new": "s}).format(Math.round(value / "
-  },
-  {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:278 * -> /",
-   "old": "2}).format(Math.round(value * ",
-   "new": "2}).format(Math.round(value / "
-  },
-  {
-   "file": "src/core/money.js",
-   "label": "money.js:201 >= -> >",
+   "label": "money.js:233 >= -> >",
    "old": "nt >= ",
    "new": "nt > "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:244 && -> ||",
+   "label": "money.js:233 && -> ||",
+   "old": "= 2 && ",
+   "new": "= 2 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:233 && -> ||",
+   "old": "]) === 'a' && ",
+   "new": "]) === 'a' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:233 && -> ||",
+   "old": "- 1 && ",
+   "new": "- 1 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:233 && -> ||",
+   "old": "* 2 && ",
+   "new": "* 2 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:233 * -> /",
+   "old": "e * ",
+   "new": "e / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:233 2 -> 3",
+   "old": "ast >= 2",
+   "new": "ast >= 3"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:234 && -> ||",
+   "old": "5 && ",
+   "new": "5 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:235 && -> ||",
+   "old": "(cued && ",
+   "new": "(cued || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:235 || -> &&",
+   "old": "])) || ",
+   "new": "])) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:249 === -> !==",
+   "old": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
+   "new": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:250 === -> !==",
+   "old": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type === 'pct');",
+   "new": "p(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');\n    const percents = tokens.filter(token => token.type !== 'pct');"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:251 !== -> ===",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
+   "new": "    if (list.length === 1 || percents.length !== 1 || !h"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:251 !== -> ===",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
+   "new": "    if (list.length !== 1 || percents.length === 1 || !h"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:251 || -> &&",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
+   "new": "    if (list.length !== 1 && percents.length !== 1 || !h"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:251 || -> &&",
+   "old": "    if (list.length !== 1 || percents.length !== 1 || !h",
+   "new": "    if (list.length !== 1 || percents.length !== 1 && !h"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:251 || -> &&",
+   "old": "P_CUES) || ",
+   "new": "P_CUES) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:257 * -> /",
+   "old": "Value = amount * ",
+   "new": "Value = amount / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:258 + -> -",
+   "old": " amount + ",
+   "new": " amount - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:259 + -> -",
+   "old": "(amount + ",
+   "new": "(amount - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:271 && -> ||",
+   "old": "ate')) && ",
+   "new": "ate')) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:271 && -> ||",
+   "old": "m')) && ",
+   "new": "m')) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 === -> !==",
+   "old": "> tokens.some((token, i) => token.w === ",
+   "new": "> tokens.some((token, i) => token.w !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 === -> !==",
+   "old": "en' && tokens[i + 1]?.w === ",
+   "new": "en' && tokens[i + 1]?.w !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 === -> !==",
+   "old": "2]?.w === ",
+   "new": "2]?.w !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 && -> ||",
+   "old": "en' && ",
+   "new": "en' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 && -> ||",
+   "old": "w === 'par' && ",
+   "new": "w === 'par' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 + -> -",
+   "old": "en' && tokens[i + ",
+   "new": "en' && tokens[i - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:273 + -> -",
+   "old": "r' && tokens[i + ",
+   "new": "r' && tokens[i - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:278 === -> !==",
+   "old": "d = tokens.filter((token, index) => token.type === ",
+   "new": "d = tokens.filter((token, index) => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:278 === -> !==",
+   "old": "n.unit.kind === ",
+   "new": "n.unit.kind !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:278 && -> ||",
+   "old": ") => token.type === 'qty' && ",
+   "new": ") => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:278 && -> ||",
+   "old": "me' && ",
+   "new": "me' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:279 === -> !==",
+   "old": "n.v === ",
+   "new": "n.v !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:279 === -> !==",
+   "old": "n.unit.size === ",
+   "new": "n.unit.size !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:279 && -> ||",
    "old": "n.v === 1 && ",
    "new": "n.v === 1 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:244 && -> ||",
-   "old": "00 && ",
-   "new": "00 || "
+   "label": "money.js:279 && -> ||",
+   "old": "000 && ",
+   "new": "000 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:254 + -> -",
+   "label": "money.js:279 - -> +",
+   "old": "r(tokens[index - ",
+   "new": "r(tokens[index + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:279 2592000 -> 2592001",
+   "old": "n.unit.size === 2592000",
+   "new": "n.unit.size === 2592001"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:279 2592000 -> 2591999",
+   "old": "n.unit.size === 2592000",
+   "new": "n.unit.size === 2591999"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:280 === -> !==",
+   "old": "d.length === ",
+   "new": "d.length !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:280 === -> !==",
+   "old": "].unit.size === ",
+   "new": "].unit.size !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:280 * -> /",
+   "old": "d[0].v * ",
+   "new": "d[0].v / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:280 31536000 -> 31536001",
+   "old": " 31536000",
+   "new": " 31536001"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:280 31536000 -> 31535999",
+   "old": " 31536000",
+   "new": " 31535999"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:285 === -> !==",
+   "old": "{\n    const percents = tokens.filter(token => token.type === 'pct');",
+   "new": "{\n    const percents = tokens.filter(token => token.type !== 'pct');"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:286 === -> !==",
+   "old": "(percents.length === ",
+   "new": "(percents.length !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:288 === -> !==",
+   "old": "at = tokens.findIndex(token => token.type === ",
+   "new": "at = tokens.findIndex(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:288 && -> ||",
+   "old": "at = tokens.findIndex(token => token.type === 'word' && ",
+   "new": "at = tokens.findIndex(token => token.type === 'word' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:289 + -> -",
    "old": "(tokens[at + ",
    "new": "(tokens[at - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:254 + -> -",
-   "old": " tokens[at + ",
-   "new": " tokens[at - "
+   "label": "money.js:289 + -> -",
+   "old": ") ? tokens[at + ",
+   "new": ") ? tokens[at - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 <= -> <",
+   "label": "money.js:293 || -> &&",
+   "old": "(!(hasWord(tokens, LOAN_CUES) || ",
+   "new": "(!(hasWord(tokens, LOAN_CUES) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:293 || -> &&",
+   "old": "!(hasWord(tokens, LOAN_CUES) || askedPerMonth(tokens) || ",
+   "new": "!(hasWord(tokens, LOAN_CUES) || askedPerMonth(tokens) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:293 || -> &&",
+   "old": "s)) || ",
+   "new": "s)) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:297 === -> !==",
+   "old": "At = tokens.findIndex(token => token.type === ",
+   "new": "At = tokens.findIndex(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:297 && -> ||",
+   "old": "At = tokens.findIndex(token => token.type === 'word' && ",
+   "new": "At = tokens.findIndex(token => token.type === 'word' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:298 === -> !==",
+   "old": "s = tokens.filter((token, index) => token.type === ",
+   "new": "s = tokens.filter((token, index) => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:298 === -> !==",
+   "old": "x === ",
+   "new": "x !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:298 && -> ||",
+   "old": "m' && ",
+   "new": "m' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:298 && -> ||",
+   "old": "At >= 0 && ",
+   "new": "At >= 0 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:298 + -> -",
+   "old": "At + ",
+   "new": "At - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 === -> !==",
+   "old": "    if (months === null || rate === null || a",
+   "new": "    if (months !== null || rate === null || a"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 === -> !==",
+   "old": "    if (months === null || rate === null || a",
+   "new": "    if (months === null || rate !== null || a"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 !== -> ===",
+   "old": "l || amounts.length !== ",
+   "new": "l || amounts.length === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 >= -> >",
+   "old": "1 || months <= 0 || months > 1200 || !(rate >= ",
+   "new": "1 || months <= 0 || months > 1200 || !(rate > "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 > -> >=",
+   "old": "1 || months <= 0 || months > ",
+   "new": "1 || months <= 0 || months >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 < -> <=",
+   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < ",
+   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate <= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 && -> ||",
+   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && ",
+   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "    if (months === null || rate === null || a",
+   "new": "    if (months === null && rate === null || a"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "    if (months === null || rate === null || a",
+   "new": "    if (months === null || rate === null && a"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "unts.length !== 1 || ",
+   "new": "unts.length !== 1 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "1 || months <= 0 || ",
+   "new": "1 || months <= 0 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "1 || months <= 0 || months > 1200 || ",
+   "new": "1 || months <= 0 || months > 1200 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 || -> &&",
+   "old": "0) || ",
+   "new": "0) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 1200 -> 1199",
+   "old": "1 || months <= 0 || months > 1200",
+   "new": "1 || months <= 0 || months > 1199"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:299 100 -> 101",
+   "old": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100",
+   "new": "1 || months <= 0 || months > 1200 || !(rate >= 0 && rate < 101"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:303 === -> !==",
+   "old": "= monthlyRate === ",
+   "new": "= monthlyRate !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:303 + -> -",
+   "old": "- (1 + ",
+   "new": "- (1 - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:303 - -> +",
+   "old": "/ (1 - ",
+   "new": "/ (1 + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:303 * -> /",
+   "old": "pal * ",
+   "new": "pal / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:304 - -> +",
+   "old": " * months - ",
+   "new": " * months + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:304 * -> /",
+   "old": "= monthly * ",
+   "new": "= monthly / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:322 && -> ||",
+   "old": "us && ",
+   "new": "us || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 === -> !==",
+   "old": "    if (months === null || rate === null || m",
+   "new": "    if (months !== null || rate === null || m"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 === -> !==",
+   "old": "    if (months === null || rate === null || m",
+   "new": "    if (months === null || rate !== null || m"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 >= -> >",
+   "old": "l || months <= 0 || months > 1200 || !(rate >= ",
+   "new": "l || months <= 0 || months > 1200 || !(rate > "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 <= -> <",
    "old": "l || months <= ",
    "new": "l || months < "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 > -> >=",
+   "label": "money.js:326 > -> >=",
    "old": "l || months <= 0 || months > ",
    "new": "l || months <= 0 || months >= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 < -> <=",
+   "label": "money.js:326 < -> <=",
    "old": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate < ",
    "new": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate <= "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 && -> ||",
+   "label": "money.js:326 && -> ||",
    "old": "l || months <= 0 || months > 1200 || !(rate >= 0 && ",
    "new": "l || months <= 0 || months > 1200 || !(rate >= 0 || "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 1200 -> 1201",
+   "label": "money.js:326 || -> &&",
+   "old": "    if (months === null || rate === null || m",
+   "new": "    if (months === null && rate === null || m"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 || -> &&",
+   "old": "    if (months === null || rate === null || m",
+   "new": "    if (months === null || rate === null && m"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 || -> &&",
+   "old": "l || months <= 0 || ",
+   "new": "l || months <= 0 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 || -> &&",
+   "old": "l || months <= 0 || months > 1200 || ",
+   "new": "l || months <= 0 || months > 1200 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:326 1200 -> 1201",
    "old": "l || months <= 0 || months > 1200",
    "new": "l || months <= 0 || months > 1201"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 1200 -> 1199",
+   "label": "money.js:326 1200 -> 1199",
    "old": "l || months <= 0 || months > 1200",
    "new": "l || months <= 0 || months > 1199"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 100 -> 101",
+   "label": "money.js:326 100 -> 101",
    "old": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100",
    "new": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate < 101"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:287 100 -> 99",
+   "label": "money.js:326 100 -> 99",
    "old": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate < 100",
    "new": "l || months <= 0 || months > 1200 || !(rate >= 0 && rate < 99"
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:302 === -> !==",
-   "old": "  wordOf(next) === ",
-   "new": "  wordOf(next) !== "
+   "label": "money.js:334 !== -> ===",
+   "old": "(token.type !== ",
+   "new": "(token.type === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:302 === -> !==",
-   "old": "e' && wordOf(rest[1]) === ",
-   "new": "e' && wordOf(rest[1]) !== "
+   "label": "money.js:337 !== -> ===",
+   "old": "r.type !== ",
+   "new": "r.type === "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:328 + -> -",
+   "label": "money.js:337 + -> -",
+   "old": "(index + ",
+   "new": "(index - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:339 === -> !==",
+   "old": "= wordOf(next) === ",
+   "new": "= wordOf(next) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:339 === -> !==",
+   "old": "ar' && wordOf(rest[1]) === ",
+   "new": "ar' && wordOf(rest[1]) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:339 === -> !==",
+   "old": "' || wordOf(next) === ",
+   "new": "' || wordOf(next) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:339 === -> !==",
+   "old": "er' && wordOf(rest[1]) === ",
+   "new": "er' && wordOf(rest[1]) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:339 || -> &&",
+   "old": "r' && wordOf(rest[1]) === 'mois' || ",
+   "new": "r' && wordOf(rest[1]) === 'mois' && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 && -> ||",
+   "old": "?.type === 'qty' && ",
+   "new": "?.type === 'qty' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 && -> ||",
+   "old": "t.v === 1 && ",
+   "new": "t.v === 1 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 && -> ||",
+   "old": "t) === 'a' && ",
+   "new": "t) === 'a' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 || -> &&",
+   "old": "2000 || ",
+   "new": "2000 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 2592000 -> 2592001",
+   "old": "t.unit.size === 2592000",
+   "new": "t.unit.size === 2592001"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:340 2592000 -> 2591999",
+   "old": "t.unit.size === 2592000",
+   "new": "t.unit.size === 2591999"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 === -> !==",
+   "old": " deposits === ",
+   "new": " deposits !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 > -> >=",
+   "old": "ls > ",
+   "new": "ls >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 > -> >=",
+   "old": "ts > ",
+   "new": "ts >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 || -> &&",
+   "old": "ls > 1 || ",
+   "new": "ls > 1 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 || -> &&",
+   "old": "ts > 1 || ",
+   "new": "ts > 1 && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:357 + -> -",
+   "old": "s + ",
+   "new": "s - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:361 + -> -",
+   "old": "= (1 + ",
+   "new": "= (1 - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:361 - -> +",
+   "old": "2) - ",
+   "new": "2) + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:362 + -> -",
+   "old": "l * (1 + ",
+   "new": "l * (1 - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:362 * -> /",
+   "old": "tal * ",
+   "new": "tal / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 === -> !==",
+   "old": "y === ",
+   "new": "y !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 === -> !==",
+   "old": ": monthlyRate === ",
+   "new": ": monthlyRate !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 + -> -",
+   "old": "((1 + ",
+   "new": "((1 - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 - -> +",
+   "old": "** months - ",
+   "new": "** months + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 * -> /",
+   "old": "? monthly * ",
+   "new": "? monthly / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:363 * -> /",
+   "old": ": monthly * ",
+   "new": ": monthly / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:364 + -> -",
+   "old": "n + ",
+   "new": "n - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:367 + -> -",
    "old": "l + ",
    "new": "l - "
   },
   {
    "file": "src/core/money.js",
-   "label": "money.js:328 * -> /",
+   "label": "money.js:367 * -> /",
    "old": "+ monthly * ",
    "new": "+ monthly / "
   },
   {
-   "file": "src/core/quantity.js",
-   "label": "quantity.js:143 <= -> <",
-   "old": "[2]) <= ",
-   "new": "[2]) < "
+   "file": "src/core/money.js",
+   "label": "money.js:369 - -> +",
+   "old": "l - ",
+   "new": "l + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:380 === -> !==",
+   "old": "e(tokens, ctx) {\n    const list = tokens.filter(token => token.type === 'num');",
+   "new": "e(tokens, ctx) {\n    const list = tokens.filter(token => token.type !== 'num');"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:381 === -> !==",
+   "old": "es = tokens.filter(token => token.type === ",
+   "new": "es = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:381 && -> ||",
+   "old": "n => token.type === 'qty' && ",
+   "new": "n => token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:383 && -> ||",
+   "old": "r(token => token.type === 'word' && ",
+   "new": "r(token => token.type === 'word' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:383 && -> ||",
+   "old": "as(token.w) && ",
+   "new": "as(token.w) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 === -> !==",
+   "old": "1 || tokens.some(token => token.type === ",
+   "new": "1 || tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 === -> !==",
+   "old": "1 || tokens.some(token => token.type === 'pct' || token.type === ",
+   "new": "1 || tokens.some(token => token.type === 'pct' || token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 !== -> ===",
+   "old": "    if (list.length !== 1 || s",
+   "new": "    if (list.length === 1 || s"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 !== -> ===",
+   "old": "es.length !== ",
+   "new": "es.length === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 > -> >=",
+   "old": "ls.length > ",
+   "new": "ls.length >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:384 2 -> 1",
+   "old": "> 2",
+   "new": "> 1"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:387 * -> /",
+   "old": "s[0].v * ",
+   "new": "s[0].v / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:389 === -> !==",
+   "old": "s.map(token => (token.type === ",
+   "new": "s.map(token => (token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:389 === -> !==",
+   "old": "?.kind === ",
+   "new": "?.kind !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:392 === -> !==",
+   "old": "r = tokens.some(token => token.type === ",
+   "new": "r = tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:392 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:392 && -> ||",
+   "old": "r = tokens.some(token => token.type === 'word' && ",
+   "new": "r = tokens.some(token => token.type === 'word' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:392 && -> ||",
+   "old": "nd) && ",
+   "new": "nd) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:393 === -> !==",
+   "old": "')) || tokens.some(token => token.type === ",
+   "new": "')) || tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:393 || -> &&",
+   "old": "s')) || ",
+   "new": "s')) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:394 > -> >=",
+   "old": "y > ",
+   "new": "y >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:394 || -> &&",
+   "old": "med || ",
+   "new": "med && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:399 === -> !==",
+   "old": "].unit.kind === ",
+   "new": "].unit.kind !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:407 === -> !==",
+   "old": "o = tokens.filter(token => token.type === ",
+   "new": "o = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:408 === -> !==",
+   "old": "n = tokens.filter(token => token.type === ",
+   "new": "n = tokens.filter(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:408 === -> !==",
+   "old": "m' || token.type === ",
+   "new": "m' || token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:408 === -> !==",
+   "old": "m' || token.type === 'qty' || token.type === ",
+   "new": "m' || token.type === 'qty' || token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:408 || -> &&",
+   "old": "n.type === 'num' || ",
+   "new": "n.type === 'num' && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:408 || -> &&",
+   "old": "m' || token.type === 'qty' || ",
+   "new": "m' || token.type === 'qty' && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:409 !== -> ===",
+   "old": "n.length !== ",
+   "new": "n.length === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:409 > -> >=",
+   "old": "(ratio.length > ",
+   "new": "(ratio.length >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:409 && -> ||",
+   "old": "> 0 && ",
+   "new": "> 0 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:411 === -> !==",
+   "old": "o.length === ",
+   "new": "o.length !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:411 === -> !==",
+   "old": "n.length === ",
+   "new": "n.length !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:411 && -> ||",
+   "old": "o.length === 1 && ",
+   "new": "o.length === 1 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 === -> !==",
+   "old": "3 || tokens.some(token => token.type === ",
+   "new": "3 || tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 === -> !==",
+   "old": "3 || tokens.some(token => token.type === 'pct' || token.type === ",
+   "new": "3 || tokens.some(token => token.type === 'pct' || token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 === -> !==",
+   "old": "s' || token.type === ",
+   "new": "s' || token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 !== -> ===",
+   "old": "    if (list.length !== 3",
+   "new": "    if (list.length === 3"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 > -> >=",
+   "old": " ratio.length > ",
+   "new": " ratio.length >= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 3 -> 4",
+   "old": "!== 3",
+   "new": "!== 4"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:412 3 -> 2",
+   "old": "!== 3",
+   "new": "!== 2"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:418 === -> !==",
+   "old": "f = token => (token.type === ",
+   "new": "f = token => (token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:418 === -> !==",
+   "old": "f = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type === ",
+   "new": "f = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:419 === -> !==",
+   "old": "f(list[0]) === ",
+   "new": "f(list[0]) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:419 !== -> ===",
+   "old": "= kindOf(list[0]) !== ",
+   "new": "= kindOf(list[0]) === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:419 !== -> ===",
+   "old": "& kindOf(list[0]) !== ",
+   "new": "& kindOf(list[0]) === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 === -> !==",
+   "old": ") && list.length === ",
+   "new": ") && list.length !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 >= -> >",
+   "old": "s >= ",
+   "new": "s > "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 < -> <=",
+   "old": "s < ",
+   "new": "s <= "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": "< 2 && ",
+   "new": "< 2 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": ">= 1 && ",
+   "new": ">= 1 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": "ed) && ",
+   "new": "ed) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": "s')) && ",
+   "new": "s')) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": "3) && ",
+   "new": "3) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 && -> ||",
+   "old": "sked && ",
+   "new": "sked || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 || -> &&",
+   "old": "d) || ",
+   "new": "d) && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 2 -> 3",
+   "old": "s < 2",
+   "new": "s < 3"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 2 -> 1",
+   "old": "s < 2",
+   "new": "s < 1"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 3 -> 4",
+   "old": "h === 3",
+   "new": "h === 4"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:420 3 -> 2",
+   "old": "h === 3",
+   "new": "h === 2"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:423 === -> !==",
+   "old": "].type === ",
+   "new": "].type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:423 !== -> ===",
+   "old": "0].type !== ",
+   "new": "0].type === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:423 !== -> ===",
+   "old": "2].type !== ",
+   "new": "2].type === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:424 === -> !==",
+   "old": "t.map(token => (token.type === ",
+   "new": "t.map(token => (token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:427 - -> +",
+   "old": "]) - ",
+   "new": "]) + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:434 >= -> >",
+   "old": "= at >= ",
+   "new": "= at > "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:434 + -> -",
+   "old": "0 ? tokens[at + ",
+   "new": "0 ? tokens[at - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:438 - -> +",
+   "old": "n) - ",
+   "new": "n) + "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:439 === -> !==",
+   "old": "n = token => (token.type === ",
+   "new": "n = token => (token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:439 === -> !==",
+   "old": "n = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type === ",
+   "new": "n = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:439 + -> -",
+   "old": "n = token => (token.type === 'qty' ? token.unit.kind + ",
+   "new": "n = token => (token.type === 'qty' ? token.unit.kind - "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:444 && -> ||",
+   "old": "r(list[0]) && ",
+   "new": "r(list[0]) || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:446 !== -> ===",
+   "old": "n(list[0]) !== ",
+   "new": "n(list[0]) === "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:447 === -> !==",
+   "old": "n(list[0]) === ",
+   "new": "n(list[0]) !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:449 || -> &&",
+   "old": "rked || ",
+   "new": "rked && "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:450 * -> /",
+   "old": "b * ",
+   "new": "b / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:450 * -> /",
+   "old": "a * ",
+   "new": "a / "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:451 === -> !==",
+   "old": "a === ",
+   "new": "a !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:451 === -> !==",
+   "old": "b === ",
+   "new": "b !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:451 && -> ||",
+   "old": "a === 0 && ",
+   "new": "a === 0 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:451 && -> ||",
+   "old": "b === 0 && ",
+   "new": "b === 0 || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:469 === -> !==",
+   "old": "n = tokens.some(token => token.type === ",
+   "new": "n = tokens.some(token => token.type !== "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:470 && -> ||",
+   "old": "(token.type === 'word' && ",
+   "new": "(token.type === 'word' || "
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js:471 === -> !==",
+   "old": "& token.type === ",
+   "new": "& token.type !== "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:143 59 -> 60",
-   "old": "[2]) <= 59",
-   "new": "[2]) <= 60"
+   "label": "quantity.js:91 === -> !==",
+   "old": "aw === ",
+   "new": "aw !== "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:143 59 -> 58",
-   "old": "[2]) <= 59",
-   "new": "[2]) <= 58"
+   "label": "quantity.js:91 !== -> ===",
+   "old": "w !== ",
+   "new": "w === "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:147 * -> /",
+   "label": "quantity.js:101 === -> !==",
+   "old": "x === ",
+   "new": "x !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:101 && -> ||",
+   "old": "x.toLowerCase() && ",
+   "new": "x.toLowerCase() || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:101 && -> ||",
+   "old": "k' && ",
+   "new": "k' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:141 && -> ||",
+   "old": "sh && ",
+   "new": "sh || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:141 || -> &&",
+   "old": ") || ",
+   "new": ") && "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:149 + -> -",
+   "old": "3}$/.test(words[i + ",
+   "new": "3}$/.test(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:150 + -> -",
+   "old": "')) {\n            text += words[i + used];",
+   "new": "')) {\n            text += words[i - used];"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:151 + -> -",
+   "old": "')) {\n            text += words[i + used];\n            parts.push(words[i + used]);",
+   "new": "')) {\n            text += words[i + used];\n            parts.push(words[i - used]);"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:155 && -> ||",
+   "old": "d] ?? '') && ",
+   "new": "d] ?? '') || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:155 + -> -",
+   "old": "+$/.test(words[i + ",
+   "new": "+$/.test(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:156 + -> -",
+   "old": "t)) {\n            text += words[i + used];",
+   "new": "t)) {\n            text += words[i - used];"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:168 <= -> <",
+   "old": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 59)",
+   "new": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) < 59)"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:168 && -> ||",
+   "old": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 59)",
+   "new": "h(\\d{1,2})$/.exec(word);\n    if (match || Number(match[2]) <= 59)"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:168 59 -> 60",
+   "old": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 59)",
+   "new": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 60)"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:168 59 -> 58",
+   "old": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 59)",
+   "new": "h(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 58)"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:169 + -> -",
+   "old": "[Number(match[1]) * 3600 + ",
+   "new": "[Number(match[1]) * 3600 - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:169 * -> /",
+   "old": "        return [Number(match[1]) * 3",
+   "new": "        return [Number(match[1]) / 3"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:169 * -> /",
+   "old": "[Number(match[1]) * 3600 + Number(match[2]) * ",
+   "new": "[Number(match[1]) * 3600 + Number(match[2]) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:172 && -> ||",
+   "old": "n(\\d{1,2})$/.exec(word);\n    if (match && Number(match[2]) <= 59)",
+   "new": "n(\\d{1,2})$/.exec(word);\n    if (match || Number(match[2]) <= 59)"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:173 + -> -",
+   "old": "1]) * 60 + ",
+   "new": "1]) * 60 - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:173 * -> /",
+   "old": "        return [Number(match[1]) * 6",
+   "new": "        return [Number(match[1]) / 6"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:176 * -> /",
    "old": "[toNumber(match[1]) * ",
    "new": "[toNumber(match[1]) / "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:154 2 -> 3",
+   "label": "quantity.js:179 + -> -",
+   "old": "it = UNITS.get(words[i + ",
+   "new": "it = UNITS.get(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:180 !== -> ===",
+   "old": "nd !== ",
+   "new": "nd === "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:180 > -> >=",
+   "old": "e > ",
+   "new": "e >= "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:180 || -> &&",
+   "old": "it || ",
+   "new": "it && "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:180 || -> &&",
+   "old": "e' || ",
+   "new": "e' && "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:180 3600 -> 3599",
+   "old": "> 3600",
+   "new": "> 3599"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:182 * -> /",
+   "old": "d) * ",
+   "new": "d) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:183 2 -> 3",
    "old": "d = 2",
    "new": "d = 3"
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:154 2 -> 1",
+   "label": "quantity.js:183 2 -> 1",
    "old": "d = 2",
    "new": "d = 1"
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:156 <= -> <",
+   "label": "quantity.js:185 >= -> >",
+   "old": " >= ",
+   "new": " > "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:185 <= -> <",
    "old": " 2]) <= ",
    "new": " 2]) < "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:156 && -> ||",
+   "label": "quantity.js:185 && -> ||",
    "old": "60 && ",
    "new": "60 || "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:156 && -> ||",
-   "old": "') && ",
-   "new": "') || "
+   "label": "quantity.js:185 && -> ||",
+   "old": "2] ?? '') && ",
+   "new": "2] ?? '') || "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:156 59 -> 60",
+   "label": "quantity.js:185 + -> -",
+   "old": "2}$/.test(words[i + ",
+   "new": "2}$/.test(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:185 + -> -",
+   "old": "& Number(words[i + ",
+   "new": "& Number(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:185 60 -> 61",
+   "old": "= 60",
+   "new": "= 61"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:185 59 -> 60",
    "old": " 2]) <= 59",
    "new": " 2]) <= 60"
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:156 59 -> 58",
+   "label": "quantity.js:185 59 -> 58",
    "old": " 2]) <= 59",
    "new": " 2]) <= 58"
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:157 + -> -",
+   "label": "quantity.js:186 + -> -",
    "old": "xt = UNITS.get(words[i + ",
    "new": "xt = UNITS.get(words[i - "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:159 && -> ||",
+   "label": "quantity.js:187 === -> !==",
+   "old": "it.size === ",
+   "new": "it.size !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:187 3600 -> 3601",
+   "old": "== 3600",
+   "new": "== 3601"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:187 3600 -> 3599",
+   "old": "== 3600",
+   "new": "== 3599"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:188 === -> !==",
+   "old": "xt.kind === ",
+   "new": "xt.kind !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:188 === -> !==",
+   "old": "xt.size === ",
+   "new": "xt.size !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:188 && -> ||",
    "old": "t.kind === 'time' && ",
    "new": "t.kind === 'time' || "
   },
   {
    "file": "src/core/quantity.js",
-   "label": "quantity.js:246 2 -> 1",
+   "label": "quantity.js:188 || -> &&",
+   "old": "xt || ",
+   "new": "xt && "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:189 + -> -",
+   "old": "= Number(words[i + ",
+   "new": "= Number(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:189 * -> /",
+   "old": " 2]) * ",
+   "new": " 2]) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:204 !== -> ===",
+   "old": "t !== ",
+   "new": "t === "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:204 || -> &&",
+   "old": "g' || ",
+   "new": "g' && "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:206 !== -> ===",
+   "old": "rd !== ",
+   "new": "rd === "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:207 === -> !==",
+   "old": "h === ",
+   "new": "h !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:212 < -> <=",
+   "old": "    for (let i = 0; i < w",
+   "new": "    for (let i = 0; i <= w"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:221 * -> /",
+   "old": " Number(match[1]) * ",
+   "new": " Number(match[1]) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:221 * -> /",
+   "old": " Number(match[1]) * 3600 + Number(match[2]) * ",
+   "new": " Number(match[1]) * 3600 + Number(match[2]) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:230 * -> /",
+   "old": " toNumber(match[1]) * ",
+   "new": " toNumber(match[1]) / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:235 && -> ||",
+   "old": ")) && ",
+   "new": ")) || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:239 + -> -",
+   "old": " = words[i + ",
+   "new": " = words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:243 + -> -",
+   "old": "e});\n                i += used + 1;",
+   "new": "e});\n                i += used - 1;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:244 === -> !==",
+   "old": "t === ",
+   "new": "t !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:244 === -> !==",
+   "old": "] === ",
+   "new": "] !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:244 && -> ||",
+   "old": "r' && ",
+   "new": "r' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:244 + -> -",
+   "old": "& words[i + ",
+   "new": "& words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:244 + -> -",
+   "old": "] + ",
+   "new": "] - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:246 + -> -",
+   "old": "                i += used + 2",
+   "new": "                i += used - 2"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:249 + -> -",
+   "old": ")});\n                i += used + 1;",
+   "new": ")});\n                i += used - 1;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:258 === -> !==",
+   "old": ": word === ",
+   "new": ": word !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:261 + -> -",
+   "old": ": UNITS.get(words[i + ",
+   "new": ": UNITS.get(words[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:262 2 -> 1",
+   "old": ")});\n            i += 2;",
+   "new": ")});\n            i += 1;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:274 < -> <=",
+   "old": "    for (let i = 0; i < tokens.length;",
+   "new": "    for (let i = 0; i <= tokens.length;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 === -> !==",
+   "old": "]?.type === ",
+   "new": "]?.type !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 === -> !==",
+   "old": "?.type === 'op' && tokens[i + 1].op === ",
+   "new": "?.type === 'op' && tokens[i + 1].op !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 && -> ||",
+   "old": "?.type === 'op' && ",
+   "new": "?.type === 'op' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 + -> -",
+   "old": "= tokens[i + ",
+   "new": "= tokens[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 + -> -",
+   "old": "?.type === 'op' && tokens[i + ",
+   "new": "?.type === 'op' && tokens[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:276 + -> -",
+   "old": "? tokens[i + ",
+   "new": "? tokens[i - "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 === -> !==",
+   "old": "  if (token.type === ",
+   "new": "  if (token.type !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 === -> !==",
+   "old": "  if (token.type === 'qty' && per?.type === ",
+   "new": "  if (token.type === 'qty' && per?.type !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 === -> !==",
+   "old": "d?.kind === ",
+   "new": "d?.kind !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 === -> !==",
+   "old": "it.kind === ",
+   "new": "it.kind !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 <= -> <",
+   "old": "e <= ",
+   "new": "e < "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 && -> ||",
+   "old": "  if (token.type === 'qty' && ",
+   "new": "  if (token.type === 'qty' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 && -> ||",
+   "old": "  if (token.type === 'qty' && per?.type === 'word' && ",
+   "new": "  if (token.type === 'qty' && per?.type === 'word' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 && -> ||",
+   "old": "?.kind === 'time' && ",
+   "new": "?.kind === 'time' || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 && -> ||",
+   "old": "00 && ",
+   "new": "00 || "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:278 3600 -> 3599",
+   "old": "<= 3600",
+   "new": "<= 3599"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:280 2 -> 3",
+   "old": "}`}});\n            i += 2;",
+   "new": "}`}});\n            i += 3;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:280 2 -> 1",
    "old": "}`}});\n            i += 2;",
    "new": "}`}});\n            i += 1;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:283 2 -> 3",
+   "old": "s`}});\n            i += 2;",
+   "new": "s`}});\n            i += 3;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:297 - -> +",
+   "old": " - ",
+   "new": " + "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:298 === -> !==",
+   "old": "i].type === ",
+   "new": "i].type !== "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:306 2 -> 3",
+   "old": "s = 2",
+   "new": "s = 3"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:306 2 -> 1",
+   "old": "s = 2",
+   "new": "s = 1"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:307 * -> /",
+   "old": "s}).format(Math.round(value * ",
+   "new": "s}).format(Math.round(value / "
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "quantity.js:312 * -> /",
+   "old": "2}).format(Math.round(value * ",
+   "new": "2}).format(Math.round(value / "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:17 === -> !==",
+   "old": "?.type === ",
+   "new": "?.type !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 === -> !==",
+   "old": "n.type === ",
+   "new": "n.type !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 === -> !==",
+   "old": "d === ",
+   "new": "d !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:20 && -> ||",
+   "old": "' && ",
+   "new": "' || "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:28 > -> >=",
+   "old": "rs > ",
+   "new": "rs >= "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 === -> !==",
+   "old": "es === ",
+   "new": "es !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 === -> !==",
+   "old": "& seconds === ",
+   "new": "& seconds !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:29 && -> ||",
+   "old": "0 && ",
+   "new": "0 || "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:31 === -> !==",
+   "old": "n seconds === ",
+   "new": "n seconds !== "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:33 > -> >=",
+   "old": "es > ",
+   "new": "es >= "
+  },
+  {
+   "file": "src/core/answers.js",
+   "label": "answers.js:41 >= -> >",
+   "old": "d >= ",
+   "new": "d > "
   }
  ]
 }

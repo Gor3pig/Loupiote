@@ -825,8 +825,8 @@
   {
    "file": "src/core/query-history.js",
    "label": "an empty search is remembered",
-   "old": "        if (text === '')\n            return;\n        if (this.#entries[0] === text)",
-   "new": "        if (this.#entries[0] === text)"
+   "old": "        if (text === '' || isHealthQuery(text))\n            return;",
+   "new": "        if (isHealthQuery(text))\n            return;"
   },
   {
    "file": "src/core/query-history.js",
