@@ -22,8 +22,8 @@
   {
    "file": "src/extension.js",
    "label": "a late timer is not said as late",
-   "old": "notify: (timer, {late}) => this.#timerEnded(timer, late),",
-   "new": "notify: (timer) => this.#timerEnded(timer, false),"
+   "old": "notify: (timer, {late}) => this.#timerEnded(timer, late, settings.get_boolean('timer-sound')),",
+   "new": "notify: (timer) => this.#timerEnded(timer, false, settings.get_boolean('timer-sound')),"
   },
   {
    "file": "src/extension.js",
@@ -36,6 +36,48 @@
    "label": "the timer source is not always started",
    "old": "const ALWAYS = Object.freeze(['web', 'timer']);",
    "new": "const ALWAYS = Object.freeze(['web']);"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "a timer that ended long ago rings",
+   "old": "const rings = withSound && !late;",
+   "new": "const rings = withSound;"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the sound setting is ignored",
+   "old": "const rings = withSound && !late;",
+   "new": "const rings = !late;"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the sound setting is not read",
+   "old": "settings.get_boolean('timer-sound')",
+   "new": "true"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the notifications stay after the extension is off",
+   "old": "            disposables.add(() => compat.removeNotifications());\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the notification has no icon",
+   "old": "        ...iconName ? {iconName} : {},\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the notification has no sound",
+   "old": "        ...soundName ? {sound: new MessageTray.Sound(null, soundName)} : {},\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the source of the notifications is not destroyed",
+   "old": "    source?.destroy();\n",
+   "new": ""
   }
  ]
 }

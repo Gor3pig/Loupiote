@@ -3449,6 +3449,36 @@
    "label": "a secondary action is asked for by id even when none is named",
    "old": "const action = id === null ? actions[0] :",
    "new": "const action = id === 'x' ? actions[0] :"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a result with nothing to open still has Open",
+   "old": "item.result?.noOpenAction !== true",
+   "new": "item.result?.noOpenAction === true"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "Open stays in the menu of a result with nothing to open",
+   "old": "return actions.filter(action => action.id !== 'open');",
+   "new": "return actions;"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "a tip goes above its row when there is no room below",
+   "old": "below + tip.height <= bottom ? below : row.y - TIP_GAP - tip.height",
+   "new": "below + tip.height <= bottom ? row.y - TIP_GAP - tip.height : below"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "a tip leaves the screen on the right",
+   "old": "area.x + area.width - TIP_EDGE - tip.width",
+   "new": "area.x + area.width - TIP_EDGE"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "a tip leaves the screen on the left",
+   "old": "between(row.x, area.x + TIP_EDGE,",
+   "new": "between(row.x, area.x,"
   }
  ]
 }

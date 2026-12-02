@@ -731,6 +731,12 @@
    "label": "the start action is not the one that starts",
    "old": "if (item.result.data?.action === 'start')\n            return [{label: _('Start')",
    "new": "if (item.result.data?.action !== 'start')\n            return [{label: _('Start')"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "a running timer can be opened",
+   "old": "noOpenAction: true,",
+   "new": ""
   }
  ]
 }

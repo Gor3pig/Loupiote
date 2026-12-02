@@ -227,6 +227,12 @@
    "label": "the menu of the magnifier does not show the shortcut",
    "old": "        this._showShortcut?.(text);",
    "new": "        void text;"
+  },
+  {
+   "file": "src/shell/indicator.js",
+   "label": "the top bar menu has no entry for the guide",
+   "old": "        this.menu.addMenuItem(guide);\n",
+   "new": ""
   }
  ]
 }

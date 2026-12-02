@@ -1438,6 +1438,66 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the tip comes at once",
+   "old": "const TIP_DELAY_MS = 700;",
+   "new": "const TIP_DELAY_MS = 50;",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a tip for a folder that is not cut",
+   "old": "row.mapped && label.get_layout().is_ellipsized()",
+   "new": "row.mapped",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the date and size may be cut",
+   "old": "tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;",
+   "new": "tail.clutter_text.ellipsize = Pango.EllipsizeMode.END;",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the folder is cut at its end",
+   "old": "head.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;",
+   "new": "head.clutter_text.ellipsize = Pango.EllipsizeMode.END;",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the tip stays when the list changes",
+   "old": "    clear() {\n        this.hideTip();\n",
+   "new": "    clear() {\n",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

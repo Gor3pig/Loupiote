@@ -39,14 +39,14 @@
   {
    "file": "src/core/file-info.js",
    "label": "file-info.js:16 - -> +",
-   "old": "h - ",
-   "new": "h + "
+   "old": "h - 1, day",
+   "new": "h + 1, day"
   },
   {
    "file": "src/core/file-info.js",
    "label": "file-info.js:28 || -> &&",
-   "old": " || ",
-   "new": " && "
+   "old": " || !Number.isFinite(now)",
+   "new": " && !Number.isFinite(now)"
   },
   {
    "file": "src/core/file-info.js",
@@ -135,8 +135,32 @@
   {
    "file": "src/providers/files-query.js",
    "label": "the menu says the date under the file",
-   "old": "...extra ? {menuSubtitle: displayFolder(row.url, home)} : {},",
+   "old": "...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra} : {},",
    "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the line tells its tail",
+   "old": ", subtitleTail: extra",
+   "new": ""
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "a tail alone is not a cut",
+   "old": "subtitle.length === suffix.length",
+   "new": "subtitle.length !== suffix.length"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "a line without its tail is not cut",
+   "old": "!subtitle.endsWith(suffix)",
+   "new": "subtitle.endsWith(suffix)"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the head is the folder",
+   "old": "subtitle.slice(0, subtitle.length - suffix.length)",
+   "new": "subtitle"
   }
  ]
 }
