@@ -73,7 +73,7 @@ Luciole ignores capitals and accents, and understands initials and letters in or
 
 Files and folders come from the index GNOME already keeps (the file search service of the desktop, the one Files and the Activities search use). Luciole does not index anything by itself.
 
-Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes).
+Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes). When the folder is too long for the line, its middle is shortened so that the date and the size always stay readable; rest the pointer on the row for a moment to see the whole path.
 
 If the index does not know a file yet, it cannot be found: files and folders under the folders your search service watches (by default, your personal folder's usual places) are covered. See [Questions and answers](#questions-and-answers).
 
@@ -234,12 +234,12 @@ Luciole understands questions typed the way you would ask them, in English or in
 
 ## Timer
 
-Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), and press <kbd>Enter</kbd>: the timer starts and Luciole closes. When it ends, GNOME shows a notification. A timer lasts from 1 second to 24 hours, and ten can run at once.
+Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), and press <kbd>Enter</kbd>: the timer starts and Luciole closes. When it ends, GNOME shows a notification with an alarm icon and plays the alarm sound of your sound theme (you can turn the sound off in the preferences; it also follows GNOME's setting for event sounds). A timer lasts from 1 second to 24 hours, and ten can run at once.
 
 <img src="../../screenshots/timer.png" alt="A timer ready to start, with the time it will ring" width="400">
 
 - Type `timer` alone to see the timers that are running, with the time left.
-- The menu of a running timer (<kbd>Ctrl</kbd>+<kbd>K</kbd>) offers **Cancel the Timer**.
+- The menu of a running timer (<kbd>Ctrl</kbd>+<kbd>K</kbd>) holds only **Cancel the Timer**: a running timer has nothing to open.
 - Timers survive logging out and in. One that ended while the session was locked or closed is announced when you come back, once.
 
 ## Quick settings, Settings and system actions
@@ -267,11 +267,11 @@ Type <kbd>:</kbd> and a word: `:heart`, `:arrow`, `:euro`. A grid appears: <kbd>
 
 ## Preferences
 
-Open them from Extensions › Luciole, with a right click on the magnifier in the top bar, or with `gnome-extensions prefs luciole@gor3pig.github.io`.
+Open them from Extensions › Luciole, with a right click on the magnifier in the top bar (its menu also opens this guide), or with `gnome-extensions prefs luciole@gor3pig.github.io`.
 
 ### General
 
-The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default).
+The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers.
 
 ### Appearance
 

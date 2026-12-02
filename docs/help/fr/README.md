@@ -73,7 +73,7 @@ Luciole ignore les majuscules et les accents, et comprend les initiales et les l
 
 Les fichiers et les dossiers viennent de l’index que GNOME tient déjà (le service de recherche de fichiers du bureau, celui de Fichiers et de la recherche des Activités). Luciole n’indexe rien elle-même.
 
-Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets).
+Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; laissez le pointeur un instant sur la rangée pour voir le chemin complet.
 
 Si l’index ne connaît pas encore un fichier, il ne peut pas être trouvé. Voir [Questions et réponses](#questions-et-réponses).
 
@@ -234,12 +234,12 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 
 ## Minuteur
 
-Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `timer`), puis appuyez sur <kbd>Entrée</kbd> : le minuteur démarre et Luciole se ferme. À la fin, GNOME affiche une notification. Un minuteur dure de 1 seconde à 24 heures, et dix peuvent tourner en même temps.
+Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `timer`), puis appuyez sur <kbd>Entrée</kbd> : le minuteur démarre et Luciole se ferme. À la fin, GNOME affiche une notification avec une icône d’alarme et joue le son de réveil de votre thème de sons (vous pouvez couper le son dans les préférences ; il suit aussi le réglage de GNOME pour les sons d’événements). Un minuteur dure de 1 seconde à 24 heures, et dix peuvent tourner en même temps.
 
 <img src="../../screenshots/timer.fr.png" alt="Un minuteur prêt à démarrer, avec l’heure à laquelle il sonnera" width="400">
 
 - Tapez `minuteur` seul pour voir les minuteurs en cours, avec le temps restant.
-- Le menu d’un minuteur en cours (<kbd>Ctrl</kbd>+<kbd>K</kbd>) propose **Annuler le minuteur**.
+- Le menu d’un minuteur en cours (<kbd>Ctrl</kbd>+<kbd>K</kbd>) ne propose que **Annuler le minuteur** : un minuteur en cours n’a rien à ouvrir.
 - Les minuteurs survivent à une fermeture et une réouverture de session. Un minuteur arrivé à échéance pendant que la session était verrouillée ou fermée est annoncé à votre retour, une seule fois.
 
 ## Réglages rapides, Paramètres et actions du système
@@ -267,11 +267,11 @@ Tapez <kbd>:</kbd> et un mot : `:coeur`, `:flèche`, `:euro`. Une grille appara�
 
 ## Préférences
 
-Ouvrez-les par Extensions › Luciole, par un clic droit sur la loupe de la barre du haut, ou avec `gnome-extensions prefs luciole@gor3pig.github.io`. La première ligne de la page **Général** ouvre ce guide.
+Ouvrez-les par Extensions › Luciole, par un clic droit sur la loupe de la barre du haut (son menu ouvre aussi ce guide), ou avec `gnome-extensions prefs luciole@gor3pig.github.io`. La première ligne de la page **Général** ouvre ce guide.
 
 ### Général
 
-Le raccourci qui ouvre Luciole ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut).
+Le raccourci qui ouvre Luciole ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs.
 
 ### Apparence
 
