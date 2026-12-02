@@ -229,6 +229,17 @@ export function ensureVisible(scrollView, actor) {
     ensureActorVisibleInScrollView(scrollView, actor);
 }
 
+/** Opens an address (http or https) with the user's browser, from GNOME's launch context. A failure is told to `onError`. */
+export function openUri(uri, onError) {
+    Gio.AppInfo.launch_default_for_uri_async(uri, global.create_app_launch_context(0, -1), null, (_source, result) => {
+        try {
+            Gio.AppInfo.launch_default_for_uri_finish(result);
+        } catch (error) {
+            onError?.(error);
+        }
+    });
+}
+
 /** Puts a text on the clipboard. Luciole only ever writes to it; it never reads it. */
 export function copyText(text) {
     St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);

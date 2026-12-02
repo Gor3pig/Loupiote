@@ -1,9 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import GLib from 'gi://GLib';
+
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {Disposables} from './core/disposables.js';
+import {helpUrl} from './core/help-url.js';
 import {createLogger} from './core/log.js';
 import {ProviderRegistry, withFollowers} from './core/registry.js';
 import {SearchController} from './core/session.js';
@@ -112,6 +115,8 @@ export default class LucioleExtension extends Extension {
                 gettext: this.gettext.bind(this),
                 onOpen: toggle,
                 onPreferences: () => this.openPreferences(),
+                onGuide: () => compat.openUri(helpUrl(GLib.get_language_names()),
+                    error => log.error('could not open the user guide', error)),
             });
             disposables.add(() => {
                 this._topBar = null;

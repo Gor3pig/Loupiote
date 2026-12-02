@@ -15,7 +15,7 @@ const ROLE = 'luciole';
 
 const TopBarButton = GObject.registerClass(
 class LucioleTopBarButton extends PanelMenu.Button {
-    _init({gettext, onOpen, onPreferences}) {
+    _init({gettext, onOpen, onPreferences, onGuide}) {
         const _ = gettext;
         super._init(0.5, 'Luciole');
         this.add_style_class_name('luciole-top-bar-button');
@@ -41,6 +41,9 @@ class LucioleTopBarButton extends PanelMenu.Button {
         const preferences = new PopupMenu.PopupMenuItem(_('Preferences'));
         preferences.connect('activate', () => onPreferences());
         this.menu.addMenuItem(preferences);
+        const guide = new PopupMenu.PopupMenuItem(_('User Guide'));
+        guide.connect('activate', () => onGuide());
+        this.menu.addMenuItem(guide);
     }
 
     setShortcut(text) {
@@ -50,7 +53,7 @@ class LucioleTopBarButton extends PanelMenu.Button {
 
 /**
  * The magnifier of Luciole in the top bar, shown while the setting `show-indicator` is on: a click
- * opens Luciole, a right click shows a menu to open it or its preferences.
+ * opens Luciole, a right click shows a menu to open it, its preferences or its user guide.
  */
 export class TopBarIndicator {
     #settings;
@@ -58,6 +61,7 @@ export class TopBarIndicator {
     #log;
     #onOpen;
     #onPreferences;
+    #onGuide;
     #button = null;
 
     /**
@@ -67,14 +71,16 @@ export class TopBarIndicator {
      * @param {object} options.log
      * @param {() => void} options.onOpen - what the shortcut does
      * @param {() => void} options.onPreferences
+     * @param {() => void} options.onGuide - shows the user guide
      * @param {import('../core/disposables.js').Disposables} options.disposables
      */
-    constructor({settings, gettext, log, onOpen, onPreferences, disposables}) {
+    constructor({settings, gettext, log, onOpen, onPreferences, onGuide, disposables}) {
         this.#settings = settings;
         this.#gettext = gettext;
         this.#log = log;
         this.#onOpen = onOpen;
         this.#onPreferences = onPreferences;
+        this.#onGuide = onGuide;
         disposables.connect(settings, 'changed::show-indicator', () => this.#sync());
         disposables.connect(settings, 'changed::toggle-shortcut', () => this.#showShortcut());
         disposables.add(() => this.#remove());
@@ -94,6 +100,7 @@ export class TopBarIndicator {
                     gettext: this.#gettext,
                     onOpen: () => this.#log.guard('opening from the top bar', () => this.#onOpen()),
                     onPreferences: () => this.#log.guard('opening the preferences', () => this.#onPreferences()),
+                    onGuide: () => this.#log.guard('opening the user guide', () => this.#onGuide()),
                 });
                 this.#button = button;
                 this.#showShortcut();
