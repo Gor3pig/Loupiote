@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:56+0100\n"
+"POT-Creation-Date: 2026-12-02 19:16+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -838,7 +838,8 @@ msgid ""
 "Rings with the notification when a timer ends. No effect when event sounds "
 "are off in GNOME"
 msgstr ""
-"Sonne avec la notification à la fin d'un minuteur. Sans effet si les sons d'événements sont coupés dans GNOME"
+"Sonne avec la notification à la fin d'un minuteur. Sans effet si les sons "
+"d'événements sont coupés dans GNOME"
 
 #: src/prefs.js
 msgid "Animations"
@@ -856,7 +857,7 @@ msgstr ""
 msgid "General"
 msgstr "Général"
 
-#: src/prefs.js
+#: src/prefs.js src/shell/indicator.js
 msgid "User Guide"
 msgstr "Guide d’utilisation"
 
