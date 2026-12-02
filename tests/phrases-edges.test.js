@@ -436,3 +436,12 @@ test('a span of the same month in two years says both years', () => {
     assertEquals(plain(ask('jours ouvrés du 1/03/2026 au 31/03/2027').detail).startsWith('du lundi 2 mars 2026 au'), false, 'the first day is not told from its month alone');
     assert(plain(ask('jours ouvrés du 1/03/2026 au 31/03/2027').detail).includes('2026'), 'the year of the first day');
 });
+
+test('two days of a span without their year are of this year, even when the first has gone by', () => {
+    const now = Date.UTC(2026, 11, 2, 9);
+    const said = phrase => evaluateSentence(phrase, {now, zone: 'Europe/Paris', locale: 'fr-FR'})?.result.replace(/[\u00a0\u202f]/g, ' ');
+    assertEquals(said('du 1/11 au 15/12'), '44 jours');
+    assertEquals(said('jours entre le 20/11 et le 5/12'), '15 jours');
+    assertEquals(said('du 15/12 au 10/01'), '26 jours');
+    assert(evaluateSentence('du 1/11 au 15/12', {now, zone: 'Europe/Paris', locale: 'fr-FR'}).detail.includes('2026'), 'this year');
+});

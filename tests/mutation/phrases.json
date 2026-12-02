@@ -4571,6 +4571,12 @@
    "label": "natural.js:102 !== -> ===",
    "old": "e !== ",
    "new": "e === "
+  },
+  {
+   "file": "src/core/calendar.js",
+   "label": "a span without years starts at the next one to come, not this year's",
+   "old": "start = resolveDate(a, ctx.today, utc(partsOf(ctx.today)[0], 1, 1));",
+   "new": "start = resolveDate(a, ctx.today);"
   }
  ]
 }

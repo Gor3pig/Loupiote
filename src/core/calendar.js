@@ -183,7 +183,7 @@ const BETWEEN_WORDS = set('depuis', 'jusqu\'', 'jusqua', 'vers', 'en', 'nb', 'no
 const BETWEEN_ASKED = set('depuis', 'vers', 'entre', 'between', 'du', 'from', 'jours', 'days', 'ecart', 'difference', 'semaines', 'weeks');
 const UNTIL_ASKED = set('jusqu\'', 'until', 'till', 'avant', 'before');
 
-// Two dates in order: the first one to come, then the second from the first on.
+// Two dates in order: the first of this year (or the first one to come, with a year given to the other), then the second from the first on.
 function twoDates([a, b], ctx) {
     let start;
     if ((a.y === null || a.y === undefined) && b.y !== null && b.y !== undefined && b.offset === undefined) {
@@ -191,6 +191,9 @@ function twoDates([a, b], ctx) {
         start = resolveDate({...a, y: b.y}, ctx.today);
         if (start > end)
             start = resolveDate({...a, y: b.y - 1}, ctx.today);
+    } else if (typeof a.y !== 'number' && !Number.isFinite(a.offset)) {
+        // Two days of a span, no year: this year's first one, even when it has gone by ("du 1/12 au 31/12" on the 2nd).
+        start = resolveDate(a, ctx.today, utc(partsOf(ctx.today)[0], 1, 1));
     } else {
         start = resolveDate(a, ctx.today);
     }
