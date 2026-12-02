@@ -16,7 +16,7 @@ settings and answers are there.
 
 **English** · [Français](README.fr.md)
 
-[Features](#features) · [Principles](#principles) · [Installation](#installation) · [Keyboard](#keyboard) · [Privacy](#privacy) · [Development](#development)
+[Features](#features) · [Guide](docs/help/en/README.md) · [Principles](#principles) · [Installation](#installation) · [Keyboard](#keyboard) · [Privacy](#privacy) · [Development](#development)
 
 <img src="docs/screenshots/search.png" alt="Luciole showing applications and files for a few letters" width="720">
 
@@ -38,7 +38,7 @@ open, and it looks like the rest of your desktop.
 <td width="33%" valign="top">
 
 **Search**<br>Applications and files side by side, accents and case ignored, initials and
-letters in order understood.
+letters in order understood. Each file shows its folder, when it changed and how big it is.
 
 </td>
 <td width="33%" valign="top">
@@ -50,13 +50,31 @@ search to one type of file.
 </td>
 <td width="33%" valign="top">
 
-**Calculate**<br>`2+2*3`, `15% of 80`, `5 km in m`, `20 °C to °F`, and dates and time zones:
-`3pm Tokyo`, `in 45 days`, `days until Dec 25`, and networks: `192.168.1.0/24`, `2001:db8::/48`.
-Also questions in plain words, in English or French: `hours between 1:45pm and 6:30pm`,
-`days until Dec 25`, `week 12`, `working days between Dec 1 and Dec 31`, `holidays 2027`, `120 incl. tax to excl. tax`,
-`loan 200000 at 3.5% over 20 years`, `4 GB at 100 Mb/s`, `10 km in 52 min`, `42 in words`, `next full moon`.
-The answer comes first, and <kbd>Enter</kbd> copies it. A phrase that is not fully understood gives
-no answer, never a guess.
+**Calculate**<br>`2+2*3`, `5 km in m`, `3pm Tokyo`, `192.168.1.0/24`, and questions in plain words, in
+English or French: `hours between 1:45pm and 6:30pm`, `working days between Dec 1 and Dec 31`,
+`loan 200000 at 3.5% over 20 years`, `4 GB at 100 Mb/s`, `next full moon`… A phrase that is not
+fully understood gives no answer, never a guess.
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Timer**<br>`timer 10 min`, `timer 1h30 tea`: <kbd>Enter</kbd> starts it, GNOME tells you when
+it ends, even if you logged out in the meantime.
+
+</td>
+<td width="33%" valign="top">
+
+**Preview and act**<br><kbd>Space</kbd> previews a file; <kbd>Ctrl</kbd>+<kbd>K</kbd> or a right click
+opens its menu, as in Files: open with…, show in folder, properties (<kbd>Alt</kbd>+<kbd>Enter</kbd>),
+open it in your terminal, copy it.
+
+</td>
+<td width="33%" valign="top">
+
+**Remember**<br><kbd>↑</kbd> brings back your previous searches, and what you open often comes
+first. Optionally, Luciole also learns the results you choose twice.
 
 </td>
 </tr>
@@ -64,27 +82,7 @@ no answer, never a guess.
 <td width="33%" valign="top">
 
 **System**<br>Settings panels and the shell's own actions: lock, screenshot, restart… Nothing
-that ends your session is ever chosen for you.
-
-</td>
-<td width="33%" valign="top">
-
-**Preview and act**<br><kbd>Space</kbd> previews a file; <kbd>Ctrl</kbd>+<kbd>K</kbd> or a right click
-opens its menu, as in Files: open with…, show in folder, open it in your terminal, copy it.
-
-</td>
-<td width="33%" valign="top">
-
-**Remember**<br><kbd>↑</kbd> brings back your previous searches, and what you open often comes
-first.
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-**Quick settings**<br>`dark`, `do not disturb`, `night light`, `wifi`, `bluetooth`,
-`airplane`: the state is shown, <kbd>Enter</kbd> turns it.
+that ends your session is ever chosen for you. Quick settings (`dark`, `wifi`…) show their state.
 
 </td>
 <td width="33%" valign="top">
@@ -101,6 +99,8 @@ name, as in a terminal. `github.com` opens in your browser.
 </td>
 </tr>
 </table>
+
+Everything is explained, with examples, in the **[user guide](docs/help/en/README.md)**, which Luciole also opens from its preferences.
 
 <p align="center">
 <img src="docs/screenshots/sentence.png" alt="A question in plain words, answered in the field" width="400">
@@ -154,26 +154,18 @@ Then log out and back in, and enable it as above.
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | open or close Luciole (can be changed in the settings) |
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | move in the results · jump to the next section |
-| <kbd>Enter</kbd> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | open · show a file, selected, in its folder |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> at the end of the field, or a right click | the menu of the selected result (or of the one clicked) |
-| <kbd>Ctrl</kbd>+<kbd>C</kbd> | copy the selected file or folder, to paste it in Files |
+| <kbd>Enter</kbd> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> · <kbd>Alt</kbd>+<kbd>Enter</kbd> | open · show the file in its folder · its properties |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>, or a right click | the menu of the selected result |
 | <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the selected file |
-| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | everything, applications, files, folders, calculator, system, emoji |
-| <kbd>↑</kbd> in the empty field | a previous search |
-| <kbd>/</kbd> | a type of file: `/pdf`, `/images`, `/documents`, `/folders`… |
-| <kbd>:</kbd> | emoji and symbols (`:heart`); ↓ goes into the grid, then the four arrows go through it |
-| <kbd>~/</kbd> or a path, then <kbd>Tab</kbd> | complete a path |
 | <kbd>Esc</kbd> | clear the field, then close |
+
+All the keys are in the [guide](docs/help/en/README.md#keyboard-shortcuts).
 
 ## Settings
 
 `gnome-extensions prefs luciole@gor3pig.github.io`, or Extensions › Luciole, in three pages:
-**General** (the shortcut, the magnifier in the top bar, whether a result opens with a single or a double click, how many results
-each source shows, the terminal to open), **Appearance** (the theme, among "GNOME", which follows GNOME's accent colour,
-Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized and One Dark; how see-through the
-background is, with an optional blur; a dimmed background, animations) and **Search** (which sources
-are searched, the text of files and emoji among them, folders and file types to leave out, whether searches are remembered, with a button
-to forget them).
+**General**, **Appearance** (twelve themes, see-through window, blur) and **Search** (sources,
+exclusions, history, learning from your choices). The [guide](docs/help/en/README.md#preferences) describes each setting.
 
 <p align="center">
 <img src="docs/screenshots/themes.png" alt="Luciole in the Gruvbox theme" width="400">

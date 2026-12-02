@@ -26,6 +26,12 @@ export function helpItems(item, {canPreview, spacePreviews = true, gettext}) {
     // An emoji, in its grid: Enter copies it, the four arrows go through the grid.
     if (typeof item.result.glyph === 'string')
         return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '← → ↑ ↓'}];
+    // A timer: Enter starts the one offered; a running one has its menu (cancel) and nothing else.
+    if (item.providerId === 'timer') {
+        if (item.result.data?.action === 'start')
+            return [{label: _('Start'), key: _('Enter')}];
+        return item.result.data?.action === 'show' ? [{label: _('Actions'), key: _('Ctrl+K')}] : [];
+    }
     let open = _('Open');
     if (item.providerId === 'calc')
         open = _('Copy Result');

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:26+0100\n"
+"POT-Creation-Date: 2026-12-02 15:28+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -270,6 +270,18 @@ msgstr "Entrée"
 msgid "Copy"
 msgstr "Copier"
 
+#: src/core/help-bar.js
+msgid "Start"
+msgstr "Démarrer"
+
+#: src/core/help-bar.js
+msgid "Actions"
+msgstr "Actions"
+
+#: src/core/help-bar.js
+msgid "Ctrl+K"
+msgstr "Ctrl+K"
+
 #: src/core/help-bar.js src/core/session.js
 msgid "Open"
 msgstr "Ouvrir"
@@ -305,14 +317,6 @@ msgstr "Espace"
 #: src/core/help-bar.js src/providers/files-query.js
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
-
-#: src/core/help-bar.js
-msgid "Actions"
-msgstr "Actions"
-
-#: src/core/help-bar.js
-msgid "Ctrl+K"
-msgstr "Ctrl+K"
 
 #: src/core/ipcalc.js
 msgid "Usable address · 1 host"

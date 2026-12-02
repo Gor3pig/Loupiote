@@ -1,0 +1,340 @@
+# Luciole user guide
+
+*[Version française](../fr/README.md)*
+
+Luciole is a launcher for GNOME: press one shortcut, type a few letters, and applications, files, answers to calculations, emoji and system actions appear in a small window while you type. This guide shows how to use it, from the first search to the settings.
+
+<img src="../../screenshots/search.png" alt="Luciole showing the best match, an application and Settings panels for a few letters" width="720">
+
+## Contents
+
+**Discover**
+
+- [Getting started](#getting-started): install, open, search, close
+- [Searching](#searching): applications, files, folders, content, types of files
+- [Working with a result](#working-with-a-result): open, preview, menu of actions, copy
+
+**Use**
+
+- [Calculating](#calculating): operations, units, dates, and questions in plain words
+- [Timer](#timer): start a countdown and be told when it ends
+- [Quick settings, Settings and system actions](#quick-settings-settings-and-system-actions)
+- [Emoji and symbols](#emoji-and-symbols)
+- [Paths and web addresses](#paths-and-web-addresses)
+- [Remembering what you did](#remembering-what-you-did): previous searches, often-used results, learning from your choices
+
+**Go further**
+
+- [Preferences](#preferences): the three pages of settings
+- [Themes and look](#themes-and-look)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Privacy](#privacy)
+- [Questions and answers](#questions-and-answers)
+
+## Getting started
+
+> [!NOTE]
+> Luciole is an extension of GNOME Shell. There is nothing to start and nothing to keep open: once it is enabled, it is part of your desktop.
+
+### Install it
+
+1. Download `luciole@gor3pig.github.io.shell-extension.zip` from the [latest release](https://github.com/Gor3pig/Luciole/releases/latest).
+2. Install it:
+
+   ```sh
+   gnome-extensions install --force luciole@gor3pig.github.io.shell-extension.zip
+   ```
+
+3. Log out and back in (GNOME on Wayland loads new extensions at login), then enable it:
+
+   ```sh
+   gnome-extensions enable luciole@gor3pig.github.io
+   ```
+
+Luciole runs on GNOME Shell 50 and 51.
+
+### Open it, search, close it
+
+1. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, or click the magnifier in the top bar. You can change the shortcut in the [preferences](#preferences).
+2. Type a few letters. Results appear while you type, grouped in sections: **Top Hit**, **Applications**, **Files**, **Folders**, **Calculator**, **System**…
+3. Press <kbd>Enter</kbd> to open the highlighted result, or use <kbd>↑</kbd> and <kbd>↓</kbd> to choose another.
+4. Press <kbd>Esc</kbd> to clear the field, and <kbd>Esc</kbd> again to put everything away.
+
+> [!TIP]
+> <kbd>Tab</kbd> jumps to the next section, and <kbd>Ctrl</kbd>+<kbd>0</kbd> to <kbd>Ctrl</kbd>+<kbd>6</kbd> show one section only (see [Keyboard shortcuts](#keyboard-shortcuts)). The buttons under the field do the same with the mouse.
+
+## Searching
+
+### Applications and files side by side
+
+Luciole ignores capitals and accents, and understands initials and letters in order: `ff` finds *Firefox*, `ssh` finds *Secure Shell*. The best match comes first, under **Top Hit**.
+
+### Files and folders
+
+Files and folders come from the index GNOME already keeps (the file search service of the desktop, the one Files and the Activities search use). Luciole does not index anything by itself.
+
+Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes).
+
+If the index does not know a file yet, it cannot be found: files and folders under the folders your search service watches (by default, your personal folder's usual places) are covered. See [Questions and answers](#questions-and-answers).
+
+### Finding a document by what is inside
+
+With **Text in Files** turned on (see [Preferences](#preferences)), a document is also found by a word of its content. It appears in the **In Contents** section, with the passage where the word is, the words found in bold. A word of at least three letters is needed.
+
+<img src="../../screenshots/content.png" alt="Documents found by a word of their content" width="400">
+
+### Only one type of file
+
+Type <kbd>/</kbd> and a type, then your words: `/pdf invoice`, `/images holiday`. Typing <kbd>/</kbd> alone lists the types.
+
+| Type | What it covers |
+|---|---|
+| `/pdf` | PDF documents |
+| `/documents` (`/docs`) | PDF, OpenDocument, Word, Excel, PowerPoint, RTF |
+| `/images` (`/photos`) | PNG, JPEG, GIF, WebP, SVG, HEIC… |
+| `/text` | text, Markdown, CSV, HTML, JSON, configuration files… |
+| `/music` (`/audio`) | MP3, Ogg, FLAC, WAV… |
+| `/videos` | MP4, MKV, WebM… |
+| `/archives` (`/zip`) | zip and other archives |
+| `/folders` | folders only |
+
+The names also work in French (`/dossiers`, `/musique`…).
+
+### Leaving some places out
+
+In **Search** (see [Preferences](#preferences)) you can exclude folders (`node_modules` is excluded by default) and types of files, so that they never appear.
+
+## Working with a result
+
+### Open it
+
+<kbd>Enter</kbd> opens the highlighted result: an application starts, a file opens in its usual application, a folder in Files. With the mouse, a click opens it (or a double click, if you chose so in the preferences).
+
+### Preview a file
+
+<kbd>Space</kbd> (once you have moved with the arrows) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> previews the highlighted file in GNOME's previewer, if it is installed. Close the preview and Luciole is where you left it.
+
+### The menu of actions
+
+<kbd>Ctrl</kbd>+<kbd>K</kbd>, the <kbd>→</kbd> key at the end of the field, or a right click opens the menu of the result, as in Files:
+
+| Action | What it does |
+|---|---|
+| **Open** (<kbd>Enter</kbd>) | opens it |
+| **Open With…** | lets you choose the application |
+| **Preview** (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) | shows it in the previewer |
+| **Show in Folder** (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>) | opens Files with the file selected |
+| **Properties** (<kbd>Alt</kbd>+<kbd>Enter</kbd>) | shows the properties window of Files: name, type, size, dates, permissions |
+| **Open Its Folder in Terminal** | opens your terminal in the folder |
+| **Copy File** (<kbd>Ctrl</kbd>+<kbd>C</kbd>) | puts the file on the clipboard, ready to paste in Files |
+| **Copy Path**, **Copy Name** | puts the path or the name on the clipboard, as text |
+
+**Properties** appears only for a local file or folder, and only if Files answers.
+
+> [!NOTE]
+> Nothing is ever written to the clipboard unless you ask: <kbd>Enter</kbd> on an answer or an emoji copies it, and the actions above copy what they name.
+
+## Calculating
+
+Type a calculation, a conversion, a date or a question: the answer comes first, in the **Calculator** section. <kbd>Enter</kbd> copies it, and the menu (<kbd>Ctrl</kbd>+<kbd>K</kbd>) can also copy the whole calculation.
+
+<img src="../../screenshots/sentence.png" alt="A question in plain words, answered in the field" width="400">
+
+### Operations and units
+
+`2+2*3`, `(12+8)/4`, `15% of 80`, `sqrt(144)`; units: `5 km in m`, `20 °C to °F`, `3 lb in kg`, `90 km/h in m/s`, `10 acres in hectares`, `2.2 bar in psi`, `2000 kcal in kJ`.
+
+### Dates, hours and time zones
+
+| You type | You get |
+|---|---|
+| `3pm Tokyo` | the time here, and the gap |
+| `in 45 days` | the date |
+| `days until Dec 25` | the number of days, and in weeks |
+| `25/12` | the division **and**, below it, the date (December 25) |
+
+### Questions in plain words
+
+Luciole understands questions typed the way you would ask them, in English or in French. Capitals, accents, punctuation and a final `?` do not matter. A phrase that is not understood from its first word to its last gives **no answer** rather than a guess, and the other sections stay as they are.
+
+**Hours and durations**
+
+| You type | You get |
+|---|---|
+| `hours between 1:45pm and 6:30pm` | 4 h 45 min |
+| `from 10pm to 6am` | 8 h (past midnight) |
+| `1:45pm + 2h30` | 4:15 PM |
+| `1h20 + 45 min + 2h` | 4 h 05 min |
+| `1.75 h` | 1 h 45 min |
+| `until 6pm` | the time left |
+| `25% of 8 h`, `7h30 × 5` | 2 h, 37 h 30 min |
+
+**Dates and calendar**
+
+| You type | You get |
+|---|---|
+| `what day is Jul 14, 2027` | the day of the week, and the week number |
+| `week 12`, `current week` | from Monday to Sunday |
+| `Dec 25 + 45 days`, `Jan 15 + 2 months` | the date (Jan 31 + 1 month gives the end of February) |
+| `since Sep 1, 2020`, `age Mar 12, 1980` | years, months and days |
+| `days between Dec 3 and Dec 25` | 22 days (3 weeks and 1 day) |
+| `from Dec 1 to Dec 31` | without a year, both dates are of the current year |
+| `working days between Dec 1 and Dec 31` | working days, public holidays taken off |
+| `10 working days after Dec 3` | the date |
+| `holidays 2027`, `Easter 2027` | French public holidays (metropolitan France only) |
+
+**Money** (no currency conversion: a `€` you type is only repeated)
+
+| You type | You get |
+|---|---|
+| `120 incl. tax to excl. tax`, `100 excl. tax at 5.5%` | the amount with and without VAT (20 % by default) |
+| `89 minus 15%`, `from 80 to 95` | the new price, the change in % |
+| `split 87.50 between 4`, `tip 15% on 64` | the share each, the tip and the total |
+| `loan 200000 at 3.5% over 20 years` | monthly payment and cost of interest, before insurance |
+| `1000 at 3% for 10 years` | savings with compound interest |
+| `2.49 for 750 g per kg` | the price per kilo or per litre |
+| `3 for 12, 7 for ?` | rule of three |
+
+**Trips and data**
+
+| You type | You get |
+|---|---|
+| `4 GB at 100 Mb/s`, `1 TB in 2 h` | the time, or the speed |
+| `120 km at 90 km/h`, `250 km in 2h30` | the time, or the speed |
+| `10 km in 52 min`, `half marathon at 5:30` | pace per kilometre and speed |
+| `450 km at 6.5 L/100 at 1.85 per litre` | the fuel and its price |
+| `10 Mb/s for a month` | the volume of data |
+
+**Numbers and the rest**
+
+| You type | You get |
+|---|---|
+| `1990 in words` | the number in words (English and French) |
+| `MCMXC`, `1990 in Roman numerals` | Roman numerals, both ways |
+| `mean 12 15 9 18` | mean, sum, median, minimum, maximum |
+| `1920x1080 ratio`, `16:9 of 1280 wide` | the ratio, the other side |
+| `bmi 75 kg 1.80 m` | the body-mass index and its category (never kept in your history) |
+| `2000 W for 3 h at 0.25 per kWh` | the energy and its cost |
+| `12 V 2 A` | resistance and power (Ohm's law) |
+| `27 inches 2560x1440` | the pixel density |
+| `raid 5 4 disks of 4 TB` | usable capacity and failures tolerated |
+| `50 Wh at 10 W`, `20000 mAh 3.7 V` | battery life, energy |
+| `180 °C in thermostat`, `th 7` | oven thermostat, both ways |
+| `next full moon`, `moon on Dec 24` | the date and the phase |
+
+> [!NOTE]
+> In a session in English, `3/12` is read month first (March 12); in French, day first. Written with the name of the month (`Dec 3`), a date is never ambiguous.
+
+> [!NOTE]
+> The words alone do not trigger a calculation. `week`, `holidays` or `moon` alone stay a plain search, so that a file with that name is still found.
+
+### Networks
+
+`192.168.1.0/24`, `2001:db8::/48`: the usable range, the mask, the network and broadcast addresses, the number of addresses.
+
+## Timer
+
+Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), and press <kbd>Enter</kbd>: the timer starts and Luciole closes. When it ends, GNOME shows a notification. A timer lasts from 1 second to 24 hours, and ten can run at once.
+
+<img src="../../screenshots/timer.png" alt="A timer ready to start, with the time it will ring" width="400">
+
+- Type `timer` alone to see the timers that are running, with the time left.
+- The menu of a running timer (<kbd>Ctrl</kbd>+<kbd>K</kbd>) offers **Cancel the Timer**.
+- Timers survive logging out and in. One that ended while the session was locked or closed is announced when you come back, once.
+
+## Quick settings, Settings and system actions
+
+- **Quick settings**: `dark`, `do not disturb`, `night light`, `wifi`, `bluetooth`, `airplane`. The row shows the current state, and <kbd>Enter</kbd> turns it. The state is read only when your search is about it.
+- **Settings panels**: `display`, `sound`, `keyboard`… open the panel.
+- **System actions**: lock, screenshot, restart, log out, suspend, switch user, power off. Nothing that ends your session is ever chosen for you: Luciole offers the action, and the shell asks you to confirm the drastic ones itself.
+
+## Emoji and symbols
+
+Type <kbd>:</kbd> and a word: `:heart`, `:arrow`, `:euro`. A grid appears: <kbd>↓</kbd> goes into it, the four arrows go through it, and <kbd>Enter</kbd> copies the character. Search by the name in your language.
+
+<img src="../../screenshots/emoji.png" alt="The grid of emoji for “:heart”" width="400">
+
+## Paths and web addresses
+
+- A path (`~/Doc`, `/etc/ho`) lists the folder; <kbd>Tab</kbd> completes the name, as in a terminal. <kbd>Enter</kbd> opens the folder in Files.
+- A web address (`github.com`) offers to open it in your browser. Luciole itself never connects to anything.
+
+## Remembering what you did
+
+- <kbd>↑</kbd> in the empty field brings back your previous searches. **Remember Searches** in the preferences turns this on or off, and **Clear History** erases it.
+- What you open often comes first among results that match equally well.
+- **Learn From My Choices** (off by default, in **Search › History**): when you choose the same result twice for the same words, Luciole puts it first among the results that match equally well. It never adds or hides a result, never puts one ahead of a better match, and what it learned stays on your computer. **Clear History** erases it, and turning the option off erases it too.
+
+## Preferences
+
+Open them from Extensions › Luciole, with a right click on the magnifier in the top bar, or with `gnome-extensions prefs luciole@gor3pig.github.io`.
+
+### General
+
+The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default).
+
+### Appearance
+
+The [theme](#themes-and-look); the opacity of the window and an optional blur of what shows through, with its strength; whether the menu of actions is see-through; the backdrop that dims the rest of the screen (none, light, standard); animations.
+
+### Search
+
+Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether searches are remembered, with the button to forget them; learning from your choices.
+
+## Themes and look
+
+By default Luciole looks like the rest of your desktop and follows GNOME's light or dark style and its accent colour. Twelve themes are also offered (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, light and dark variants), and the window can be see-through, with a blur.
+
+<img src="../../screenshots/themes.png" alt="Luciole in the Gruvbox theme" width="400">
+
+## Keyboard shortcuts
+
+| Keys | What they do |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | open or close Luciole (can be changed in the preferences) |
+| <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | move in the results · jump to the next section |
+| <kbd>Enter</kbd> | open, copy the answer, turn the setting… |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | show the file in its folder |
+| <kbd>Alt</kbd>+<kbd>Enter</kbd> | the properties of the file |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> at the end of the field, or a right click | the menu of the result |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | copy the file or folder, to paste it in Files |
+| <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the file |
+| <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | everything, applications, files, folders, calculator, system, emoji |
+| <kbd>↑</kbd> in the empty field | a previous search |
+| <kbd>/</kbd> | a type of file: `/pdf`, `/images`… |
+| <kbd>:</kbd> | emoji and symbols |
+| <kbd>~/</kbd> or a path, then <kbd>Tab</kbd> | complete a path |
+| <kbd>Esc</kbd> | clear the field, then close |
+
+## Privacy
+
+- Nothing leaves your computer: no network access, no telemetry, no account.
+- What you type is reduced to plain words and given to the file index as a value, never as part of a query.
+- What Luciole remembers (the results you open, to rank them, your last searches, what it learned from your choices, your running timers) stays in `~/.local/share/luciole/`, readable by you only, and can be erased from the preferences.
+- Luciole writes to the clipboard only when you ask.
+
+How each input is handled and tested is described in [the security notes](../../security.md).
+
+## Questions and answers
+
+### Luciole does not appear after I installed it
+
+GNOME on Wayland loads new extensions at login: log out and back in, then run `gnome-extensions enable luciole@gor3pig.github.io`.
+
+### My files are not found
+
+Luciole uses the file index of the desktop (LocalSearch). If a file is missing, check that the file search service is on in Settings › Search › Search Locations, and wait a little after creating a file: the index must see it first. A file in an excluded folder or of an excluded type is hidden on purpose.
+
+### Why does a phrase give no answer?
+
+Luciole answers only when it understood the whole phrase, to avoid ever giving a wrong answer. Try a shorter form, such as `hours between 9am and 5pm`.
+
+### Does Luciole send anything over the Internet?
+
+No. It has no network access of its own. A web address you choose is opened by your browser.
+
+### How do I report a bug or suggest an idea?
+
+Open an issue on [GitHub](https://github.com/Gor3pig/Luciole/issues).
+
+[Back to the contents](#contents)

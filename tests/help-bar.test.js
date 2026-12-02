@@ -62,3 +62,10 @@ test('an emoji: Enter copies it, the arrows go through the grid', () => {
 test('a file found by its content has the actions of a file', () => {
     assertEquals(said({providerId: 'content', result: {data: {folder: false}}}, true), ['Open Enter', 'Preview Space', 'Actions Ctrl+K']);
 });
+
+test('a timer to start says Start, a running one has only its menu, the full one nothing', () => {
+    assertEquals(said({providerId: 'timer', result: {data: {action: 'start'}}}), ['Start Enter']);
+    assertEquals(said({providerId: 'timer', result: {data: {action: 'show'}}}), ['Actions Ctrl+K']);
+    assertEquals(said({providerId: 'timer', result: {data: {action: 'full'}}}), []);
+    assertEquals(said({providerId: 'timer', result: {}}), []);
+});

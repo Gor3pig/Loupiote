@@ -713,6 +713,24 @@
    "label": "timer.js:144 || -> &&",
    "old": " || ",
    "new": " && "
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "a timer to start says Open",
+   "old": "return [{label: _('Start'), key: _('Enter')}];",
+   "new": "return [{label: _('Open'), key: _('Enter')}];"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "a running timer shows no menu key",
+   "old": "item.result.data?.action === 'show' ? [{label: _('Actions'), key: _('Ctrl+K')}] : [];",
+   "new": "[];"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "the start action is not the one that starts",
+   "old": "if (item.result.data?.action === 'start')\n            return [{label: _('Start')",
+   "new": "if (item.result.data?.action !== 'start')\n            return [{label: _('Start')"
   }
  ]
 }
