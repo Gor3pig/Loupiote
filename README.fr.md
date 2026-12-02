@@ -52,8 +52,12 @@ limitent une recherche à un type de fichier.
 
 **Calculer**<br>`2+2*3`, `15 % de 80`, `5 km en m`, `20 °C en °F`, et les dates et fuseaux :
 `15h Tokyo`, `dans 45 jours`, `jours jusqu'au 25/12`, et les réseaux : `192.168.1.0/24`,
-`2001:db8::/48`. La réponse vient en premier, et
-<kbd>Entrée</kbd> la copie.
+`2001:db8::/48`. Aussi des questions en mots simples, en français ou en anglais :
+`combien d'heures entre 13h45 et 18h30`, `jours jusqu'au 25/12`, `semaine 12`,
+`jours ouvrés entre le 1/12 et le 31/12`, `fériés 2027`, `120 TTC en HT`,
+`prêt 200000 à 3,5 % sur 20 ans`, `4 Go à 100 Mb/s`, `10 km en 52 min`, `42 en lettres`,
+`prochaine pleine lune`. La réponse vient en premier, et <kbd>Entrée</kbd> la copie. Une phrase
+qui n'est pas comprise en entier ne donne aucune réponse, jamais une supposition.
 
 </td>
 </tr>
@@ -103,6 +107,10 @@ comme dans un terminal. `github.com` s'ouvre dans ton navigateur.
 <p align="center">
 <img src="docs/screenshots/menu.fr.png" alt="Le menu des actions d'un fichier" width="400">
 <img src="docs/screenshots/calculator.fr.png" alt="Un calcul résolu dans le champ" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/sentence.fr.png" alt="Une question en mots simples, résolue dans le champ" width="400">
 </p>
 
 <p align="center">

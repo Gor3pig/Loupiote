@@ -26,6 +26,13 @@ const TRANSFER_WORDS = set('over', 'what', 'rate', 'copy', 'cle', 'usb', 'disque
     'minimum', 'copy', 'send', 'sending', 'copying', 'downloading', 'uploading', 'duree', 'needs', 'need', 'required', 'envoi', 'copie', 'sur', 'avec',
     'with', 'on', 'over', 'transferer', 'transferrer', 'telecharge', 'charge', 'televerser', 'televersement');
 
+// How a data size is written back: the internal names ("gbyte") are not what anybody types.
+const DATA_SYMBOLS = {kbit: 'kb', mbit: 'Mb', gbit: 'Gb', tbit: 'Tb', byte: 'B', bytes: 'B', kbyte: 'kB', mbyte: 'MB', gbyte: 'GB', tbyte: 'TB'};
+const dataSymbol = (unit, locale) => {
+    const symbol = DATA_SYMBOLS[unit.name] ?? unit.name;
+    return locale.startsWith('fr') && unit.kind === 'byte' ? symbol.replace('B', 'o') : symbol;
+};
+
 function transfer(tokens, ctx) {
     const sizes = tokens.filter(token => token.type === 'qty' && ['bit', 'byte'].includes(token.unit.kind));
     const rates = tokens.filter(token => token.type === 'qty' && token.unit.kind === 'rate');
@@ -34,7 +41,7 @@ function transfer(tokens, ctx) {
         return null;
     const bits = sizes[0].v * sizes[0].unit.size;
     const {locale, _} = ctx;
-    const said = `${plainNumber(sizes[0].v, locale)} ${sizes[0].unit.name}`;
+    const said = `${plainNumber(sizes[0].v, locale)} ${dataSymbol(sizes[0].unit, locale)}`;
     if (rates.length === 1 && durations.length === 0) {
         const perSecond = rates[0].v * rates[0].unit.size;
         if (!(perSecond > 0))
@@ -96,7 +103,7 @@ function dataVolume(tokens, ctx) {
         const perSecond = sizes[0].v * sizes[0].unit.size / period.seconds;
         const target = rateTarget(tokens);
         const shown = target ? `${plainNumber(perSecond / target.size, locale)} ${unitOf(tokens[target.index].w).name === 'mbyte' ? 'MB/s' : 'Mb/s'}` : formatRate(perSecond, locale);
-        return answer('volume-donnees', {bits_per_second: perSecond}, shown, fill(_('{size} per period'), {size: `${plainNumber(sizes[0].v, locale)} ${sizes[0].unit.name}`}));
+        return answer('volume-donnees', {bits_per_second: perSecond}, shown, fill(_('{size} per period'), {size: `${plainNumber(sizes[0].v, locale)} ${dataSymbol(sizes[0].unit, locale)}`}));
     }
     return null;
 }

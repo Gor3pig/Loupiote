@@ -83,7 +83,12 @@ duplicates).
   at all. Its work is bounded: a text of at most 200 characters and 100 pieces, brackets and signs
   nested at most 16 deep, and no loop of any kind, so no input can make it run long. A result that
   is not a finite number (division by zero, overflow) is dropped. It uses no network: there are
-  no currencies.
+  no currencies. Questions in plain words (hours, dates, money, trips, numbers, electricity, the
+  Moon) go through the same kind of reader (`src/core/natural.js` and the modules it calls): a
+  tokenizer and fixed tables of words, no `eval`, no loop on the input, a text of at most 80
+  characters, and a sentence that is not understood from its first to its last word gives
+  nothing. Nothing is written to disk by it, except that a search that looks like a body-mass
+  index (a health word and a digit) is never kept in the history of searches.
 * **The System source asks, it does not do.** It lists the actions the shell itself offers (lock,
   power off, restart, log out, suspend, switch user, screenshot) and the Settings panels, and
   nothing else: only the shell's own eight identifiers are ever passed back to it, and the shell

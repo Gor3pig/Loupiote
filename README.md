@@ -52,7 +52,11 @@ search to one type of file.
 
 **Calculate**<br>`2+2*3`, `15% of 80`, `5 km in m`, `20 °C to °F`, and dates and time zones:
 `3pm Tokyo`, `in 45 days`, `days until Dec 25`, and networks: `192.168.1.0/24`, `2001:db8::/48`.
-The answer comes first, and <kbd>Enter</kbd> copies it.
+Also questions in plain words, in English or French: `hours between 1:45pm and 6:30pm`,
+`days until Dec 25`, `week 12`, `working days between Dec 1 and Dec 31`, `holidays 2027`, `120 incl. tax to excl. tax`,
+`loan 200000 at 3.5% over 20 years`, `4 GB at 100 Mb/s`, `10 km in 52 min`, `42 in words`, `next full moon`.
+The answer comes first, and <kbd>Enter</kbd> copies it. A phrase that is not fully understood gives
+no answer, never a guess.
 
 </td>
 </tr>
@@ -101,6 +105,10 @@ name, as in a terminal. `github.com` opens in your browser.
 <p align="center">
 <img src="docs/screenshots/menu.png" alt="The menu of actions of a file" width="400">
 <img src="docs/screenshots/calculator.png" alt="A calculation answered in the field" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/sentence.png" alt="A question in plain words, answered in the field" width="400">
 </p>
 
 <p align="center">

@@ -2765,6 +2765,18 @@
    "label": "conversions.js:66 * -> /",
    "old": "v * ",
    "new": "v / "
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "a data size is told by its internal name",
+   "old": "DATA_SYMBOLS[unit.name] ?? unit.name",
+   "new": "unit.name"
+  },
+  {
+   "file": "src/core/travel.js",
+   "label": "a size in French is not told in octets",
+   "old": "locale.startsWith('fr') && unit.kind === 'byte'",
+   "new": "false"
   }
  ]
 }

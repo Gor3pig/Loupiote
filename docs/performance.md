@@ -27,6 +27,7 @@ magnitude, not what a physical machine will do. They are not a promise.
 | One file query against a real index of about 2 400 entries | | 63 to 153 ms |
 | Keystroke to the files and folders of a typed word, real index of about 1 700 entries (since 1.3.5) | target 150 ms, ceiling 400 ms | median 78 ms, worst 94 ms (1.3.4: median 152 to 170 ms) |
 | Keystroke to the passages found in the content, same index (since 1.3.5) | ceiling 400 ms | median 138 ms (1.3.4: about 200 ms) |
+| Reading a sentence for the calculations in plain words (1.4.0), per keystroke | 1 ms | under 0.5 ms |
 | Memory over 150 open/close cycles | no growth once warm | flat after about 110 cycles |
 
 Reading of the file numbers: the index answers its queries one after the other.

@@ -98,8 +98,9 @@ test('travel: a transfer, its limits and its words', () => {
     assertEquals(ask('1 Go par 2 h'), null, '"par" is the per of the volume of data');
     assertEquals(ask('1 Go à 8 Mb/s en 2 h'), null);
     assertEquals(ask('1 Go 2 Go à 8 Mb/s'), null);
-    assertEquals(said(ask('4 Go à 100 Mb/s')), '5 min 20 s | 4 Go à 100 Mb/s'.replace('4 Go', '4 gbyte'));
-    assertEquals(said(ask('1 To en 2 h')), '1,11 Gb/s | 1 tbyte en 2 h'.replace('1,11 Gb/s', '1,11 Gb/s'));
+    assertEquals(said(ask('4 Go à 100 Mb/s')), '5 min 20 s | 4 Go à 100 Mb/s');
+    assertEquals(said(ask('4 GB at 100 Mb/s', 'en-US')), '5 min 20 s | 4 GB at 100 Mb/s');
+    assertEquals(said(ask('1 To en 2 h')), '1,11 Gb/s | 1 To en 2 h');
     near(ask('10 Mb/s pendant 1 mois').answer.bytes, 3.24e12);
     near(ask('10 Mb/s pendant un mois').answer.bytes, 3.24e12);
     near(ask('10 Mb/s pendant 2 semaines').answer.bytes, 1.512e12);
