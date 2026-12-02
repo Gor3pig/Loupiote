@@ -1404,6 +1404,18 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the menu header says the date and the size of the line",
+   "old": "subtitle: item.result.menuSubtitle ?? item.result.subtitle ?? '',",
+   "new": "subtitle: item.result.subtitle ?? '',",
+   "command": [
+    "env",
+    "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

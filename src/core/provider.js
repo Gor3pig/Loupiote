@@ -10,6 +10,7 @@
  * @property {string} id - unique within the provider
  * @property {string} title - shown to the user, and the first thing matched
  * @property {string} [subtitle]
+ * @property {string} [menuSubtitle] - what the menu of actions says under the title, when it is not the subtitle
  * @property {unknown} [icon] - a Gio.Icon or an icon name
  * @property {Array<string | {text: string, weight?: number, folded?: string}>} [matchFields]
  *   extra texts to match (keywords...); the title is used when absent

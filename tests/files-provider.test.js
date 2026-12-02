@@ -150,7 +150,8 @@ test('results carry the folder, a relevance and what the window needs', async ()
     await t.ready;
     const [first] = await t.search('facture');
     assertEquals(first.title, 'Facture mars.pdf');
-    assertEquals(first.subtitle, '/home/me/Documents');
+    // The folder, then when it changed (the date of the made-up index is fixed, what it is said as depends on today).
+    assert(first.subtitle.startsWith('/home/me/Documents · '), `the folder and the date: ${first.subtitle}`);
     assertEquals(first.frecencyKey, 'files:file:///home/me/Documents/Facture%20mars.pdf');
     assertEquals(first.data.parentUrl, 'file:///home/me/Documents');
     assert(first.providerScore > 0 && first.providerScore <= 1, 'relevance in 0..1');

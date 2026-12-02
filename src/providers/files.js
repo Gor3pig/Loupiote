@@ -18,16 +18,23 @@ const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
 // as long. The index keeps a folder as a file whose content is an nfo:Folder. LIMIT leaves room for
 // the rows that exclusions drop, for both lists.
 const QUERY = `
-SELECT ?url ?name ?modified (fts:rank(?f) AS ?rank) (EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder } AS ?isFolder)
+SELECT ?url ?name ?modified ?rank ?isFolder ?size
 WHERE {
-    ?f a nfo:FileDataObject ;
-       nie:url ?url ;
-       nfo:fileName ?name ;
-       nfo:fileLastModified ?modified ;
-       fts:match ~terms .
+    {
+        SELECT ?f ?url ?name ?modified (fts:rank(?f) AS ?rank) (EXISTS { ?folder nie:isStoredAs ?f ; a nfo:Folder } AS ?isFolder)
+        WHERE {
+            ?f a nfo:FileDataObject ;
+               nie:url ?url ;
+               nfo:fileName ?name ;
+               nfo:fileLastModified ?modified ;
+               fts:match ~terms .
+        }
+        ORDER BY DESC(?rank)
+        LIMIT 200
+    }
+    OPTIONAL { ?f nfo:fileSize ?size }
 }
-ORDER BY DESC(?rank)
-LIMIT 200`;
+ORDER BY DESC(?rank)`;
 
 // How many rows of each list (files, folders) are kept from that query.
 const LIST_ROWS = 40;
@@ -35,33 +42,47 @@ const LIST_ROWS = 40;
 // The same, for a search restricted to one type of file ("/pdf ..."): with the MIME type the index
 // knows (when it knows one), and more rows, since many are left out by the type.
 const TYPED_QUERY = `
-SELECT ?url ?name ?modified (fts:rank(?f) AS ?rank) ?mime
+SELECT ?url ?name ?modified ?rank ?mime ?size
 WHERE {
-    ?f a nfo:FileDataObject ;
-       nie:url ?url ;
-       nfo:fileName ?name ;
-       nfo:fileLastModified ?modified ;
-       fts:match ~terms .
-    OPTIONAL { ?content nie:isStoredAs ?f ; nie:mimeType ?mime }
+    {
+        SELECT ?f ?url ?name ?modified (fts:rank(?f) AS ?rank) ?mime
+        WHERE {
+            ?f a nfo:FileDataObject ;
+               nie:url ?url ;
+               nfo:fileName ?name ;
+               nfo:fileLastModified ?modified ;
+               fts:match ~terms .
+            OPTIONAL { ?content nie:isStoredAs ?f ; nie:mimeType ?mime }
+        }
+        ORDER BY DESC(?rank)
+        LIMIT 300
+    }
+    OPTIONAL { ?f nfo:fileSize ?size }
 }
-ORDER BY DESC(?rank)
-LIMIT 300`;
+ORDER BY DESC(?rank)`;
 
 // The documents whose content holds the words (the index reads the text of documents it knows):
 // the passage where they are, between two markers (SNIPPET_START and SNIPPET_END, given to the
 // index as escapes), and the file that holds it.
 const CONTENT_QUERY = `
-SELECT ?url ?name ?modified (fts:rank(?c) AS ?rank) (fts:snippet(?c, "\\u0002", "\\u0003", "…", 12) AS ?snippet)
+SELECT ?url ?name ?modified ?rank ?snippet ?size
 WHERE {
-    ?c fts:match ~terms ;
-       nie:isStoredAs ?f .
-    ?f nie:url ?url ;
-       nfo:fileName ?name ;
-       nfo:fileLastModified ?modified .
-    FILTER NOT EXISTS { ?c a nfo:Folder }
+    {
+        SELECT ?f ?url ?name ?modified (fts:rank(?c) AS ?rank) (fts:snippet(?c, "\\u0002", "\\u0003", "…", 12) AS ?snippet)
+        WHERE {
+            ?c fts:match ~terms ;
+               nie:isStoredAs ?f .
+            ?f nie:url ?url ;
+               nfo:fileName ?name ;
+               nfo:fileLastModified ?modified .
+            FILTER NOT EXISTS { ?c a nfo:Folder }
+        }
+        ORDER BY DESC(?rank)
+        LIMIT 40
+    }
+    OPTIONAL { ?f nfo:fileSize ?size }
 }
-ORDER BY DESC(?rank)
-LIMIT 40`;
+ORDER BY DESC(?rank)`;
 
 // A search in the content needs a few letters: fewer find too much to be of use.
 const MIN_CONTENT_LETTERS = 3;
@@ -209,6 +230,7 @@ function runQuery(connection, terms, cancellable, {typed = false, content = fals
                         name: cursor.get_string(1)[0],
                         modified: cursor.get_string(2)[0],
                         rank: cursor.get_double(3),
+                        size: cursor.is_bound(5) ? cursor.get_integer(5) : null,
                         ...(typed ? {mime: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
                         ...(content ? {snippet: cursor.is_bound(4) ? cursor.get_string(4)[0] : null} : {}),
                         // A folder: said by the names' query, or known by its type.
@@ -428,6 +450,12 @@ export class FilesProvider extends Provider {
         this.#gettext = gettext;
     }
 
+    // What the date and size of a file are said with: the time, the session's zone and language, the translation.
+    #info() {
+        const options = new Intl.DateTimeFormat().resolvedOptions();
+        return {now: Date.now(), zone: options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US', gettext: this.#gettext ?? (text => text)};
+    }
+
     // The terminal chosen in the preferences, or the automatic one; null when none can be used.
     async #terminal() {
         let choice = '';
@@ -494,6 +522,7 @@ export class FilesProvider extends Provider {
                 iconFor: iconForName,
                 source: 'content',
                 answers: query,
+                info: this.#info(),
             });
         }
         // A type of file ("/pdf") is a search of Files; "/folders" is the Folders' own search (or
@@ -514,6 +543,7 @@ export class FilesProvider extends Provider {
             excludedTypes: this.#settings.get_strv('excluded-types'),
             iconFor: iconForName,
             source: this.#kind,
+            info: this.#info(),
         });
     }
 

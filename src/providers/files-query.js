@@ -5,6 +5,8 @@
 // full-text query, and what the index returns becomes results. Nothing here
 // touches the index, so it is all tested without it.
 
+import {fileInfo} from '../core/file-info.js';
+
 const MAX_WORDS = 5;
 const MIN_WORD_LENGTH = 2;
 
@@ -156,6 +158,7 @@ export function isExcludedType(name, types) {
  * @property {string} url
  * @property {string} name
  * @property {string} [modified] - ISO date
+ * @property {number | null} [size] - bytes, when the index knows them
  * @property {number} rank - full-text relevance, any positive number
  */
 
@@ -170,9 +173,11 @@ export function isExcludedType(name, types) {
  * @param {string[]} [options.excludedTypes]
  * @param {(name: string) => unknown} [options.iconFor]
  * @param {string} [options.source] - the source's id, for what it remembers of a result
+ * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string} | null} [options.info] - when set, the date and
+ *   size are said after the folder
  * @returns {import('../core/provider.js').Result[]}
  */
-export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], iconFor = () => undefined, source = 'files', answers = null}) {
+export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], iconFor = () => undefined, source = 'files', answers = null, info = null}) {
     const kept = rows.filter(row =>
         row.url && row.name &&
         !isExcluded(row.url, excludedFolders, home) &&
@@ -187,10 +192,14 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
         const folder = row.folder === true;
         // Found in its content: the passage is shown under the name, the words found marked.
         const passage = row.snippet === undefined ? null : parseSnippet(row.snippet);
+        // A file: its folder, when it changed, its size. Its passage, when found by its content, speaks for itself.
+        const extra = !passage && info ? fileInfo({modified: row.modified, size: row.size, folder}, info) : null;
         results.push({
             id: row.url,
             title: row.name,
-            subtitle: passage ? passage.text : displayFolder(row.url, home),
+            subtitle: passage ? passage.text : extra ? `${displayFolder(row.url, home)} · ${extra}` : displayFolder(row.url, home),
+            // The menu of the file says where it is, without the date and the size of the line.
+            ...extra ? {menuSubtitle: displayFolder(row.url, home)} : {},
             ...passage ? {subtitleRanges: passage.ranges} : {},
             // The text typed answers itself: what the content gave is not in the name.
             ...typeof answers === 'string' ? {matchFields: [answers]} : {},

@@ -68,13 +68,16 @@ if (realFile)
 
 const database = Tracker.SparqlConnection.new(
     Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);
+// Each made-up file has an age and a size of its own, from its name, so that screenshots show a variety.
+const spread = (name, modulo) => [...name].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)) % 1000003, 7) % modulo;
 for (const [folder, listed, text] of FILES) {
     const isFolder = listed.endsWith('/');
     const name = isFolder ? listed.slice(0, -1) : listed;
     const url = `file://${folder}/${encodeURIComponent(name)}`;
+    const modified = new Date(Date.now() - (spread(name, 45) * 24 + 5) * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
     database.update(
         `INSERT DATA { <${url}> a nfo:FileDataObject ; nie:url "${url}" ; nfo:fileName "${name}" ; ` +
-        'nfo:fileLastModified "2026-11-01T10:00:00Z" . }', null);
+        `nfo:fileLastModified "${modified}" ; nfo:fileSize ${(spread(name, 900) + 30) * 1000} . }`, null);
     if (isFolder) {
         database.update(
             `INSERT DATA { <${url}#content> a nfo:Folder ; nie:isStoredAs <${url}> ; nie:mimeType "inode/directory" . }`, null);

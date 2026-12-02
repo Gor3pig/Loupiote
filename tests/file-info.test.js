@@ -1,0 +1,78 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import {fileInfo, formatWhen} from '../src/core/file-info.js';
+import {rowsToResults} from '../src/providers/files-query.js';
+import {assert, assertEquals, test} from './harness.js';
+import {translator} from './po.js';
+
+// Wednesday 2 December 2026, 14:20 in Paris.
+const NOW = Date.UTC(2026, 11, 2, 13, 20);
+const HOUR = 3600 * 1000;
+const DAY = 24 * HOUR;
+const FR = {now: NOW, zone: 'Europe/Paris', locale: 'fr-FR', gettext: translator('fr')};
+const EN = {now: NOW, zone: 'Europe/Paris', locale: 'en-US', gettext: translator('en')};
+const plain = text => text.replace(/[\u00a0\u202f]/g, ' ');
+
+test('file info: a recent date is said in days, then in weeks, then as a date', () => {
+    const said = (ago, context = FR) => plain(formatWhen(NOW - ago, context));
+    assertEquals(said(2 * HOUR), 'aujourd’hui');
+    assertEquals(said(DAY), 'hier');
+    assertEquals(said(3 * DAY), 'il y a 3 jours');
+    assertEquals(said(6 * DAY), 'il y a 6 jours');
+    assertEquals(said(7 * DAY), 'la semaine dernière');
+    assertEquals(said(20 * DAY), 'il y a 2 semaines');
+    assertEquals(said(27 * DAY), 'il y a 3 semaines');
+    assertEquals(said(28 * DAY), '4 nov. 2026');
+    assertEquals(said(60 * DAY, EN), 'Oct 3, 2026');
+    assertEquals(said(3 * DAY, EN), '3 days ago');
+    assertEquals(said(DAY, EN), 'yesterday');
+});
+
+test('file info: the day is the one of the session\'s zone, not of UTC', () => {
+    // 23:30 in Paris the evening before, 22:30 UTC: yesterday for a session in Paris.
+    const lateEvening = Date.UTC(2026, 11, 1, 22, 30);
+    assertEquals(formatWhen(lateEvening, FR), 'hier');
+    assertEquals(formatWhen(lateEvening, {...FR, zone: 'America/Los_Angeles', now: Date.UTC(2026, 11, 2, 7, 0)}), 'aujourd’hui');
+});
+
+test('file info: a date that is not one, or that is in the future, is not said as an age', () => {
+    assertEquals(formatWhen('not a date', FR), null);
+    assertEquals(formatWhen(NOW - DAY, {...FR, now: NaN}), null);
+    assertEquals(plain(formatWhen(NOW + 3 * DAY, FR)), '5 déc. 2026');
+});
+
+test('file info: the size is told as Files tells it, in the language of the session', () => {
+    assertEquals(plain(fileInfo({modified: new Date(NOW - DAY).toISOString(), size: 184000}, FR)), 'hier · 184 ko');
+    assertEquals(plain(fileInfo({modified: new Date(NOW - DAY).toISOString(), size: 2400000}, FR)), 'hier · 2,4 Mo');
+    assertEquals(plain(fileInfo({modified: new Date(NOW - DAY).toISOString(), size: 2400000}, EN)), 'yesterday · 2.4 MB');
+    assertEquals(plain(fileInfo({modified: new Date(NOW - DAY).toISOString(), size: 512}, EN)), 'yesterday · 512 B');
+    assertEquals(plain(fileInfo({modified: new Date(NOW - DAY).toISOString(), size: 0}, EN)), 'yesterday · 0 B');
+});
+
+test('file info: a folder has no size; what is not known is left out; nothing known is null', () => {
+    const modified = new Date(NOW - 3 * DAY).toISOString();
+    assertEquals(plain(fileInfo({modified, size: 4096, folder: true}, FR)), 'il y a 3 jours');
+    assertEquals(plain(fileInfo({modified, size: null}, FR)), 'il y a 3 jours');
+    assertEquals(plain(fileInfo({size: 1500}, FR)), '1,5 ko');
+    assertEquals(fileInfo({}, FR), null);
+    assertEquals(fileInfo({size: -3}, FR), null);
+    assertEquals(fileInfo({size: Number.NaN}, FR), null);
+});
+
+const row = (name, extra = {}) => ({url: `file:///home/me/Documents/${name}`, name, rank: 1, modified: new Date(NOW - DAY).toISOString(), size: 184000, ...extra});
+
+test('file info: the results say it after the folder, only when asked to, and never over a passage', () => {
+    const [plainResult] = rowsToResults([row('a.odt')], {home: '/home/me'});
+    assertEquals(plainResult.subtitle, '~/Documents');
+    const [withInfo] = rowsToResults([row('a.odt')], {home: '/home/me', info: EN});
+    assertEquals(plain(withInfo.subtitle), '~/Documents · yesterday · 184 kB');
+    assertEquals(withInfo.menuSubtitle, '~/Documents');
+    assertEquals(plainResult.menuSubtitle, undefined);
+    const [folder] = rowsToResults([row('Invoices', {folder: true, size: 4096})], {home: '/home/me', info: EN});
+    assertEquals(plain(folder.subtitle), '~/Documents · yesterday');
+    const [found] = rowsToResults([row('a.odt', {snippet: 'the \u0002roof\u0003 quote'})], {home: '/home/me', info: EN});
+    assert(!found.subtitle.includes('yesterday'), 'a passage is not followed by a date');
+    const [unknown] = rowsToResults([{url: 'file:///home/me/Documents/b.odt', name: 'b.odt', rank: 1}], {home: '/home/me', info: EN});
+    assertEquals(unknown.subtitle, '~/Documents');
+});

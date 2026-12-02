@@ -1,0 +1,142 @@
+{
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "description": "Mutants for the date and size said under a file (file-info.js and what files-query.js does with it): all killed by tests/file-info.test.js. Not listed: the passage guard of the line, which the subtitle already ignores.",
+ "mutants": [
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:10 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:10 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:10 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:10 24 -> 25",
+   "old": "24",
+   "new": "25"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:10 24 -> 23",
+   "old": "24",
+   "new": "23"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:16 - -> +",
+   "old": "h - ",
+   "new": "h + "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:28 || -> &&",
+   "old": " || ",
+   "new": " && "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:30 - -> +",
+   "old": ") - ",
+   "new": ") + "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:31 >= -> >",
+   "old": "s >= ",
+   "new": "s > "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:31 < -> <=",
+   "old": "& days < ",
+   "new": "& days <= "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:31 && -> ||",
+   "old": "0 && ",
+   "new": "0 || "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:31 28 -> 29",
+   "old": "28",
+   "new": "29"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:31 28 -> 27",
+   "old": "28",
+   "new": "27"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:33 < -> <=",
+   "old": "n days < ",
+   "new": "n days <= "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:33 7 -> 8",
+   "old": "< 7",
+   "new": "< 8"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:33 7 -> 6",
+   "old": "< 7",
+   "new": "< 6"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:49 >= -> >",
+   "old": "e >= ",
+   "new": "e > "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:49 && -> ||",
+   "old": "r && ",
+   "new": "r || "
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "file-info.js:49 && -> ||",
+   "old": ") && ",
+   "new": ") || "
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the date is said though not asked",
+   "old": "const extra = !passage && info ? fileInfo(",
+   "new": "const extra = !passage ? fileInfo("
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the folder is left out of the line",
+   "old": "`${displayFolder(row.url, home)} · ${extra}`",
+   "new": "extra"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the menu says the date under the file",
+   "old": "...extra ? {menuSubtitle: displayFolder(row.url, home)} : {},",
+   "new": ""
+  }
+ ]
+}

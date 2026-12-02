@@ -1,0 +1,54 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+// What the grey line under a file says besides its folder: when it was last changed and how big it
+// is ("yesterday · 184 kB"). A folder has only a date. Pure: the time, the zone, the language and
+// the translation come in as arguments.
+
+import {formatBytes} from './answers.js';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// The day a moment falls on in a time zone, as a day count (so that two moments can be told apart by whole days).
+function dayNumber(ms, zone) {
+    const [year, month, day] = new Intl.DateTimeFormat('en-CA', {timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'})
+        .format(ms).split('-').map(Number);
+    return Math.round(Date.UTC(year, month - 1, day) / DAY_MS);
+}
+
+/**
+ * When a file changed: "today", "yesterday", "3 days ago", "2 weeks ago" up to four weeks, then the
+ * date ("14 Oct 2026"). Null when the date is not one.
+ *
+ * @param {string | number | Date} modified
+ * @param {{now: number, zone: string, locale: string}} context
+ */
+export function formatWhen(modified, {now, zone, locale}) {
+    const ms = new Date(modified).getTime();
+    if (!Number.isFinite(ms) || !Number.isFinite(now))
+        return null;
+    const days = dayNumber(now, zone) - dayNumber(ms, zone);
+    if (days >= 0 && days < 28) {
+        const relative = new Intl.RelativeTimeFormat(locale, {numeric: 'auto'});
+        return days < 7 ? relative.format(-days, 'day') : relative.format(-Math.floor(days / 7), 'week');
+    }
+    return new Intl.DateTimeFormat(locale, {timeZone: zone, day: 'numeric', month: 'short', year: 'numeric'}).format(ms);
+}
+
+/**
+ * The text added to the folder of a file or of a folder: "yesterday · 184 kB". Null when nothing is known.
+ *
+ * @param {{modified?: string, size?: number | null, folder?: boolean}} row
+ * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string}} context
+ */
+export function fileInfo(row, {now, zone, locale, gettext}) {
+    const parts = [];
+    const when = row.modified ? formatWhen(row.modified, {now, zone, locale}) : null;
+    if (when)
+        parts.push(when);
+    if (!row.folder && Number.isFinite(row.size) && row.size >= 0) {
+        const symbols = {B: gettext('B'), kB: gettext('kB'), MB: gettext('MB'), GB: gettext('GB'), TB: gettext('TB')};
+        parts.push(formatBytes(row.size, locale, symbols));
+    }
+    return parts.length ? parts.join(' · ') : null;
+}

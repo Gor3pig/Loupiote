@@ -713,7 +713,7 @@ export class Launcher {
             themed: this.#log.guard('reading the theme of the menu', () => this.#getMenuThemed(), false),
             look: menuLook(this.#log.guard('reading the look of the menu', () => this.#getMenuTransparent(), false), this.#look),
             title: item.result.title,
-            subtitle: item.result.subtitle ?? '',
+            subtitle: item.result.menuSubtitle ?? item.result.subtitle ?? '',
             entries: menuEntries(usable),
             onClosed: report => this.#log.guardAsync('running an action', () => this.#menuClosed(popup, report)),
         });

@@ -225,14 +225,14 @@
   {
    "file": "src/providers/files.js",
    "label": "results not ordered",
-   "old": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 200`;",
-   "new": "       fts:match ~terms .\n}\nLIMIT 200`;"
+   "old": "        ORDER BY DESC(?rank)\n        LIMIT 200\n    }\n    OPTIONAL { ?f nfo:fileSize ?size }\n}\nORDER BY DESC(?rank)`;",
+   "new": "        LIMIT 200\n    }\n    OPTIONAL { ?f nfo:fileSize ?size }\n}`;"
   },
   {
    "file": "src/providers/files.js",
    "label": "limit of one",
-   "old": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 200`;",
-   "new": "       fts:match ~terms .\n}\nORDER BY DESC(?rank)\nLIMIT 1`;"
+   "old": "        ORDER BY DESC(?rank)\n        LIMIT 200\n    }",
+   "new": "        ORDER BY DESC(?rank)\n        LIMIT 1\n    }"
   },
   {
    "file": "src/providers/files.js",
@@ -309,8 +309,8 @@
   {
    "file": "src/providers/files.js",
    "label": "results restricted to a type not ordered",
-   "old": "ORDER BY DESC(?rank)\nLIMIT 300`;",
-   "new": "LIMIT 300`;"
+   "old": "        ORDER BY DESC(?rank)\n        LIMIT 300\n    }\n    OPTIONAL { ?f nfo:fileSize ?size }\n}\nORDER BY DESC(?rank)`;",
+   "new": "        LIMIT 300\n    }\n    OPTIONAL { ?f nfo:fileSize ?size }\n}`;"
   },
   {
    "file": "src/providers/calc.js",
@@ -531,8 +531,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "a row found in a content shows its folder",
-   "old": "            subtitle: passage ? passage.text : displayFolder(row.url, home),",
-   "new": "            subtitle: displayFolder(row.url, home),"
+   "old": "subtitle: passage ? passage.text : extra ?",
+   "new": "subtitle: extra ?"
   },
   {
    "file": "src/providers/files-query.js",
