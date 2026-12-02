@@ -126,7 +126,7 @@ export class Launcher {
      * @param {(text: string) => string} options.gettext
      * @param {(query: string) => void} options.onQuery - the text changed (also called with '' on open)
      * @param {(item: object) => void} options.onActivate - the user chose a result
-     * @param {(item: object) => void} options.onSecondary - the user asked for the other action (Ctrl+Enter)
+     * @param {(item: object, id?: string | null) => void} options.onSecondary - the user asked for the other action (Ctrl+Enter), or for one by its id (Alt+Enter)
      * @param {() => string} options.getBackdrop - the dimming setting: 'none', 'light' or 'standard'
      * @param {() => boolean} options.getAnimations - the animations setting
      * @param {() => string} [options.getOpenClick] - 'single' (a click opens a result) or 'double' (a click chooses it)
@@ -470,13 +470,13 @@ export class Launcher {
             this.#showConfirmation(text);
     }
 
-    // Ctrl+Enter: the window closes once the action ran; a result without one (a calculation, a
+    // Ctrl+Enter (Alt+Enter: the properties): the window closes once the action ran; a result without one (a calculation, a
     // type of file) leaves it as it is.
-    async #activateSecondary() {
+    async #activateSecondary(id = null) {
         const item = this.#items.find(candidate => candidate.key === this.#selectedKey);
         if (!item)
             return;
-        const ran = await this.#log.guardAsync('running the secondary action', () => this.#onSecondary(item), false);
+        const ran = await this.#log.guardAsync('running the secondary action', () => this.#onSecondary(item, id), false);
         if (ran === true && this.#isOpen && this.#selectedKey === item.key)
             this.close();
     }
@@ -1104,6 +1104,12 @@ export class Launcher {
                 return Clutter.EVENT_STOP;
             if (control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {
                 this.#activateSecondary();
+                return Clutter.EVENT_STOP;
+            }
+            // Alt+Enter: the properties of the chosen file, as in Files.
+            const alt = (event.get_state() & Clutter.ModifierType.MOD1_MASK) !== 0;
+            if (alt && !control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {
+                this.#activateSecondary('properties');
                 return Clutter.EVENT_STOP;
             }
             if (control && this.#categoryShortcut(event))

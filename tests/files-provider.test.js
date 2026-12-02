@@ -53,13 +53,14 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
     const launched = [];
     const chosen = [];
     const shown = [];
+    const propertied = [];
     const copied = [];
     const spawned = [];
     const asked = [];
@@ -114,6 +115,16 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
                 throw new Error('no file manager on the bus');
             shown.push(uri);
         },
+        showProperties: async uri => {
+            if (noFileManager)
+                throw new Error('no file manager on the bus');
+            propertied.push(uri);
+        },
+        fileManager: async () => {
+            if (fileManagerFails)
+                throw new Error('the bus does not answer');
+            return !noFileManager;
+        },
     });
     const settings = {
         get_strv: key => (key === 'excluded-folders' ? excludedFolders : excludedTypes),
@@ -122,7 +133,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     };
     const ready = provider.init({settings, log, gettext: text => text});
     const search = query => provider.search(query, {cancellable: new Gio.Cancellable(), limit: 6, emit() {}});
-    return {provider, log, opened, launched, chosen, shown, copied, spawned, asked, ready, search, database, listing, monitor};
+    return {provider, log, opened, launched, chosen, shown, propertied, copied, spawned, asked, ready, search, database, listing, monitor};
 }
 
 const titles = results => results.map(r => r.title);
@@ -379,7 +390,7 @@ const FILE = {data: {url: 'file:///home/me/Documents/Facture%20mars.pdf', parent
 test('a file offers its menu actions, and a result that is not a local file offers none', async () => {
     const t = setupProvider();
     await t.ready;
-    assertEquals((await t.provider.actions(FILE)).map(action => action.id), ['open-with', 'preview', 'open-folder', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals((await t.provider.actions(FILE)).map(action => action.id), ['open-with', 'preview', 'open-folder', 'properties', 'copy-file', 'copy-path', 'copy-name']);
     assertEquals(await t.provider.actions({data: {url: 'https://example.org/x'}}), []);
     assertEquals(await t.provider.actions({}), []);
     t.provider.destroy();
@@ -389,7 +400,7 @@ test('Open With is a plain action, left out for a file no longer there', async (
     const t = setupProvider({missing: [FILE.data.url]});
     await t.ready;
     const actions = await t.provider.actions(FILE);
-    assertEquals(actions.map(action => action.id), ['preview', 'open-folder', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals(actions.map(action => action.id), ['preview', 'open-folder', 'properties', 'copy-file', 'copy-path', 'copy-name']);
     t.provider.destroy();
 });
 
@@ -504,7 +515,7 @@ test('folders are a source of their own: Files leaves them out, Folders lists on
     const found = await folders.search('compta');
     assertEquals(found.map(r => r.title).sort(), ['Compta', 'Compta 2025'], 'hidden folders are left out too');
     assert(found.every(r => r.icon === 'folder' && r.data.folder === true && r.previewable === false), 'each is a folder');
-    assertEquals((await folders.provider.actions(found[0])).map(a => a.id), ['open-with', 'open-folder', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals((await folders.provider.actions(found[0])).map(a => a.id), ['open-with', 'open-folder', 'properties', 'copy-file', 'copy-path', 'copy-name']);
     files.provider.destroy();
     folders.provider.destroy();
 });
@@ -871,4 +882,39 @@ test('Files and Folders keep forty rows each, as each had its own query before',
     assert(foundFiles.every(r => !r.data.folder) && foundFolders.every(r => r.data.folder), 'each list its own kind');
     files.provider.destroy();
     folders.provider.destroy();
+});
+
+test('Properties is offered when a file manager answers, asks it for the file, and Alt+Enter reaches it', async () => {
+    const t = setupProvider();
+    await t.ready;
+    const [first] = await t.search('facture');
+    const [open, properties] = t.provider.secondaryActions(first);
+    assertEquals([open.id, properties.id], ['open-folder', 'properties']);
+    await t.provider.activateAction(first, properties);
+    assertEquals(t.propertied, ['file:///home/me/Documents/Facture%20mars.pdf']);
+    assertEquals(t.shown, []);
+    t.provider.destroy();
+});
+
+test('Properties is left out of the menu when no file manager answers, or the bus fails', async () => {
+    for (const options of [{noFileManager: true}, {fileManagerFails: true}]) {
+        const t = setupProvider(options);
+        await t.ready;
+        assert(!(await t.provider.actions(FILE)).some(action => action.id === 'properties'), `offered with ${JSON.stringify(options)}`);
+        assertEquals((await t.provider.actions(FILE)).map(action => action.id).includes('open-folder'), true);
+        t.provider.destroy();
+    }
+});
+
+test('the properties of a file that is gone, or that is not a local file, are not asked for', async () => {
+    const url = 'file:///home/me/Documents/Facture%20mars.pdf';
+    const t = setupProvider({missing: [url]});
+    await t.ready;
+    const gone = await failureOf(t.provider.activateAction({data: {url, parentUrl: 'file:///home/me/Documents'}}, {id: 'properties'}));
+    assert(gone?.includes('no longer there'), `no failure reported: ${gone}`);
+    for (const bad of ['https://example.org/x', 'smb://server/share/x', 'file://host/etc/passwd', '']) {
+        assert((await failureOf(t.provider.activateAction({data: {url: bad}}, {id: 'properties'}))) !== null, `${bad} was accepted`);
+    }
+    assertEquals(t.propertied, []);
+    t.provider.destroy();
 });

@@ -556,8 +556,8 @@
   {
    "file": "src/providers/files.js",
    "label": "Show in Folder asks the file manager for the folder only",
-   "old": "'org.freedesktop.FileManager1', 'ShowItems', new GLib.Variant('(ass)', [[uri], ''])",
-   "new": "'org.freedesktop.FileManager1', 'ShowFolders', new GLib.Variant('(ass)', [[uri], ''])",
+   "old": "callFileManager('ShowItems', uri, cancellable)",
+   "new": "callFileManager('ShowFolders', uri, cancellable)",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -1413,6 +1413,28 @@
    "command": [
     "env",
     "FILES_PARTS=menu",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "Alt+Enter runs the first secondary action, not the properties",
+   "old": "                this.#activateSecondary('properties');",
+   "new": "                this.#activateSecondary();"
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "Alt+Enter does nothing",
+   "old": "if (alt && !control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {",
+   "new": "if (false && alt && !control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "Properties asks the file manager to show the file in its folder",
+   "old": "callFileManager('ShowItemProperties', uri, cancellable)",
+   "new": "callFileManager('ShowItems', uri, cancellable)",
+   "command": [
     "sh",
     "tests/shell/files.sh"
    ]

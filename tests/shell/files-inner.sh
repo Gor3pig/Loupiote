@@ -824,13 +824,13 @@ CLOSED_BEFORE=$(launcher_closed_count)
 chord Control_L+k
 wait_menu || fail "menu: Ctrl+K did not open the menu"
 set -- $(menu_state)
-[ "$1" = 8 ] && [ "$2" = 0 ] || fail "menu: expected 8 actions with the first highlighted, got '$(menu_state)'"
+[ "$1" = 9 ] && [ "$2" = 0 ] || fail "menu: expected 9 actions with the first highlighted, got '$(menu_state)'"
 [ "$(results_visible)" = true ] || fail "menu: the results are hidden behind the menu"
 case "$(menu_title)" in "rapport-test.txt | "*/docs) ;; *) fail "menu: the heading is '$(menu_title)', expected the file and its folder" ;; esac
 [ "$(menu_separators)" = 2 ] || fail "menu: expected the actions in three families (2 separators), got $(menu_separators) ('$(menu_state)')"
-case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Ouvrir son dossier dans Terminal;Copier le fichier;Copier le chemin;Copier le nom") ;;
+case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;Aperçu;Afficher dans le dossier;Propriétés;Ouvrir son dossier dans Terminal;Copier le fichier;Copier le chemin;Copier le nom") ;;
     *) fail "menu: the actions are not in the order open, place, copy ('$(menu_state)')" ;; esac
-echo "ok: Ctrl+K opens GNOME's menu with the 8 actions of a file in three families, over the results, the file and its folder at the top"
+echo "ok: Ctrl+K opens GNOME's menu with the 9 actions of a file in three families, over the results, the file and its folder at the top"
 # A fixed theme gives the menu its colours (its background, its muted keys), whatever its
 # transparency.
 menu_colour() { # menu_colour <style class> <bg|fg>: that part of the open menu, as #rrggbb
@@ -948,7 +948,7 @@ press Up
 press Up
 sleep 0.3
 set -- $(menu_state)
-[ "$2" = 7 ] || fail "menu: the up arrow did not wrap to the last action ('$(menu_state)')"
+[ "$2" = 8 ] || fail "menu: the up arrow did not wrap to the last action ('$(menu_state)')"
 echo "ok: the arrows move the highlight and wrap around"
 escape
 sleep 0.4
@@ -967,7 +967,7 @@ echo "ok: Escape closes the menu only; the keyboard is back in the field"
 wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
 chord Control_L+k
 wait_menu || fail "menu: Ctrl+K did not open the menu"
-n=0; while [ "$n" -lt 6 ]; do press Down; n=$((n + 1)); done
+n=0; while [ "$n" -lt 7 ]; do press Down; n=$((n + 1)); done
 sleep 0.2
 press Return
 i=0; while [ "$i" -lt 20 ] && [ "$(confirmation_shown)" != yes ]; do sleep 0.05; i=$((i + 1)); done
@@ -981,7 +981,7 @@ typed rapport
 wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
 chord Control_L+k
 wait_menu || fail "menu: Ctrl+K did not open the menu"
-n=0; while [ "$n" -lt 7 ]; do press Down; n=$((n + 1)); done
+n=0; while [ "$n" -lt 8 ]; do press Down; n=$((n + 1)); done
 sleep 0.2
 press Return
 sleep 0.4
@@ -1022,7 +1022,7 @@ case "$(menu_state)" in *" Ouvrir;Ouvrir avec…;"*) ;; *) fail "menu: Open With
 press Right
 sleep 0.4
 set -- $(menu_state)
-[ "$1" = 8 ] && [ "$2" = 1 ] || fail "menu: Open With unfolded something ('$(menu_state)')"
+[ "$1" = 9 ] && [ "$2" = 1 ] || fail "menu: Open With unfolded something ('$(menu_state)')"
 press Return
 i=0; while [ "$i" -lt 30 ] && [ ! -s "$PORTAL_RECORD" ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(cat "$PORTAL_RECORD" 2>/dev/null)" = "OpenFile $WORK/docs/rapport-test.txt ask=true" ] ||
@@ -1069,7 +1069,7 @@ sleep 0.3
 chord Control_L+k
 wait_menu || fail "terminal: Ctrl+K did not open the menu"
 case "$(menu_state)" in *"Ouvrir son dossier dans Terminal;"*) ;; *) fail "terminal: the menu does not name the automatic terminal ('$(menu_state)')" ;; esac
-n=0; while [ "$n" -lt 4 ]; do press Down; n=$((n + 1)); done
+n=0; while [ "$n" -lt 5 ]; do press Down; n=$((n + 1)); done
 sleep 0.2
 press Return
 i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
@@ -1090,7 +1090,7 @@ sleep 0.3
 chord Control_L+k
 wait_menu || fail "terminal: Ctrl+K did not open the menu"
 case "$(menu_state)" in *"Ouvrir son dossier dans Terminal de test"*) ;; *) fail "terminal: the menu does not name the terminal chosen ('$(menu_state)')" ;; esac
-n=0; while [ "$n" -lt 4 ]; do press Down; n=$((n + 1)); done
+n=0; while [ "$n" -lt 5 ]; do press Down; n=$((n + 1)); done
 sleep 0.2
 press Return
 i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
@@ -1265,6 +1265,21 @@ sleep 0.4
 reopen_launcher
 CLOSED_NOW=$(launcher_closed_count)
 
+# Properties (Alt+Enter) asks the file manager for the properties window of the file itself.
+clear_entry 12
+typed rapport
+wait_last 'results: 1 first=rapport' || fail "the real file was not found (last: $(last_results))"
+CLOSED_PR=$(launcher_closed_count)
+chord Alt_L+Return
+wait_log "[Luciole] closed" $((CLOSED_PR + 1)) || fail "properties: the window did not close"
+i=0; while ! grep -q "ShowItemProperties" "$FILEMANAGER_RECORD" 2>/dev/null && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
+grep -qx "ShowItemProperties file://$INDEX_REAL_FILE" "$FILEMANAGER_RECORD" ||
+    fail "properties: the file manager was not asked for the properties of the file ($(cat "$FILEMANAGER_RECORD" 2>/dev/null))"
+echo "ok: Alt+Enter asks the file manager for the properties of the file itself"
+sleep 0.4
+reopen_launcher
+CLOSED_NOW=$(launcher_closed_count)
+
 # An action that fails (the file of the index is not there) leaves the window open, the keyboard in the field.
 clear_entry 7
 typed quok
@@ -1304,7 +1319,7 @@ wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $
 CLOSED_NOW=$(launcher_closed_count)
 chord Control_L+k
 wait_menu || fail "menu: Ctrl+K did not open the menu"
-set -- $(menu_row_center 7)
+set -- $(menu_row_center 8)
 pointer "$1" "$2"
 sleep 0.3
 click

@@ -108,6 +108,16 @@ test('rows become results with a relevance rescaled to the best row', () => {
     });
 });
 
+test('Properties follows "Show in Folder" for a local file or folder, only when asked for', () => {
+    const ids = (url, options) => fileActionList(url, text => text, options).map(action => action.id);
+    assertEquals(ids('file:///home/me/a.odt', {properties: true}), ['open-with', 'preview', 'open-folder', 'properties', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals(ids('file:///home/me/a.odt'), ['open-with', 'preview', 'open-folder', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals(ids('file:///home/me/Docs', {folder: true, properties: true}), ['open-with', 'open-folder', 'properties', 'copy-file', 'copy-path', 'copy-name']);
+    assertEquals(ids('https://example.org/x', {properties: true}), []);
+    const [, , , properties] = fileActionList('file:///home/me/a.odt', text => text, {properties: true});
+    assertEquals([properties.hint, properties.group], ['Alt+Enter', 'place']);
+});
+
 test('a folder has the folder icon, is not previewed, and is remembered under its own source', () => {
     const [folder] = rowsToResults([{...row('Compta', 5), folder: true}], {home: HOME, iconFor: () => 'text-x-generic', source: 'folders'});
     assertEquals(folder.icon, 'folder');

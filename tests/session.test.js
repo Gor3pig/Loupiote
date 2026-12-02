@@ -377,6 +377,20 @@ test('the secondary action of an item runs through its provider', async () => {
     assertEquals(files.actions, ['open-folder:1'], 'only the first action');
 });
 
+test('a secondary action can be asked for by its id, and one the provider lacks does nothing', async () => {
+    const scheduler = new FakeScheduler();
+    const files = fakeProvider(scheduler, {id: 'files'});
+    files.secondaryActions = () => [{id: 'open-folder'}, {id: 'properties'}];
+    const c = new SearchController({
+        getProviders: () => [files], frecency: new Frecency(), scheduler, log: recordingLog(), onUpdate() {},
+    });
+    const item = {key: 'files:1', providerId: 'files', result: result('1', 'a.odt')};
+    assert(await c.activateSecondary(item, 'properties'), 'ran');
+    assertEquals(files.actions, ['properties:1']);
+    assertEquals(await c.activateSecondary(item, 'nothing-like-it'), false);
+    assertEquals(files.actions, ['properties:1'], 'an unknown id runs nothing');
+});
+
 test('an item whose provider has no secondary action does nothing', async () => {
     const scheduler = new FakeScheduler();
     const apps = fakeProvider(scheduler, {id: 'apps'});

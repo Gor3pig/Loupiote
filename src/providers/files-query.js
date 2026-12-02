@@ -234,10 +234,10 @@ export function baseName(url) {
  *
  * @param {string} url
  * @param {(text: string) => string} gettext
- * @param {{folder?: boolean, terminal?: string | null}} [options] - terminal: the name of the terminal to
- *   offer, or null for none
+ * @param {{folder?: boolean, terminal?: string | null, properties?: boolean}} [options] - terminal: the name of the terminal to
+ *   offer, or null for none; properties: whether a file manager can show the properties window
  */
-export function fileActionList(url, gettext, {folder = false, terminal = null} = {}) {
+export function fileActionList(url, gettext, {folder = false, terminal = null, properties = false} = {}) {
     if (!isLocalFileUri(url))
         return [];
     const _ = gettext;
@@ -246,10 +246,13 @@ export function fileActionList(url, gettext, {folder = false, terminal = null} =
     const openWith = {id: 'open-with', label: _('Open With…'), group: 'open'};
     const copyPath = {id: 'copy-path', label: _('Copy Path'), copy: pathOfUrl(url), confirmation: _('Path copied'), group: 'copy'};
     const copyName = {id: 'copy-name', label: _('Copy Name'), copy: baseName(url), confirmation: _('Name copied'), group: 'copy'};
+    // Alt+Enter, as in Files.
+    const showProperties = properties ? [{id: 'properties', label: _('Properties'), hint: _('Alt+Enter'), group: 'place'}] : [];
     if (folder) {
         return [
             openWith,
             {id: 'open-folder', label: _('Show in Parent Folder'), hint: _('Ctrl+Enter'), group: 'place'},
+            ...showProperties,
             ...hasTerminal ? [{id: 'terminal', label: _('Open in %s').replace('%s', () => terminal), group: 'place'}] : [],
             {id: 'copy-file', label: _('Copy Folder'), hint: _('Ctrl+C'), confirmation: _('Folder copied'), group: 'copy'},
             copyPath, copyName,
@@ -260,6 +263,7 @@ export function fileActionList(url, gettext, {folder = false, terminal = null} =
         // Ctrl+Y always previews; Space only once a result was chosen with the arrows.
         {id: 'preview', label: _('Preview'), hint: _('Ctrl+Y'), group: 'open'},
         {id: 'open-folder', label: _('Show in Folder'), hint: _('Ctrl+Enter'), group: 'place'},
+        ...showProperties,
         ...hasTerminal ? [{id: 'terminal', label: _('Open Its Folder in %s').replace('%s', () => terminal), group: 'place'}] : [],
         {id: 'copy-file', label: _('Copy File'), hint: _('Ctrl+C'), confirmation: _('File copied'), group: 'copy'},
         copyPath, copyName,

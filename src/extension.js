@@ -71,7 +71,7 @@ export default class LucioleExtension extends Extension {
                 gettext: this.gettext.bind(this),
                 onQuery: query => backend.controller?.search(query),
                 onActivate: item => backend.controller?.activate(item),
-                onSecondary: item => backend.controller?.activateSecondary(item),
+                onSecondary: (item, id) => backend.controller?.activateSecondary(item, id),
                 getBackdrop: () => settings.get_string('backdrop'),
                 getAnimations: () => settings.get_boolean('animations'),
                 getOpenClick: () => settings.get_string('open-click'),

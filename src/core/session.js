@@ -302,12 +302,13 @@ export class SearchController {
     }
 
     /**
-     * Runs the first secondary action of an item (for a file: show its folder).
-     * Resolves to whether there was one and it worked.
+     * Runs a secondary action of an item: the first one (for a file: show its folder), or the one
+     * named (Alt+Enter: its properties). Resolves to whether there was one and it worked.
      */
-    async activateSecondary(item) {
+    async activateSecondary(item, id = null) {
         const provider = this.#getProviders().find(p => p.id === item.providerId);
-        const [action] = provider?.secondaryActions?.(item.result) ?? [];
+        const actions = provider?.secondaryActions?.(item.result) ?? [];
+        const action = id === null ? actions[0] : actions.find(candidate => candidate.id === id);
         if (!action)
             return false;
         const query = this.#query;

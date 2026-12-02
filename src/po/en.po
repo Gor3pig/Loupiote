@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 22:18+0100\n"
+"POT-Creation-Date: 2026-12-02 13:27+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -235,6 +235,27 @@ msgstr "until {time}, today"
 #: src/core/emoji.js
 msgid "Copied"
 msgstr "Copied"
+
+#. Translators: the symbols of bytes and their multiples (French: o, Ko, Mo...).
+#: src/core/file-info.js src/core/travel.js src/providers/calc.js
+msgid "B"
+msgstr "B"
+
+#: src/core/file-info.js src/core/travel.js src/providers/calc.js
+msgid "kB"
+msgstr "kB"
+
+#: src/core/file-info.js src/core/travel.js src/providers/calc.js
+msgid "MB"
+msgstr "MB"
+
+#: src/core/file-info.js src/core/travel.js src/providers/calc.js
+msgid "GB"
+msgstr "GB"
+
+#: src/core/file-info.js src/core/travel.js src/providers/calc.js
+msgid "TB"
+msgstr "TB"
 
 #: src/core/help-bar.js
 msgid "Choose"
@@ -622,27 +643,6 @@ msgstr "{size} at {rate}"
 #: src/core/travel.js
 msgid "{size} in {time}"
 msgstr "{size} in {time}"
-
-#. Translators: the symbols of bytes and their multiples (French: o, Ko, Mo...).
-#: src/core/travel.js src/providers/calc.js
-msgid "B"
-msgstr "B"
-
-#: src/core/travel.js src/providers/calc.js
-msgid "kB"
-msgstr "kB"
-
-#: src/core/travel.js src/providers/calc.js
-msgid "MB"
-msgstr "MB"
-
-#: src/core/travel.js src/providers/calc.js
-msgid "GB"
-msgstr "GB"
-
-#: src/core/travel.js src/providers/calc.js
-msgid "TB"
-msgstr "TB"
 
 #: src/core/travel.js
 msgid "{rate} for {time}"
@@ -1097,6 +1097,10 @@ msgstr "In Contents"
 msgid "Show in Folder"
 msgstr "Show in Folder"
 
+#: src/providers/files.js src/providers/files-query.js
+msgid "Properties"
+msgstr "Properties"
+
 #: src/providers/files-query.js
 msgid "Open With…"
 msgstr "Open With…"
@@ -1116,6 +1120,10 @@ msgstr "Copy Name"
 #: src/providers/files-query.js
 msgid "Name copied"
 msgstr "Name copied"
+
+#: src/providers/files-query.js
+msgid "Alt+Enter"
+msgstr "Alt+Enter"
 
 #: src/providers/files-query.js
 msgid "Show in Parent Folder"

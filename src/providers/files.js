@@ -156,10 +156,10 @@ function openWithChooser(uri, cancellable) {
 
 // The desktop's file manager (Files) shows a file in its folder, selected: the standard
 // org.freedesktop.FileManager1 interface, asked with the file's address and nothing else.
-function showItemInFolder(uri, cancellable) {
+function callFileManager(method, uri, cancellable) {
     return new Promise((resolve, reject) => {
         Gio.DBus.session.call('org.freedesktop.FileManager1', '/org/freedesktop/FileManager1',
-            'org.freedesktop.FileManager1', 'ShowItems', new GLib.Variant('(ass)', [[uri], '']),
+            'org.freedesktop.FileManager1', method, new GLib.Variant('(ass)', [[uri], '']),
             null, Gio.DBusCallFlags.NONE, 5000, cancellable, (bus, result) => {
                 try {
                     bus.call_finish(result);
@@ -169,6 +169,29 @@ function showItemInFolder(uri, cancellable) {
                 }
             });
     });
+}
+
+const showItemInFolder = (uri, cancellable) => callFileManager('ShowItems', uri, cancellable);
+
+// Its properties window (name, type, size, dates, permissions): the same interface.
+const showItemProperties = (uri, cancellable) => callFileManager('ShowItemProperties', uri, cancellable);
+
+// Whether a file manager answers to that name, running or ready to be started by the bus. The
+// "Properties" entry is offered only then.
+function fileManagerAvailable(cancellable) {
+    const ask = (method, args, type) => new Promise(resolve => {
+        Gio.DBus.session.call('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus', method,
+            args, new GLib.VariantType(type), Gio.DBusCallFlags.NONE, 1000, cancellable, (bus, result) => {
+                try {
+                    resolve(bus.call_finish(result).deepUnpack()[0]);
+                } catch {
+                    resolve(null);
+                }
+            });
+    });
+    const name = 'org.freedesktop.FileManager1';
+    return ask('NameHasOwner', new GLib.Variant('(s)', [name]), '(b)')
+        .then(owned => owned === true || ask('ListActivatableNames', null, '(as)').then(names => Array.isArray(names) && names.includes(name)));
 }
 
 function openUri(uri, cancellable) {
@@ -339,6 +362,8 @@ export class FilesProvider extends Provider {
     #exists;
     #openWith;
     #showItem;
+    #showProperties;
+    #fileManager;
     #copyFile;
     #spawn;
     #findTerminal;
@@ -366,6 +391,8 @@ export class FilesProvider extends Provider {
      * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<boolean>} [options.exists] - for tests
      * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<void>} [options.openWith] - GNOME's "Open With" window, for tests
      * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<void>} [options.showItem] - for tests
+     * @param {(uri: string, cancellable: Gio.Cancellable) => Promise<void>} [options.showProperties] - for tests
+     * @param {(cancellable: Gio.Cancellable) => Promise<boolean>} [options.fileManager] - whether a file manager can show properties, for tests
      * @param {(uri: string) => void} [options.copyFile] - puts a file on the clipboard, for Files to paste
      * @param {(argv: string[]) => void} [options.spawn] - starts a program from its arguments, no shell
      * @param {(choice: string, cancellable: Gio.Cancellable, installed: () => object[]) => Promise<{name: string, argvFor: (dir: string) => string[]} | null>} [options.findTerminal] -
@@ -373,7 +400,7 @@ export class FilesProvider extends Provider {
      * @param {InstalledTerminals} [options.installedTerminals] - the usable terminals, kept between uses
      * @param {SharedNameSearch} [options.nameSearch] - the search of the names, shared by Files, Folders and the content
      */
-    constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder,
+    constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder, showProperties = showItemProperties, fileManager = fileManagerAvailable,
         copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals(),
         nameSearch = new SharedNameSearch()} = {}) {
         super();
@@ -383,6 +410,8 @@ export class FilesProvider extends Provider {
         this.#exists = exists;
         this.#openWith = openWith;
         this.#showItem = showItem;
+        this.#showProperties = showProperties;
+        this.#fileManager = fileManager;
         this.#copyFile = copyFile;
         this.#spawn = spawn;
         this.#findTerminal = findTerminal;
@@ -596,9 +625,28 @@ export class FilesProvider extends Provider {
         }
     }
 
+    // Properties window of the file manager, for a local file that is still there.
+    async #showPropertiesOf(result) {
+        const url = result.data?.url;
+        if (!isLocalFileUri(url))
+            throw new Error('refusing to show the properties of an address that is not a local file');
+        if (!await this.#exists(url, this.#lifetime))
+            throw new Error('the file is no longer there');
+        await this.#showProperties(url, this.#lifetime);
+    }
+
+    async #hasFileManager() {
+        try {
+            return await this.#fileManager(this.#lifetime) === true;
+        } catch {
+            return false;
+        }
+    }
+
+    // Ctrl+Enter runs the first; Alt+Enter asks for the second ("Properties").
     secondaryActions(_result) {
         const _ = this.#gettext;
-        return [{id: 'open-folder', label: _('Show in Folder')}];
+        return [{id: 'open-folder', label: _('Show in Folder')}, {id: 'properties', label: _('Properties')}];
     }
 
     /** The file to show in the previewer: a local file that is still there, or null. */
@@ -616,6 +664,7 @@ export class FilesProvider extends Provider {
         const actions = fileActionList(url, this.#gettext, {
             folder: result.data?.folder === true,
             terminal: terminal?.name ?? null,
+            properties: isLocalFileUri(url) && await this.#hasFileManager(),
         });
         // A file no longer there (the index lags behind) has nothing to be opened with.
         if (actions.length > 0 && !await this.#exists(url, this.#lifetime))
@@ -626,6 +675,8 @@ export class FilesProvider extends Provider {
     async activateAction(result, action) {
         if (action.id === 'open-folder') {
             await this.#showInFolder(result);
+        } else if (action.id === 'properties') {
+            await this.#showPropertiesOf(result);
         } else if (action.id === 'copy-file') {
             await this.#checked(result.data?.url);
             this.#copyFile(result.data.url);
