@@ -46,8 +46,8 @@
   {
    "file": "src/extension.js",
    "label": "Clear History keeps the searches",
-   "old": "            queryHistory.clear();\n            queryStore.save(queryHistory);\n            log.debug('usage and search history erased');",
-   "new": "            log.debug('usage and search history erased');"
+   "old": "            queryHistory.clear();\n            queryStore.save(queryHistory);\n            choices.clear();",
+   "new": "            choices.clear();"
   },
   {
    "file": "src/extension.js",
@@ -72,6 +72,12 @@
    "label": "Escape leaves the selection of a remembered search behind",
    "old": "                entry.set_text('');\n                text.set_selection(0, 0);\n                text.set_cursor_position(-1);",
    "new": "                entry.set_text('');"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "Clear History keeps what was learned from choices",
+   "old": "            choices.clear();\n            choiceStore.save(choices);\n            log.debug('usage and search history erased');",
+   "new": "            log.debug('usage and search history erased');"
   }
  ]
 }
