@@ -1,0 +1,74 @@
+[
+ {
+  "id": "d-salaire-1",
+  "lang": "fr",
+  "phrase": "15 € de l'heure en mensuel",
+  "expected": {
+   "monthly": 2275.0
+  }
+ },
+ {
+  "id": "d-salaire-2",
+  "lang": "fr",
+  "phrase": "salaire 2500 € par mois en taux horaire",
+  "expected": {
+   "hourly": 16.48
+  }
+ },
+ {
+  "id": "d-salaire-3",
+  "lang": "fr",
+  "phrase": "20 euros de l'heure par an",
+  "expected": {
+   "yearly": 36400
+  }
+ },
+ {
+  "id": "d-salaire-4",
+  "lang": "fr",
+  "phrase": "3000 € mensuel en annuel",
+  "expected": {
+   "yearly": 36000
+  }
+ },
+ {
+  "id": "d-salaire-5",
+  "lang": "fr",
+  "phrase": "annuel 30000 € en horaire",
+  "expected": {
+   "hourly": 16.48
+  }
+ },
+ {
+  "id": "d-salaire-6",
+  "lang": "en",
+  "phrase": "25 an hour monthly salary",
+  "expected": {
+   "monthly": 3791.67
+  }
+ },
+ {
+  "id": "d-salaire-7",
+  "lang": "en",
+  "phrase": "60000 a year hourly rate",
+  "expected": {
+   "hourly": 32.97
+  }
+ },
+ {
+  "id": "d-salaire-8",
+  "lang": "en",
+  "phrase": "4000 per month yearly",
+  "expected": {
+   "yearly": 48000
+  }
+ },
+ {
+  "id": "d-salaire-9",
+  "lang": "fr",
+  "phrase": "18 € de l'heure 39 h par semaine en mensuel",
+  "expected": {
+   "monthly": 3042.0
+  }
+ }
+]

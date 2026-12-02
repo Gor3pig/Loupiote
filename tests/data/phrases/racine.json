@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-racine-1",
+  "lang": "fr",
+  "phrase": "racine de 144",
+  "expected": {
+   "value": 12
+  }
+ },
+ {
+  "id": "d-racine-2",
+  "lang": "fr",
+  "phrase": "racine carrée de 2",
+  "expected": {
+   "value": 1.414214
+  }
+ },
+ {
+  "id": "d-racine-3",
+  "lang": "fr",
+  "phrase": "racine cubique de 27",
+  "expected": {
+   "value": 3
+  }
+ },
+ {
+  "id": "d-racine-4",
+  "lang": "fr",
+  "phrase": "racine de 1,44",
+  "expected": {
+   "value": 1.2
+  }
+ },
+ {
+  "id": "d-racine-5",
+  "lang": "en",
+  "phrase": "square root of 81",
+  "expected": {
+   "value": 9
+  }
+ },
+ {
+  "id": "d-racine-6",
+  "lang": "en",
+  "phrase": "cube root of 125",
+  "expected": {
+   "value": 5
+  }
+ },
+ {
+  "id": "d-racine-7",
+  "lang": "en",
+  "phrase": "sqrt of 50",
+  "expected": {
+   "value": 7.071068
+  }
+ }
+]

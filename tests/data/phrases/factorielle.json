@@ -1,0 +1,50 @@
+[
+ {
+  "id": "d-factorielle-1",
+  "lang": "fr",
+  "phrase": "factorielle de 5",
+  "expected": {
+   "value": 120
+  }
+ },
+ {
+  "id": "d-factorielle-2",
+  "lang": "fr",
+  "phrase": "factorielle 10",
+  "expected": {
+   "value": 3628800
+  }
+ },
+ {
+  "id": "d-factorielle-3",
+  "lang": "fr",
+  "phrase": "factorielle de 0",
+  "expected": {
+   "value": 1
+  }
+ },
+ {
+  "id": "d-factorielle-4",
+  "lang": "en",
+  "phrase": "factorial of 6",
+  "expected": {
+   "value": 720
+  }
+ },
+ {
+  "id": "d-factorielle-5",
+  "lang": "en",
+  "phrase": "factorial 12",
+  "expected": {
+   "value": 479001600
+  }
+ },
+ {
+  "id": "d-factorielle-6",
+  "lang": "en",
+  "phrase": "factorial of 20",
+  "expected": {
+   "value": 2432902008176640000
+  }
+ }
+]

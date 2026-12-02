@@ -1,0 +1,74 @@
+[
+ {
+  "id": "d-sommeil-1",
+  "lang": "fr",
+  "phrase": "me réveiller à 7h quand me coucher",
+  "expected": {
+   "times": [
+    "21:45",
+    "23:15",
+    "00:45"
+   ]
+  }
+ },
+ {
+  "id": "d-sommeil-2",
+  "lang": "fr",
+  "phrase": "réveil à 6h30 heure de coucher",
+  "expected": {
+   "times": [
+    "21:15",
+    "22:45",
+    "00:15"
+   ]
+  }
+ },
+ {
+  "id": "d-sommeil-3",
+  "lang": "fr",
+  "phrase": "si je me couche à 23h je me réveille à quelle heure",
+  "expected": {
+   "times": [
+    "05:15",
+    "06:45",
+    "08:15"
+   ]
+  }
+ },
+ {
+  "id": "d-sommeil-4",
+  "lang": "en",
+  "phrase": "wake up at 8am what time should I go to bed",
+  "expected": {
+   "times": [
+    "22:45",
+    "00:15",
+    "01:45"
+   ]
+  }
+ },
+ {
+  "id": "d-sommeil-5",
+  "lang": "en",
+  "phrase": "sleep cycles if I go to bed at 22:30",
+  "expected": {
+   "times": [
+    "04:45",
+    "06:15",
+    "07:45"
+   ]
+  }
+ },
+ {
+  "id": "d-sommeil-6",
+  "lang": "en",
+  "phrase": "bedtime for 5:45 wake up",
+  "expected": {
+   "times": [
+    "20:30",
+    "22:00",
+    "23:30"
+   ]
+  }
+ }
+]

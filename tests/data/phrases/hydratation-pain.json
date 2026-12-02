@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-hydratation-pain-1",
+  "lang": "fr",
+  "phrase": "hydratation 500 g de farine 350 g d'eau",
+  "expected": {
+   "percent": 70
+  }
+ },
+ {
+  "id": "d-hydratation-pain-2",
+  "lang": "fr",
+  "phrase": "pâte à 75 % d'hydratation avec 800 g de farine, combien d'eau",
+  "expected": {
+   "water": 600
+  }
+ },
+ {
+  "id": "d-hydratation-pain-3",
+  "lang": "fr",
+  "phrase": "eau 330 g farine 500 g taux d'hydratation",
+  "expected": {
+   "percent": 66
+  }
+ },
+ {
+  "id": "d-hydratation-pain-4",
+  "lang": "fr",
+  "phrase": "70 % hydratation 280 g d'eau quelle farine",
+  "expected": {
+   "flour": 400
+  }
+ },
+ {
+  "id": "d-hydratation-pain-5",
+  "lang": "en",
+  "phrase": "dough hydration 600 g water 1000 g flour",
+  "expected": {
+   "percent": 60
+  }
+ },
+ {
+  "id": "d-hydratation-pain-6",
+  "lang": "en",
+  "phrase": "water for 750 g flour at 68% hydration",
+  "expected": {
+   "water": 510
+  }
+ },
+ {
+  "id": "d-hydratation-pain-7",
+  "lang": "en",
+  "phrase": "flour needed for 340 g water at 85 % hydration",
+  "expected": {
+   "flour": 400
+  }
+ }
+]

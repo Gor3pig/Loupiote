@@ -1,0 +1,74 @@
+[
+ {
+  "id": "d-chmod-1",
+  "lang": "fr",
+  "phrase": "chmod 755",
+  "expected": {
+   "octal": "755",
+   "symbolic": "rwxr-xr-x"
+  }
+ },
+ {
+  "id": "d-chmod-2",
+  "lang": "fr",
+  "phrase": "chmod 644",
+  "expected": {
+   "octal": "644",
+   "symbolic": "rw-r--r--"
+  }
+ },
+ {
+  "id": "d-chmod-3",
+  "lang": "fr",
+  "phrase": "chmod rwxr-x---",
+  "expected": {
+   "octal": "750",
+   "symbolic": "rwxr-x---"
+  }
+ },
+ {
+  "id": "d-chmod-4",
+  "lang": "fr",
+  "phrase": "droits 600",
+  "expected": {
+   "octal": "600",
+   "symbolic": "rw-------"
+  }
+ },
+ {
+  "id": "d-chmod-5",
+  "lang": "en",
+  "phrase": "chmod 777",
+  "expected": {
+   "octal": "777",
+   "symbolic": "rwxrwxrwx"
+  }
+ },
+ {
+  "id": "d-chmod-6",
+  "lang": "en",
+  "phrase": "chmod 400",
+  "expected": {
+   "octal": "400",
+   "symbolic": "r--------"
+  }
+ },
+ {
+  "id": "d-chmod-7",
+  "lang": "en",
+  "phrase": "permissions rw-rw-r--",
+  "expected": {
+   "octal": "664",
+   "symbolic": "rw-rw-r--"
+  }
+ },
+ {
+  "id": "d-chmod-8",
+  "lang": "en",
+  "phrase": "what does chmod 700 mean",
+  "expected": {
+   "octal": "700",
+   "symbolic": "rwx------"
+  }
+ }
+]

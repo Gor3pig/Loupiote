@@ -1,0 +1,50 @@
+[
+ {
+  "id": "d-note-necessaire-1",
+  "lang": "fr",
+  "phrase": "j'ai 8 coef 2 et 11 coef 3, quelle note coef 2 pour avoir 10 de moyenne",
+  "expected": {
+   "value": 10.5
+  }
+ },
+ {
+  "id": "d-note-necessaire-2",
+  "lang": "fr",
+  "phrase": "note nécessaire pour 12 de moyenne avec 10 coef 1 et 11 coef 2, dernier coef 3",
+  "expected": {
+   "value": 13.3333
+  }
+ },
+ {
+  "id": "d-note-necessaire-3",
+  "lang": "fr",
+  "phrase": "quelle note pour 14 sachant 12 coef 2 et 13 coef 2 dernier coef 1",
+  "expected": {
+   "value": 20.0
+  }
+ },
+ {
+  "id": "d-note-necessaire-4",
+  "lang": "en",
+  "phrase": "got 9 weight 2 and 12 weight 2, need what on weight 2 exam for average 11",
+  "expected": {
+   "value": 12.0
+  }
+ },
+ {
+  "id": "d-note-necessaire-5",
+  "lang": "en",
+  "phrase": "needed grade for an average of 15 with 14 weight 3 and last weight 1",
+  "expected": {
+   "value": 18.0
+  }
+ },
+ {
+  "id": "d-note-necessaire-6",
+  "lang": "en",
+  "phrase": "what mark to average 10 given 6 weight 1, 9 weight 2 and last weight 2",
+  "expected": {
+   "value": 13.0
+  }
+ }
+]

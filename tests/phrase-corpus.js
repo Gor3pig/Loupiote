@@ -18,6 +18,8 @@ export const READY = Object.freeze([
     'transfert', 'trajet', 'allure', 'carburant', 'volume-donnees',
     'electricite', 'ohm', 'densite-ecran', 'raid', 'batterie', 'thermostat',
     'vitesse', 'surface', 'pression', 'energie',
+    'cuisine-volume', 'recette-personnes', 'hydratation-pain', 'surface-piece', 'peinture', 'carrelage', 'beton', 'pente',
+    'fc-max', 'metabolisme', 'rm-estime', 'deficit-calorique', 'moyenne-ponderee', 'note-sur', 'note-necessaire', 'salaire', 'conges-acquis',
     'en-lettres', 'stats', 'romains', 'ratio', 'imc', 'lune',
 ]);
 
@@ -56,7 +58,10 @@ export async function corpusProvider(locale = 'fr-FR') {
 const plain = text => String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\u00b2/g, '2').replace(/[\s-]/g, '');
 
 // The names a unit goes by, one key each: a unit read as "nœuds" or as "kn" is the same.
-const UNIT_ALIASES = {noeuds: 'kn', 'nœuds': 'kn', 'nœud': 'kn', noeud: 'kn', knots: 'kn', knot: 'kn', kt: 'kn', hectare: 'ha', hectares: 'ha', ares: 'a', are: 'a', acres: 'acre', pascals: 'pa', pascal: 'pa',
+const UNIT_ALIASES = {tbsp: 'tbsp', tbs: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp', cuilleresoupe: 'tbsp', cuilleresasoupe: 'tbsp', cuillereasoupe: 'tbsp', cas: 'tbsp', cs: 'tbsp', csoupe: 'tbsp',
+    tsp: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp', cuillerecafe: 'tsp', cuilleresacafe: 'tsp', cuillereacafe: 'tsp', cac: 'tsp', cc: 'tsp', ccafe: 'tsp', tasses: 'tasse', cups: 'cup', verres: 'verre', litre: 'l', litres: 'l', liter: 'l', liters: 'l',
+    floz: 'floz', fluidounce: 'floz', fluidounces: 'floz', pints: 'pint', quarts: 'quart', gallon: 'gal', gallons: 'gal',
+    noeuds: 'kn', 'nœuds': 'kn', 'nœud': 'kn', noeud: 'kn', knots: 'kn', knot: 'kn', kt: 'kn', hectare: 'ha', hectares: 'ha', ares: 'a', are: 'a', acres: 'acre', pascals: 'pa', pascal: 'pa',
     joules: 'j', joule: 'j', kilojoules: 'kj', kilojoule: 'kj', calories: 'cal', calorie: 'cal', kilocalories: 'kcal', kilocalorie: 'kcal', milesparheure: 'mph', kmh: 'km/h',
     kph: 'km/h', 'm/s': 'm/s', bars: 'bar', atmospheres: 'atm', atmosphere: 'atm', m2: 'm2', km2: 'km2', ft2: 'ft2', piedscarres: 'ft2', pied2: 'ft2', pieds2: 'ft2', mile2: 'mi2', miles2: 'mi2', sqft: 'ft2'};
 const unitKey = text => {

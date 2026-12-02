@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-unix-time-1",
+  "lang": "fr",
+  "phrase": "timestamp 1700000000",
+  "expected": {
+   "iso_utc": "2023-11-14T22:13:20"
+  }
+ },
+ {
+  "id": "d-unix-time-2",
+  "lang": "fr",
+  "phrase": "horodatage unix 0",
+  "expected": {
+   "iso_utc": "1970-01-01T00:00:00"
+  }
+ },
+ {
+  "id": "d-unix-time-3",
+  "lang": "fr",
+  "phrase": "date de l'epoch 1609459200",
+  "expected": {
+   "iso_utc": "2021-01-01T00:00:00"
+  }
+ },
+ {
+  "id": "d-unix-time-4",
+  "lang": "fr",
+  "phrase": "timestamp du 1er janvier 2030",
+  "expected": {
+   "timestamp": 1893456000
+  }
+ },
+ {
+  "id": "d-unix-time-5",
+  "lang": "en",
+  "phrase": "unix time 1234567890",
+  "expected": {
+   "iso_utc": "2009-02-13T23:31:30"
+  }
+ },
+ {
+  "id": "d-unix-time-6",
+  "lang": "en",
+  "phrase": "epoch 1800000000",
+  "expected": {
+   "iso_utc": "2027-01-15T08:00:00"
+  }
+ },
+ {
+  "id": "d-unix-time-7",
+  "lang": "en",
+  "phrase": "timestamp for 2025-06-15 12:00 utc",
+  "expected": {
+   "timestamp": 1749988800
+  }
+ },
+ {
+  "id": "d-unix-time-8",
+  "lang": "en",
+  "phrase": "unix timestamp 1700000000000",
+  "expected": {
+   "iso_utc": "2023-11-14T22:13:20"
+  }
+ }
+]

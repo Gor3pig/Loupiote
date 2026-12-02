@@ -1,0 +1,62 @@
+[
+ {
+  "id": "d-fc-max-1",
+  "lang": "fr",
+  "phrase": "fréquence cardiaque max 30 ans",
+  "expected": {
+   "bpm": 190,
+   "low": 114,
+   "high": 133
+  }
+ },
+ {
+  "id": "d-fc-max-2",
+  "lang": "fr",
+  "phrase": "fc max à 45 ans",
+  "expected": {
+   "bpm": 175,
+   "low": 105,
+   "high": 122.5
+  }
+ },
+ {
+  "id": "d-fc-max-3",
+  "lang": "fr",
+  "phrase": "fréquence cardiaque maximale 60 ans",
+  "expected": {
+   "bpm": 160,
+   "low": 96,
+   "high": 112
+  }
+ },
+ {
+  "id": "d-fc-max-4",
+  "lang": "en",
+  "phrase": "max heart rate age 40",
+  "expected": {
+   "bpm": 180,
+   "low": 108,
+   "high": 126
+  }
+ },
+ {
+  "id": "d-fc-max-5",
+  "lang": "en",
+  "phrase": "maximum heart rate for a 25 year old",
+  "expected": {
+   "bpm": 195,
+   "low": 117,
+   "high": 136.5
+  }
+ },
+ {
+  "id": "d-fc-max-6",
+  "lang": "en",
+  "phrase": "max hr 52",
+  "expected": {
+   "bpm": 168,
+   "low": 100.8,
+   "high": 117.6
+  }
+ }
+]

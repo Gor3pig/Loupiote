@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-pgcd-ppcm-1",
+  "lang": "fr",
+  "phrase": "pgcd de 12 et 18",
+  "expected": {
+   "gcd": 6
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-2",
+  "lang": "fr",
+  "phrase": "ppcm de 4 et 6",
+  "expected": {
+   "lcm": 12
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-3",
+  "lang": "fr",
+  "phrase": "pgcd 48 36 et 60",
+  "expected": {
+   "gcd": 12
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-4",
+  "lang": "fr",
+  "phrase": "plus petit commun multiple de 15 et 20",
+  "expected": {
+   "lcm": 60
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-5",
+  "lang": "en",
+  "phrase": "gcd of 24 and 36",
+  "expected": {
+   "gcd": 12
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-6",
+  "lang": "en",
+  "phrase": "lcm of 6 and 8",
+  "expected": {
+   "lcm": 24
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-7",
+  "lang": "en",
+  "phrase": "greatest common divisor of 100 and 75",
+  "expected": {
+   "gcd": 25
+  }
+ },
+ {
+  "id": "d-pgcd-ppcm-8",
+  "lang": "en",
+  "phrase": "least common multiple of 3, 4 and 5",
+  "expected": {
+   "lcm": 60
+  }
+ }
+]

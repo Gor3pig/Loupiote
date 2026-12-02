@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-puissance-1",
+  "lang": "fr",
+  "phrase": "2 puissance 10",
+  "expected": {
+   "value": 1024
+  }
+ },
+ {
+  "id": "d-puissance-2",
+  "lang": "fr",
+  "phrase": "5 à la puissance 3",
+  "expected": {
+   "value": 125
+  }
+ },
+ {
+  "id": "d-puissance-3",
+  "lang": "fr",
+  "phrase": "10 puissance 6",
+  "expected": {
+   "value": 1000000
+  }
+ },
+ {
+  "id": "d-puissance-4",
+  "lang": "fr",
+  "phrase": "1,5 puissance 2",
+  "expected": {
+   "value": 2.25
+  }
+ },
+ {
+  "id": "d-puissance-5",
+  "lang": "en",
+  "phrase": "2 to the power of 16",
+  "expected": {
+   "value": 65536
+  }
+ },
+ {
+  "id": "d-puissance-6",
+  "lang": "en",
+  "phrase": "3 power 4",
+  "expected": {
+   "value": 81
+  }
+ },
+ {
+  "id": "d-puissance-7",
+  "lang": "en",
+  "phrase": "7 to the power 3",
+  "expected": {
+   "value": 343
+  }
+ }
+]

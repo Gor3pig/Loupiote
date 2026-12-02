@@ -1,0 +1,56 @@
+[
+ {
+  "id": "d-beton-1",
+  "lang": "fr",
+  "phrase": "béton dalle 5 m x 4 m épaisseur 10 cm",
+  "expected": {
+   "m3": 2,
+   "kg": 4800
+  }
+ },
+ {
+  "id": "d-beton-2",
+  "lang": "fr",
+  "phrase": "volume de béton 3 x 3 m 12 cm",
+  "expected": {
+   "m3": 1.08,
+   "kg": 2592
+  }
+ },
+ {
+  "id": "d-beton-3",
+  "lang": "fr",
+  "phrase": "dalle béton 6 m par 2,5 m épaisseur 15 cm",
+  "expected": {
+   "m3": 2.25,
+   "kg": 5400
+  }
+ },
+ {
+  "id": "d-beton-4",
+  "lang": "en",
+  "phrase": "concrete slab 4 m by 5 m 10 cm thick",
+  "expected": {
+   "m3": 2,
+   "kg": 4800
+  }
+ },
+ {
+  "id": "d-beton-5",
+  "lang": "en",
+  "phrase": "concrete volume 2 x 3 m thickness 20 cm",
+  "expected": {
+   "m3": 1.2,
+   "kg": 2880
+  }
+ },
+ {
+  "id": "d-beton-6",
+  "lang": "en",
+  "phrase": "slab 8 m x 3 m 12 cm concrete",
+  "expected": {
+   "m3": 2.88,
+   "kg": 6912
+  }
+ }
+]

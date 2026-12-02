@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-deficit-calorique-1",
+  "lang": "fr",
+  "phrase": "perdre 2 kg en 8 semaines déficit par jour",
+  "expected": {
+   "kcal_per_day": 275.0
+  }
+ },
+ {
+  "id": "d-deficit-calorique-2",
+  "lang": "fr",
+  "phrase": "déficit calorique pour perdre 5 kg en 3 mois",
+  "expected": {
+   "kcal_per_day": 427.7778
+  }
+ },
+ {
+  "id": "d-deficit-calorique-3",
+  "lang": "fr",
+  "phrase": "déficit de 500 kcal par jour pendant 30 jours combien de kg",
+  "expected": {
+   "kg": 1.9481
+  }
+ },
+ {
+  "id": "d-deficit-calorique-4",
+  "lang": "fr",
+  "phrase": "perdre 1 kg en 10 jours kcal par jour",
+  "expected": {
+   "kcal_per_day": 770
+  }
+ },
+ {
+  "id": "d-deficit-calorique-5",
+  "lang": "en",
+  "phrase": "lose 3 kg in 12 weeks calorie deficit per day",
+  "expected": {
+   "kcal_per_day": 275.0
+  }
+ },
+ {
+  "id": "d-deficit-calorique-6",
+  "lang": "en",
+  "phrase": "deficit 600 kcal a day for 60 days how many kg",
+  "expected": {
+   "kg": 4.6753
+  }
+ },
+ {
+  "id": "d-deficit-calorique-7",
+  "lang": "en",
+  "phrase": "lose 1 kg in 14 days daily deficit",
+  "expected": {
+   "kcal_per_day": 550
+  }
+ }
+]

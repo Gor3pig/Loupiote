@@ -1,0 +1,83 @@
+[
+ {
+  "id": "d-fuseau-horaire-1",
+  "lang": "fr",
+  "phrase": "il est 9h à Paris quelle heure à Tokyo",
+  "expected": {
+   "time": "17:00",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-2",
+  "lang": "fr",
+  "phrase": "14h à Paris heure à New York",
+  "expected": {
+   "time": "08:00",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-3",
+  "lang": "fr",
+  "phrase": "22h à Paris à Sydney",
+  "expected": {
+   "time": "08:00",
+   "day_offset": 1
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-4",
+  "lang": "fr",
+  "phrase": "heure à Londres quand il est 18h30 à Paris",
+  "expected": {
+   "time": "17:30",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-5",
+  "lang": "fr",
+  "phrase": "8h à Paris à Los Angeles",
+  "expected": {
+   "time": "23:00",
+   "day_offset": -1
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-6",
+  "lang": "en",
+  "phrase": "when it is 3pm in Paris what time is it in Tokyo",
+  "expected": {
+   "time": "23:00",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-7",
+  "lang": "en",
+  "phrase": "10:00 Paris time in New York",
+  "expected": {
+   "time": "04:00",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-8",
+  "lang": "en",
+  "phrase": "time in Dubai when 7am in Paris",
+  "expected": {
+   "time": "10:00",
+   "day_offset": 0
+  }
+ },
+ {
+  "id": "d-fuseau-horaire-9",
+  "lang": "en",
+  "phrase": "paris 23:00 to Sao Paulo",
+  "expected": {
+   "time": "19:00",
+   "day_offset": 0
+  }
+ }
+]

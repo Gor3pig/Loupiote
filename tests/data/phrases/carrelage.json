@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-carrelage-1",
+  "lang": "fr",
+  "phrase": "carrelage 20 m² carreaux 30x30 cm",
+  "expected": {
+   "tiles": 245
+  }
+ },
+ {
+  "id": "d-carrelage-2",
+  "lang": "fr",
+  "phrase": "combien de carreaux de 60x60 pour 15 m²",
+  "expected": {
+   "tiles": 46
+  }
+ },
+ {
+  "id": "d-carrelage-3",
+  "lang": "fr",
+  "phrase": "carrelage 12 m2 carreau 45 x 45",
+  "expected": {
+   "tiles": 66
+  }
+ },
+ {
+  "id": "d-carrelage-4",
+  "lang": "fr",
+  "phrase": "10 m² de carrelage 20x20 sans chute",
+  "expected": {
+   "tiles": 250
+  }
+ },
+ {
+  "id": "d-carrelage-5",
+  "lang": "en",
+  "phrase": "tiles for 18 m2 with 30 x 30 cm tiles",
+  "expected": {
+   "tiles": 220
+  }
+ },
+ {
+  "id": "d-carrelage-6",
+  "lang": "en",
+  "phrase": "how many 60x30 cm tiles for 9 m²",
+  "expected": {
+   "tiles": 55
+  }
+ },
+ {
+  "id": "d-carrelage-7",
+  "lang": "en",
+  "phrase": "tile count 25 m2 tile 40x40 cm",
+  "expected": {
+   "tiles": 172
+  }
+ }
+]

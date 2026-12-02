@@ -1,0 +1,74 @@
+[
+ {
+  "id": "d-cron-1",
+  "lang": "fr",
+  "phrase": "cron */5 * * * *",
+  "expected": {
+   "expression": "*/5 * * * *",
+   "next": "2027-03-09 14:25"
+  }
+ },
+ {
+  "id": "d-cron-2",
+  "lang": "fr",
+  "phrase": "cron 0 3 * * *",
+  "expected": {
+   "expression": "0 3 * * *",
+   "next": "2027-03-10 03:00"
+  }
+ },
+ {
+  "id": "d-cron-3",
+  "lang": "fr",
+  "phrase": "cron 30 8 * * 1",
+  "expected": {
+   "expression": "30 8 * * 1",
+   "next": "2027-03-15 08:30"
+  }
+ },
+ {
+  "id": "d-cron-4",
+  "lang": "fr",
+  "phrase": "expression cron 0 0 1 * *",
+  "expected": {
+   "expression": "0 0 1 * *",
+   "next": "2027-04-01 00:00"
+  }
+ },
+ {
+  "id": "d-cron-5",
+  "lang": "en",
+  "phrase": "cron 15 14 * * *",
+  "expected": {
+   "expression": "15 14 * * *",
+   "next": "2027-03-10 14:15"
+  }
+ },
+ {
+  "id": "d-cron-6",
+  "lang": "en",
+  "phrase": "cron */15 * * * *",
+  "expected": {
+   "expression": "*/15 * * * *",
+   "next": "2027-03-09 14:30"
+  }
+ },
+ {
+  "id": "d-cron-7",
+  "lang": "en",
+  "phrase": "cron expression every day at 6:30",
+  "expected": {
+   "expression": "30 6 * * *",
+   "next": "2027-03-10 06:30"
+  }
+ },
+ {
+  "id": "d-cron-8",
+  "lang": "fr",
+  "phrase": "cron tous les jours à 22h",
+  "expected": {
+   "expression": "0 22 * * *",
+   "next": "2027-03-09 22:00"
+  }
+ }
+]

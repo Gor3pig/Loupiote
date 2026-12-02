@@ -14,6 +14,9 @@ import {evaluateNumbers} from './numbers.js';
 import {evaluateTech} from './tech.js';
 import {evaluateTravel} from './travel.js';
 import {tokenize} from './phrase.js';
+import {evaluateBodyWork, evaluateMarkPercent} from './body-work.js';
+import {evaluateKitchenHome, evaluateRecipe} from './kitchen-home.js';
+import {readWords} from './phrasing.js';
 import {quantify} from './quantity.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -78,6 +81,30 @@ function context({now, zone, locale, gettext}) {
     };
 }
 
+// The sentences of everyday life: the kitchen and the house, the body and the work, computing, daily life.
+function evaluateEveryday(text, ctx) {
+    const words = readWords(text);
+    return words ? evaluateKitchenHome(words, ctx) ?? evaluateBodyWork(words, ctx) : null;
+}
+
+// The sentences of everyday life come first: each is told by a word of its own ("peinture", "chmod"),
+// where the amounts read a loose sentence ("?" and numbers) for a rule of three. Two readings are
+// said by the amounts as well, and keep that answer: a recipe for another number of people (a rule
+// of three) and a mark in percent (a part of a whole). They are given as one more reading.
+function evaluateAmountsOrEveryday(text, ctx) {
+    const everyday = evaluateEveryday(text, ctx);
+    if (everyday)
+        return everyday;
+    const amounts = evaluateAmounts(text, ctx);
+    if (amounts && !['regle-de-trois', 'part-pourcentage'].includes(amounts.calc))
+        return amounts;
+    const words = readWords(text);
+    const second = words ? (amounts?.calc === 'part-pourcentage' ? evaluateMarkPercent(words, ctx) : evaluateRecipe(words, ctx) ?? evaluateMarkPercent(words, ctx)) : null;
+    if (!second)
+        return amounts;
+    return amounts ? {...amounts, also: [...amounts.also ?? [], second.answer]} : second;
+}
+
 // The sentences about amounts: money, trips, transfers, hardware, numbers.
 function evaluateAmounts(text, ctx) {
     const tokens = quantify(text);
@@ -106,7 +133,7 @@ export function evaluateSentence(text, {now, zone, locale, gettext = t => t}) {
         if (!tokens)
             return null;
         const ctx = context({now, zone, locale, gettext});
-        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx) ?? evaluateMoon(text.trim(), ctx) ?? evaluateAmounts(text.trim(), ctx);
+        const found = evaluateDurations(tokens, ctx) ?? evaluateCalendar(tokens, ctx) ?? evaluateMoon(text.trim(), ctx) ?? evaluateAmountsOrEveryday(text.trim(), ctx);
         return found ? {...found, text: text.trim().replace(/\s+/g, ' ')} : null;
     } catch {
         // A date out of range, a time zone Intl does not know: not one of these.

@@ -38,7 +38,7 @@ test('the sentences of the development corpus are all understood, with the right
 test('the corpus of what is not a calculation gets no answer', async () => {
     const read = await corpusProvider();
     const answered = [];
-    for (const entry of loadCorpus('tests/data/phrases/_negatives.json')) {
+    for (const entry of [...loadCorpus('tests/data/phrases/_negatives.json'), ...loadCorpus('tests/data/phrases/_negatives-160.json')]) {
         if ((await read(entry.phrase)).length > 0)
             answered.push(entry.phrase);
     }

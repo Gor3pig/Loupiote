@@ -1,0 +1,103 @@
+// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+// What the calculations of everyday life (kitchen, home, body, work, computing, daily life) have in
+// common: a sentence read as words (numbers and their units set apart, thousands joined), and a way
+// to say that every word of a sentence is accounted for. A calculation reads the whole sentence or
+// nothing: a word it does not know leaves the search to the other sources. Pure.
+
+import {normalize} from './phrase.js';
+
+const NUMBER = /^\d+(?:[.,]\d+)?$/;
+const GLUED = /^(\d+(?:[.,]\d+)?)([a-z%€$²][a-z0-9%€$²/]*)$/;
+const TIMES = /^(\d+(?:[.,]\d+)?)x(\d+(?:[.,]\d+)?)([a-z²][a-z0-9²/]*)?$/;
+// "0xff", "0b101": a number written in a base, left whole.
+const BASED = /^0[xbo][0-9a-f]+$/;
+
+export const isNum = word => NUMBER.test(word ?? '');
+export const num = word => Number(word.replace(',', '.'));
+export const set = (...words) => new Set(words);
+
+/**
+ * The words of a sentence as they are read: lower case, no accents, "30m2" as "30 m2", "3x4" as
+ * "3 x 4", "30 000" as "30000". Null when the sentence is empty or too long to be a calculation.
+ *
+ * @param {string} text
+ * @returns {string[] | null}
+ */
+export function readWords(text) {
+    // A comma then a space before a digit ends a number: "4, 250 g" is not 4250.
+    const first = normalize(text.replace(/,\s+(?=\d)/g, ' \u00a6 ')).split(' ');
+    if (first.length === 0 || first.length > 24 || first[0] === '')
+        return null;
+    const out = [];
+    for (const word of first) {
+        if (BASED.test(word)) {
+            out.push(word);
+            continue;
+        }
+        const times = TIMES.exec(word);
+        if (times) {
+            out.push(times[1], 'x', times[2]);
+            if (times[3])
+                out.push(times[3]);
+            continue;
+        }
+        const glued = GLUED.exec(word);
+        if (glued)
+            out.push(glued[1], glued[2]);
+        else
+            out.push(word);
+    }
+    // "2 500" is 2500 (a group of three digits after a group of one to three).
+    const joined = [];
+    for (let i = 0; i < out.length; i++) {
+        let word = out[i];
+        if (/^\d{1,3}$/.test(word)) {
+            while (/^\d{3}$/.test(out[i + 1] ?? '')) {
+                word += out[i + 1];
+                i++;
+            }
+        }
+        joined.push(word);
+    }
+    return joined.filter(word => word !== '\u00a6');
+}
+
+/** True when a word of the sentence is one of the words. */
+export const hasAny = (words, wanted) => words.some(word => wanted.has(word));
+
+/** True when every word whose place is not in `used` is one of the allowed words. */
+export function covers(words, used, allowed) {
+    return words.every((word, at) => used.has(at) || allowed.has(word));
+}
+
+/** The words that are always harmless in a question: "how much is", "combien de", "pour"... */
+export const FILLER = set(
+    'de', 'du', 'des', 'd\'', 'la', 'le', 'les', 'l\'', 'un', 'une', 'a', 'au', 'aux', 'en', 'et', 'pour', 'quel', 'quelle', 'quels',
+    'quelles', 'combien', 'est', 'sont', 'il', 'faut', 'je', 'j\'', 'ai', 'avoir', 'avec', 'sur', 'par', 'sachant', 'si', 'que', 'qu\'',
+    'ca', 'ce', 'cela', 'donc', 'calcul', 'calculer', 'calcule', 'convertir', 'conversion',
+    'what', 'how', 'much', 'many', 'is', 'are', 'the', 'of', 'in', 'to', 'for', 'i', 'my', 'me', 'need', 'needs', 'it', 'that', 'this', 'do',
+    'does', 'should', 'would', 'with', 'on', 'at', 'from', 'by', 'and', 'if', 'given', 'compute', 'calculate', 'convert', 'whats', 'what\'s',
+    's', 'about', 'get', 'got', 'have', 'has', 'an', 'then', 'will', 'be', 'can', 'could');
+
+/** The number words of a sentence: "one", "deux" ... "ten" and "un" ... "dix". */
+const SPELLED = Object.freeze({
+    un: 1, une: 1, one: 1, deux: 2, two: 2, trois: 3, three: 3, quatre: 4, four: 4, cinq: 5, five: 5,
+    six: 6, sept: 7, seven: 7, huit: 8, eight: 8, neuf: 9, nine: 9, dix: 10, ten: 10,
+});
+
+/** The value of a spelled-out number ("trois"), or null. */
+export const spelled = word => (Object.hasOwn(SPELLED, word) ? SPELLED[word] : null);
+
+/** The value of a word that is a number written in digits or spelled out, or null. */
+export const valueOfWord = word => (isNum(word) ? num(word) : spelled(word));
+
+/**
+ * The shape of an answer: what the corpus checks (answer), what is shown (result, detail), what
+ * Ctrl+K copies (full).
+ */
+export const reply = (calc, fields, result, detail, extra = {}) =>
+    ({kind: 'calc', calc, answer: {calc, ...fields}, result, detail, full: `${detail} = ${result}`, ...extra});
+
+/** A text with holes: "{name}" is replaced by the value of the same name. */
+export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));

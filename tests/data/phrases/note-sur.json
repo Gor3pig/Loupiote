@@ -1,0 +1,65 @@
+[
+ {
+  "id": "d-note-sur-1",
+  "lang": "fr",
+  "phrase": "14 sur 20 en pourcentage",
+  "expected": {
+   "percent": 70,
+   "value": 70
+  }
+ },
+ {
+  "id": "d-note-sur-2",
+  "lang": "fr",
+  "phrase": "12/20 sur 10",
+  "expected": {
+   "value": 6,
+   "percent": 60
+  }
+ },
+ {
+  "id": "d-note-sur-3",
+  "lang": "fr",
+  "phrase": "15 sur 20 ramené sur 100",
+  "expected": {
+   "value": 75,
+   "percent": 75
+  }
+ },
+ {
+  "id": "d-note-sur-4",
+  "lang": "fr",
+  "phrase": "7,5/10 sur 20",
+  "expected": {
+   "value": 15,
+   "percent": 75
+  }
+ },
+ {
+  "id": "d-note-sur-5",
+  "lang": "en",
+  "phrase": "17 out of 20 as a percentage",
+  "expected": {
+   "percent": 85,
+   "value": 85
+  }
+ },
+ {
+  "id": "d-note-sur-6",
+  "lang": "en",
+  "phrase": "36 out of 40 on a scale of 20",
+  "expected": {
+   "value": 18,
+   "percent": 90
+  }
+ },
+ {
+  "id": "d-note-sur-7",
+  "lang": "en",
+  "phrase": "8/10 to percent",
+  "expected": {
+   "percent": 80,
+   "value": 80
+  }
+ }
+]

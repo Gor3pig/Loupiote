@@ -1,0 +1,82 @@
+[
+ {
+  "id": "d-bases-1",
+  "lang": "fr",
+  "phrase": "255 en hexadécimal",
+  "expected": {
+   "value": "ff"
+  }
+ },
+ {
+  "id": "d-bases-2",
+  "lang": "fr",
+  "phrase": "255 en binaire",
+  "expected": {
+   "value": "11111111"
+  }
+ },
+ {
+  "id": "d-bases-3",
+  "lang": "fr",
+  "phrase": "0xff en décimal",
+  "expected": {
+   "value": "255"
+  }
+ },
+ {
+  "id": "d-bases-4",
+  "lang": "fr",
+  "phrase": "1010 binaire en décimal",
+  "expected": {
+   "value": "10"
+  }
+ },
+ {
+  "id": "d-bases-5",
+  "lang": "fr",
+  "phrase": "64 en octal",
+  "expected": {
+   "value": "100"
+  }
+ },
+ {
+  "id": "d-bases-6",
+  "lang": "en",
+  "phrase": "255 to hex",
+  "expected": {
+   "value": "ff"
+  }
+ },
+ {
+  "id": "d-bases-7",
+  "lang": "en",
+  "phrase": "100 in binary",
+  "expected": {
+   "value": "1100100"
+  }
+ },
+ {
+  "id": "d-bases-8",
+  "lang": "en",
+  "phrase": "0b1101 to decimal",
+  "expected": {
+   "value": "13"
+  }
+ },
+ {
+  "id": "d-bases-9",
+  "lang": "en",
+  "phrase": "ff hex to binary",
+  "expected": {
+   "value": "11111111"
+  }
+ },
+ {
+  "id": "d-bases-10",
+  "lang": "en",
+  "phrase": "777 octal to decimal",
+  "expected": {
+   "value": "511"
+  }
+ }
+]

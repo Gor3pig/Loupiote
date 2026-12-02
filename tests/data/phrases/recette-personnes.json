@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-recette-personnes-1",
+  "lang": "fr",
+  "phrase": "recette pour 4, 250 g de farine, pour 6 personnes",
+  "expected": {
+   "value": 375
+  }
+ },
+ {
+  "id": "d-recette-personnes-2",
+  "lang": "fr",
+  "phrase": "200 g de sucre pour 4 personnes, combien pour 10 ?",
+  "expected": {
+   "value": 500
+  }
+ },
+ {
+  "id": "d-recette-personnes-3",
+  "lang": "fr",
+  "phrase": "3 oeufs pour 6 personnes, je cuisine pour 4",
+  "expected": {
+   "value": 2
+  }
+ },
+ {
+  "id": "d-recette-personnes-4",
+  "lang": "fr",
+  "phrase": "recette 8 personnes 1,2 kg de pommes de terre pour 5",
+  "expected": {
+   "value": 0.75
+  }
+ },
+ {
+  "id": "d-recette-personnes-5",
+  "lang": "en",
+  "phrase": "recipe for 4 uses 300 g of flour, for 6 people",
+  "expected": {
+   "value": 450
+  }
+ },
+ {
+  "id": "d-recette-personnes-6",
+  "lang": "en",
+  "phrase": "2 cups of milk for 4 people, scale to 10",
+  "expected": {
+   "value": 5
+  }
+ },
+ {
+  "id": "d-recette-personnes-7",
+  "lang": "en",
+  "phrase": "scale 150 g butter from 6 servings to 4",
+  "expected": {
+   "value": 100
+  }
+ },
+ {
+  "id": "d-recette-personnes-8",
+  "lang": "en",
+  "phrase": "500 g rice for 5 servings, I need 8",
+  "expected": {
+   "value": 800
+  }
+ }
+]

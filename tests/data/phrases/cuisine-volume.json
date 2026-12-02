@@ -1,0 +1,101 @@
+[
+ {
+  "id": "d-cuisine-volume-1",
+  "lang": "fr",
+  "phrase": "2 cuillères à soupe en ml",
+  "expected": {
+   "value": 30,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-2",
+  "lang": "fr",
+  "phrase": "3 c. à café en ml",
+  "expected": {
+   "value": 15,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-3",
+  "lang": "fr",
+  "phrase": "250 ml en tasses",
+  "expected": {
+   "value": 1,
+   "unit": "tasse"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-4",
+  "lang": "fr",
+  "phrase": "1 verre en cl",
+  "expected": {
+   "value": 20,
+   "unit": "cl"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-5",
+  "lang": "fr",
+  "phrase": "5 cl en cuillères à soupe",
+  "expected": {
+   "value": 3.3333,
+   "unit": "cuillère à soupe"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-6",
+  "lang": "fr",
+  "phrase": "2 tasses en ml",
+  "expected": {
+   "value": 500,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-7",
+  "lang": "en",
+  "phrase": "2 tablespoons in ml",
+  "expected": {
+   "value": 30,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-8",
+  "lang": "en",
+  "phrase": "1 cup in ml",
+  "expected": {
+   "value": 236.588,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-9",
+  "lang": "en",
+  "phrase": "3 teaspoons to ml",
+  "expected": {
+   "value": 15,
+   "unit": "ml"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-10",
+  "lang": "en",
+  "phrase": "500 ml in fl oz",
+  "expected": {
+   "value": 16.907,
+   "unit": "fl oz"
+  }
+ },
+ {
+  "id": "d-cuisine-volume-11",
+  "lang": "en",
+  "phrase": "1 pint in ml",
+  "expected": {
+   "value": 473.176,
+   "unit": "ml"
+  }
+ }
+]

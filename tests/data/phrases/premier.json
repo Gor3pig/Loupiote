@@ -1,0 +1,72 @@
+[
+ {
+  "id": "d-premier-1",
+  "lang": "fr",
+  "phrase": "91 est-il premier",
+  "expected": {
+   "prime": false,
+   "factors": "7×13"
+  }
+ },
+ {
+  "id": "d-premier-2",
+  "lang": "fr",
+  "phrase": "97 nombre premier ?",
+  "expected": {
+   "prime": true
+  }
+ },
+ {
+  "id": "d-premier-3",
+  "lang": "fr",
+  "phrase": "décomposition en facteurs premiers de 360",
+  "expected": {
+   "prime": false,
+   "factors": "2×2×2×3×3×5"
+  }
+ },
+ {
+  "id": "d-premier-4",
+  "lang": "fr",
+  "phrase": "1001 est premier",
+  "expected": {
+   "prime": false,
+   "factors": "7×11×13"
+  }
+ },
+ {
+  "id": "d-premier-5",
+  "lang": "en",
+  "phrase": "is 101 prime",
+  "expected": {
+   "prime": true
+  }
+ },
+ {
+  "id": "d-premier-6",
+  "lang": "en",
+  "phrase": "prime factors of 84",
+  "expected": {
+   "prime": false,
+   "factors": "2×2×3×7"
+  }
+ },
+ {
+  "id": "d-premier-7",
+  "lang": "en",
+  "phrase": "is 221 a prime number",
+  "expected": {
+   "prime": false,
+   "factors": "13×17"
+  }
+ },
+ {
+  "id": "d-premier-8",
+  "lang": "en",
+  "phrase": "factorize 1000",
+  "expected": {
+   "prime": false,
+   "factors": "2×2×2×5×5×5"
+  }
+ }
+]

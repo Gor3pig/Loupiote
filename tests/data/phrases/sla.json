@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-sla-1",
+  "lang": "fr",
+  "phrase": "sla 99,9 % indisponibilité par an",
+  "expected": {
+   "seconds_per_year": 31536.0
+  }
+ },
+ {
+  "id": "d-sla-2",
+  "lang": "fr",
+  "phrase": "disponibilité 99,99 % temps d'arrêt par mois",
+  "expected": {
+   "seconds_per_month": 259.2
+  }
+ },
+ {
+  "id": "d-sla-3",
+  "lang": "fr",
+  "phrase": "99,5 % de disponibilité par jour",
+  "expected": {
+   "seconds_per_day": 432.0
+  }
+ },
+ {
+  "id": "d-sla-4",
+  "lang": "fr",
+  "phrase": "sla 99,95 % arrêt annuel",
+  "expected": {
+   "seconds_per_year": 15768.0
+  }
+ },
+ {
+  "id": "d-sla-5",
+  "lang": "en",
+  "phrase": "99.9% uptime downtime per month",
+  "expected": {
+   "seconds_per_month": 2592.0
+  }
+ },
+ {
+  "id": "d-sla-6",
+  "lang": "en",
+  "phrase": "sla 99.999 downtime per year",
+  "expected": {
+   "seconds_per_year": 315.36
+  }
+ },
+ {
+  "id": "d-sla-7",
+  "lang": "en",
+  "phrase": "availability 99% downtime per day",
+  "expected": {
+   "seconds_per_day": 864.0
+  }
+ },
+ {
+  "id": "d-sla-8",
+  "lang": "fr",
+  "phrase": "downtime de 4 h par an quelle disponibilité",
+  "expected": {
+   "percent": 99.9543
+  }
+ }
+]

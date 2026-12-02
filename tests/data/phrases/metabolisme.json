@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-metabolisme-1",
+  "lang": "fr",
+  "phrase": "métabolisme de base homme 80 kg 180 cm 30 ans",
+  "expected": {
+   "kcal": 1780.0
+  }
+ },
+ {
+  "id": "d-metabolisme-2",
+  "lang": "fr",
+  "phrase": "métabolisme basal femme 60 kg 165 cm 40 ans",
+  "expected": {
+   "kcal": 1270.25
+  }
+ },
+ {
+  "id": "d-metabolisme-3",
+  "lang": "fr",
+  "phrase": "mb femme 55 kg 160 cm 25 ans",
+  "expected": {
+   "kcal": 1264.0
+  }
+ },
+ {
+  "id": "d-metabolisme-4",
+  "lang": "fr",
+  "phrase": "métabolisme de base homme 95 kg 190 cm 50 ans",
+  "expected": {
+   "kcal": 1892.5
+  }
+ },
+ {
+  "id": "d-metabolisme-5",
+  "lang": "en",
+  "phrase": "bmr man 70 kg 175 cm 35 years",
+  "expected": {
+   "kcal": 1623.75
+  }
+ },
+ {
+  "id": "d-metabolisme-6",
+  "lang": "en",
+  "phrase": "basal metabolic rate woman 65 kg 170 cm 28",
+  "expected": {
+   "kcal": 1411.5
+  }
+ },
+ {
+  "id": "d-metabolisme-7",
+  "lang": "en",
+  "phrase": "bmr female 50 kg 155 cm 60 yo",
+  "expected": {
+   "kcal": 1007.75
+  }
+ }
+]

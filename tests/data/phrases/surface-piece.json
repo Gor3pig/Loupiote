@@ -1,0 +1,65 @@
+[
+ {
+  "id": "d-surface-piece-1",
+  "lang": "fr",
+  "phrase": "pièce de 4,2 m sur 3,5 m surface",
+  "expected": {
+   "m2": 14.7,
+   "perimeter": 15.4
+  }
+ },
+ {
+  "id": "d-surface-piece-2",
+  "lang": "fr",
+  "phrase": "surface d'une chambre 3 x 4",
+  "expected": {
+   "m2": 12,
+   "perimeter": 14
+  }
+ },
+ {
+  "id": "d-surface-piece-3",
+  "lang": "fr",
+  "phrase": "salon 5,5 par 4 m² et périmètre",
+  "expected": {
+   "m2": 22,
+   "perimeter": 19
+  }
+ },
+ {
+  "id": "d-surface-piece-4",
+  "lang": "fr",
+  "phrase": "cuisine 2,8 m x 3,2 m",
+  "expected": {
+   "m2": 8.96,
+   "perimeter": 12
+  }
+ },
+ {
+  "id": "d-surface-piece-5",
+  "lang": "en",
+  "phrase": "room 5 m by 4 m area",
+  "expected": {
+   "m2": 20,
+   "perimeter": 18
+  }
+ },
+ {
+  "id": "d-surface-piece-6",
+  "lang": "en",
+  "phrase": "room area 4 m by 6 m",
+  "expected": {
+   "m2": 24,
+   "perimeter": 20
+  }
+ },
+ {
+  "id": "d-surface-piece-7",
+  "lang": "en",
+  "phrase": "bedroom 3.5 x 3.2 m surface",
+  "expected": {
+   "m2": 11.2,
+   "perimeter": 13.4
+  }
+ }
+]

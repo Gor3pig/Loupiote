@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-peinture-1",
+  "lang": "fr",
+  "phrase": "peinture 40 m² 2 couches",
+  "expected": {
+   "liters": 8
+  }
+ },
+ {
+  "id": "d-peinture-2",
+  "lang": "fr",
+  "phrase": "combien de peinture pour 25 m2",
+  "expected": {
+   "liters": 5
+  }
+ },
+ {
+  "id": "d-peinture-3",
+  "lang": "fr",
+  "phrase": "peinture 60 m² 3 couches",
+  "expected": {
+   "liters": 18
+  }
+ },
+ {
+  "id": "d-peinture-4",
+  "lang": "fr",
+  "phrase": "litres de peinture pour un mur de 12 m² 1 couche",
+  "expected": {
+   "liters": 1.2
+  }
+ },
+ {
+  "id": "d-peinture-5",
+  "lang": "en",
+  "phrase": "paint for 50 m2",
+  "expected": {
+   "liters": 10
+  }
+ },
+ {
+  "id": "d-peinture-6",
+  "lang": "en",
+  "phrase": "how much paint 30 m² 3 coats",
+  "expected": {
+   "liters": 9
+  }
+ },
+ {
+  "id": "d-peinture-7",
+  "lang": "en",
+  "phrase": "paint needed 20 m2 one coat",
+  "expected": {
+   "liters": 2
+  }
+ },
+ {
+  "id": "d-peinture-8",
+  "lang": "fr",
+  "phrase": "peinture 30 m² 2 couches rendement 12 m²/L",
+  "expected": {
+   "liters": 5
+  }
+ }
+]

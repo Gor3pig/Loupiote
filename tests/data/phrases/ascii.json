@@ -1,0 +1,66 @@
+[
+ {
+  "id": "d-ascii-1",
+  "lang": "fr",
+  "phrase": "code ascii de A",
+  "expected": {
+   "code": 65
+  }
+ },
+ {
+  "id": "d-ascii-2",
+  "lang": "fr",
+  "phrase": "ascii 97",
+  "expected": {
+   "char": "a"
+  }
+ },
+ {
+  "id": "d-ascii-3",
+  "lang": "fr",
+  "phrase": "code ascii de z",
+  "expected": {
+   "code": 122
+  }
+ },
+ {
+  "id": "d-ascii-4",
+  "lang": "fr",
+  "phrase": "caractère 0x41",
+  "expected": {
+   "char": "A"
+  }
+ },
+ {
+  "id": "d-ascii-5",
+  "lang": "en",
+  "phrase": "ascii code of Z",
+  "expected": {
+   "code": 90
+  }
+ },
+ {
+  "id": "d-ascii-6",
+  "lang": "en",
+  "phrase": "ascii 48",
+  "expected": {
+   "char": "0"
+  }
+ },
+ {
+  "id": "d-ascii-7",
+  "lang": "en",
+  "phrase": "ascii value of ~",
+  "expected": {
+   "code": 126
+  }
+ },
+ {
+  "id": "d-ascii-8",
+  "lang": "en",
+  "phrase": "char 0x7a",
+  "expected": {
+   "char": "z"
+  }
+ }
+]

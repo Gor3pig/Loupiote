@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-prix-periode-1",
+  "lang": "fr",
+  "phrase": "9,99 € par mois en an",
+  "expected": {
+   "value": 119.88
+  }
+ },
+ {
+  "id": "d-prix-periode-2",
+  "lang": "fr",
+  "phrase": "120 € par an par mois",
+  "expected": {
+   "value": 10
+  }
+ },
+ {
+  "id": "d-prix-periode-3",
+  "lang": "fr",
+  "phrase": "5 € par semaine par mois",
+  "expected": {
+   "value": 21.73
+  }
+ },
+ {
+  "id": "d-prix-periode-4",
+  "lang": "fr",
+  "phrase": "15 euros par mois par semaine",
+  "expected": {
+   "value": 3.45
+  }
+ },
+ {
+  "id": "d-prix-periode-5",
+  "lang": "en",
+  "phrase": "12.99 per month per year",
+  "expected": {
+   "value": 155.88
+  }
+ },
+ {
+  "id": "d-prix-periode-6",
+  "lang": "en",
+  "phrase": "240 a year per month",
+  "expected": {
+   "value": 20
+  }
+ },
+ {
+  "id": "d-prix-periode-7",
+  "lang": "en",
+  "phrase": "10 a week per year",
+  "expected": {
+   "value": 521.43
+  }
+ }
+]

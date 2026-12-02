@@ -1,0 +1,50 @@
+[
+ {
+  "id": "d-rm-estime-1",
+  "lang": "fr",
+  "phrase": "1rm 100 kg 5 répétitions",
+  "expected": {
+   "value": 116.6667
+  }
+ },
+ {
+  "id": "d-rm-estime-2",
+  "lang": "fr",
+  "phrase": "charge max estimée 80 kg x 8",
+  "expected": {
+   "value": 101.3333
+  }
+ },
+ {
+  "id": "d-rm-estime-3",
+  "lang": "fr",
+  "phrase": "1rm squat 140 kg 3 reps",
+  "expected": {
+   "value": 154.0
+  }
+ },
+ {
+  "id": "d-rm-estime-4",
+  "lang": "en",
+  "phrase": "one rep max 100 kg for 10 reps",
+  "expected": {
+   "value": 133.3333
+  }
+ },
+ {
+  "id": "d-rm-estime-5",
+  "lang": "en",
+  "phrase": "estimated 1rm 225 lb x 5",
+  "expected": {
+   "value": 262.5
+  }
+ },
+ {
+  "id": "d-rm-estime-6",
+  "lang": "en",
+  "phrase": "1rm bench 60 kg 6 reps",
+  "expected": {
+   "value": 72.0
+  }
+ }
+]

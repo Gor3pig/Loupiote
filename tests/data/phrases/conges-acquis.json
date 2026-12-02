@@ -1,0 +1,42 @@
+[
+ {
+  "id": "d-conges-acquis-1",
+  "lang": "fr",
+  "phrase": "congés acquis après 7 mois",
+  "expected": {
+   "days": 17.5
+  }
+ },
+ {
+  "id": "d-conges-acquis-2",
+  "lang": "fr",
+  "phrase": "jours de congés pour 4 mois de travail",
+  "expected": {
+   "days": 10
+  }
+ },
+ {
+  "id": "d-conges-acquis-3",
+  "lang": "fr",
+  "phrase": "combien de congés après 10 mois",
+  "expected": {
+   "days": 25
+  }
+ },
+ {
+  "id": "d-conges-acquis-4",
+  "lang": "en",
+  "phrase": "paid leave earned after 6 months",
+  "expected": {
+   "days": 15
+  }
+ },
+ {
+  "id": "d-conges-acquis-5",
+  "lang": "en",
+  "phrase": "holiday days after 3 months of work",
+  "expected": {
+   "days": 7.5
+  }
+ }
+]

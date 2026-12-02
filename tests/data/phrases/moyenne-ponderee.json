@@ -1,0 +1,58 @@
+[
+ {
+  "id": "d-moyenne-ponderee-1",
+  "lang": "fr",
+  "phrase": "moyenne pondérée 12 coef 2 et 15 coef 3",
+  "expected": {
+   "value": 13.8
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-2",
+  "lang": "fr",
+  "phrase": "moyenne 8 coef 1, 14 coef 2, 11 coef 3",
+  "expected": {
+   "value": 11.5
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-3",
+  "lang": "fr",
+  "phrase": "moyenne pondérée 10 (coef 4) 16 (coef 1)",
+  "expected": {
+   "value": 11.2
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-4",
+  "lang": "fr",
+  "phrase": "calcul moyenne 13 coef 3 9 coef 2 17 coef 5",
+  "expected": {
+   "value": 14.2
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-5",
+  "lang": "en",
+  "phrase": "weighted average 14 weight 2 and 18 weight 3",
+  "expected": {
+   "value": 16.4
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-6",
+  "lang": "en",
+  "phrase": "weighted mean 70 weight 1, 85 weight 2, 90 weight 3",
+  "expected": {
+   "value": 85.0
+  }
+ },
+ {
+  "id": "d-moyenne-ponderee-7",
+  "lang": "en",
+  "phrase": "grade average 12 x2, 15 x3",
+  "expected": {
+   "value": 13.8
+  }
+ }
+]
