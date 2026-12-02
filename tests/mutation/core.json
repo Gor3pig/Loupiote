@@ -903,8 +903,8 @@
   {
    "file": "src/core/session.js",
    "label": "a failed activation is remembered",
-   "old": "        if (done)\n            this.#rememberQuery(query);\n        return done;\n    }\n\n    // A search is kept",
-   "new": "        this.#rememberQuery(query);\n        return done;\n    }\n\n    // A search is kept"
+   "old": "        if (done)\n            this.#rememberQuery(query);\n        return done;\n    }\n\n    // What the user chose",
+   "new": "        this.#rememberQuery(query);\n        return done;\n    }\n\n    // What the user chose"
   },
   {
    "file": "src/core/session.js",
