@@ -70,6 +70,7 @@ export class Launcher {
     #getBlur;
     #getBlurStrength;
     #getMenuTransparent;
+    #getPathTip;
     // The opacity and blur of this opening, for the menu of actions too.
     // blur: the radius of the blur behind, 0 for none.
     #look = {opacity: OPACITY_MAX, blur: 0};
@@ -143,13 +144,14 @@ export class Launcher {
      * @param {() => number} [options.getOpacity] - the background's opacity, in percent (60 to 100)
      * @param {() => boolean} [options.getBlur] - whether what shows through is blurred
      * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
+     * @param {() => boolean} [options.getPathTip] - whether the whole path of a shortened folder shows in a tip
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -164,6 +166,7 @@ export class Launcher {
         this.#getBlur = getBlur;
         this.#getBlurStrength = getBlurStrength;
         this.#getMenuTransparent = getMenuTransparent;
+        this.#getPathTip = getPathTip;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -985,7 +988,7 @@ export class Launcher {
             gettext: this.#gettext,
             onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
-            onTip: tip => this.#log.guard('showing the path of a row', () => (tip ? this.#tip.show(tip.text, tip.point) : this.#tip.hide())),
+            onTip: tip => this.#log.guard('showing the path of a row', () => (tip && this.#getPathTip() ? this.#tip.show(tip.text, tip.point) : this.#tip.hide())),
         });
 
         const panel = new St.BoxLayout({

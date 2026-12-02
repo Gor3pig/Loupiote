@@ -200,6 +200,8 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
             subtitle: passage ? passage.text : extra ? `${displayFolder(row.url, home)} · ${extra}` : displayFolder(row.url, home),
             // The menu of the file says where it is, without the date and the size of the line.
             ...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra} : {},
+            // A folder alone on the line (no date, no size): it may be shortened too, and told whole in the tip.
+            ...!passage && !extra && info ? {subtitlePath: displayFolder(row.url, home)} : {},
             ...passage ? {subtitleRanges: passage.ranges} : {},
             // The text typed answers itself: what the content gave is not in the name.
             ...typeof answers === 'string' ? {matchFields: [answers]} : {},

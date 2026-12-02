@@ -87,6 +87,7 @@ export default class LucioleExtension extends Extension {
                 getBlur: () => settings.get_boolean('background-blur'),
                 getBlurStrength: () => settings.get_string('blur-strength'),
                 getMenuTransparent: () => settings.get_boolean('menu-transparency'),
+                getPathTip: () => settings.get_boolean('path-tip'),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,

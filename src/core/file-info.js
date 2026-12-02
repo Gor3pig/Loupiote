@@ -39,14 +39,14 @@ export function formatWhen(modified, {now, zone, locale}) {
  * The text added to the folder of a file or of a folder: "yesterday · 184 kB". Null when nothing is known.
  *
  * @param {{modified?: string, size?: number | null, folder?: boolean}} row
- * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string}} context
+ * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string, date?: boolean, size?: boolean}} context - date and size: false leaves that one out
  */
-export function fileInfo(row, {now, zone, locale, gettext}) {
+export function fileInfo(row, {now, zone, locale, gettext, date = true, size = true}) {
     const parts = [];
-    const when = row.modified ? formatWhen(row.modified, {now, zone, locale}) : null;
+    const when = date && row.modified ? formatWhen(row.modified, {now, zone, locale}) : null;
     if (when)
         parts.push(when);
-    if (!row.folder && Number.isFinite(row.size) && row.size >= 0) {
+    if (size && !row.folder && Number.isFinite(row.size) && row.size >= 0) {
         const symbols = {B: gettext('B'), kB: gettext('kB'), MB: gettext('MB'), GB: gettext('GB'), TB: gettext('TB')};
         parts.push(formatBytes(row.size, locale, symbols));
     }

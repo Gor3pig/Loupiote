@@ -1534,6 +1534,78 @@
     "sh",
     "tests/shell/files.sh"
    ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the tip shows with the setting off",
+   "old": "(tip && this.#getPathTip() ?",
+   "new": "(tip ?",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the tip setting is not the one read",
+   "old": "getPathTip: () => settings.get_boolean('path-tip'),",
+   "new": "getPathTip: () => true,",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the date setting is not read",
+   "old": "date: shown('show-file-date'),",
+   "new": "date: true,",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the size setting is not read",
+   "old": "size: shown('show-file-size'),",
+   "new": "size: true,",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a folder alone is cut at its end",
+   "old": "                    line.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;\n                    tipFor",
+   "new": "                    line.clutter_text.ellipsize = Pango.EllipsizeMode.END;\n                    tipFor",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a folder alone has no tip",
+   "old": "                    tipFor = {head: line, path: result.subtitle};",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
   }
  ]
 }

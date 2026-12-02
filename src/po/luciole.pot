@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:16+0100\n"
+"POT-Creation-Date: 2026-12-02 22:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -840,6 +840,16 @@ msgid ""
 msgstr ""
 
 #: src/prefs.js
+msgid "Path Tip"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"Shows the whole path next to the pointer when a folder is shortened and the "
+"pointer stays still on the result"
+msgstr ""
+
+#: src/prefs.js
 msgid "Animations"
 msgstr ""
 
@@ -1074,6 +1084,22 @@ msgstr ""
 
 #: src/prefs.js
 msgid "Add Type"
+msgstr ""
+
+#: src/prefs.js
+msgid "File Details"
+msgstr ""
+
+#: src/prefs.js
+msgid "Shown after the folder of a file or folder result"
+msgstr ""
+
+#: src/prefs.js
+msgid "Date"
+msgstr ""
+
+#: src/prefs.js
+msgid "Size"
 msgstr ""
 
 #: src/prefs.js

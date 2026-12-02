@@ -325,10 +325,15 @@ export class ResultsView {
                 text.add_child(line);
                 tipFor = {head, path: parts.head};
             } else {
-                text.add_child(new St.Label({
+                const line = new St.Label({
                     text: result.subtitle,
                     style_class: 'luciole-row-subtitle',
-                }));
+                });
+                if (result.subtitlePath === result.subtitle) {
+                    line.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
+                    tipFor = {head: line, path: result.subtitle};
+                }
+                text.add_child(line);
             }
         }
 

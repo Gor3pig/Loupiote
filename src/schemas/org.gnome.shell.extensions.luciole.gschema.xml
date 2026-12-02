@@ -21,6 +21,24 @@
       <description>The sound of the alarm clock of the sound theme, played with the notification. GNOME's own setting for event sounds still applies.</description>
     </key>
 
+    <key name="path-tip" type="b">
+      <default>true</default>
+      <summary>Show the whole path of a file in a tip</summary>
+      <description>When the folder of a result is shortened to fit its row, the whole path shows next to the pointer after it stayed still for a second.</description>
+    </key>
+
+    <key name="show-file-date" type="b">
+      <default>true</default>
+      <summary>Show when a file changed</summary>
+      <description>The date after the folder of a file or folder result.</description>
+    </key>
+
+    <key name="show-file-size" type="b">
+      <default>true</default>
+      <summary>Show how big a file is</summary>
+      <description>The size after the folder of a file result.</description>
+    </key>
+
     <key name="providers-enabled" type="as">
       <default>["apps", "files", "content", "folders", "calc", "system", "emoji"]</default>
       <summary>Enabled result providers</summary>

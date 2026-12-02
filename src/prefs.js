@@ -296,6 +296,15 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
+    _pathTipRow(settings) {
+        const row = new Adw.SwitchRow({
+            title: _('Path Tip'),
+            subtitle: _('Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result'),
+        });
+        settings.bind('path-tip', row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        return row;
+    }
+
     _animationsRow(settings) {
         const row = new Adw.SwitchRow({
             title: _('Animations'),
@@ -349,6 +358,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         behaviorGroup.add(maxResults);
         behaviorGroup.add(this._terminalRow(settings));
         behaviorGroup.add(this._timerSoundRow(settings));
+        behaviorGroup.add(this._pathTipRow(settings));
         page.add(behaviorGroup);
 
         const advanced = new Adw.PreferencesGroup({title: _('Advanced')});
@@ -640,6 +650,16 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             addLabel: _('Add Type'),
             entry: true,
         }));
+        const details = new Adw.PreferencesGroup({
+            title: _('File Details'),
+            description: _('Shown after the folder of a file or folder result'),
+        });
+        for (const [key, title] of [['show-file-date', _('Date')], ['show-file-size', _('Size')]]) {
+            const row = new Adw.SwitchRow({title});
+            settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+            details.add(row);
+        }
+        page.add(details);
         page.add(this._historyGroup(settings));
         return page;
     }

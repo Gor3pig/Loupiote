@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:16+0100\n"
+"POT-Creation-Date: 2026-12-02 22:42+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -842,6 +842,14 @@ msgstr ""
 "are off in GNOME"
 
 #: src/prefs.js
+msgid "Path Tip"
+msgstr "Path Tip"
+
+#: src/prefs.js
+msgid "Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result"
+msgstr "Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result"
+
+#: src/prefs.js
 msgid "Animations"
 msgstr "Animations"
 
@@ -876,7 +884,8 @@ msgstr "Magnifier in the Top Bar"
 #: src/prefs.js
 msgid ""
 "A click opens Luciole, a right click offers its preferences and the guide"
-msgstr "A click opens Luciole, a right click offers its preferences and the guide"
+msgstr ""
+"A click opens Luciole, a right click offers its preferences and the guide"
 
 #: src/prefs.js
 msgid "Behavior"
@@ -1095,6 +1104,22 @@ msgstr ""
 #: src/prefs.js
 msgid "Add Type"
 msgstr "Add Type"
+
+#: src/prefs.js
+msgid "File Details"
+msgstr "File Details"
+
+#: src/prefs.js
+msgid "Shown after the folder of a file or folder result"
+msgstr "Shown after the folder of a file or folder result"
+
+#: src/prefs.js
+msgid "Date"
+msgstr "Date"
+
+#: src/prefs.js
+msgid "Size"
+msgstr "Size"
 
 #: src/prefs.js
 msgid "Remove"

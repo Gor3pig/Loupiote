@@ -97,3 +97,24 @@ test('a line that does not end with its tail is shown whole', () => {
     assertEquals(splitSubtitle(' · hier', 'hier'), null, 'a tail alone is not a folder and a tail');
     assertEquals(splitSubtitle(undefined, 'hier'), null);
 });
+
+test('file info: the date and the size can each be left out', () => {
+    const entry = {modified: new Date(NOW - DAY).toISOString(), size: 184000};
+    assertEquals(plain(fileInfo(entry, {...EN, size: false})), 'yesterday');
+    assertEquals(plain(fileInfo(entry, {...EN, date: false})), '184 kB');
+    assertEquals(fileInfo(entry, {...EN, date: false, size: false}), null, 'nothing to say');
+    assertEquals(plain(fileInfo({...entry, folder: true}, {...EN, size: false})), 'yesterday');
+    assertEquals(fileInfo({...entry, folder: true}, {...EN, date: false}), null, 'a folder has no size to show');
+});
+
+test('a result with no date and no size keeps its folder alone, told whole for the tip', () => {
+    const file = {url: 'file:///home/me/Documents/a.odt', name: 'a.odt', rank: 1, modified: new Date(NOW - DAY).toISOString(), size: 184000};
+    const [alone] = rowsToResults([file], {home: '/home/me', info: {...EN, date: false, size: false}});
+    assertEquals(alone.subtitle, '~/Documents');
+    assertEquals(alone.subtitlePath, '~/Documents');
+    assertEquals(alone.subtitleTail, undefined);
+    const [full] = rowsToResults([file], {home: '/home/me', info: EN});
+    assertEquals(full.subtitlePath, undefined, 'the cut line has its own tail');
+    const [found] = rowsToResults([{...file, snippet: 'the \u0002roof\u0003 quote'}], {home: '/home/me', info: EN});
+    assertEquals(found.subtitlePath, undefined, 'a passage is not a path');
+});

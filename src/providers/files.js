@@ -482,7 +482,18 @@ export class FilesProvider extends Provider {
     // What the date and size of a file are said with: the time, the session's zone and language, the translation.
     #info() {
         const options = new Intl.DateTimeFormat().resolvedOptions();
-        return {now: Date.now(), zone: options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US', gettext: this.#gettext ?? (text => text)};
+        const shown = key => {
+            try {
+                return this.#settings?.get_boolean(key) ?? true;
+            } catch {
+                // Settings from before this could be chosen: shown.
+                return true;
+            }
+        };
+        return {
+            now: Date.now(), zone: options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US', gettext: this.#gettext ?? (text => text),
+            date: shown('show-file-date'), size: shown('show-file-size'),
+        };
     }
 
     // The terminal chosen in the preferences, or the automatic one; null when none can be used.

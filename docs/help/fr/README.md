@@ -73,7 +73,7 @@ Luciole ignore les majuscules et les accents, et comprend les initiales et les l
 
 Les fichiers et les dossiers viennent de l’index que GNOME tient déjà (le service de recherche de fichiers du bureau, celui de Fichiers et de la recherche des Activités). Luciole n’indexe rien elle-même.
 
-Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; gardez le pointeur immobile environ une seconde sur la rangée pour voir le chemin complet à côté.
+Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; gardez le pointeur immobile environ une seconde sur la rangée pour voir le chemin complet à côté. La date, la taille et cette infobulle se désactivent dans les préférences.
 
 Si l’index ne connaît pas encore un fichier, il ne peut pas être trouvé. Voir [Questions et réponses](#questions-et-réponses).
 
@@ -271,7 +271,7 @@ Ouvrez-les par Extensions › Luciole, par un clic droit sur la loupe de la barr
 
 ### Général
 
-Le raccourci qui ouvre Luciole ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs.
+Le raccourci qui ouvre Luciole ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
 ### Apparence
 
@@ -279,7 +279,7 @@ Le [thème](#thèmes-et-apparence) ; l’opacité de la fenêtre et un flou facu
 
 ### Recherche
 
-Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
+Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si la date et la taille s’affichent après le dossier d’un fichier (chacune peut être désactivée) ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
 
 ## Thèmes et apparence
 

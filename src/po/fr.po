@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:16+0100\n"
+"POT-Creation-Date: 2026-12-02 22:42+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -842,6 +842,14 @@ msgstr ""
 "d'événements sont coupés dans GNOME"
 
 #: src/prefs.js
+msgid "Path Tip"
+msgstr "Infobulle du chemin"
+
+#: src/prefs.js
+msgid "Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result"
+msgstr "Affiche le chemin complet près du pointeur quand un dossier est raccourci et que le pointeur reste immobile sur le résultat"
+
+#: src/prefs.js
 msgid "Animations"
 msgstr "Animations"
 
@@ -876,7 +884,8 @@ msgstr "Loupe dans la barre du haut"
 #: src/prefs.js
 msgid ""
 "A click opens Luciole, a right click offers its preferences and the guide"
-msgstr "Un clic ouvre Luciole, un clic droit propose ses préférences et le guide"
+msgstr ""
+"Un clic ouvre Luciole, un clic droit propose ses préférences et le guide"
 
 #: src/prefs.js
 msgid "Behavior"
@@ -1099,6 +1108,22 @@ msgstr ""
 #: src/prefs.js
 msgid "Add Type"
 msgstr "Ajouter un type"
+
+#: src/prefs.js
+msgid "File Details"
+msgstr "Détails des fichiers"
+
+#: src/prefs.js
+msgid "Shown after the folder of a file or folder result"
+msgstr "Affichés après le dossier d’un résultat fichier ou dossier"
+
+#: src/prefs.js
+msgid "Date"
+msgstr "Date"
+
+#: src/prefs.js
+msgid "Size"
+msgstr "Taille"
 
 #: src/prefs.js
 msgid "Remove"

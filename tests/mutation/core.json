@@ -3485,6 +3485,24 @@
    "label": "the tip hangs at the pointer itself, on it",
    "old": "return {x: point.x + TIP_POINTER_SHIFT, y: point.y, height: TIP_POINTER_HEIGHT};",
    "new": "return {x: point.x, y: point.y, height: 0};"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the date is shown with the setting off",
+   "old": "const when = date && row.modified ?",
+   "new": "const when = row.modified ?"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the size is shown with the setting off",
+   "old": "if (size && !row.folder",
+   "new": "if (!row.folder"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "a folder alone has no path to tell whole",
+   "old": "...!passage && !extra && info ? {subtitlePath",
+   "new": "...false ? {subtitlePath"
   }
  ]
 }

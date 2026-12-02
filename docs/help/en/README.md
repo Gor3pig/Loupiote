@@ -73,7 +73,7 @@ Luciole ignores capitals and accents, and understands initials and letters in or
 
 Files and folders come from the index GNOME already keeps (the file search service of the desktop, the one Files and the Activities search use). Luciole does not index anything by itself.
 
-Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes). When the folder is too long for the line, its middle is shortened so that the date and the size always stay readable; keep the pointer still on the row for about a second to see the whole path next to it.
+Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes). When the folder is too long for the line, its middle is shortened so that the date and the size always stay readable; keep the pointer still on the row for about a second to see the whole path next to it. The date, the size and this tip can each be turned off in the preferences.
 
 If the index does not know a file yet, it cannot be found: files and folders under the folders your search service watches (by default, your personal folder's usual places) are covered. See [Questions and answers](#questions-and-answers).
 
@@ -271,7 +271,7 @@ Open them from Extensions › Luciole, with a right click on the magnifier in th
 
 ### General
 
-The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers.
+The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
 ### Appearance
 
@@ -279,7 +279,7 @@ The [theme](#themes-and-look); the opacity of the window and an optional blur of
 
 ### Search
 
-Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether searches are remembered, with the button to forget them; learning from your choices.
+Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether the date and the size are shown after the folder of a file (each can be turned off); whether searches are remembered, with the button to forget them; learning from your choices.
 
 ## Themes and look
 
