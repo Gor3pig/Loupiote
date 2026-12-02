@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:01+0100\n"
+"POT-Creation-Date: 2026-12-02 15:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -837,6 +837,14 @@ msgstr ""
 
 #: src/prefs.js
 msgid "General"
+msgstr ""
+
+#: src/prefs.js
+msgid "User Guide"
+msgstr ""
+
+#: src/prefs.js
+msgid "Opens the guide in your browser"
 msgstr ""
 
 #: src/prefs.js

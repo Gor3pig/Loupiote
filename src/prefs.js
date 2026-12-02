@@ -11,6 +11,7 @@ import Pango from 'gi://Pango';
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
+import {helpUrl} from './core/help-url.js';
 import {chooseTerminal, parseTerminalList} from './core/terminal.js';
 import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedColor, themeById} from './core/themes.js';
 import {MAX_LIST_BYTES, listFiles, usableInstalledTerminals} from './providers/terminals.js';
@@ -300,6 +301,23 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         const page = new Adw.PreferencesPage({title: _('General'), icon_name: 'preferences-system-symbolic'});
 
         page.add(this._headerGroup());
+
+        const helpGroup = new Adw.PreferencesGroup();
+        const help = new Adw.ActionRow({
+            title: _('User Guide'),
+            subtitle: _('Opens the guide in your browser'),
+            activatable: true,
+        });
+        help.add_suffix(new Gtk.Image({icon_name: 'adw-external-link-symbolic'}));
+        help.connect('activated', () => {
+            try {
+                Gtk.show_uri(window, helpUrl(GLib.get_language_names()), Gdk.CURRENT_TIME);
+            } catch (error) {
+                console.error(`Luciole: could not open the guide: ${error.message}`);
+            }
+        });
+        helpGroup.add(help);
+        page.add(helpGroup);
 
         const shortcutGroup = new Adw.PreferencesGroup({title: _('Shortcut')});
         shortcutGroup.add(this._shortcutRow(window, settings));
