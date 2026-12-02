@@ -332,7 +332,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         shortcutGroup.add(this._shortcutRow(window, settings));
         const topBar = new Adw.SwitchRow({
             title: _('Magnifier in the Top Bar'),
-            subtitle: _('A click opens Luciole, a right click offers its preferences'),
+            subtitle: _('A click opens Luciole, a right click offers its preferences and the guide'),
         });
         settings.bind('show-indicator', topBar, 'active', Gio.SettingsBindFlags.DEFAULT);
         shortcutGroup.add(topBar);

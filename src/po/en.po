@@ -874,8 +874,9 @@ msgid "Magnifier in the Top Bar"
 msgstr "Magnifier in the Top Bar"
 
 #: src/prefs.js
-msgid "A click opens Luciole, a right click offers its preferences"
-msgstr "A click opens Luciole, a right click offers its preferences"
+msgid ""
+"A click opens Luciole, a right click offers its preferences and the guide"
+msgstr "A click opens Luciole, a right click offers its preferences and the guide"
 
 #: src/prefs.js
 msgid "Behavior"

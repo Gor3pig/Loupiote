@@ -12,7 +12,7 @@
     <key name="show-indicator" type="b">
       <default>true</default>
       <summary>Show a magnifier in the top bar</summary>
-      <description>A click opens Luciole, as the shortcut does; a right click shows a menu to open it or its preferences.</description>
+      <description>A click opens Luciole, as the shortcut does; a right click shows a menu to open it, its preferences or its user guide.</description>
     </key>
 
     <key name="timer-sound" type="b">
