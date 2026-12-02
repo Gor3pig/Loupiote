@@ -985,7 +985,7 @@ export class Launcher {
             gettext: this.#gettext,
             onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
-            onTip: tip => this.#log.guard('showing the path of a row', () => (tip ? this.#tip.show(tip.text, tip.row) : this.#tip.hide())),
+            onTip: tip => this.#log.guard('showing the path of a row', () => (tip ? this.#tip.show(tip.text, tip.point) : this.#tip.hide())),
         });
 
         const panel = new St.BoxLayout({
@@ -1170,6 +1170,8 @@ export class Launcher {
         overlay.connect('captured-event', (_actor, event) => {
             if (event.type() !== Clutter.EventType.KEY_PRESS)
                 return Clutter.EVENT_PROPAGATE;
+            // A key is typed: the path shown next to the pointer is no longer what is looked at.
+            this.#view?.hideTip();
             // At the end of the field, the right arrow opens the chosen result's actions (as in
             // Alfred); anywhere else it moves the cursor, as usual. Like Backspace, it goes to the
             // input method before the field sees it.

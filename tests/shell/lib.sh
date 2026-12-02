@@ -104,6 +104,7 @@ combo() { send combo; }
 escape() { send escape; }
 typed() { send "type $1"; }
 pointer() { send "pointer $1 $2"; }
+move() { send "move $1 $2"; }
 click() { send click; }
 press() { send "key $1"; }
 chord() { send "chord $1"; }

@@ -247,8 +247,6 @@ export function themeStylesheet(colors) {
         inPanel('.luciole-row-badge', `background-color: ${rgba(colors.text, 0.12)};`),
         inPanel('.luciole-row-badge-on', `background-color: ${rgba(colors.accent, 0.3)};`),
         inPanel('.luciole-type-chip', `background-color: ${colors.accent}; color: ${onAccent};`),
-        // The whole path of a row is a sibling of the window, not inside it: the type makes the rule win over the launcher's own.
-        rule('StLabel.luciole-tip', `border: 1px solid ${colors.border}; background-color: ${colors.menu}; color: ${colors.text};`),
         inMenu('.popup-menu-content', `background-color: ${colors.menu}; border: 1px solid ${colors.border};`),
         inMenu('.popup-menu-item', `color: ${colors.text};`),
         inMenu('.popup-menu-item:hover', `color: ${colors.text}; background-color: ${mixHex(colors.menu, colors.text, 0.1)};`),

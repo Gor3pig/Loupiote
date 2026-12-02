@@ -130,7 +130,7 @@ if [ "${CAPTURE_HOVER:-0}" = 1 ]; then
     [ -n "$ROW" ] || fail "CAPTURE_HOVER: no row is shown"
     set -- $ROW
     pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
-    sleep 1.6
+    sleep 2.2
 fi
 sleep 1 # let animations finish
 

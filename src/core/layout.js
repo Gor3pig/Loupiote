@@ -134,26 +134,35 @@ export function menuAnchor(box, menuHeight, floor, area) {
 
 const TIP_GAP = 6;
 const TIP_EDGE = 8;
+// The tip hangs a little to the right of the pointer, and under it: the arrow of the pointer is about
+// this big.
+const TIP_POINTER_SHIFT = 12;
+const TIP_POINTER_HEIGHT = 18;
 
 function between(value, low, high) {
     return Math.min(Math.max(value, low), Math.max(low, high));
 }
 
+/** The box a tip hangs from for a pointer at a point: the pointer's own size, a little to its right. */
+export function tipAnchor(point) {
+    return {x: point.x + TIP_POINTER_SHIFT, y: point.y, height: TIP_POINTER_HEIGHT};
+}
+
 /**
- * Where a tip (the whole path of a row) goes: under the row, at its left, or above it when it does
- * not fit below; kept inside the part of the screen it may take, whatever the room.
+ * Where a tip goes: under its anchor (see tipAnchor), at its left, or above it when it does not fit
+ * below; kept inside the part of the screen it may take, whatever the room.
  *
- * @param {{x: number, y: number, height: number}} row
+ * @param {{x: number, y: number, height: number}} anchor
  * @param {{width: number, height: number}} tip
  * @param {{x: number, y: number, width: number, height: number}} area
  * @returns {{x: number, y: number}}
  */
-export function placeTip(row, tip, area) {
+export function placeTip(anchor, tip, area) {
     const bottom = area.y + area.height - TIP_EDGE;
-    const below = row.y + row.height + TIP_GAP;
-    const y = below + tip.height <= bottom ? below : row.y - TIP_GAP - tip.height;
+    const below = anchor.y + anchor.height + TIP_GAP;
+    const y = below + tip.height <= bottom ? below : anchor.y - TIP_GAP - tip.height;
     return {
-        x: between(row.x, area.x + TIP_EDGE, area.x + area.width - TIP_EDGE - tip.width),
+        x: between(anchor.x, area.x + TIP_EDGE, area.x + area.width - TIP_EDGE - tip.width),
         y: between(y, area.y + TIP_EDGE, bottom - tip.height),
     };
 }

@@ -158,8 +158,6 @@ test('a theme stylesheet only restyles rules the launcher has, with properties i
             let selector;
             if (scoped === `.luciole-overlay ${THEME_SCOPE}`)
                 selector = THEME_SCOPE;
-            else if (scoped === 'StLabel.luciole-tip')
-                selector = '.luciole-tip';
             else if (scoped.startsWith(`${THEME_SCOPE} `))
                 selector = scoped.slice(THEME_SCOPE.length + 1);
             else
@@ -171,7 +169,7 @@ test('a theme stylesheet only restyles rules the launcher has, with properties i
     }
 });
 
-test('a fixed theme recolours everything the launcher colours, but the backdrop and the shadow', async () => {
+test('a fixed theme recolours everything the launcher colours, but the backdrop, the shadow and the tip', async () => {
     const {THEME_SCOPE, THEMES, themeStylesheet} = await import('../src/core/themes.js');
     const COLOURED = ['color', 'background-color', 'border', 'border-top'];
     const SHARED = ['.luciole-overlay', '.luciole-backdrop-light', '.luciole-backdrop-standard'];
@@ -180,7 +178,7 @@ test('a fixed theme recolours everything the launcher colours, but the backdrop 
     const own = parse(readSource('stylesheet-dark.css'));
     const wanted = [];
     for (const [selector, props] of Object.entries(own)) {
-        if (SHARED.includes(selector))
+        if (SHARED.includes(selector) || selector === '.luciole-tip')
             continue;
         for (const prop of props.filter(p => COLOURED.includes(p)))
             wanted.push(`${selector} ${prop}`);
@@ -192,10 +190,7 @@ test('a fixed theme recolours everything the launcher colours, but the backdrop 
         const sheet = parse(themeStylesheet(t.colors));
         const got = new Set();
         for (const [scoped, props] of Object.entries(sheet)) {
-            let selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
-            // The tip is not inside the window; its rule carries the type to win over the launcher's own.
-            if (selector === 'StLabel.luciole-tip')
-                selector = '.luciole-tip';
+            const selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
             for (const prop of props)
                 got.add(`${selector} ${prop}`);
         }

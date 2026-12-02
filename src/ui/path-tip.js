@@ -4,22 +4,22 @@
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
-import {placeTip} from '../core/layout.js';
+import {placeTip, tipAnchor} from '../core/layout.js';
 import * as compat from '../shell/compat.js';
 
 /**
- * The whole path of a row whose folder is cut short: a small text over the launcher, near the row,
- * shown after the pointer rested on it. It takes no event (the pointer goes through it), and is
- * made when first needed and destroyed with the launcher.
+ * The whole path of a row whose folder is cut short: a small text over the launcher, next to the
+ * pointer, shown after the pointer rested still on the row. It takes no event (the pointer goes
+ * through it), and is made when first needed and destroyed with the launcher.
  */
 export class PathTip {
     #actor = null;
 
     /**
      * @param {string} text - the whole path
-     * @param {{x: number, y: number, height: number}} row - where the row is, on the screen
+     * @param {{x: number, y: number}} point - where the pointer is, on the screen
      */
-    show(text, row) {
+    show(text, point) {
         const monitor = compat.activeMonitor();
         if (!monitor)
             return;
@@ -36,7 +36,7 @@ export class PathTip {
         actor.show();
         const [, width] = actor.get_preferred_width(-1);
         const [, height] = actor.get_preferred_height(width);
-        const {x, y} = placeTip(row, {width, height}, monitor);
+        const {x, y} = placeTip(tipAnchor(point), {width, height}, monitor);
         actor.set_position(Math.round(x), Math.round(y));
     }
 

@@ -3464,9 +3464,9 @@
   },
   {
    "file": "src/core/layout.js",
-   "label": "a tip goes above its row when there is no room below",
-   "old": "below + tip.height <= bottom ? below : row.y - TIP_GAP - tip.height",
-   "new": "below + tip.height <= bottom ? row.y - TIP_GAP - tip.height : below"
+   "label": "a tip goes above its anchor when there is no room below",
+   "old": "below + tip.height <= bottom ? below : anchor.y - TIP_GAP - tip.height",
+   "new": "below + tip.height <= bottom ? anchor.y - TIP_GAP - tip.height : below"
   },
   {
    "file": "src/core/layout.js",
@@ -3477,8 +3477,14 @@
   {
    "file": "src/core/layout.js",
    "label": "a tip leaves the screen on the left",
-   "old": "between(row.x, area.x + TIP_EDGE,",
-   "new": "between(row.x, area.x,"
+   "old": "between(anchor.x, area.x + TIP_EDGE,",
+   "new": "between(anchor.x, area.x,"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "the tip hangs at the pointer itself, on it",
+   "old": "return {x: point.x + TIP_POINTER_SHIFT, y: point.y, height: TIP_POINTER_HEIGHT};",
+   "new": "return {x: point.x, y: point.y, height: 0};"
   }
  ]
 }

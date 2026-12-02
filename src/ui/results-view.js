@@ -15,8 +15,8 @@ import * as compat from '../shell/compat.js';
 import {describeList, describeResult, setSelected} from './a11y.js';
 
 const HEIGHT_MS = 120;
-// The pointer rests this long on a shortened folder before its whole path is shown.
-const TIP_DELAY_MS = 700;
+// The pointer stays still this long on a row with a shortened folder before its whole path is shown.
+const TIP_DELAY_MS = 1000;
 const FALLBACK_ICON = 'application-x-executable-symbolic';
 
 /**
@@ -38,8 +38,8 @@ export class ResultsView {
 
     /**
      * @param {object} options
-     * @param {(tip: {text: string, row: {x: number, y: number, height: number}} | null) => void} [options.onTip] -
-     *   shows the whole path of a row, or hides it (null)
+     * @param {(tip: {text: string, point: {x: number, y: number}} | null) => void} [options.onTip] -
+     *   shows the whole path of a row next to the pointer, or hides it (null)
      */
     constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}}) {
         this.#gettext = gettext;
@@ -61,6 +61,11 @@ export class ResultsView {
             child: this.#box,
         });
         describeList(this.#box, gettext('Results'));
+        // Scrolling moves the rows under a still pointer: the tip is of the row that was there.
+        this.#actor.connect('scroll-event', () => {
+            this.hideTip();
+            return Clutter.EVENT_PROPAGATE;
+        });
     }
 
     /** Limits the height of the list, in logical pixels; beyond it, it scrolls. */
@@ -182,24 +187,39 @@ export class ResultsView {
         this.#onTip(null);
     }
 
-    // The whole path of a row when its folder is cut short and the pointer rests on the row: not
-    // before TIP_DELAY_MS, not when nothing is cut, and gone when the pointer leaves, the row is
-    // clicked or the list changes.
+    // The whole path of a row when its folder is cut short and the pointer stayed still on the row
+    // for TIP_DELAY_MS: every movement starts the wait again (and hides the tip), nothing is shown
+    // when nothing is cut, and the tip goes with the pointer, a click, a key or the list changing.
     #watchTip(row, head, path) {
         const label = head.clutter_text;
-        row.connect('notify::hover', () => {
+        let lastX = null;
+        let lastY = null;
+        const arm = () => {
             this.hideTip();
-            if (!row.hover)
-                return;
             this.#tipTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, TIP_DELAY_MS, () => {
                 this.#tipTimer = 0;
-                if (row.hover && row.mapped && label.get_layout().is_ellipsized()) {
-                    const [x, y] = row.get_transformed_position();
-                    const [, height] = row.get_transformed_size();
-                    this.#onTip({text: path, row: {x, y, height}});
-                }
+                if (row.hover && row.mapped && label.get_layout().is_ellipsized())
+                    this.#onTip({text: path, point: compat.pointerPosition()});
                 return GLib.SOURCE_REMOVE;
             });
+        };
+        row.connect('notify::hover', () => {
+            lastX = null;
+            lastY = null;
+            if (row.hover)
+                arm();
+            else
+                this.hideTip();
+        });
+        // A motion event that moved nothing (the list was laid out again under a still pointer) is not a movement.
+        row.connect('motion-event', (_actor, event) => {
+            const [x, y] = event.get_coords();
+            if (x !== lastX || y !== lastY) {
+                lastX = x;
+                lastY = y;
+                arm();
+            }
+            return Clutter.EVENT_PROPAGATE;
         });
         row.connect('clicked', () => this.hideTip());
         row.connect('destroy', () => {

@@ -1598,30 +1598,47 @@ case "$(echo "$INFO" | cut -d'|' -f3)" in " · "*) ;; *) fail "long path: the da
 case "$FOLDER" in *"Pièces justificatives numérisées en attente de classement") ;; *) fail "long path: the label does not hold the whole folder ($FOLDER)" ;; esac
 echo "ok: the folder of a long path is cut short, its date and size stay whole"
 
-# Not before the pointer has rested on the row.
+# Not before the pointer has stayed still on the row, and every movement starts the wait again.
 GEOMETRY=$(actor_geometry 'luciole-row')
 set -- $GEOMETRY
-pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
-sleep 0.3
+PX=$(($1 + $3 / 2))
+PY=$(($2 + $4 / 2))
+pointer $PX $PY
+sleep 0.6
 [ "$(tip_text)" != "$FOLDER" ] || fail "long path: the tip came at once"
+move 4 0
+sleep 0.6
+# 1.2 s or more after the pointer came, 0.6 s after the last movement: only a wait that restarted is still running.
+[ "$(tip_text)" != "$FOLDER" ] || fail "long path: a movement did not start the wait again"
 wait_tip "$FOLDER" 3 || fail "long path: the tip did not show the whole path ($(tip_text))"
 # Inside the screen.
 TIP_BOX=$(shell_eval "(function() { let out = ''; (function w(a) { if ((a.style_class || '').includes('luciole-tip') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); out = [x, y, x + w, y + h].map(Math.round).join(' '); } a.get_children().forEach(w); })(global.stage); return out; })()")
 set -- $TIP_BOX
 [ "$1" -ge 0 ] && [ "$2" -ge 0 ] && [ "$3" -le 1280 ] && [ "$4" -le 800 ] || fail "long path: the tip is not inside the screen ($TIP_BOX)"
+# Next to the pointer: a little to its right, and under it.
+[ "$1" -ge $((PX + 4)) ] && [ "$1" -le $((PX + 40)) ] && [ "$2" -gt $PY ] && [ "$2" -le $((PY + 50)) ] || fail "long path: the tip is not next to the pointer at $((PX + 4)) $PY ($TIP_BOX)"
 echo "ok: the whole path shows in a tip after the pointer rests on the row ($TIP_BOX)"
 
-# It goes with the pointer.
+# It goes with a movement, even one that stays on the row.
+move 6 0
+wait_tip hidden 2 || fail "long path: the tip stayed when the pointer moved ($(tip_text))"
+wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back after the pointer stopped ($(tip_text))"
+# And when the pointer leaves.
 pointer 5 5
 wait_tip hidden 3 || fail "long path: the tip stayed when the pointer left ($(tip_text))"
-# And with a key typed.
-pointer $(($(echo "$GEOMETRY" | cut -d' ' -f1) + 40)) $(($(echo "$GEOMETRY" | cut -d' ' -f2) + 20))
+# And with a key (one that changes nothing else: the shift key alone).
+pointer $PX $PY
 wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back ($(tip_text))"
-# (A key that leaves no result, so that no new row comes under the pointer to hide it by chance.)
-typed z
-wait_last 'results: 0 first=- query=sphinxz' || fail "long path: a key typed did not empty the list (last: $(last_results))"
+press Shift_L
 sleep 0.4
-[ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after a key was typed ($(tip_text))"
+[ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after a key was pressed ($(tip_text))"
+# And when the list changes with no key at all (the text set from the shell): no result is left.
+move 3 0
+wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back after the key ($(tip_text))"
+shell_eval "(function() { (function w(a) { if ((a.style_class || '').includes('luciole-entry') && a.set_text) a.set_text('sphinxz'); a.get_children().forEach(w); })(global.stage); return 'set'; })()" >/dev/null
+wait_last 'results: 0 first=- query=sphinxz' || fail "long path: the text set did not empty the list (last: $(last_results))"
+sleep 0.4
+[ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after the list changed ($(tip_text))"
 sleep 1.2
 [ "$(tip_text)" = hidden ] || fail "long path: the tip came back over an empty list ($(tip_text))"
 echo "ok: the tip goes when the pointer leaves or the list changes"
@@ -1633,7 +1650,7 @@ sleep 0.4
 GEOMETRY=$(actor_geometry 'luciole-row')
 set -- $GEOMETRY
 pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
-sleep 1.5
+sleep 2.2
 [ "$(tip_text)" = hidden ] || fail "long path: a tip showed for a path that is not cut ($(tip_text))"
 echo "ok: no tip when the folder is not cut"
 pointer 5 5

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip} from '../src/core/layout.js';
+import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip, tipAnchor} from '../src/core/layout.js';
 import {assert, assertEquals, test} from './harness.js';
 
 test('the monitor of the focused window wins over the pointer and the primary one', () => {
@@ -139,4 +139,9 @@ test('a tip stays inside the screen, whatever the room', () => {
     assertEquals(wide.x, 108, 'wider than the screen: the start is what is read');
     const tall = placeTip({x: 500, y: 20, height: 56}, {width: 400, height: 900}, area);
     assertEquals(tall.y, 8, 'taller than the screen: from the top');
+});
+
+test('the tip hangs a little to the right of the pointer, and under it', () => {
+    assertEquals(tipAnchor({x: 300, y: 200}), {x: 312, y: 200, height: 18});
+    assertEquals(placeTip(tipAnchor({x: 300, y: 200}), {width: 200, height: 40}, {x: 0, y: 0, width: 1000, height: 1000}), {x: 312, y: 224});
 });

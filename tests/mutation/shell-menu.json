@@ -1442,7 +1442,7 @@
   {
    "file": "src/ui/results-view.js",
    "label": "the tip comes at once",
-   "old": "const TIP_DELAY_MS = 700;",
+   "old": "const TIP_DELAY_MS = 1000;",
    "new": "const TIP_DELAY_MS = 50;",
    "command": [
     "env",
@@ -1492,6 +1492,42 @@
    "label": "the tip stays when the list changes",
    "old": "    clear() {\n        this.hideTip();\n",
    "new": "    clear() {\n",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a movement does not start the wait again",
+   "old": "if (x !== lastX || y !== lastY) {",
+   "new": "if (false) {",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a movement leaves the tip shown",
+   "old": "        const arm = () => {\n            this.hideTip();\n",
+   "new": "        const arm = () => {\n",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the tip stays when a key is typed",
+   "old": "            this.#view?.hideTip();\n            // At the end of the field",
+   "new": "            // At the end of the field",
    "command": [
     "env",
     "FILES_PARTS=longpath",
