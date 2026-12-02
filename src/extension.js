@@ -53,6 +53,7 @@ export default class LucioleExtension extends Extension {
 
             const scheduler = new GLibScheduler();
             disposables.add(() => scheduler.destroy());
+            disposables.add(() => compat.removeNotifications());
 
             // Set once the history is loaded and the providers have started.
             const backend = {controller: null, queryHistory: null};
@@ -133,7 +134,7 @@ export default class LucioleExtension extends Extension {
     }
 
     // The shell's notification for a timer that ended (and, for one that ended while Luciole was away, when).
-    #timerEnded(timer, late) {
+    #timerEnded(timer, late, withSound) {
         const _ = this.gettext.bind(this);
         const options = new Intl.DateTimeFormat().resolvedOptions();
         const what = timer.label !== '' ? timer.label : formatLength(timer.seconds, options.locale ?? 'en-US');
@@ -141,8 +142,10 @@ export default class LucioleExtension extends Extension {
             ? _('{what} (ended at {time})').replace('{what}', () => what)
                 .replace('{time}', () => new Intl.DateTimeFormat(options.locale, {timeZone: options.timeZone, hour: 'numeric', minute: '2-digit'}).format(timer.endsAt))
             : what;
-        this._log?.debug(`timer ended: ${what}${late ? ' (late)' : ''}`);
-        compat.notify(_('Timer finished'), body);
+        // A timer that ended while Luciole was away rang a while ago: said, not rung.
+        const rings = withSound && !late;
+        this._log?.debug(`timer ended: ${what}${late ? ' (late)' : ''} (${rings ? 'sound' : 'silent'})`);
+        compat.notify(_('Timer finished'), body, {iconName: 'alarm-symbolic', soundName: rings ? 'alarm-clock-elapsed' : null});
     }
 
     // Loads the history, then starts the providers. Runs in the background after
@@ -219,7 +222,7 @@ export default class LucioleExtension extends Extension {
             log,
             // Saved at once: the extension may be turned off a moment later (the session is locked).
             onChange: () => timerStore.save(timers),
-            notify: (timer, {late}) => this.#timerEnded(timer, late),
+            notify: (timer, {late}) => this.#timerEnded(timer, late, settings.get_boolean('timer-sound')),
         });
         disposables.add(() => timerService.destroy());
         registry.register('timer', () => new TimerProvider({service: timerService}));

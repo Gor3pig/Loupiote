@@ -15,6 +15,12 @@
       <description>A click opens Luciole, as the shortcut does; a right click shows a menu to open it or its preferences.</description>
     </key>
 
+    <key name="timer-sound" type="b">
+      <default>true</default>
+      <summary>Play a sound when a timer ends</summary>
+      <description>The sound of the alarm clock of the sound theme, played with the notification. GNOME's own setting for event sounds still applies.</description>
+    </key>
+
     <key name="providers-enabled" type="as">
       <default>["apps", "files", "content", "folders", "calc", "system", "emoji"]</default>
       <summary>Enabled result providers</summary>

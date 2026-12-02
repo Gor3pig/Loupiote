@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:28+0100\n"
+"POT-Creation-Date: 2026-12-02 18:56+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -828,6 +828,17 @@ msgstr "Terminal"
 #: src/prefs.js
 msgid "For “Open in…” on a folder or a file"
 msgstr "For “Open in…” on a folder or a file"
+
+#: src/prefs.js
+msgid "Timer Sound"
+msgstr "Timer Sound"
+
+#: src/prefs.js
+msgid ""
+"Rings with the notification when a timer ends. No effect when event sounds "
+"are off in GNOME"
+msgstr ""
+"Rings with the notification when a timer ends. No effect when event sounds are off in GNOME"
 
 #: src/prefs.js
 msgid "Animations"

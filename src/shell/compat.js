@@ -18,6 +18,7 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 import {ensureActorVisibleInScrollView} from 'resource:///org/gnome/shell/misc/animationUtils.js';
 import {PACKAGE_VERSION} from 'resource:///org/gnome/shell/misc/config.js';
 import * as Util from 'resource:///org/gnome/shell/misc/util.js';
@@ -244,7 +245,42 @@ export function spawn(argv) {
     Util.trySpawn(argv);
 }
 
-/** A notification of the shell, for something that happened while the user was elsewhere (a timer ended). */
-export function notify(title, body) {
-    Main.notify(title, body);
+// Luciole's source in the notification list of the shell, made when the first notification comes and
+// gone with its last one (the tray destroys a source left empty) or when the extension is turned off.
+let notificationSource = null;
+
+/**
+ * A notification of the shell, for something that happened while the user was elsewhere (a timer
+ * ended). It stays in the list until it is dismissed. `iconName` is an icon of the theme; `soundName`
+ * is a sound of the sound theme, played by the tray itself (so GNOME's settings for sounds apply).
+ *
+ * @param {string} title
+ * @param {string} body
+ * @param {{iconName?: string | null, soundName?: string | null}} [options]
+ */
+export function notify(title, body, {iconName = null, soundName = null} = {}) {
+    if (!notificationSource) {
+        const source = new MessageTray.Source({title: 'Luciole', iconName: 'system-search-symbolic'});
+        source.connect('destroy', () => {
+            if (notificationSource === source)
+                notificationSource = null;
+        });
+        Main.messageTray.add(source);
+        notificationSource = source;
+    }
+    const notification = new MessageTray.Notification({
+        source: notificationSource,
+        title,
+        body,
+        ...iconName ? {iconName} : {},
+        ...soundName ? {sound: new MessageTray.Sound(null, soundName)} : {},
+    });
+    notificationSource.addNotification(notification);
+}
+
+/** Takes Luciole's notifications away (the extension is turned off): the source and what it holds are destroyed. */
+export function removeNotifications() {
+    const source = notificationSource;
+    notificationSource = null;
+    source?.destroy();
 }

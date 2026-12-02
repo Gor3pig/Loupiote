@@ -92,6 +92,12 @@ wait_count 'timer ended: tea' 1 200 || fail "ring: the timer did not ring"
 sleep 1.5
 [ "$(count 'timer ended: tea')" = 1 ] || fail "ring: the timer rang $(count 'timer ended: tea') times"
 wait_file_timers 0 || fail "ring: a timer that rang is still in the file: $(cat "$TIMERS_FILE")"
+# The notification the shell holds: its title, its icon and its sound.
+shell_eval "import('resource:///org/gnome/shell/ui/main.js').then(m => { globalThis.testMain = m; }); 'ok'" >/dev/null
+sleep 0.5
+SEEN=$(shell_eval "(function () { const source = globalThis.testMain.messageTray.getSources().find(s => s.title === 'Luciole'); return source ? source.notifications.map(n => [n.title, n.gicon ? n.gicon.get_names()[0] : '', n.sound ? n.sound._soundName : ''].join('|')).join(';') : 'no source'; })()")
+[ "$SEEN" = 'Minuteur terminé|alarm-symbolic|alarm-clock-elapsed' ] || fail "ring: the notification is not the one expected ($SEEN)"
+grep -F '[Luciole] timer ended: tea' "$LOG" | grep -q '(sound)' || fail "ring: the timer did not ask for its sound ($(grep -F '[Luciole] timer ended: tea' "$LOG"))"
 echo "ok: a timer is listed, survives the extension being turned off and on, rings once, and is gone"
 
 # 3. One that ends while the extension is off is said once when it comes back, as late.
@@ -102,6 +108,8 @@ press Return
 wait_count 'closed' $((CLOSED + 1)) || fail "late: the launcher did not close"
 wait_file_timers 1 || fail "late: the timer was not written down"
 turn_off_and_on
+GONE=$(shell_eval "(function () { const source = globalThis.testMain.messageTray.getSources().find(s => s.title === 'Luciole'); return source ? 'still there' : 'gone'; })()")
+[ "$GONE" = gone ] || fail "off: Luciole's notifications are still in the shell after the extension was turned off ($GONE)"
 sleep 4.5
 turn_on
 wait_count 'timer ended: eggs (late)' 1 60 || fail "late: a timer that ended while the extension was off was not said"
@@ -109,7 +117,20 @@ turn_off_and_on
 turn_on
 sleep 1
 [ "$(count 'timer ended: eggs')" = 1 ] || fail "late: it was said $(count 'timer ended: eggs') times"
-echo "ok: a timer that ended while the extension was off is said once, when it comes back"
+grep -F '[Luciole] timer ended: eggs (late)' "$LOG" | grep -q '(silent)' || fail "late: a timer that rang long ago asked for its sound"
+echo "ok: a timer that ended while the extension was off is said once, when it comes back, without a sound"
+
+# 3b. With the setting off, a timer rings without a sound.
+gsettings set "$SCHEMA" timer-sound false || fail "could not turn the timer sound off"
+open_launcher
+ask "timer 2 s mute"
+CLOSED=$(count closed)
+press Return
+wait_count 'closed' $((CLOSED + 1)) || fail "mute: the launcher did not close"
+wait_count 'timer ended: mute' 1 200 || fail "mute: the timer did not ring"
+grep -F '[Luciole] timer ended: mute' "$LOG" | grep -q '(silent)' || fail "mute: the timer asked for its sound with the setting off"
+gsettings set "$SCHEMA" timer-sound true
+echo "ok: the setting turns the sound of a timer off"
 
 # 4. The menu of a running timer cancels it.
 open_launcher
@@ -123,8 +144,7 @@ ask timer
 grep -F '[Luciole] results:' "$LOG" | tail -n 1 | grep -q 'results: 1 first=pizza ' || fail "cancel: the timer is not listed ($(grep -F '[Luciole] results:' "$LOG" | tail -n 1))"
 chord Control_L+k
 sleep 0.6
-press Down
-sleep 0.2
+# Nothing to open in the menu of a running timer: Cancel is the first and only action.
 press Return
 wait_file_timers 0 || fail "cancel: the menu did not cancel the timer: $(cat "$TIMERS_FILE")"
 echo "ok: the menu of a running timer cancels it"

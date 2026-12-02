@@ -287,6 +287,15 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
+    _timerSoundRow(settings) {
+        const row = new Adw.SwitchRow({
+            title: _('Timer Sound'),
+            subtitle: _('Rings with the notification when a timer ends. No effect when event sounds are off in GNOME'),
+        });
+        settings.bind('timer-sound', row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        return row;
+    }
+
     _animationsRow(settings) {
         const row = new Adw.SwitchRow({
             title: _('Animations'),
@@ -339,6 +348,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         settings.bind('max-results', maxResults, 'value', Gio.SettingsBindFlags.DEFAULT);
         behaviorGroup.add(maxResults);
         behaviorGroup.add(this._terminalRow(settings));
+        behaviorGroup.add(this._timerSoundRow(settings));
         page.add(behaviorGroup);
 
         const advanced = new Adw.PreferencesGroup({title: _('Advanced')});
@@ -394,6 +404,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         windowGroup.add(this._backdropRow(settings));
         windowGroup.add(this._animationsRow(settings));
         page.add(windowGroup);
+
         return page;
     }
 
