@@ -20,6 +20,8 @@ export const READY = Object.freeze([
     'vitesse', 'surface', 'pression', 'energie',
     'cuisine-volume', 'recette-personnes', 'hydratation-pain', 'surface-piece', 'peinture', 'carrelage', 'beton', 'pente',
     'fc-max', 'metabolisme', 'rm-estime', 'deficit-calorique', 'moyenne-ponderee', 'note-sur', 'note-necessaire', 'salaire', 'conges-acquis',
+    'sla', 'chmod', 'unix-time', 'bases', 'cron', 'ascii',
+    'prorata-loyer', 'prix-periode', 'sommeil', 'racine', 'puissance', 'factorielle', 'pgcd-ppcm', 'premier', 'fuseau-horaire',
     'en-lettres', 'stats', 'romains', 'ratio', 'imc', 'lune',
 ]);
 

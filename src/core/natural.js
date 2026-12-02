@@ -15,6 +15,8 @@ import {evaluateTech} from './tech.js';
 import {evaluateTravel} from './travel.js';
 import {tokenize} from './phrase.js';
 import {evaluateBodyWork, evaluateMarkPercent} from './body-work.js';
+import {evaluateComputing} from './computing.js';
+import {evaluateDaily} from './daily.js';
 import {evaluateKitchenHome, evaluateRecipe} from './kitchen-home.js';
 import {readWords} from './phrasing.js';
 import {quantify} from './quantity.js';
@@ -84,7 +86,7 @@ function context({now, zone, locale, gettext}) {
 // The sentences of everyday life: the kitchen and the house, the body and the work, computing, daily life.
 function evaluateEveryday(text, ctx) {
     const words = readWords(text);
-    return words ? evaluateKitchenHome(words, ctx) ?? evaluateBodyWork(words, ctx) : null;
+    return words ? evaluateKitchenHome(words, ctx) ?? evaluateBodyWork(words, ctx) ?? evaluateComputing(text, words, ctx) ?? evaluateDaily(text, words, ctx) : null;
 }
 
 // The sentences of everyday life come first: each is told by a word of its own ("peinture", "chmod"),

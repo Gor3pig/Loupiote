@@ -243,7 +243,7 @@ export function evaluateDateQuery(text, {now, zone, locale, zones = systemZones(
     const query = fold(shown).replaceAll('\u2019', '\'').replace(/\s*->\s*/g, ' -> ');
     const ctx = {now, zone, locale, zones, _: gettext, shown};
     try {
-        return timeIn(query, ctx) ?? timeConversion(query, ctx) ?? relativeDate(query, ctx) ?? daysUntil(query, ctx);
+        return timeIn(query, ctx) ?? timeConversion(query, ctx) ?? looseConversion(query, ctx) ?? relativeDate(query, ctx) ?? daysUntil(query, ctx);
     } catch {
         // A time zone Intl does not know after all, a date out of range: not one of these.
         return null;
@@ -291,9 +291,14 @@ function timeIn(query, ctx) {
     const diff = (offsetMinutes(zone, now) ?? 0) - (offsetMinutes(ctx.zone, now) ?? 0);
     const result = fill(_('{time} in {city}'), {time, city: name});
     const differentDay = dayIn(zone, now).join() !== dayIn(ctx.zone, now).join();
+    const [th, tmin] = new Intl.DateTimeFormat('en-GB', {timeZone: zone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit'}).format(now).split(':');
+    const [ty, tm, td] = dayIn(zone, now);
+    const [hy, hm, hd] = dayIn(ctx.zone, now);
+    const answer = {calc: 'fuseau-horaire', time: `${th}:${tmin}`, day_offset: Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(hy, hm - 1, hd)) / 86400000)};
     return {
         kind: 'time',
         text: ctx.shown,
+        answer,
         result,
         detail: `${gap(diff, locale, _)} (${formatTime(now, ctx.zone, locale)})${differentDay ? ` · ${formatDay(now, zone, locale)}` : ''}`,
         full: `${result} (${formatDay(now, zone, locale)})`,
@@ -326,6 +331,84 @@ function timeConversion(query, ctx) {
     return null;
 }
 
+const LOOSE_FILLER = new Set(['il', 'est', 'elle', 'quelle', 'quel', 'heure', 'heures', 'what', 'time', 'is', 'it', 'when', 'quand', 'in', 'a', 'au', 'en', 'to', 'vers', 'si', 'if', 'local',
+    'the', 'then', 'ca', 'fait', 'at', 'et', 'and', 'cest', 'c\'', 'que', 'lorsque', 'lorsqu\'', 'will', 'be', 'sera', 'aura', 'there', 'la', 'alors', 'its', 'whats', 'what\'s', 'est-il', 'est-ce', 'de', 'du', 'des', 'd\'', 'maintenant', 'now', 'actuelle', 'actuel', 'current', 'currently', 'actuellement', 'right', 'convertir', 'convert', 'conversion',
+    'decalage', 'clock', 'horloge', 'sur', 'ici', 'chez', 'moi', 'me', 'my', 'il\'', 'where', 'ou', 'which', 'quelle', 'time\'s', 'do', 'does', 'say', 'indique', 'affiche', 'marque', 'sont', 'are', 'tell']);
+const NAMED_TIMES = Object.freeze({midi: [12, 0], noon: [12, 0], minuit: [0, 0], midnight: [0, 0]});
+const LOOSE_WHEN = new Set(['quand', 'when', 'si', 'if', 'lorsque', 'lorsqu\'']);
+
+// The cities of a few words as {source, target}-ordered pair, cut where both halves are a city.
+function twoCities(list, zones) {
+    for (let cut = 1; cut < list.length; cut++) {
+        const first = zoneOfCity(list.slice(0, cut).join(' '), zones);
+        const second = zoneOfCity(list.slice(cut).join(' '), zones);
+        if (first && second)
+            return [first, second];
+    }
+    return null;
+}
+
+// A sentence around a time and two cities, in any order: "il est 9h à Paris quelle heure à Tokyo",
+// "heure à Londres quand il est 18h30 à Paris", "paris 23:00 to Sao Paulo". Every word must be a city
+// or one of the little words that tie them: nothing else is read.
+function looseConversion(query, ctx) {
+    const spoken = query.replace(/[?,!]/g, ' ').split(' ').filter(word => word !== '');
+    if (spoken.length > 14)
+        return null;
+    // "9 h 30", "3 pm", "midi": one word each.
+    const words = [];
+    for (let i = 0; i < spoken.length; i++) {
+        let word = spoken[i];
+        if (/^\d{1,2}$/.test(word) && ['h', 'am', 'pm'].includes(spoken[i + 1])) {
+            word += spoken[++i];
+            if (word.endsWith('h') && /^\d{2}$/.test(spoken[i + 1] ?? ''))
+                word += spoken[++i];
+        }
+        words.push(word);
+    }
+    const clock = word => parseTime(word) ?? NAMED_TIMES[word] ?? null;
+    const at = words.map((word, i) => (clock(word) ? i : -1)).filter(i => i >= 0);
+    if (at.length === 0) {
+        // No time said: what time it is over there now ("quelle heure est-il à Tokyo maintenant").
+        const kept = words.filter(word => !LOOSE_FILLER.has(word));
+        return words.some(word => TIME_IN.has(word)) && kept.length > 0 && zoneOfCity(kept.join(' '), ctx.zones) ? timeIn(`heure ${kept.join(' ')}`, ctx) : null;
+    }
+    if (at.length !== 1)
+        return null;
+    const time = clock(words[at[0]]);
+    const side = list => {
+        // The little words are dropped; a "when" after the cities says that side is the target.
+        const kept = [];
+        let marker = false;
+        for (const word of list) {
+            if (LOOSE_WHEN.has(word) && kept.length > 0)
+                marker = true;
+            if (!LOOSE_FILLER.has(word))
+                kept.push(word);
+        }
+        return {kept, marker};
+    };
+    const left = side(words.slice(0, at[0]));
+    const right = side(words.slice(at[0] + 1));
+    let source;
+    let target;
+    if (left.kept.length && right.kept.length) {
+        const a = zoneOfCity(left.kept.join(' '), ctx.zones);
+        const b = zoneOfCity(right.kept.join(' '), ctx.zones);
+        if (!a || !b)
+            return null;
+        [source, target] = left.marker ? [b, a] : [a, b];
+    } else {
+        const pair = twoCities(left.kept.length ? left.kept : right.kept, ctx.zones);
+        if (!pair)
+            return null;
+        [source, target] = pair;
+    }
+    if (source[0] === target[0])
+        return null;
+    return convertTime(time, source, target, false, ctx);
+}
+
 function convertTime([hour, minute], [sourceZone, sourceName], [targetZone, targetName], toHere, ctx) {
     const {now, locale, _} = ctx;
     const ms = momentAt(sourceZone, dayIn(sourceZone, now), hour, minute);
@@ -337,9 +420,15 @@ function convertTime([hour, minute], [sourceZone, sourceName], [targetZone, targ
     const diff = (offsetMinutes(targetZone, ms) ?? 0) - (offsetMinutes(sourceZone, ms) ?? 0);
     const apart = diff === 0 ? _('same time') : fill(_('{hours} apart'), {hours: hours(diff, locale)});
     const source = fill(_('{time} in {city}'), {time: formatTime(ms, sourceZone, locale), city: sourceName});
+    // What the corpus checks: the time over there as HH:MM and the day it falls on, from the day of the source.
+    const [ty, tm, td] = dayIn(targetZone, ms);
+    const [sy, sm, sd] = dayIn(sourceZone, ms);
+    const [th, tmin] = new Intl.DateTimeFormat('en-GB', {timeZone: targetZone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit'}).format(ms).split(':');
+    const answer = {calc: 'fuseau-horaire', time: `${th}:${tmin}`, day_offset: Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(sy, sm - 1, sd)) / 86400000)};
     return {
         kind: 'time',
         text: ctx.shown,
+        answer,
         result,
         detail: `${source}, ${formatDay(ms, sourceZone, locale)} · ${apart}`,
         full: `${source} = ${result}`,

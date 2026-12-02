@@ -4075,11 +4075,6 @@
   "phrase": "192.168.1.1"
  },
  {
-  "id": "h4-neg-134",
-  "lang": "fr",
-  "phrase": "chmod 755"
- },
- {
   "id": "h4-neg-135",
   "lang": "fr",
   "phrase": "python 3.12 install"
@@ -4088,11 +4083,6 @@
   "id": "h4-neg-136",
   "lang": "fr",
   "phrase": "combien de jours"
- },
- {
-  "id": "h4-neg-137",
-  "lang": "fr",
-  "phrase": "quelle heure est-il à Tokyo"
  },
  {
   "id": "h4-neg-138",

@@ -195,7 +195,7 @@ const GRADE_FILLER = set('moyenne', 'ponderee', 'pondere', 'average', 'mean', 'w
     'and', 'avec', 'with', 'mon', 'ma', 'my', 'mes', 'pondérée', 'des', 'les', 'the', 'of', 'a', 'on', 'sur', 'for', 'pour', 'got', 'j\'', 'ai', 'i', 'have', 'had');
 
 // "x2" is a weight written glued.
-const unglueCoef = words => words.flatMap(word => (/^x\d+(?:[.,]\d+)?$/.test(word) ? ['x', word.slice(1)] : [word]));
+const unglueCoef = words => words.flatMap(word => (/^x\d+(?:[.,]\d+)?$/.test(word) ? ['x', word.slice(1)] : /^\d+(?:[.,]\d+)?\/20$/.test(word) ? [word.slice(0, -3)] : [word]));
 
 // The pairs "mark weight": [{mark, coef, at}] for a mark followed by a weight word and a number.
 function markPairs(words) {
@@ -328,9 +328,11 @@ const PAY_WORDS = set('salaire', 'salary', 'brut', 'net', 'taux', 'rate', 'en', 
 function pay(words, ctx) {
     // The periods named, in the order they come: the first is that of the amount, the other what is asked.
     const periods = [];
+    const periodAt = [];
     const used = new Set();
     let sign = '';
     let amount = null;
+    let amountAt = -1;
     let weekHours = 35;
     for (let at = 0; at < words.length; at++) {
         const word = words[at];
@@ -342,6 +344,7 @@ function pay(words, ctx) {
                     used.add(at + k);
             } else if (amount === null) {
                 amount = num(word);
+                amountAt = at;
                 used.add(at);
                 if (Object.hasOwn(CURRENCIES, words[at + 1] ?? '')) {
                     sign = CURRENCIES[words[at + 1]];
@@ -355,8 +358,10 @@ function pay(words, ctx) {
             if (word === 'an' && ['hour', 'hr'].includes(words[at + 1] ?? ''))
                 continue;
             const kind = PERIODS[word];
-            if (periods.at(-1) !== kind)
+            if (periods.at(-1) !== kind) {
                 periods.push(kind);
+                periodAt.push(at);
+            }
             used.add(at);
         }
     }
@@ -367,7 +372,18 @@ function pay(words, ctx) {
         return null;
     if (!covers(words, used, PAY_WORDS))
         return null;
-    const [from, to] = periods;
+    // The amount is that of the period right after it ("2500 par mois") or of the adjective right before it
+    // ("annuel 30000"); the other is asked.
+    const after = amountAt + 1 + (Object.hasOwn(CURRENCIES, words[amountAt + 1] ?? '') ? 1 : 0);
+    const link = new Set(['de', 'd\'', 'l\'', 'par', 'per', 'a', 'an', '/', 'au', 'la', 'le', 'chaque', 'every', 'each']);
+    const before = new Set(['brut', 'net', 'gross', 'salaire', 'salary', 'taux', 'rate', 'de', 'd\'']);
+    const next = periodAt.findIndex(position => position >= after && words.slice(after, position).every(word => link.has(word)));
+    const previous = periodAt.findIndex(position => position < amountAt && words.slice(position + 1, amountAt).every(word => before.has(word)));
+    const fromIndex = previous >= 0 ? previous : next;
+    if (fromIndex < 0)
+        return null;
+    const from = periods[fromIndex];
+    const to = periods[1 - fromIndex];
     if (from === to)
         return null;
     const yearly = {hourly: amount * 52 * weekHours, monthly: amount * 12, yearly: amount}[from];

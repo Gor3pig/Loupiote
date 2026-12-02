@@ -104,6 +104,7 @@ test('other ways of saying the same things are understood', () => {
 test('case, accents, a question mark and extra spaces change nothing', async () => {
     const read = await corpusProvider();
     const entries = loadCorpus('tests/data/phrases').filter(entry => entry.expected && READY.includes(entry.calc));
+    // (The code of a character is that of a capital or a small letter: case is the whole point of that calculation.)
     const variants = [
         // (In capitals, "Mb/s" and "MB/s" are the same: a rate in bits or bytes is not guessed.)
         phrase => (/[kKMGT]b(it)?(\/s|ps)|\d\s*To\b/.test(phrase) ? phrase : phrase.toUpperCase()),
@@ -114,6 +115,8 @@ test('case, accents, a question mark and extra spaces change nothing', async () 
     const failed = [];
     for (const entry of entries) {
         for (const [i, vary] of variants.entries()) {
+            if (i === 0 && entry.calc === 'ascii')
+                continue;
             if (verdict(entry, await read(vary(entry.phrase))) !== 'right')
                 failed.push(`variant ${i}: ${entry.phrase}`);
         }

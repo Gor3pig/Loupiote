@@ -29,9 +29,9 @@
   "phrase": "si je me couche à 23h je me réveille à quelle heure",
   "expected": {
    "times": [
-    "05:15",
+    "08:15",
     "06:45",
-    "08:15"
+    "05:15"
    ]
   }
  },
@@ -53,9 +53,9 @@
   "phrase": "sleep cycles if I go to bed at 22:30",
   "expected": {
    "times": [
-    "04:45",
+    "07:45",
     "06:15",
-    "07:45"
+    "04:45"
    ]
   }
  },
