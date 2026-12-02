@@ -167,9 +167,9 @@ test('a provider missing search() or activate() is rejected even if the rest is 
 });
 
 test('the paths typed start with the files, right after them, and never on their own', () => {
-    assertEquals(withFollowers(['apps', 'files', 'folders']), ['apps', 'files', 'paths', 'folders', 'web']);
-    assertEquals(withFollowers(['apps', 'paths']), ['apps', 'web'], 'not without the files');
-    assertEquals(withFollowers(['files', 'files', 'paths']), ['files', 'paths', 'web']);
-    assertEquals(withFollowers(['web', 'apps']), ['apps', 'web'], 'the web address always, once, last');
+    assertEquals(withFollowers(['apps', 'files', 'folders']), ['apps', 'files', 'paths', 'folders', 'web', 'timer']);
+    assertEquals(withFollowers(['apps', 'paths']), ['apps', 'web', 'timer'], 'not without the files');
+    assertEquals(withFollowers(['files', 'files', 'paths']), ['files', 'paths', 'web', 'timer']);
+    assertEquals(withFollowers(['web', 'apps']), ['apps', 'web', 'timer'], 'the web address and the timer always, once, last');
     assertEquals(withFollowers(null), []);
 });

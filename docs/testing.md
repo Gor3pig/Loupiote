@@ -6,7 +6,7 @@ on the developer's machine; nothing is sent anywhere.
 | Command | What it runs | Time |
 |---|---|---|
 | `make check` | ESLint and the unit tests (plain `gjs`, no shell) | ~10 s |
-| `make gate` | the quality gate while working: unit, random-data, mutation checks of the changed lines, translations, package, then the eight shell tests three at a time | ~7 min |
+| `make gate` | the quality gate while working: unit, random-data, mutation checks of the changed lines, translations, package, then the nine shell tests three at a time | ~7 min |
 | `make gate-push` | before a push: every mutant of every file changed since the last push, shell tests one after the other | ~15 min |
 | `make gate-full` | at the end of a set of features: every mutant (no cache), longer loops | ~45 min |
 | `make test-gnome50` | the unit and shell tests on GNOME Shell 50, in a container | ~5 min |

@@ -7,15 +7,18 @@ import {Disposables} from './core/disposables.js';
 import {createLogger} from './core/log.js';
 import {ProviderRegistry, withFollowers} from './core/registry.js';
 import {SearchController} from './core/session.js';
+import {TimerService} from './core/timer-service.js';
+import {formatLength} from './core/timers.js';
 import {AppsProvider} from './providers/apps.js';
 import {CalcProvider} from './providers/calc.js';
 import {FilesProvider, SharedNameSearch} from './providers/files.js';
 import {EmojiProvider} from './providers/emoji.js';
 import {PathsProvider} from './providers/paths.js';
+import {TimerProvider} from './providers/timer.js';
 import {WebProvider} from './providers/web.js';
 import {SystemProvider} from './providers/system.js';
 import * as compat from './shell/compat.js';
-import {ChoiceStore, FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
+import {ChoiceStore, FrecencyStore, QueryHistoryStore, TimerStore} from './shell/persistence.js';
 import {measure} from './shell/perf.js';
 import {Previewer} from './shell/previewer.js';
 import {GLibScheduler} from './shell/scheduler.js';
@@ -129,19 +132,34 @@ export default class LucioleExtension extends Extension {
         this._teardown();
     }
 
+    // The shell's notification for a timer that ended (and, for one that ended while Luciole was away, when).
+    #timerEnded(timer, late) {
+        const _ = this.gettext.bind(this);
+        const options = new Intl.DateTimeFormat().resolvedOptions();
+        const what = timer.label !== '' ? timer.label : formatLength(timer.seconds, options.locale ?? 'en-US');
+        const body = late
+            ? _('{what} (ended at {time})').replace('{what}', () => what)
+                .replace('{time}', () => new Intl.DateTimeFormat(options.locale, {timeZone: options.timeZone, hour: 'numeric', minute: '2-digit'}).format(timer.endsAt))
+            : what;
+        this._log?.debug(`timer ended: ${what}${late ? ' (late)' : ''}`);
+        compat.notify(_('Timer finished'), body);
+    }
+
     // Loads the history, then starts the providers. Runs in the background after
     // enable() returned; if the extension is disabled meanwhile, it stops at once.
     async _startSearch({settings, log, scheduler, launcher, backend, disposables}) {
         const store = new FrecencyStore({log, scheduler});
         const queryStore = new QueryHistoryStore({log, scheduler});
         const choiceStore = new ChoiceStore({log, scheduler});
-        const [frecency, queryHistory, choices] = await Promise.all([store.load(), queryStore.load(), choiceStore.load()]);
+        const timerStore = new TimerStore({log, scheduler});
+        const [frecency, queryHistory, choices, timers] = await Promise.all([store.load(), queryStore.load(), choiceStore.load(), timerStore.load()]);
         if (disposables.disposed)
             return;
         // Last in, first out: the histories are saved after everything else stopped.
         disposables.add(() => store.save(frecency));
         disposables.add(() => queryStore.save(queryHistory));
         disposables.add(() => choiceStore.save(choices));
+        disposables.add(() => timerStore.save(timers));
         backend.queryHistory = queryHistory;
         disposables.add(() => {
             backend.queryHistory = null;
@@ -194,6 +212,17 @@ export default class LucioleExtension extends Extension {
         registry.register('calc', () => new CalcProvider({copyText: text => compat.copyText(text)}));
         registry.register('emoji', () => new EmojiProvider({copyText: text => compat.copyText(text)}));
         registry.register('web', () => new WebProvider());
+        // The timers keep running while the window is closed; one that ended while the extension was off is said when it comes back.
+        const timerService = new TimerService({
+            list: timers,
+            scheduler,
+            log,
+            // Saved at once: the extension may be turned off a moment later (the session is locked).
+            onChange: () => timerStore.save(timers),
+            notify: (timer, {late}) => this.#timerEnded(timer, late),
+        });
+        disposables.add(() => timerService.destroy());
+        registry.register('timer', () => new TimerProvider({service: timerService}));
         disposables.add(() => registry.stop());
 
         const controller = new SearchController({
@@ -214,6 +243,8 @@ export default class LucioleExtension extends Extension {
             mergeOptions: {maxTotal: MAX_TOTAL_RESULTS},
         });
         disposables.add(() => controller.dispose());
+
+        timerService.start();
 
         const context = {settings, frecency, log, scheduler, gettext: this.gettext.bind(this)};
         await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));

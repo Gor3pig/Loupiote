@@ -1,0 +1,718 @@
+{
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "description": "Mutants for the timers (timer-parse.js, timers.js, timer-service.js, providers/timer.js): all killed by tests/timer-parse.test.js, tests/timers.test.js and tests/timer-provider.test.js. Not listed: reads past the end of a list (undefined matches nothing), the loops that stop on their own, a check the next one repeats (the end of a timer must equal its start plus its length), and a stale callback that cannot happen (a cancelled wait never resolves).",
+ "mutants": [
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:11 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:11 24 -> 25",
+   "old": "24",
+   "new": "25"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:11 24 -> 23",
+   "old": "24",
+   "new": "23"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:12 40 -> 41",
+   "old": "40",
+   "new": "41"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:12 40 -> 39",
+   "old": "40",
+   "new": "39"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:36 + -> -",
+   "old": "d = words[start + ",
+   "new": "d = words[start - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:37 + -> -",
+   "old": "t = words[start + ",
+   "new": "t = words[start - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:37 + -> -",
+   "old": "d + ",
+   "new": "d - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:40 > -> >=",
+   "old": ") > ",
+   "new": ") >= "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:40 59 -> 60",
+   "old": "> 59",
+   "new": "> 60"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:40 59 -> 58",
+   "old": "> 59",
+   "new": "> 58"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:42 + -> -",
+   "old": "0 + ",
+   "new": "0 - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:42 * -> /",
+   "old": " Number(match[1]) * ",
+   "new": " Number(match[1]) / "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:42 * -> /",
+   "old": "2]) * ",
+   "new": "2]) / "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:49 && -> ||",
+   "old": "        if (match && U",
+   "new": "        if (match || U"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:50 * -> /",
+   "old": "            seconds += toNumber(match[1]) * UNITS.get(m",
+   "new": "            seconds += toNumber(match[1]) / UNITS.get(m"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:57 !== -> ===",
+   "old": "next !== ",
+   "new": "next === "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:57 && -> ||",
+   "old": "        if (match && n",
+   "new": "        if (match || n"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:57 && -> ||",
+   "old": "d && ",
+   "new": "d || "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:58 * -> /",
+   "old": "            seconds += toNumber(match[1]) * UNITS.get(n",
+   "new": "            seconds += toNumber(match[1]) / UNITS.get(n"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:60 2 -> 3",
+   "old": "+= 2",
+   "new": "+= 3"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:60 2 -> 1",
+   "old": "+= 2",
+   "new": "+= 1"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 <= -> <",
+   "old": " <= ",
+   "new": " < "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 && -> ||",
+   "old": "        if (match && l",
+   "new": "        if (match || l"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 && -> ||",
+   "old": "s && ",
+   "new": "s || "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 && -> ||",
+   "old": ") && ",
+   "new": ") || "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 59 -> 60",
+   "old": "= 59",
+   "new": "= 60"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:65 59 -> 58",
+   "old": "= 59",
+   "new": "= 58"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:66 * -> /",
+   "old": "d) * ",
+   "new": "d) / "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:84 !== -> ===",
+   "old": "text !== ",
+   "new": "text === "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:84 > -> >=",
+   "old": "t.length > ",
+   "new": "t.length >= "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:84 || -> &&",
+   "old": "' || ",
+   "new": "' && "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:84 80 -> 81",
+   "old": "80",
+   "new": "81"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:84 80 -> 79",
+   "old": "80",
+   "new": "79"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:86 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:87 === -> !==",
+   "old": "    if (words.length === 0",
+   "new": "    if (words.length !== 0"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:92 === -> !==",
+   "old": "    if (words.length === 1",
+   "new": "    if (words.length !== 1"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:100 > -> >=",
+   "old": "s > ",
+   "new": "s >= "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:100 < -> <=",
+   "old": "s < ",
+   "new": "s <= "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:100 || -> &&",
+   "old": "S || ",
+   "new": "S && "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:102 + -> -",
+   "old": "s.slice(start + ",
+   "new": "s.slice(start - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:103 + -> -",
+   "old": "d.slice(start + ",
+   "new": "d.slice(start - "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:109 && -> ||",
+   "old": "        while (foldedName.length > 0 && CONNECTORS.has(foldedName[f",
+   "new": "        while (foldedName.length > 0 || CONNECTORS.has(foldedName[f"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "timer-parse.js:109 - -> +",
+   "old": " - ",
+   "new": " + "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:16 > -> >=",
+   "old": "rs > ",
+   "new": "rs >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:18 === -> !==",
+   "old": "es === ",
+   "new": "es !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:18 === -> !==",
+   "old": "& seconds === ",
+   "new": "& seconds !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:18 && -> ||",
+   "old": "= 0 && ",
+   "new": "= 0 || "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:20 === -> !==",
+   "old": "        return seconds === 0 ? `${h",
+   "new": "        return seconds !== 0 ? `${h"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:22 > -> >=",
+   "old": "es > ",
+   "new": "es >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:23 === -> !==",
+   "old": "        return seconds === 0 ? `${m",
+   "new": "        return seconds !== 0 ? `${m"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:28 10 -> 11",
+   "old": "= 10",
+   "new": "= 11"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:28 10 -> 9",
+   "old": "= 10",
+   "new": "= 9"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:39 === -> !==",
+   "old": "a === ",
+   "new": "a !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:39 && -> ||",
+   "old": "a && ",
+   "new": "a || "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:39 && -> ||",
+   "old": "' && ",
+   "new": "' || "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:41 >= -> >",
+   "old": "t.#timers.length >= ",
+   "new": "t.#timers.length > "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 === -> !==",
+   "old": "| timer.id === ",
+   "new": "| timer.id !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 !== -> ===",
+   "old": "r !== ",
+   "new": "r === "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 > -> >=",
+   "old": "d.length > ",
+   "new": "d.length >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 || -> &&",
+   "old": "r || ",
+   "new": "r && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 || -> &&",
+   "old": "t' || ",
+   "new": "t' && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 || -> &&",
+   "old": "d !== 'string' || ",
+   "new": "d !== 'string' && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 || -> &&",
+   "old": "'' || ",
+   "new": "'' && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 40 -> 41",
+   "old": "40",
+   "new": "41"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:43 40 -> 39",
+   "old": "40",
+   "new": "39"
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:44 !== -> ===",
+   "old": "l !== ",
+   "new": "l === "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:44 !== -> ===",
+   "old": ") !== ",
+   "new": ") === "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:44 > -> >=",
+   "old": "l.length > ",
+   "new": "l.length >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:44 || -> &&",
+   "old": "l !== 'string' || ",
+   "new": "l !== 'string' && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:44 || -> &&",
+   "old": "L || ",
+   "new": "L && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:45 > -> >=",
+   "old": ".seconds > ",
+   "new": ".seconds >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:45 < -> <=",
+   "old": ".seconds < ",
+   "new": ".seconds <= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:45 || -> &&",
+   "old": ".seconds) || ",
+   "new": ".seconds) && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:45 || -> &&",
+   "old": ".seconds < MIN_SECONDS || ",
+   "new": ".seconds < MIN_SECONDS && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:47 === -> !==",
+   "old": "n.id === ",
+   "new": "n.id !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:47 !== -> ===",
+   "old": "t !== ",
+   "new": "t === "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:47 || -> &&",
+   "old": "0 || ",
+   "new": "0 && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:47 - -> +",
+   "old": "r.endsAt - ",
+   "new": "r.endsAt + "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:47 * -> /",
+   "old": ".seconds * ",
+   "new": ".seconds / "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:51 - -> +",
+   "old": "t.#timers.sort((a, b) => a.endsAt - ",
+   "new": "t.#timers.sort((a, b) => a.endsAt + "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:60 >= -> >",
+   "old": "s.#timers.length >= ",
+   "new": "s.#timers.length > "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 > -> >=",
+   "old": " seconds > ",
+   "new": " seconds >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 < -> <=",
+   "old": " seconds < ",
+   "new": " seconds <= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 || -> &&",
+   "old": "l || ",
+   "new": "l && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 || -> &&",
+   "old": "(seconds) || ",
+   "new": "(seconds) && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 || -> &&",
+   "old": " seconds < MIN_SECONDS || ",
+   "new": " seconds < MIN_SECONDS && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:74 || -> &&",
+   "old": "X_SECONDS || ",
+   "new": "X_SECONDS && "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:81 + -> -",
+   "old": " + ",
+   "new": " - "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:81 * -> /",
+   "old": " seconds * ",
+   "new": " seconds / "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:84 - -> +",
+   "old": "s.#timers.sort((a, b) => a.endsAt - ",
+   "new": "s.#timers.sort((a, b) => a.endsAt + "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:91 === -> !==",
+   "old": "> timer.id === ",
+   "new": "> timer.id !== "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:92 < -> <=",
+   "old": "x < ",
+   "new": "x <= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:106 > -> >=",
+   "old": " this.#timers.length > ",
+   "new": " this.#timers.length >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:112 <= -> <",
+   "old": " <= ",
+   "new": " < "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:112 > -> >=",
+   "old": "e (this.#timers.length > ",
+   "new": "e (this.#timers.length >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:112 && -> ||",
+   "old": "> 0 && ",
+   "new": "> 0 || "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:114 > -> >=",
+   "old": "e.length > ",
+   "new": "e.length >= "
+  },
+  {
+   "file": "src/core/timers.js",
+   "label": "timers.js:120 > -> >=",
+   "old": "f (this.#timers.length > ",
+   "new": "f (this.#timers.length >= "
+  },
+  {
+   "file": "src/core/timer-service.js",
+   "label": "timer-service.js:88 === -> !==",
+   "old": "h === ",
+   "new": "h !== "
+  },
+  {
+   "file": "src/core/timer-service.js",
+   "label": "timer-service.js:105 === -> !==",
+   "old": "t === ",
+   "new": "t !== "
+  },
+  {
+   "file": "src/core/timer-service.js",
+   "label": "timer-service.js:105 || -> &&",
+   "old": "        if (this.#destroyed || n",
+   "new": "        if (this.#destroyed && n"
+  },
+  {
+   "file": "src/core/timer-service.js",
+   "label": "timer-service.js:107 - -> +",
+   "old": "t - ",
+   "new": "t + "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:67 !== -> ===",
+   "old": ") !== ",
+   "new": ") === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:76 === -> !==",
+   "old": ") === ",
+   "new": ") !== "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:87 === -> !==",
+   "old": "d === ",
+   "new": "d !== "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:89 - -> +",
+   "old": "t - ",
+   "new": "t + "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:92 !== -> ===",
+   "old": "r.label !== ",
+   "new": "r.label === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:102 !== -> ===",
+   "old": "d.label !== ",
+   "new": "d.label === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:117 + -> -",
+   "old": " + ",
+   "new": " - "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:117 * -> /",
+   "old": "s * ",
+   "new": "s / "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:128 === -> !==",
+   "old": "  if (data?.action === ",
+   "new": "  if (data?.action !== "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:131 === -> !==",
+   "old": "e if (data?.action === ",
+   "new": "e if (data?.action !== "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:137 !== -> ===",
+   "old": "(result.data?.action !== ",
+   "new": "(result.data?.action === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:144 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:144 !== -> ===",
+   "old": " result.data?.action !== ",
+   "new": " result.data?.action === "
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "timer.js:144 || -> &&",
+   "old": " || ",
+   "new": " && "
+  }
+ ]
+}

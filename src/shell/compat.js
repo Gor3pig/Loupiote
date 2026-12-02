@@ -243,3 +243,8 @@ export function copyFile(uri) {
 export function spawn(argv) {
     Util.trySpawn(argv);
 }
+
+/** A notification of the shell, for something that happened while the user was elsewhere (a timer ended). */
+export function notify(title, body) {
+    Main.notify(title, body);
+}

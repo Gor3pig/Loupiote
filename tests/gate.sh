@@ -99,6 +99,7 @@ history|sh tests/shell/history.sh
 search|sh tests/shell/search.sh
 files|sh tests/shell/files.sh
 no-index|sh tests/shell/degrade.sh
+timers|sh tests/shell/timer.sh
 LIST
     # xargs runs three at a time and reports a failure of any of them.
     status=0
@@ -140,8 +141,9 @@ if [ -n "${GATE_PUSH:-}${GATE_FULL:-}" ]; then
     step "shell: search" sh tests/shell/search.sh
     step "shell: files" sh tests/shell/files.sh
     step "shell: no file index" sh tests/shell/degrade.sh
+    step "shell: timers" sh tests/shell/timer.sh
 else
-    step "shell: the 8 tests, 3 at a time" shell_tests_together
+    step "shell: the 9 tests, 3 at a time" shell_tests_together
 fi
 if [ -n "${GATE_SOAK:-}" ]; then
     step "shell: endurance" sh tests/shell/soak.sh 6000 1

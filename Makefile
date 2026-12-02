@@ -21,7 +21,7 @@ PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 POT     := $(SRC)/po/luciole.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
-.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files capture clean
+.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer capture clean
 
 help:
 	@echo "make check       lint + unit tests"
@@ -130,6 +130,9 @@ shell-test-degrade: schemas
 
 shell-test-files: schemas
 	sh tests/shell/files.sh
+
+shell-test-timer: schemas
+	sh tests/shell/timer.sh
 
 capture: schemas
 	sh tests/shell/capture.sh _local/captures/launcher-light.png light open

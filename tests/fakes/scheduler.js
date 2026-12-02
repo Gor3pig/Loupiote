@@ -9,9 +9,13 @@ async function flushMicrotasks() {
 }
 
 export class FakeScheduler {
-    #now = 1_700_000_000_000;
+    #now;
     #timers = [];
     #frames = [];
+
+    constructor(start = 1_700_000_000_000) {
+        this.#now = start;
+    }
 
     now() {
         return this.#now;

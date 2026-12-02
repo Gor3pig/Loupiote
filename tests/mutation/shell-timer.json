@@ -1,0 +1,41 @@
+{
+ "slow": true,
+ "timeout": 400,
+ "description": "Mutants for the timers in the live shell (their wiring in extension.js and the registry): the timers shell test (tests/shell/timer.sh) must notice each. Not listed: destroying the service at teardown (the scheduler it waits on is destroyed with the extension anyway).",
+ "command": [
+  "sh",
+  "tests/shell/timer.sh"
+ ],
+ "mutants": [
+  {
+   "file": "src/extension.js",
+   "label": "a timer is not saved when it changes",
+   "old": "onChange: () => timerStore.save(timers),",
+   "new": "onChange: () => {},"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "a timer that ended while the extension was off is not looked for",
+   "old": "        timerService.start();\n",
+   "new": ""
+  },
+  {
+   "file": "src/extension.js",
+   "label": "a late timer is not said as late",
+   "old": "notify: (timer, {late}) => this.#timerEnded(timer, late),",
+   "new": "notify: (timer) => this.#timerEnded(timer, false),"
+  },
+  {
+   "file": "src/extension.js",
+   "label": "the timer source is not registered",
+   "old": "        registry.register('timer', () => new TimerProvider({service: timerService}));\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "the timer source is not always started",
+   "old": "const ALWAYS = Object.freeze(['web', 'timer']);",
+   "new": "const ALWAYS = Object.freeze(['web']);"
+  }
+ ]
+}

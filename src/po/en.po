@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:42+0100\n"
+"POT-Creation-Date: 2026-12-02 15:01+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -704,6 +704,14 @@ msgstr "Videos"
 msgid "Archives"
 msgstr "Archives"
 
+#: src/extension.js
+msgid "{what} (ended at {time})"
+msgstr "{what} (ended at {time})"
+
+#: src/extension.js
+msgid "Timer finished"
+msgstr "Timer finished"
+
 #: src/prefs.js src/providers/apps.js
 msgid "Applications"
 msgstr "Applications"
@@ -978,7 +986,10 @@ msgid ""
 "A result chosen twice for the same search comes first among results that "
 "match equally well. Nothing is added or hidden. Turning this off erases what "
 "was learned"
-msgstr "A result chosen twice for the same search comes first among results that match equally well. Nothing is added or hidden. Turning this off erases what was learned"
+msgstr ""
+"A result chosen twice for the same search comes first among results that "
+"match equally well. Nothing is added or hidden. Turning this off erases what "
+"was learned"
 
 #: src/prefs.js
 msgid "Clear History"
@@ -1177,6 +1188,46 @@ msgstr "File copied"
 #: src/providers/paths.js
 msgid "Path"
 msgstr "Path"
+
+#: src/providers/timer.js
+msgid "Timer"
+msgstr "Timer"
+
+#: src/providers/timer.js
+msgid "rings at {time}"
+msgstr "rings at {time}"
+
+#: src/providers/timer.js
+msgid "rings tomorrow at {time}"
+msgstr "rings tomorrow at {time}"
+
+#: src/providers/timer.js
+msgid "{left} left · {time}"
+msgstr "{left} left · {time}"
+
+#: src/providers/timer.js
+msgid "Ten timers are already running"
+msgstr "Ten timers are already running"
+
+#: src/providers/timer.js
+msgid "Cancel one first"
+msgstr "Cancel one first"
+
+#: src/providers/timer.js
+msgid "Start: {what}"
+msgstr "Start: {what}"
+
+#: src/providers/timer.js
+msgid "Timer started"
+msgstr "Timer started"
+
+#: src/providers/timer.js
+msgid "Cancel the Timer"
+msgstr "Cancel the Timer"
+
+#: src/providers/timer.js
+msgid "Timer cancelled"
+msgstr "Timer cancelled"
 
 #: src/providers/web.js
 msgid "Web Address"

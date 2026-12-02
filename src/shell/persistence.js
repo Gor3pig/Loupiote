@@ -7,6 +7,7 @@ import GLib from 'gi://GLib';
 import {ChoiceMemory} from '../core/choice-memory.js';
 import {Frecency} from '../core/frecency.js';
 import {QueryHistory} from '../core/query-history.js';
+import {TimerList} from '../core/timers.js';
 
 const SAVE_DELAY_MS = 2000;
 // The history holds a few hundred short entries (see Frecency); a file far larger than that is
@@ -149,5 +150,12 @@ export class QueryHistoryStore extends HistoryFile {
 export class ChoiceStore extends HistoryFile {
     constructor({log, scheduler, directory = defaultDirectory()}) {
         super({log, scheduler, directory, fileName: 'choices.json', revive: ChoiceMemory.from, empty: () => new ChoiceMemory()});
+    }
+}
+
+/** The timers that are running: they survive the session being locked or closed. */
+export class TimerStore extends HistoryFile {
+    constructor({log, scheduler, directory = defaultDirectory()}) {
+        super({log, scheduler, directory, fileName: 'timers.json', revive: TimerList.from, empty: () => new TimerList()});
     }
 }
