@@ -52,3 +52,20 @@ export function fileInfo(row, {now, zone, locale, gettext}) {
     }
     return parts.length ? parts.join(' · ') : null;
 }
+
+/**
+ * The line "folder · yesterday · 184 kB" cut in two, so that the folder may be shortened to make
+ * room and what comes after it never is: {head: the folder, tail: " · yesterday · 184 kB"}. Null when
+ * the line does not end with the tail (a result of another source), which is then shown as one text.
+ *
+ * @param {unknown} subtitle
+ * @param {unknown} tail - what fileInfo said, without the separator
+ */
+export function splitSubtitle(subtitle, tail) {
+    if (typeof subtitle !== 'string' || typeof tail !== 'string' || tail === '')
+        return null;
+    const suffix = ` · ${tail}`;
+    if (!subtitle.endsWith(suffix) || subtitle.length === suffix.length)
+        return null;
+    return {head: subtitle.slice(0, subtitle.length - suffix.length), tail: suffix};
+}

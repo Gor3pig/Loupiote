@@ -118,6 +118,20 @@ if [ -n "${CAPTURE_DOWN:-}" ]; then
     done
     sleep 1
 fi
+if [ "${CAPTURE_HOVER:-0}" = 1 ]; then
+    # The pointer rests on the first row (its tip comes after a moment).
+    ROW=''
+    n=0
+    while [ -z "$ROW" ] && [ "$n" -lt 60 ]; do
+        ROW=$(actor_geometry 'luciole-row')
+        [ -n "$ROW" ] || sleep 0.1
+        n=$((n + 1))
+    done
+    [ -n "$ROW" ] || fail "CAPTURE_HOVER: no row is shown"
+    set -- $ROW
+    pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
+    sleep 1.6
+fi
 sleep 1 # let animations finish
 
 # CAPTURE_SCREEN=1: the whole screen but the top bar.

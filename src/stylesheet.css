@@ -172,6 +172,18 @@
     color: #5e5c64;
 }
 
+/* The whole path of a row, shown when the pointer rests on its shortened folder. */
+.luciole-tip {
+    max-width: 640px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    border: 1px solid #dcdce0;
+    background-color: #ffffff;
+    color: #1f1f23;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
 /* The words found in a passage of a document, as the letters found in a name. */
 .luciole-row-subtitle-match {
     font-weight: bold;

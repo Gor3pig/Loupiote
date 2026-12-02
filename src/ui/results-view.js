@@ -3,16 +3,20 @@
 
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import {GRID_COLUMNS} from '../core/emoji.js';
+import {splitSubtitle} from '../core/file-info.js';
 import {needsHeightEase} from '../core/layout.js';
 import {splitByRanges} from '../core/text.js';
 import * as compat from '../shell/compat.js';
 import {describeList, describeResult, setSelected} from './a11y.js';
 
 const HEIGHT_MS = 120;
+// The pointer rests this long on a shortened folder before its whole path is shown.
+const TIP_DELAY_MS = 700;
 const FALLBACK_ICON = 'application-x-executable-symbolic';
 
 /**
@@ -26,12 +30,20 @@ export class ResultsView {
     #gettext;
     #onClick;
     #onContextMenu;
+    #onTip;
+    #tipTimer = 0;
     // The result of each row, by key (what a click on a row is about).
     #itemsByKey = new Map();
     #rows = new Map();
 
-    constructor({gettext, onClick, onContextMenu = () => {}}) {
+    /**
+     * @param {object} options
+     * @param {(tip: {text: string, row: {x: number, y: number, height: number}} | null) => void} [options.onTip] -
+     *   shows the whole path of a row, or hides it (null)
+     */
+    constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}}) {
         this.#gettext = gettext;
+        this.#onTip = onTip;
         this.#onClick = onClick;
         this.#onContextMenu = onContextMenu;
         this.#box = new St.BoxLayout({
@@ -155,9 +167,45 @@ export class ResultsView {
     }
 
     clear() {
+        this.hideTip();
         this.#rows.clear();
         this.#itemsByKey.clear();
         this.#box.destroy_all_children();
+    }
+
+    /** Cancels the wait for a tip and hides the one shown. */
+    hideTip() {
+        if (this.#tipTimer) {
+            GLib.source_remove(this.#tipTimer);
+            this.#tipTimer = 0;
+        }
+        this.#onTip(null);
+    }
+
+    // The whole path of a row when its folder is cut short and the pointer rests on the row: not
+    // before TIP_DELAY_MS, not when nothing is cut, and gone when the pointer leaves, the row is
+    // clicked or the list changes.
+    #watchTip(row, head, path) {
+        const label = head.clutter_text;
+        row.connect('notify::hover', () => {
+            this.hideTip();
+            if (!row.hover)
+                return;
+            this.#tipTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, TIP_DELAY_MS, () => {
+                this.#tipTimer = 0;
+                if (row.hover && row.mapped && label.get_layout().is_ellipsized()) {
+                    const [x, y] = row.get_transformed_position();
+                    const [, height] = row.get_transformed_size();
+                    this.#onTip({text: path, row: {x, y, height}});
+                }
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        row.connect('clicked', () => this.hideTip());
+        row.connect('destroy', () => {
+            if (this.#tipTimer)
+                this.hideTip();
+        });
     }
 
     #addHeading(text) {
@@ -225,6 +273,7 @@ export class ResultsView {
             }));
         }
 
+        let tipFor = null;
         const text = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
@@ -242,10 +291,25 @@ export class ResultsView {
             }
             text.add_child(line);
         } else if (result.subtitle) {
-            text.add_child(new St.Label({
-                text: result.subtitle,
-                style_class: 'luciole-row-subtitle',
-            }));
+            // A file: its folder, which gives way (in the middle) when the line is too long, then its
+            // date and size, which never do.
+            const parts = splitSubtitle(result.subtitle, result.subtitleTail);
+            if (parts) {
+                const line = new St.BoxLayout({style_class: 'luciole-row-subtitle-line'});
+                const head = new St.Label({text: parts.head, style_class: 'luciole-row-subtitle'});
+                head.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
+                const tail = new St.Label({text: parts.tail, style_class: 'luciole-row-subtitle'});
+                tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                line.add_child(head);
+                line.add_child(tail);
+                text.add_child(line);
+                tipFor = {head, path: parts.head};
+            } else {
+                text.add_child(new St.Label({
+                    text: result.subtitle,
+                    style_class: 'luciole-row-subtitle',
+                }));
+            }
         }
 
         const content = new St.BoxLayout({style_class: 'luciole-row-content', x_expand: true});
@@ -269,6 +333,8 @@ export class ResultsView {
         // (The state, when there is one, is read out with the rest.)
         describeResult(row, result.title, [result.subtitle, result.badge?.text].filter(part => typeof part === 'string' && part !== '').join(' · '));
 
+        if (tipFor)
+            this.#watchTip(row, tipFor.head, tipFor.path);
         this.#rows.set(item.key, row);
         this.#itemsByKey.set(item.key, item);
         this.#box.add_child(row);

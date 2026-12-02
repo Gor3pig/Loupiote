@@ -24,6 +24,7 @@ import {CategoryChips} from './chips.js';
 import {Confirmation} from './confirmation.js';
 import {HelpBar} from './help-bar.js';
 import {KeyboardHold} from './keyboard-hold.js';
+import {PathTip} from './path-tip.js';
 import {ResultsView} from './results-view.js';
 import {SearchField} from './search-field.js';
 
@@ -110,6 +111,7 @@ export class Launcher {
     #field = null;
     #entry = null;
     #view = null;
+    #tip = new PathTip();
     #hold;
     #isOpen = false;
     #items = [];
@@ -350,6 +352,8 @@ export class Launcher {
         this.#resetMenu();
         destroyClosedMenus();
         this.#hold.release();
+        this.#view?.hideTip();
+        this.#tip.destroy();
         if (this.#overlay) {
             this.#overlay.remove_all_transitions();
             this.#panel.remove_all_transitions();
@@ -633,6 +637,7 @@ export class Launcher {
         this.#hideMenu();
         this.#isOpen = false;
         this.#suspended = true;
+        this.#view.hideTip();
         this.#hold.release();
         this.#overlay.remove_all_transitions();
         // Hidden while the preview is on screen: whenever the previewer's window comes (it may take
@@ -980,6 +985,7 @@ export class Launcher {
             gettext: this.#gettext,
             onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
+            onTip: tip => this.#log.guard('showing the path of a row', () => (tip ? this.#tip.show(tip.text, tip.row) : this.#tip.hide())),
         });
 
         const panel = new St.BoxLayout({

@@ -158,6 +158,8 @@ test('a theme stylesheet only restyles rules the launcher has, with properties i
             let selector;
             if (scoped === `.luciole-overlay ${THEME_SCOPE}`)
                 selector = THEME_SCOPE;
+            else if (scoped === 'StLabel.luciole-tip')
+                selector = '.luciole-tip';
             else if (scoped.startsWith(`${THEME_SCOPE} `))
                 selector = scoped.slice(THEME_SCOPE.length + 1);
             else
@@ -190,7 +192,10 @@ test('a fixed theme recolours everything the launcher colours, but the backdrop 
         const sheet = parse(themeStylesheet(t.colors));
         const got = new Set();
         for (const [scoped, props] of Object.entries(sheet)) {
-            const selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
+            let selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
+            // The tip is not inside the window; its rule carries the type to win over the launcher's own.
+            if (selector === 'StLabel.luciole-tip')
+                selector = '.luciole-tip';
             for (const prop of props)
                 got.add(`${selector} ${prop}`);
         }

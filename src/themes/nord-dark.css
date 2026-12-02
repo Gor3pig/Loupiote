@@ -25,6 +25,7 @@
 .luciole-panel .luciole-row-badge { background-color: rgba(236, 239, 244, 0.12); }
 .luciole-panel .luciole-row-badge-on { background-color: rgba(136, 192, 208, 0.3); }
 .luciole-panel .luciole-type-chip { background-color: #88c0d0; color: #1a1a1a; }
+StLabel.luciole-tip { border: 1px solid #434c5e; background-color: #3b4252; color: #eceff4; }
 .luciole-context-menu-themed .popup-menu-content { background-color: #3b4252; border: 1px solid #434c5e; }
 .luciole-context-menu-themed .popup-menu-item { color: #eceff4; }
 .luciole-context-menu-themed .popup-menu-item:hover { color: #eceff4; background-color: #4d5362; }

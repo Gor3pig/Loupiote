@@ -1563,6 +1563,82 @@ wait_last 'results: 3 first=.*query=quok' || fail "sources: the files did not co
 echo "ok: a source switched off or on takes effect at once, results and chips"
 fi
 
+if part longpath; then
+fresh_start
+# A folder too long for its row: the middle of the path gives way, the date and the size stay whole,
+# and the whole path comes in a tip when the pointer rests on the row, and goes with the pointer.
+# subtitle_info: "<folder>|<cut or whole>|<date and size>|<cut or whole>" of the first row with such a line.
+subtitle_info() {
+    shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'luciole-row-subtitle-line' && a.mapped) { const [h, t] = a.get_children(); out = [h.text, h.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', t.text, t.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', h.clutter_text.ellipsize, t.clutter_text.ellipsize].join('|'); return; } a.get_children().forEach(w); })(global.stage); return out; })()"
+}
+# tip_text: what the tip says, 'hidden' when it is not shown, 'none' when it was never made.
+tip_text() {
+    shell_eval "(function() { let out = 'none'; (function w(a) { if ((a.style_class || '').includes('luciole-tip')) out = a.visible && a.mapped ? a.text : 'hidden'; a.get_children().forEach(w); })(global.stage); return out; })()"
+}
+wait_tip() { # wait_tip <expected text> <seconds>
+    i=0
+    while [ "$i" -lt $(($2 * 20)) ]; do
+        [ "$(tip_text)" = "$1" ] && return 0
+        sleep 0.05
+        i=$((i + 1))
+    done
+    return 1
+}
+clear_entry 8
+typed sphinx
+wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "long path: the file was not found (last: $(last_results))"
+sleep 0.5
+INFO=$(subtitle_info)
+FOLDER=$(echo "$INFO" | cut -d'|' -f1)
+[ "$(echo "$INFO" | cut -d'|' -f2)" = cut ] || fail "long path: the folder is not cut short ($INFO)"
+[ "$(echo "$INFO" | cut -d'|' -f4)" = whole ] || fail "long path: the date and size are cut ($INFO)"
+[ "$(echo "$INFO" | cut -d'|' -f5)" = 2 ] || fail "long path: the folder is not cut in the middle ($INFO)"
+[ "$(echo "$INFO" | cut -d'|' -f6)" = 0 ] || fail "long path: the date and size may be cut ($INFO)"
+case "$(echo "$INFO" | cut -d'|' -f3)" in " · "*) ;; *) fail "long path: the date and size are missing ($INFO)" ;; esac
+case "$FOLDER" in *"Pièces justificatives numérisées en attente de classement") ;; *) fail "long path: the label does not hold the whole folder ($FOLDER)" ;; esac
+echo "ok: the folder of a long path is cut short, its date and size stay whole"
+
+# Not before the pointer has rested on the row.
+GEOMETRY=$(actor_geometry 'luciole-row')
+set -- $GEOMETRY
+pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
+sleep 0.3
+[ "$(tip_text)" != "$FOLDER" ] || fail "long path: the tip came at once"
+wait_tip "$FOLDER" 3 || fail "long path: the tip did not show the whole path ($(tip_text))"
+# Inside the screen.
+TIP_BOX=$(shell_eval "(function() { let out = ''; (function w(a) { if ((a.style_class || '').includes('luciole-tip') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); out = [x, y, x + w, y + h].map(Math.round).join(' '); } a.get_children().forEach(w); })(global.stage); return out; })()")
+set -- $TIP_BOX
+[ "$1" -ge 0 ] && [ "$2" -ge 0 ] && [ "$3" -le 1280 ] && [ "$4" -le 800 ] || fail "long path: the tip is not inside the screen ($TIP_BOX)"
+echo "ok: the whole path shows in a tip after the pointer rests on the row ($TIP_BOX)"
+
+# It goes with the pointer.
+pointer 5 5
+wait_tip hidden 3 || fail "long path: the tip stayed when the pointer left ($(tip_text))"
+# And with a key typed.
+pointer $(($(echo "$GEOMETRY" | cut -d' ' -f1) + 40)) $(($(echo "$GEOMETRY" | cut -d' ' -f2) + 20))
+wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back ($(tip_text))"
+# (A key that leaves no result, so that no new row comes under the pointer to hide it by chance.)
+typed z
+wait_last 'results: 0 first=- query=sphinxz' || fail "long path: a key typed did not empty the list (last: $(last_results))"
+sleep 0.4
+[ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after a key was typed ($(tip_text))"
+sleep 1.2
+[ "$(tip_text)" = hidden ] || fail "long path: the tip came back over an empty list ($(tip_text))"
+echo "ok: the tip goes when the pointer leaves or the list changes"
+# A folder that is not cut has nothing more to say: no tip.
+clear_entry 8
+typed quok
+wait_last 'results: 3 first=.*query=quok' || fail "long path: the short paths were not found (last: $(last_results))"
+sleep 0.4
+GEOMETRY=$(actor_geometry 'luciole-row')
+set -- $GEOMETRY
+pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
+sleep 1.5
+[ "$(tip_text)" = hidden ] || fail "long path: a tip showed for a path that is not cut ($(tip_text))"
+echo "ok: no tip when the folder is not cut"
+pointer 5 5
+fi
+
 # Opening a file is covered by the unit tests, with an injected opener: the files here do not exist.
 fresh_start
 typed quok

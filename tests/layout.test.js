@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor} from '../src/core/layout.js';
+import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip} from '../src/core/layout.js';
 import {assert, assertEquals, test} from './harness.js';
 
 test('the monitor of the focused window wins over the pointer and the primary one', () => {
@@ -121,4 +121,22 @@ test('moved, a menu from the keyboard never goes over the field', () => {
 
 test('without a field to keep clear, a moved menu stops at the top of the screen', () => {
     assertEquals(menuAnchor({y: 400, height: 0}, 900, null, AREA), {y: 32, height: 0});
+});
+
+test('a tip goes under its row, at its left, and above it when there is no room below', () => {
+    const area = {x: 0, y: 0, width: 1920, height: 1080};
+    const tip = {width: 400, height: 40};
+    assertEquals(placeTip({x: 300, y: 200, height: 56}, tip, area), {x: 300, y: 262});
+    assertEquals(placeTip({x: 300, y: 1000, height: 56}, tip, area), {x: 300, y: 954}, 'above, as there is no room below');
+});
+
+test('a tip stays inside the screen, whatever the room', () => {
+    const area = {x: 100, y: 0, width: 1000, height: 800};
+    const tip = {width: 400, height: 40};
+    assertEquals(placeTip({x: 950, y: 200, height: 56}, tip, area).x, 692, 'pushed back from the right edge');
+    assertEquals(placeTip({x: 10, y: 200, height: 56}, tip, area).x, 108, 'and from the left one, of the second monitor');
+    const wide = placeTip({x: 500, y: 200, height: 56}, {width: 2000, height: 40}, area);
+    assertEquals(wide.x, 108, 'wider than the screen: the start is what is read');
+    const tall = placeTip({x: 500, y: 20, height: 56}, {width: 400, height: 900}, area);
+    assertEquals(tall.y, 8, 'taller than the screen: from the top');
 });

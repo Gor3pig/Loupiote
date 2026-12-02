@@ -30,6 +30,7 @@
 # as much as CAPTURE_STRENGTH says (light, medium, strong).
 # CAPTURE_THEME=<id> sets Luciole's theme (gnome, gruvbox-dark... see src/core/themes.js).
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
+# CAPTURE_HOVER=1 rests the pointer on the first row (its tip, when its folder is cut short, shows).
 # CAPTURE_GNOME_APPS=1 lists only GNOME's own applications (see below).
 #
 # Safety: the shell runs on its own D-Bus session with its own settings file in

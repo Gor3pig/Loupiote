@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {fileInfo, formatWhen} from '../src/core/file-info.js';
+import {fileInfo, formatWhen, splitSubtitle} from '../src/core/file-info.js';
 import {rowsToResults} from '../src/providers/files-query.js';
 import {assert, assertEquals, test} from './harness.js';
 import {translator} from './po.js';
@@ -75,4 +75,25 @@ test('file info: the results say it after the folder, only when asked to, and ne
     assert(!found.subtitle.includes('yesterday'), 'a passage is not followed by a date');
     const [unknown] = rowsToResults([{url: 'file:///home/me/Documents/b.odt', name: 'b.odt', rank: 1}], {home: '/home/me', info: EN});
     assertEquals(unknown.subtitle, '~/Documents');
+});
+
+test('the line of a file is cut into its folder and what follows, when the result says what follows', () => {
+    const [result] = rowsToResults([{url: 'file:///home/me/Documents/a.odt', name: 'a.odt', rank: 1, modified: new Date(NOW - DAY).toISOString(), size: 184000}], {home: '/home/me', info: FR});
+    assertEquals(plain(result.subtitleTail), 'hier · 184 ko');
+    assertEquals(result.menuSubtitle, '~/Documents');
+    const parts = splitSubtitle(result.subtitle, result.subtitleTail);
+    assertEquals(parts.head, '~/Documents');
+    assertEquals(plain(parts.tail), ' · hier · 184 ko');
+    assertEquals(parts.head + parts.tail, result.subtitle, 'nothing is lost in the cut');
+    const [bare] = rowsToResults([{url: 'file:///home/me/Documents/a.odt', name: 'a.odt', rank: 1}], {home: '/home/me', info: FR});
+    assertEquals(bare.subtitleTail, undefined, 'nothing to cut when nothing follows the folder');
+});
+
+test('a line that does not end with its tail is shown whole', () => {
+    assertEquals(splitSubtitle('~/Documents · hier', 'hier'), {head: '~/Documents', tail: ' · hier'});
+    assertEquals(splitSubtitle('~/Documents', 'hier'), null);
+    assertEquals(splitSubtitle('~/Documents · hier', undefined), null);
+    assertEquals(splitSubtitle('~/Documents · hier', ''), null);
+    assertEquals(splitSubtitle(' · hier', 'hier'), null, 'a tail alone is not a folder and a tail');
+    assertEquals(splitSubtitle(undefined, 'hier'), null);
 });

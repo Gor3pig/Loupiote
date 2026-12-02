@@ -131,3 +131,29 @@ export function menuAnchor(box, menuHeight, floor, area) {
         return {y: box.y, height: box.height};
     return {y: Math.max(limit, area.bottom - menuHeight - MENU_MARGIN), height: 0};
 }
+
+const TIP_GAP = 6;
+const TIP_EDGE = 8;
+
+function between(value, low, high) {
+    return Math.min(Math.max(value, low), Math.max(low, high));
+}
+
+/**
+ * Where a tip (the whole path of a row) goes: under the row, at its left, or above it when it does
+ * not fit below; kept inside the part of the screen it may take, whatever the room.
+ *
+ * @param {{x: number, y: number, height: number}} row
+ * @param {{width: number, height: number}} tip
+ * @param {{x: number, y: number, width: number, height: number}} area
+ * @returns {{x: number, y: number}}
+ */
+export function placeTip(row, tip, area) {
+    const bottom = area.y + area.height - TIP_EDGE;
+    const below = row.y + row.height + TIP_GAP;
+    const y = below + tip.height <= bottom ? below : row.y - TIP_GAP - tip.height;
+    return {
+        x: between(row.x, area.x + TIP_EDGE, area.x + area.width - TIP_EDGE - tip.width),
+        y: between(y, area.y + TIP_EDGE, bottom - tip.height),
+    };
+}

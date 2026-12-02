@@ -25,6 +25,8 @@ const FILES = [
     ['/home/tester/Documents', 'Quokka trimestriel.odt'],
     ['/home/tester/Documents', 'Facture mars.pdf'],
     ['/home/tester/Images', 'quokka-photo.png'],
+    // A folder too long for the line of its row: its date and size must still be seen.
+    ['/home/tester/Documents/Comptabilité et gestion/Exercice 2026/Factures des clients à traiter/Pièces justificatives numérisées en attente de classement', 'sphinx-inventaire.odt'],
     ['/home/tester/.cache', 'quokka-cache.txt'],
     ['/home/tester/projet/node_modules/lib', 'quokka.js'],
     // Folders end with "/": kept as a file whose content is an nfo:Folder, as LocalSearch does.
@@ -73,7 +75,7 @@ const spread = (name, modulo) => [...name].reduce((sum, letter) => (sum * 31 + l
 for (const [folder, listed, text] of FILES) {
     const isFolder = listed.endsWith('/');
     const name = isFolder ? listed.slice(0, -1) : listed;
-    const url = `file://${folder}/${encodeURIComponent(name)}`;
+    const url = `file://${folder.split("/").map(encodeURIComponent).join("/")}/${encodeURIComponent(name)}`;
     const modified = new Date(Date.now() - (spread(name, 45) * 24 + 5) * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
     database.update(
         `INSERT DATA { <${url}> a nfo:FileDataObject ; nie:url "${url}" ; nfo:fileName "${name}" ; ` +
