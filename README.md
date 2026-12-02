@@ -103,22 +103,13 @@ name, as in a terminal. `github.com` opens in your browser.
 </table>
 
 <p align="center">
-<img src="docs/screenshots/menu.png" alt="The menu of actions of a file" width="400">
-<img src="docs/screenshots/calculator.png" alt="A calculation answered in the field" width="400">
-</p>
-
-<p align="center">
 <img src="docs/screenshots/sentence.png" alt="A question in plain words, answered in the field" width="400">
-</p>
-
-<p align="center">
-<img src="docs/screenshots/quick.png" alt="The dark style, a quick setting, with its state" width="400">
-<img src="docs/screenshots/emoji.png" alt="The grid of emoji for “:heart”" width="400">
-</p>
-
-<p align="center">
 <img src="docs/screenshots/content.png" alt="Documents found by a word of their content" width="400">
-<img src="docs/screenshots/network.png" alt="A network worked out: range, mask, addresses" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/emoji.png" alt="The grid of emoji for “:heart”" width="400">
+<img src="docs/screenshots/quick.png" alt="The dark style, a quick setting, with its state" width="400">
 </p>
 
 ## Principles
@@ -185,7 +176,6 @@ are searched, the text of files and emoji among them, folders and file types to 
 to forget them).
 
 <p align="center">
-<img src="docs/screenshots/dark.png" alt="Luciole in the dark style, with the filter of file types" width="400">
 <img src="docs/screenshots/themes.png" alt="Luciole in the Gruvbox theme" width="400">
 </p>
 

@@ -105,22 +105,13 @@ comme dans un terminal. `github.com` s'ouvre dans ton navigateur.
 </table>
 
 <p align="center">
-<img src="docs/screenshots/menu.fr.png" alt="Le menu des actions d'un fichier" width="400">
-<img src="docs/screenshots/calculator.fr.png" alt="Un calcul résolu dans le champ" width="400">
-</p>
-
-<p align="center">
 <img src="docs/screenshots/sentence.fr.png" alt="Une question en mots simples, résolue dans le champ" width="400">
-</p>
-
-<p align="center">
-<img src="docs/screenshots/quick.fr.png" alt="Le style sombre, un réglage rapide, avec son état" width="400">
-<img src="docs/screenshots/emoji.fr.png" alt="La grille des émojis pour « :coeur »" width="400">
-</p>
-
-<p align="center">
 <img src="docs/screenshots/content.fr.png" alt="Des documents trouvés par un mot de leur contenu" width="400">
-<img src="docs/screenshots/network.fr.png" alt="Le calcul d'un réseau : plage, masque, adresses" width="400">
+</p>
+
+<p align="center">
+<img src="docs/screenshots/emoji.fr.png" alt="La grille des émojis pour « :coeur »" width="400">
+<img src="docs/screenshots/quick.fr.png" alt="Le style sombre, un réglage rapide, avec son état" width="400">
 </p>
 
 ## Principes
@@ -188,7 +179,6 @@ cherchées, dont le texte des fichiers et les émojis, les dossiers et types de 
 bouton pour l'effacer).
 
 <p align="center">
-<img src="docs/screenshots/dark.fr.png" alt="Luciole en style sombre, avec le filtre des types de fichiers" width="400">
 <img src="docs/screenshots/themes.fr.png" alt="Luciole avec le thème Gruvbox" width="400">
 </p>
 
