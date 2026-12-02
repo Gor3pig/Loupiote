@@ -79,7 +79,7 @@ Si l’index ne connaît pas encore un fichier, il ne peut pas être trouvé. Vo
 
 ### Retrouver un document par ce qu’il contient
 
-Avec **Texte des fichiers** activé (voir [Préférences](#préférences)), un document est aussi trouvé par un mot de son contenu. Il apparaît dans la section **Dans le contenu**, avec le passage où se trouve le mot, les mots trouvés en gras. Il faut un mot d’au moins trois lettres.
+Avec **Texte dans les fichiers** activé (voir [Préférences](#préférences)), un document est aussi trouvé par un mot de son contenu. Il apparaît dans la section **Dans le contenu**, avec le passage où se trouve le mot, les mots trouvés en gras. Il faut un mot d’au moins trois lettres.
 
 <img src="../../screenshots/content.fr.png" alt="Des documents trouvés par un mot de leur contenu" width="400">
 
@@ -261,7 +261,7 @@ Tapez <kbd>:</kbd> et un mot : `:coeur`, `:flèche`, `:euro`. Une grille appara�
 
 ## Se souvenir de ce que vous avez fait
 
-- <kbd>↑</kbd> dans le champ vide rappelle vos recherches précédentes. **Mémoriser les recherches** dans les préférences l’active ou le coupe, et **Effacer l’historique** l’efface.
+- <kbd>↑</kbd> dans le champ vide rappelle vos recherches précédentes. **Retenir les recherches** dans les préférences l’active ou le coupe, et **Effacer l’historique** l’efface.
 - Ce que vous ouvrez souvent passe en premier parmi les résultats qui correspondent aussi bien.
 - **Apprendre de mes choix** (désactivé par défaut, dans **Recherche › Historique**) : quand vous choisissez deux fois le même résultat pour la même recherche, Luciole le place en premier parmi les résultats qui correspondent aussi bien. Elle n’ajoute ni ne cache jamais un résultat, ne passe jamais devant une meilleure correspondance, et ce qu’elle a appris reste sur votre ordinateur. **Effacer l’historique** l’efface, et désactiver l’option aussi.
 
