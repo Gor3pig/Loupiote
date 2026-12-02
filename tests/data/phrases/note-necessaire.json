@@ -46,5 +46,13 @@
   "expected": {
    "value": 13.0
   }
+ },
+ {
+  "id": "d-note-necessaire-7",
+  "lang": "fr",
+  "phrase": "11/20 coef 2 et 8/20 coef 3 quelle note coef 2 pour 10 de moyenne",
+  "expected": {
+   "value": 12
+  }
  }
 ]

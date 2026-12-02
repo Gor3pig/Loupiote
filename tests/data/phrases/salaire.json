@@ -70,5 +70,13 @@
   "expected": {
    "monthly": 3042.0
   }
+ },
+ {
+  "id": "d-salaire-10",
+  "lang": "fr",
+  "phrase": "taux horaire pour 2500 € par mois",
+  "expected": {
+   "hourly": 16.48
+  }
  }
 ]

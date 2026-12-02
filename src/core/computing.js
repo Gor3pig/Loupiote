@@ -143,7 +143,7 @@ function unixTime(text, words, ctx) {
     const bare = words.filter(isNum).length === 1 && /^\d{10}(\d{3})?$/.test(words.find(isNum)) && hasAny(words, set('date', 'humain', 'lisible', 'human', 'readable', 'datetime'));
     if (!hasAny(words, set('timestamp', 'epoch', 'unix', 'horodatage')) && !bare)
         return null;
-    const {locale, zone, _} = ctx;
+    const {locale, zone} = ctx;
     const numbers = words.map((word, at) => ({word, at})).filter(({word}) => /^\d+$/.test(word));
     if (numbers.length === 1 && !/[/:]/.test(words.join(' ')) && numbers[0].word.length <= 13 && numbers[0].word.length !== 4) {
         const used = new Set([numbers[0].at]);
@@ -182,7 +182,7 @@ function unixTime(text, words, ctx) {
     }
     const seconds = ms / 1000;
     return reply('unix-time', {timestamp: seconds}, new Intl.NumberFormat('en-US', {useGrouping: false}).format(seconds),
-        fill(_('{date} {zone}'), {date: isoOf(ms).replace('T', ' '), zone: here ? zone : 'UTC'}));
+        `${isoOf(ms).replace('T', ' ')} ${here ? zone : 'UTC'}`);
 }
 
 // --- Bases ----------------------------------------------------------------------------------------
@@ -386,7 +386,7 @@ function cronFromWords(text, words, ctx) {
             texts = minutes ? [`*/${n}`, '*', '*', '*', '*'] : ['0', `*/${n}`, '*', '*', '*'];
         } else if (rest.some((word, at) => EVERY.has(word) && rest[at + 1] === 'minute') && !rest.some(isNum)) {
             texts = ['*', '*', '*', '*', '*'];
-        } else if (!rest.some(isNum) && (rest.includes('hourly') || rest.some((word, at) => EVERY.has(word) && ['heure', 'hour'].includes(rest[at + 1] ?? '')))) {
+        } else if (!rest.some(isNum) && (rest.includes('hourly') || rest.some((word, at) => EVERY.has(word) && ['heure', 'heures', 'hour'].includes(rest[at + (['les', 'the'].includes(rest[at + 1] ?? '') ? 2 : 1)] ?? '')))) {
             texts = ['0', '*', '*', '*', '*'];
         } else {
             return null;

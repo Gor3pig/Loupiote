@@ -62,5 +62,13 @@
   "expected": {
    "iso_utc": "2023-11-14T22:13:20"
   }
+ },
+ {
+  "id": "d-unix-time-9",
+  "lang": "fr",
+  "phrase": "1700000000 en date",
+  "expected": {
+   "iso_utc": "2023-11-14T22:13:20"
+  }
  }
 ]

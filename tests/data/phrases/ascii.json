@@ -62,5 +62,13 @@
   "expected": {
    "char": "z"
   }
+ },
+ {
+  "id": "d-ascii-9",
+  "lang": "fr",
+  "phrase": "code ascii de 'A'",
+  "expected": {
+   "code": 65
+  }
  }
 ]

@@ -70,5 +70,41 @@
    "expression": "0 22 * * *",
    "next": "2027-03-09 22:00"
   }
+ },
+ {
+  "id": "d-cron-9",
+  "lang": "fr",
+  "phrase": "30 2 * * 0",
+  "expected": {
+   "expression": "30 2 * * 0",
+   "next": "2027-03-14 02:30"
+  }
+ },
+ {
+  "id": "d-cron-10",
+  "lang": "fr",
+  "phrase": "que signifie */10 * * * *",
+  "expected": {
+   "expression": "*/10 * * * *",
+   "next": "2027-03-09 14:30"
+  }
+ },
+ {
+  "id": "d-cron-11",
+  "lang": "en",
+  "phrase": "cron every weekday at 9am",
+  "expected": {
+   "expression": "0 9 * * 1-5",
+   "next": "2027-03-10 09:00"
+  }
+ },
+ {
+  "id": "d-cron-12",
+  "lang": "fr",
+  "phrase": "cron toutes les heures",
+  "expected": {
+   "expression": "0 * * * *",
+   "next": "2027-03-09 15:00"
+  }
  }
 ]

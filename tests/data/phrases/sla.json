@@ -62,5 +62,13 @@
   "expected": {
    "percent": 99.9543
   }
+ },
+ {
+  "id": "d-sla-9",
+  "lang": "fr",
+  "phrase": "sla 99,9 %",
+  "expected": {
+   "seconds_per_year": 31536
+  }
  }
 ]

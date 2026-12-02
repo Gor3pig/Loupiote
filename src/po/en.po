@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 22:42+0100\n"
+"POT-Creation-Date: 2026-12-02 23:41+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: en <>\n"
@@ -15,6 +15,66 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: src/core/body-work.js
+msgid "Endurance {low} to {high} bpm (60 to 70 %), at {age}"
+msgstr "Endurance {low} to {high} bpm (60 to 70 %), at {age}"
+
+#: src/core/body-work.js
+msgid "{kcal} kcal per day"
+msgstr "{kcal} kcal per day"
+
+#: src/core/body-work.js
+msgid "{sex}, {weight} kg, {height} cm, {age} years (Mifflin-St Jeor)"
+msgstr "{sex}, {weight} kg, {height} cm, {age} years (Mifflin-St Jeor)"
+
+#: src/core/body-work.js
+msgid "Man"
+msgstr "Man"
+
+#: src/core/body-work.js
+msgid "Woman"
+msgstr "Woman"
+
+#: src/core/body-work.js
+msgid "{weight} {unit} for {reps} reps (Epley)"
+msgstr "{weight} {unit} for {reps} reps (Epley)"
+
+#: src/core/body-work.js
+msgid "{kg} kg in {days} days, 7,700 kcal per kg"
+msgstr "{kg} kg in {days} days, 7,700 kcal per kg"
+
+#: src/core/body-work.js
+msgid "{kcal} kcal per day for {days} days, 7,700 kcal per kg"
+msgstr "{kcal} kcal per day for {days} days, 7,700 kcal per kg"
+
+#: src/core/body-work.js
+msgid "To average {target}, with a weight of {weight} for the last one"
+msgstr "To average {target}, with a weight of {weight} for the last one"
+
+#: src/core/body-work.js
+msgid "{amount} per hour"
+msgstr "{amount} per hour"
+
+#: src/core/body-work.js
+msgid "{amount} per month"
+msgstr "{amount} per month"
+
+#: src/core/body-work.js
+msgid "{amount} per year"
+msgstr "{amount} per year"
+
+#: src/core/body-work.js
+msgid "{hours} h per week, 52 weeks"
+msgstr "{hours} h per week, 52 weeks"
+
+#: src/core/body-work.js
+msgid "{days} days of leave"
+msgstr "{days} days of leave"
+
+#: src/core/body-work.js
+msgid "{months} months of work, 2.5 days per month"
+msgstr "{months} months of work, 2.5 days per month"
 
 #: src/core/calendar.js
 msgid "from the {start} to the {end}"
@@ -151,6 +211,156 @@ msgstr "{count} public holidays on weekdays"
 #: src/core/calendar.js
 msgid "of {total} in {year} · metropolitan France"
 msgstr "of {total} in {year} · metropolitan France"
+
+#: src/core/computing.js
+msgid "per year"
+msgstr "per year"
+
+#: src/core/computing.js
+msgid "per month"
+msgstr "per month"
+
+#: src/core/computing.js
+msgid "per day"
+msgstr "per day"
+
+#: src/core/computing.js
+msgid "owner"
+msgstr "owner"
+
+#: src/core/computing.js
+msgid "group"
+msgstr "group"
+
+#: src/core/computing.js
+msgid "others"
+msgstr "others"
+
+#: src/core/computing.js
+msgid "read"
+msgstr "read"
+
+#: src/core/computing.js
+msgid "write"
+msgstr "write"
+
+#: src/core/computing.js
+msgid "execute"
+msgstr "execute"
+
+#: src/core/computing.js
+msgid "nothing"
+msgstr "nothing"
+
+#: src/core/computing.js
+msgid "{value} in base {from}"
+msgstr "{value} in base {from}"
+
+#: src/core/computing.js
+msgid "Every {n} minutes"
+msgstr "Every {n} minutes"
+
+#: src/core/computing.js
+msgid "Every minute"
+msgstr "Every minute"
+
+#: src/core/computing.js
+msgid "Every hour at minute {minute}"
+msgstr "Every hour at minute {minute}"
+
+#: src/core/computing.js
+msgid "Every day at {time}"
+msgstr "Every day at {time}"
+
+#: src/core/computing.js
+msgid "Every {weekday} at {time}"
+msgstr "Every {weekday} at {time}"
+
+#: src/core/computing.js
+msgid "On day {day} of every month at {time}"
+msgstr "On day {day} of every month at {time}"
+
+#: src/core/computing.js
+msgid ""
+"Minutes {minute}, hours {hour}, days {day}, months {month}, weekdays "
+"{weekday}"
+msgstr "Minutes {minute}, hours {hour}, days {day}, months {month}, weekdays {weekday}"
+
+#: src/core/computing.js
+msgid "Next run: {when} at {time}"
+msgstr "Next run: {when} at {time}"
+
+#: src/core/computing.js
+msgid "character"
+msgstr "character"
+
+#: src/core/daily.js
+msgid "{days} days out of {length}, rent of {amount}"
+msgstr "{days} days out of {length}, rent of {amount}"
+
+#: src/core/daily.js
+msgid "week"
+msgstr "week"
+
+#: src/core/daily.js
+msgid "year"
+msgstr "year"
+
+#: src/core/daily.js
+msgid "month"
+msgstr "month"
+
+#: src/core/daily.js
+msgid "{amount} per {from}, shown per {to}"
+msgstr "{amount} per {from}, shown per {to}"
+
+#: src/core/daily.js
+msgid ""
+"To wake up at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
+"asleep"
+msgstr "To wake up at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall asleep"
+
+#: src/core/daily.js
+msgid ""
+"Going to bed at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
+"asleep"
+msgstr "Going to bed at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall asleep"
+
+#: src/core/daily.js
+msgid "Square root of {x}"
+msgstr "Square root of {x}"
+
+#: src/core/daily.js
+msgid "Cube root of {x}"
+msgstr "Cube root of {x}"
+
+#: src/core/daily.js
+msgid "GCD"
+msgstr "GCD"
+
+#: src/core/daily.js
+msgid "LCM"
+msgstr "LCM"
+
+#: src/core/daily.js
+msgid "Greatest common divisor of {list}"
+msgstr "Greatest common divisor of {list}"
+
+#: src/core/daily.js
+msgid "Least common multiple of {list}"
+msgstr "Least common multiple of {list}"
+
+#: src/core/daily.js
+msgid "{n} is prime"
+msgstr "{n} is prime"
+
+#: src/core/daily.js
+msgid "Divisible only by 1 and itself"
+msgstr "Divisible only by 1 and itself"
+
+#: src/core/daily.js
+msgid "{n} is not prime"
+msgstr "{n} is not prime"
 
 #: src/core/datetime.js
 msgid "same time as here"
@@ -353,6 +563,86 @@ msgstr "Last address"
 #: src/core/ipcalc.js
 msgid "Number of addresses"
 msgstr "Number of addresses"
+
+#: src/core/kitchen-home.js
+msgid "tsp"
+msgstr "tsp"
+
+#: src/core/kitchen-home.js
+msgid "tbsp"
+msgstr "tbsp"
+
+#: src/core/kitchen-home.js
+msgid "cup (250 ml)"
+msgstr "cup (250 ml)"
+
+#: src/core/kitchen-home.js
+msgid "US cup"
+msgstr "US cup"
+
+#: src/core/kitchen-home.js
+msgid "glass"
+msgstr "glass"
+
+#: src/core/kitchen-home.js
+msgid "fl oz"
+msgstr "fl oz"
+
+#: src/core/kitchen-home.js
+msgid "US pint"
+msgstr "US pint"
+
+#: src/core/kitchen-home.js
+msgid "US quart"
+msgstr "US quart"
+
+#: src/core/kitchen-home.js
+msgid "US gallon"
+msgstr "US gallon"
+
+#: src/core/kitchen-home.js
+msgid "{amount}{unit} for {from} people, for {to}"
+msgstr "{amount}{unit} for {from} people, for {to}"
+
+#: src/core/kitchen-home.js
+msgid "{water} g of water, {flour} g of flour"
+msgstr "{water} g of water, {flour} g of flour"
+
+#: src/core/kitchen-home.js
+msgid "Water for {flour} g of flour at {rate} %"
+msgstr "Water for {flour} g of flour at {rate} %"
+
+#: src/core/kitchen-home.js
+msgid "Flour for {water} g of water at {rate} %"
+msgstr "Flour for {water} g of water at {rate} %"
+
+#: src/core/kitchen-home.js
+msgid "{a} m by {b} m"
+msgstr "{a} m by {b} m"
+
+#: src/core/kitchen-home.js
+msgid "{surface} m², {coats} coats, {yield} m² per litre"
+msgstr "{surface} m², {coats} coats, {yield} m² per litre"
+
+#: src/core/kitchen-home.js
+msgid "{count} tiles"
+msgstr "{count} tiles"
+
+#: src/core/kitchen-home.js
+msgid "{surface} m², tiles of {a} × {b} cm, {waste} % waste"
+msgstr "{surface} m², tiles of {a} × {b} cm, {waste} % waste"
+
+#: src/core/kitchen-home.js
+msgid "{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³"
+msgstr "{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³"
+
+#: src/core/kitchen-home.js
+msgid "{rise} m over {run} m"
+msgstr "{rise} m over {run} m"
+
+#: src/core/kitchen-home.js
+msgid "{percent} % over {run} m"
+msgstr "{percent} % over {run} m"
 
 #: src/core/money.js
 msgid "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
@@ -846,8 +1136,12 @@ msgid "Path Tip"
 msgstr "Path Tip"
 
 #: src/prefs.js
-msgid "Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result"
-msgstr "Shows the whole path next to the pointer when a folder is shortened and the pointer stays still on the result"
+msgid ""
+"Shows the whole path next to the pointer when a folder is shortened and the "
+"pointer stays still on the result"
+msgstr ""
+"Shows the whole path next to the pointer when a folder is shortened and the "
+"pointer stays still on the result"
 
 #: src/prefs.js
 msgid "Animations"
@@ -1361,3 +1655,6 @@ msgstr "Top Hit"
 #: src/ui/search-field.js
 msgid "Search"
 msgstr "Search"
+
+#~ msgid "{date} {zone}"
+#~ msgstr "{date} {zone}"

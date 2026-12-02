@@ -54,5 +54,45 @@
   "expected": {
    "value": 343
   }
+ },
+ {
+  "id": "d-puissance-8",
+  "lang": "en",
+  "phrase": "2^10",
+  "expected": {
+   "value": 1024
+  }
+ },
+ {
+  "id": "d-puissance-9",
+  "lang": "fr",
+  "phrase": "3 au carré",
+  "expected": {
+   "value": 9
+  }
+ },
+ {
+  "id": "d-puissance-10",
+  "lang": "fr",
+  "phrase": "5 au cube",
+  "expected": {
+   "value": 125
+  }
+ },
+ {
+  "id": "d-puissance-11",
+  "lang": "fr",
+  "phrase": "2 puissance -2",
+  "expected": {
+   "value": 0.25
+  }
+ },
+ {
+  "id": "d-puissance-12",
+  "lang": "en",
+  "phrase": "2 to the 8th power",
+  "expected": {
+   "value": 256
+  }
  }
 ]

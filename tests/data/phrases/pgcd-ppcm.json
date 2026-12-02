@@ -62,5 +62,13 @@
   "expected": {
    "lcm": 60
   }
+ },
+ {
+  "id": "d-pgcd-ppcm-9",
+  "lang": "fr",
+  "phrase": "pgcd(12, 18)",
+  "expected": {
+   "gcd": 6
+  }
  }
 ]

@@ -46,5 +46,21 @@
   "expected": {
    "value": 2432902008176640000
   }
+ },
+ {
+  "id": "d-factorielle-7",
+  "lang": "fr",
+  "phrase": "5!",
+  "expected": {
+   "value": 120
+  }
+ },
+ {
+  "id": "d-factorielle-8",
+  "lang": "fr",
+  "phrase": "combien fait 7!",
+  "expected": {
+   "value": 5040
+  }
  }
 ]

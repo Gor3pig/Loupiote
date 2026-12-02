@@ -54,5 +54,13 @@
   "expected": {
    "value": 521.43
   }
+ },
+ {
+  "id": "d-prix-periode-8",
+  "lang": "fr",
+  "phrase": "combien par mois pour 120 € par an",
+  "expected": {
+   "value": 10
+  }
  }
 ]

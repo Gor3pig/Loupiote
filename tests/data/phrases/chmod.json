@@ -70,5 +70,23 @@
    "octal": "700",
    "symbolic": "rwx------"
   }
+ },
+ {
+  "id": "d-chmod-9",
+  "lang": "fr",
+  "phrase": "rwxr-xr-x en octal",
+  "expected": {
+   "octal": "755",
+   "symbolic": "rwxr-xr-x"
+  }
+ },
+ {
+  "id": "d-chmod-10",
+  "lang": "fr",
+  "phrase": "quels droits donne 640",
+  "expected": {
+   "octal": "640",
+   "symbolic": "rw-r-----"
+  }
  }
 ]

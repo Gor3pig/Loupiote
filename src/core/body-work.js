@@ -321,7 +321,7 @@ const PERIODS = Object.freeze({
     an: 'yearly', ans: 'yearly', annee: 'yearly', annuel: 'yearly', annuelle: 'yearly', year: 'yearly', yearly: 'yearly', annual: 'yearly', annually: 'yearly',
 });
 const CURRENCIES = Object.freeze({'€': '€', euro: '€', euros: '€', eur: '€', $: '$', dollar: '$', dollars: '$', usd: '$'});
-const PAY_WORDS = set('salaire', 'salary', 'brut', 'net', 'taux', 'rate', 'en', 'in', 'to', 'vers', 'par', 'per', 'de', 'd\'', 'l\'', 'la', 'le', 'a', 'an', 'the', 'convertir', 'convert',
+const PAY_WORDS = set('pour', 'for', 'salaire', 'salary', 'brut', 'net', 'taux', 'rate', 'en', 'in', 'to', 'vers', 'par', 'per', 'de', 'd\'', 'l\'', 'la', 'le', 'a', 'an', 'the', 'convertir', 'convert',
     'pay', 'paye', 'remuneration', 'revenu', 'income', 'wage', 'gagne', 'earn', 'earns', 'combien', 'what', 'is', 'my', 'mon', 'ca', 'fait', 'gives', 'donne', 'quel', 'quelle', 'equivaut',
     'equals', 'equivalent', 'semaine', 'week', 'h', 'heures', 'hours', 'hour', 'sur', 'on', 'base', 'temps', 'plein', 'full', 'time', 'et', 'and', 'avec', 'with', 'travaille', 'work', 'se');
 

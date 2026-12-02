@@ -80,7 +80,7 @@ const PRICE_DAYS = Object.freeze({
     mois: 365 / 12, month: 365 / 12, monthly: 365 / 12, mensuel: 365 / 12, mensuelle: 365 / 12,
     an: 365, ans: 365, annee: 365, year: 365, yearly: 365, annuel: 365, annuelle: 365, annual: 365, annually: 365,
 });
-const PRICE_WORDS = set('par', 'per', 'a', 'en', 'in', 'to', 'vers', 'de', 'd\'', 'du', 'la', 'le', 'combien', 'ca', 'fait', 'donne', 'gives', 'cela', 'coute', 'cost', 'costs', 'si', 'if',
+const PRICE_WORDS = set('pour', 'for', 'par', 'per', 'a', 'en', 'in', 'to', 'vers', 'de', 'd\'', 'du', 'la', 'le', 'combien', 'ca', 'fait', 'donne', 'gives', 'cela', 'coute', 'cost', 'costs', 'si', 'if',
     'what', 'is', 'my', 'mon', 'ma', 'prix', 'price', 'tarif', 'abonnement', 'subscription', 'convertir', 'convert', 'soit', 'equals', 'equivaut', 'equivalent', 'au', 'on', 'every', 'chaque',
     'tous', 'les', 'each', 'sur', 'over', 'total', 'au', 'bout', 'faire', 'par', 'an');
 
@@ -118,9 +118,13 @@ function pricePerPeriod(words, ctx) {
     if (!covers(words, used, PRICE_WORDS))
         return null;
     // The amount is the price of the period that comes right after it ("9,99 par mois"), the other is asked.
-    const between = words.slice(amountAt + 1 + (CURRENCY_WORDS.has(words[amountAt + 1] ?? '') ? 1 : 0), periodAt[0]);
-    if (periodAt[0] < amountAt || !between.every(word => ['par', 'per', 'a', 'l\'', 'chaque', 'every', 'each', 'tous', 'les', '/'].includes(word)))
+    const after = amountAt + 1 + (CURRENCY_WORDS.has(words[amountAt + 1] ?? '') ? 1 : 0);
+    const link = new Set(['par', 'per', 'a', 'l\'', 'chaque', 'every', 'each', 'tous', 'les', '/']);
+    const next = periodAt.findIndex(position => position >= after && words.slice(after, position).every(word => link.has(word)));
+    if (next < 0)
         return null;
+    if (next === 1)
+        periods.reverse();
     // The price is asked "per" the second period: the words must say so ("en", "per", "par", "to").
     const value = amount / PRICE_DAYS[periods[0]] * PRICE_DAYS[periods[1]];
     const {locale, _} = ctx;
@@ -221,7 +225,22 @@ function root(words, ctx) {
 const SIGNED = /^-?\d+(?:[.,]\d+)?$/;
 const signedNum = word => Number(word.replace(',', '.'));
 
-function power(words, ctx) {
+// "puissance - 2", "puissance moins 2": the sign joins the number it comes before.
+function withSigns(words) {
+    const out = [];
+    for (let i = 0; i < words.length; i++) {
+        if (['-', 'moins', 'minus', 'negative', 'negatif'].includes(words[i]) && isNum(words[i + 1] ?? '') && ['puissance', 'power', 'exposant', 'de', 'of', 'the', 'to'].includes(words[i - 1] ?? '')) {
+            out.push(`-${words[i + 1]}`);
+            i++;
+        } else {
+            out.push(words[i]);
+        }
+    }
+    return out;
+}
+
+function power(spoken, ctx) {
+    const words = withSigns(spoken);
     // "2^10", "2**10": one word.
     const caret = words.length <= 6 ? words.findIndex(word => /^-?\d+(?:[.,]\d+)?(?:\^|\*\*)-?\d+(?:[.,]\d+)?$/.test(word)) : -1;
     let base;
@@ -237,7 +256,8 @@ function power(words, ctx) {
         if (at >= 0) {
             // A minus sign before a number is "moins" or "negative"; "-2" is read as it is.
             const numbers = words.map((word, k) => ({word, k})).filter(({word}) => SIGNED.test(word));
-            if (numbers.length !== 2 || !(numbers[0].k < at && at < numbers[1].k))
+            const ordinal = numbers.length === 2 && numbers[1].k < at && ['th', 'e', 'eme', 'st', 'nd', 'rd'].includes(words[numbers[1].k + 1] ?? '') && words[at - 1] === words[numbers[1].k + 1];
+            if (numbers.length !== 2 || !(ordinal || (numbers[0].k < at && at < numbers[1].k)))
                 return null;
             base = signedNum(numbers[0].word);
             exponent = signedNum(numbers[1].word);
