@@ -500,6 +500,12 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         });
         settings.bind('remember-queries', remember, 'active', Gio.SettingsBindFlags.DEFAULT);
         group.add(remember);
+        const learn = new Adw.SwitchRow({
+            title: _('Learn From My Choices'),
+            subtitle: _('A result chosen twice for the same search comes first among results that match equally well. Nothing is added or hidden. Turning this off erases what was learned'),
+        });
+        settings.bind('learn-choices', learn, 'active', Gio.SettingsBindFlags.DEFAULT);
+        group.add(learn);
         const clear = new Adw.ButtonRow({title: _('Clear History'), css_classes: ['destructive-action']});
         clear.connect('activated', () => {
             settings.set_int('history-generation', settings.get_int('history-generation') + 1);

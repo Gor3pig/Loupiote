@@ -12,6 +12,7 @@ MODE=$4
 
 SCHEMA=org.gnome.shell.extensions.luciole
 QUERIES_FILE="$WORK/data/luciole/queries.json"
+CHOICES_FILE="$WORK/data/luciole/choices.json"
 
 start_shell "$LOG_FILE"
 wait_for_extension
@@ -203,6 +204,45 @@ off)
     expect "up after turning it on again (they were erased)" '-' hidden
     close_launcher
     echo "history: turning the setting off erases the remembered searches"
+    ;;
+learn)
+    # Off by default: what an earlier session learned was erased when the extension started.
+    sleep 1
+    grep -q '"entries":{}' "$CHOICES_FILE" || fail "learn: with the option off, the file still holds choices: $(cat "$CHOICES_FILE")"
+    echo "ok: with learning off (the default) nothing stays in the file of choices"
+    # On: a result chosen for a search is written down, to a private file.
+    gsettings set "$SCHEMA" learn-choices true || fail "could not turn learning on"
+    choose_first() {
+        open_launcher
+        ASKED=$(count 'results: .*query=zquok$')
+        typed zquok
+        wait_count 'results: .*query=zquok$' $((ASKED + 1)) || fail "learn: no results for zquok"
+        sleep 0.3
+        LAUNCH=$(count closed)
+        press Return
+        wait_count 'closed' $((LAUNCH + 1)) || fail "learn: the launcher did not close after Enter"
+        sleep 0.4
+    }
+    choose_first
+    choose_first
+    i=0; while ! grep -q 'Ant.desktop":2' "$CHOICES_FILE" 2>/dev/null && [ "$i" -lt 60 ]; do sleep 0.1; i=$((i + 1)); done
+    grep -q '"zquok":{' "$CHOICES_FILE" && grep -q 'Ant.desktop":2' "$CHOICES_FILE" || fail "learn: the choice was not written down twice: $(cat "$CHOICES_FILE")"
+    [ "$(stat -c %a "$CHOICES_FILE")" = 600 ] || fail "learn: the file of choices is not private ($(stat -c %a "$CHOICES_FILE"))"
+    echo "ok: a result chosen twice for a search is written down, in a file only its owner can read"
+    # Clear History erases it, and so does turning the option off.
+    gsettings set "$SCHEMA" history-generation 1 || fail "could not ask for the history to be erased"
+    sleep 1
+    grep -q '"entries":{}' "$CHOICES_FILE" || fail "learn: Clear History left choices in the file: $(cat "$CHOICES_FILE")"
+    choose_first
+    i=0; while ! grep -q 'Ant.desktop":1' "$CHOICES_FILE" 2>/dev/null && [ "$i" -lt 60 ]; do sleep 0.1; i=$((i + 1)); done
+    grep -q 'Ant.desktop":1' "$CHOICES_FILE" || fail "learn: the choice was not written down again: $(cat "$CHOICES_FILE")"
+    gsettings set "$SCHEMA" learn-choices false || fail "could not turn learning off"
+    sleep 1
+    grep -q '"entries":{}' "$CHOICES_FILE" || fail "learn: turning the option off left choices in the file: $(cat "$CHOICES_FILE")"
+    choose_first
+    sleep 1.5
+    grep -q '"entries":{}' "$CHOICES_FILE" || fail "learn: with the option off a choice was written down: $(cat "$CHOICES_FILE")"
+    echo "ok: Clear History and turning the option off erase the choices, and with it off none are kept"
     ;;
 esac
 

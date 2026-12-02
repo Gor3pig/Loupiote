@@ -10,7 +10,23 @@ export const SCORING = {
     FRECENCY_MAX: 0.25,
     /** Frecency only counts for results that already match well enough. */
     FRECENCY_MIN_TEXT: 0.3,
+    /** Most a result learned from the user's choices can gain, and never as far as the next kind of match. */
+    LEARNED_MAX: 0.06,
 };
+
+// Where one kind of match ends and a better one begins (the tiers of matching.js, and the score a top
+// hit asks for): a learned result is lifted among its equals, never past one of these.
+const CATEGORY_FLOORS = [0.5, 0.55, 0.75, 0.8, 0.92, 1];
+
+/**
+ * What the user's choices add to a result whose text scores `text` and which already has `bonus` from its
+ * frecency: LEARNED_MAX at most, and never enough to reach the next kind of match (so that it never passes a
+ * result that matches better, which scores at least the floor of that kind).
+ */
+export function learnedBonus(text, bonus = 0) {
+    const ceiling = CATEGORY_FLOORS.find(floor => floor > text);
+    return ceiling === undefined ? 0 : Math.max(0, Math.min(SCORING.LEARNED_MAX, ceiling - text - bonus - 1e-6));
+}
 
 function normalizeFields(result) {
     const fields = result.matchFields?.length ? result.matchFields : [result.title];
@@ -34,9 +50,11 @@ function normalizeFields(result) {
  * search) mixes it with the name match. Frecency lifts good matches only: a
  * result used a lot but barely matching never beats a good match.
  *
+ * @param {string | null} [learnedKey] - the result the user's choices put first for this search, when the
+ *   option is on: it gains a little among results that match equally well (see learnedBonus)
  * @returns {Scored | null} null when the result does not match enough
  */
-export function scoreResult(result, matcher, frecency, now) {
+export function scoreResult(result, matcher, frecency, now, learnedKey = null) {
     if (matcher.isEmpty)
         return null;
 
@@ -65,6 +83,9 @@ export function scoreResult(result, matcher, frecency, now) {
     let bonus = 0;
     if (text >= SCORING.FRECENCY_MIN_TEXT && frecency && result.frecencyKey)
         bonus = SCORING.FRECENCY_MAX * frecency.score(result.frecencyKey, now);
+    // A result learned from the user's choices, never one that does something drastic.
+    if (learnedKey !== null && text >= SCORING.FRECENCY_MIN_TEXT && result.frecencyKey === learnedKey && result.explicitSelectionOnly !== true)
+        bonus += learnedBonus(text, bonus);
 
     return {
         text,

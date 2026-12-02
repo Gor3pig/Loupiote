@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import {ChoiceMemory} from '../src/core/choice-memory.js';
 import {Frecency} from '../src/core/frecency.js';
 import {QueryHistory} from '../src/core/query-history.js';
 import {SearchController} from '../src/core/session.js';
@@ -936,4 +937,122 @@ test('a result that asks not to be marked shows no matching letters', async () =
     const last = marked[marked.length - 1];
     assertEquals(last.find(([id]) => id === '1')[1], 0, 'not marked');
     assert(last.find(([id]) => id === '2')[1] > 0, 'the others as usual');
+});
+
+// Learning from the user's choices (optional, off by default).
+async function learnSetup({on = true, results = [
+    result('a', 'Terminal A', {frecencyKey: 'apps:a'}),
+    result('b', 'Terminal B', {frecencyKey: 'apps:b'}),
+]} = {}) {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', results});
+    const state = {on, changes: 0};
+    const choices = new ChoiceMemory();
+    const t = setup([apps], {
+        choices, learnChoices: () => state.on, onChoicesChange: () => state.changes++,
+    });
+    t.state = state;
+    t.choices = choices;
+    t.apps = apps;
+    t.ask = async query => {
+        const done = t.controller.search(query);
+        await t.scheduler.tick();
+        await done;
+        return lastTitles(t.updates);
+    };
+    t.choose = async (query, key) => {
+        await t.ask(query);
+        return t.controller.activate({key: `apps:${key}`, providerId: 'apps', result: results.find(r => r.id === key)});
+    };
+    t.scheduler = scheduler;
+    return t;
+}
+
+test('learning: off, nothing is recorded or read, and the order is the usual one', async () => {
+    const t = await learnSetup({on: false});
+    assertEquals(await t.ask('terminal'), ['Terminal A', 'Terminal B']);
+    await t.choose('terminal', 'b');
+    await t.choose('terminal', 'b');
+    assertEquals([t.choices.size, t.state.changes], [0, 0]);
+    // (Frecency, which is always on, is set aside to see what learning alone does.)
+    t.frecency.clear();
+    assertEquals(await t.ask('terminal'), ['Terminal A', 'Terminal B']);
+});
+
+test('learning: a result chosen twice for a search comes first the next time, among results that match as well', async () => {
+    const t = await learnSetup();
+    assertEquals(await t.ask('terminal'), ['Terminal A', 'Terminal B']);
+    await t.choose('terminal', 'b');
+    assertEquals(t.choices.learned('terminal', t.scheduler.now()), null, 'once is not enough');
+    await t.choose('terminal', 'b');
+    assertEquals(t.state.changes, 2);
+    t.frecency.clear();
+    assertEquals(await t.ask('terminal'), ['Terminal B', 'Terminal A']);
+    assertEquals(await t.ask('termin'), ['Terminal A', 'Terminal B'], 'another search is not changed');
+});
+
+test('learning: it only reorders: the same results are shown with and without it', async () => {
+    const on = await learnSetup();
+    const off = await learnSetup({on: false});
+    for (const t of [on, off]) {
+        await t.choose('term', 'b');
+        await t.choose('term', 'b');
+    }
+    const withIt = await on.ask('term');
+    const without = await off.ask('term');
+    assertEquals([...withIt].sort(), [...without].sort());
+});
+
+test('learning: a better match is never passed by a learned result', async () => {
+    const t = await learnSetup({results: [
+        result('x', 'Term', {frecencyKey: 'apps:x'}),
+        result('y', 'My terminal tool', {frecencyKey: 'apps:y'}),
+    ]});
+    assertEquals(await t.ask('term'), ['Term', 'My terminal tool']);
+    await t.choose('term', 'y');
+    await t.choose('term', 'y');
+    assertEquals(await t.ask('term'), ['Term', 'My terminal tool']);
+});
+
+test('learning: what does something drastic is never learned, nor a result without a key, nor an empty search', async () => {
+    const t = await learnSetup({results: [
+        result('p', 'Power off', {frecencyKey: 'system:p', explicitSelectionOnly: true}),
+        result('n', 'Power note'),
+    ]});
+    await t.choose('power', 'p');
+    await t.choose('power', 'p');
+    await t.choose('power', 'n');
+    await t.choose('power', 'n');
+    assertEquals(t.choices.size, 0);
+    const empty = await learnSetup();
+    await empty.controller.search('');
+    await empty.controller.activate({key: 'apps:a', providerId: 'apps', result: result('a', 'Terminal A', {frecencyKey: 'apps:a'})});
+    assertEquals(empty.choices.size, 0);
+});
+
+test('learning: turning it off puts the usual order back at once, and a failing setting counts as off', async () => {
+    const t = await learnSetup();
+    await t.choose('terminal', 'b');
+    await t.choose('terminal', 'b');
+    t.frecency.clear();
+    assertEquals((await t.ask('terminal'))[0], 'Terminal B');
+    t.state.on = false;
+    assertEquals((await t.ask('terminal'))[0], 'Terminal A');
+    t.state.on = true;
+    const failing = await learnSetup();
+    failing.choices.record('terminal', 'apps:b', failing.scheduler.now());
+    failing.choices.record('terminal', 'apps:b', failing.scheduler.now());
+    const learnedShown = [];
+    const broken = new SearchController({
+        getProviders: () => [failing.apps], frecency: failing.frecency, scheduler: failing.scheduler, log: failing.log,
+        onUpdate: merged => learnedShown.push(merged.items.map(i => i.result.title)),
+        choices: failing.choices, learnChoices: () => {
+            throw new Error('no setting');
+        },
+    });
+    const done = broken.search('terminal');
+    await failing.scheduler.tick();
+    await done;
+    assert(failing.log.lines.some(line => line.includes('learn-choices')), 'logged');
+    assertEquals(learnedShown[learnedShown.length - 1], ['Terminal A', 'Terminal B'], 'a failing setting counts as off: the learned result is not lifted');
 });

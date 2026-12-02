@@ -3,7 +3,7 @@
 
 import {Frecency} from '../src/core/frecency.js';
 import {createMatcher} from '../src/core/matching.js';
-import {SCORING, scoreForEmptyQuery, scoreResult} from '../src/core/scoring.js';
+import {SCORING, learnedBonus, scoreForEmptyQuery, scoreResult} from '../src/core/scoring.js';
 import {assert, assertEquals, test} from './harness.js';
 
 const NOW = 1_700_000_000_000;
@@ -106,4 +106,34 @@ test('highlight ranges are only given when the matching field is the title itsel
     assertEquals(scoreResult(odd, matcher('fire'), null, NOW).ranges, [], 'matched on another text than the title');
     const same = {id: '2', title: 'Firefox', matchFields: [{text: 'Firefox'}, {text: 'web'}]};
     assertEquals(scoreResult(same, matcher('fire'), null, NOW).ranges, [[0, 4]]);
+});
+
+test('learned: a result learned for a search gains a little, never as far as a better kind of match', () => {
+    for (const text of [0.31, 0.5, 0.54, 0.6, 0.74, 0.8, 0.9, 0.99]) {
+        const gain = learnedBonus(text);
+        assert(gain >= 0 && gain <= SCORING.LEARNED_MAX, `the gain at ${text} is ${gain}`);
+        const floor = [0.5, 0.55, 0.75, 0.8, 0.92, 1].find(candidate => candidate > text);
+        assert(text + gain < floor, `${text} + ${gain} reaches ${floor}`);
+    }
+    assertEquals(learnedBonus(1), 0);
+    assertEquals(learnedBonus(0.6, 0.2), 0.0, 'frecency already took the room there is');
+});
+
+test('learned: only the learned result gains, only with a good enough match, and never a drastic one', () => {
+    const f = new Frecency();
+    const make = extra => ({id: '1', title: 'Firefox', frecencyKey: 'apps:firefox', ...extra});
+    const plain = scoreResult(make({}), matcher('fire'), f, NOW);
+    const learned = scoreResult(make({}), matcher('fire'), f, NOW, 'apps:firefox');
+    assert(learned.final > plain.final, 'a learned result gains');
+    assertEquals(learned.text, plain.text);
+    assertEquals(scoreResult(make({}), matcher('fire'), f, NOW, 'apps:other').final, plain.final, 'another key gains nothing');
+    assertEquals(scoreResult(make({}), matcher('fire'), f, NOW, null).final, plain.final);
+    assertEquals(scoreResult(make({explicitSelectionOnly: true}), matcher('fire'), f, NOW, 'apps:firefox').final, plain.final, 'a drastic action never gains');
+    assertEquals(scoreResult(make({frecencyKey: undefined}), matcher('fire'), f, NOW, 'apps:firefox').final, plain.final, 'without a key nothing is learned');
+    // The weakest match that is lifted: found by its content only, with a text of exactly 0.3.
+    const edge = scoreResult(make({title: 'zzz', providerScore: 0.6}), matcher('fire'), new Frecency(), NOW, 'apps:firefox');
+    assertEquals([edge.text, edge.bonus], [0.3, SCORING.LEARNED_MAX]);
+    // Found by its content only (text 0.25): too weak a match for anything to lift it.
+    const weak = scoreResult(make({title: 'zzz', providerScore: 0.5}), matcher('fire'), f, NOW, 'apps:firefox');
+    assertEquals([weak.text, weak.bonus], [0.25, 0]);
 });

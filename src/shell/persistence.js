@@ -4,6 +4,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
+import {ChoiceMemory} from '../core/choice-memory.js';
 import {Frecency} from '../core/frecency.js';
 import {QueryHistory} from '../core/query-history.js';
 
@@ -141,5 +142,12 @@ export class FrecencyStore extends HistoryFile {
 export class QueryHistoryStore extends HistoryFile {
     constructor({log, scheduler, directory = defaultDirectory()}) {
         super({log, scheduler, directory, fileName: 'queries.json', revive: QueryHistory.from, empty: () => new QueryHistory()});
+    }
+}
+
+/** What the user chose for the searches they repeat (only while the option to learn from choices is on). */
+export class ChoiceStore extends HistoryFile {
+    constructor({log, scheduler, directory = defaultDirectory()}) {
+        super({log, scheduler, directory, fileName: 'choices.json', revive: ChoiceMemory.from, empty: () => new ChoiceMemory()});
     }
 }

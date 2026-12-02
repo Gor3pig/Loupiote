@@ -15,7 +15,7 @@ import {PathsProvider} from './providers/paths.js';
 import {WebProvider} from './providers/web.js';
 import {SystemProvider} from './providers/system.js';
 import * as compat from './shell/compat.js';
-import {FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
+import {ChoiceStore, FrecencyStore, QueryHistoryStore} from './shell/persistence.js';
 import {measure} from './shell/perf.js';
 import {Previewer} from './shell/previewer.js';
 import {GLibScheduler} from './shell/scheduler.js';
@@ -134,12 +134,14 @@ export default class LucioleExtension extends Extension {
     async _startSearch({settings, log, scheduler, launcher, backend, disposables}) {
         const store = new FrecencyStore({log, scheduler});
         const queryStore = new QueryHistoryStore({log, scheduler});
-        const [frecency, queryHistory] = await Promise.all([store.load(), queryStore.load()]);
+        const choiceStore = new ChoiceStore({log, scheduler});
+        const [frecency, queryHistory, choices] = await Promise.all([store.load(), queryStore.load(), choiceStore.load()]);
         if (disposables.disposed)
             return;
         // Last in, first out: the histories are saved after everything else stopped.
         disposables.add(() => store.save(frecency));
         disposables.add(() => queryStore.save(queryHistory));
+        disposables.add(() => choiceStore.save(choices));
         backend.queryHistory = queryHistory;
         disposables.add(() => {
             backend.queryHistory = null;
@@ -151,8 +153,22 @@ export default class LucioleExtension extends Extension {
             store.save(frecency);
             queryHistory.clear();
             queryStore.save(queryHistory);
+            choices.clear();
+            choiceStore.save(choices);
             log.debug('usage and search history erased');
         });
+        // Learning from choices is off by default; turning it off also forgets what was learned.
+        disposables.connect(settings, 'changed::learn-choices', () => {
+            if (settings.get_boolean('learn-choices'))
+                return;
+            choices.clear();
+            choiceStore.save(choices);
+            log.debug('learned choices erased');
+        });
+        if (!settings.get_boolean('learn-choices')) {
+            choices.clear();
+            choiceStore.save(choices);
+        }
         // Turning the remembering off also forgets what was remembered.
         disposables.connect(settings, 'changed::remember-queries', () => {
             if (settings.get_boolean('remember-queries'))
@@ -192,6 +208,9 @@ export default class LucioleExtension extends Extension {
             queryHistory,
             rememberQueries: () => settings.get_boolean('remember-queries'),
             onQueryHistoryChange: () => queryStore.scheduleSave(queryHistory),
+            choices,
+            learnChoices: () => settings.get_boolean('learn-choices'),
+            onChoicesChange: () => choiceStore.scheduleSave(choices),
             mergeOptions: {maxTotal: MAX_TOTAL_RESULTS},
         });
         disposables.add(() => controller.dispose());

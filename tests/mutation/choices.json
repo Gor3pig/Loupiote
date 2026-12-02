@@ -1,0 +1,604 @@
+{
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "description": "Mutants for what the user chose for the searches they repeat (choice-memory.js, the learned bonus of scoring.js, its use in session.js): all killed by tests/choice-memory.test.js, tests/scoring.test.js and tests/session.test.js. Not listed: the guards that another one repeats (an empty search is refused by ChoiceMemory.record as well), the size check of the cap (nothing is dropped at exactly 200), and the scoring lines that were already tested before this feature.",
+ "mutants": [
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:13 * -> /",
+   "old": "4 * ",
+   "new": "4 / "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:13 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:13 * -> /",
+   "old": " 60 * ",
+   "new": " 60 / "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:13 24 -> 25",
+   "old": "24",
+   "new": "25"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:13 24 -> 23",
+   "old": "24",
+   "new": "23"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:15 32 -> 33",
+   "old": "= 32",
+   "new": "= 33"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:15 32 -> 31",
+   "old": "= 32",
+   "new": "= 31"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:17 200 -> 201",
+   "old": "200",
+   "new": "201"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:17 200 -> 199",
+   "old": "200",
+   "new": "199"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:19 90 -> 91",
+   "old": "90",
+   "new": "91"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:19 90 -> 89",
+   "old": "90",
+   "new": "89"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:21 2 -> 3",
+   "old": "R = 2",
+   "new": "R = 3"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:21 2 -> 1",
+   "old": "R = 2",
+   "new": "R = 1"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:23 5 -> 6",
+   "old": "5",
+   "new": "6"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:23 5 -> 4",
+   "old": "5",
+   "new": "4"
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:27 !== -> ===",
+   "old": "ery !== ",
+   "new": "ery === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:30 !== -> ===",
+   "old": "d !== ",
+   "new": "d === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:30 <= -> <",
+   "old": "h <= ",
+   "new": "h < "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:30 && -> ||",
+   "old": "d !== '' && ",
+   "new": "d !== '' || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:41 === -> !==",
+   "old": "a === ",
+   "new": "a !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:41 && -> ||",
+   "old": "a && ",
+   "new": "a || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:42 !== -> ===",
+   "old": "es !== ",
+   "new": "es === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:42 || -> &&",
+   "old": "es || ",
+   "new": "es && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 !== -> ===",
+   "old": ") !== ",
+   "new": ") === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 !== -> ===",
+   "old": "try !== ",
+   "new": "try === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 !== -> ===",
+   "old": "ys !== ",
+   "new": "ys === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 || -> &&",
+   "old": "ery || ",
+   "new": "ery && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 || -> &&",
+   "old": " !entry || ",
+   "new": " !entry && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 || -> &&",
+   "old": "t' || ",
+   "new": "t' && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 || -> &&",
+   "old": ") || ",
+   "new": ") && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:45 || -> &&",
+   "old": "ys || ",
+   "new": "ys && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 === -> !==",
+   "old": "f key === ",
+   "new": "f key !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 !== -> ===",
+   "old": "& key !== ",
+   "new": "& key === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 > -> >=",
+   "old": "& count > ",
+   "new": "& count >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 && -> ||",
+   "old": "g' && ",
+   "new": "g' || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 && -> ||",
+   "old": "y !== '' && ",
+   "new": "y !== '' || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:48 && -> ||",
+   "old": ") && ",
+   "new": ") || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:49 - -> +",
+   "old": "b[1] - ",
+   "new": "b[1] + "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:50 > -> >=",
+   "old": "(keys.size > ",
+   "new": "(keys.size >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:72 === -> !==",
+   "old": "(folded === ",
+   "new": "(folded !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:72 === -> !==",
+   "old": "| key === ",
+   "new": "| key !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:72 !== -> ===",
+   "old": "f key !== ",
+   "new": "f key === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:72 || -> &&",
+   "old": "d === null || ",
+   "new": "d === null && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:72 || -> &&",
+   "old": "g' || ",
+   "new": "g' && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:75 + -> -",
+   "old": " + ",
+   "new": " - "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:78 > -> >=",
+   "old": ".keys.size > ",
+   "new": ".keys.size >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:79 !== -> ===",
+   "old": "r !== ",
+   "new": "r === "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:79 || -> &&",
+   "old": "] || ",
+   "new": "] && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:79 - -> +",
+   "old": "a[1] - ",
+   "new": "a[1] + "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:93 === -> !==",
+   "old": " folded === ",
+   "new": " folded !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:94 > -> >=",
+   "old": "st > ",
+   "new": "st >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:94 || -> &&",
+   "old": "(!entry || ",
+   "new": "(!entry && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:94 - -> +",
+   "old": "| now - ",
+   "new": "| now + "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:94 * -> /",
+   "old": "> FORGET_AFTER_DAYS * ",
+   "new": "> FORGET_AFTER_DAYS / "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:98 === -> !==",
+   "old": "t === ",
+   "new": "t !== "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:98 >= -> >",
+   "old": " >= ",
+   "new": " > "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:98 > -> >=",
+   "old": "| count > ",
+   "new": "| count >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:98 && -> ||",
+   "old": "R && ",
+   "new": "R || "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:98 || -> &&",
+   "old": "t === null || ",
+   "new": "t === null && "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:105 > -> >=",
+   "old": "es.size > ",
+   "new": "es.size >= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:119 - -> +",
+   "old": "= now - ",
+   "new": "= now + "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:119 * -> /",
+   "old": "- FORGET_AFTER_DAYS * ",
+   "new": "- FORGET_AFTER_DAYS / "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:121 < -> <=",
+   "old": "t < ",
+   "new": "t <= "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:126 - -> +",
+   "old": "t - ",
+   "new": "t + "
+  },
+  {
+   "file": "src/core/choice-memory.js",
+   "label": "choice-memory.js:127 - -> +",
+   "old": "e - ",
+   "new": "e + "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:27 > -> >=",
+   "old": "r > ",
+   "new": "r >= "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:28 === -> !==",
+   "old": "g === ",
+   "new": "g !== "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:28 - -> +",
+   "old": "g - ",
+   "new": "g + "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:28 - -> +",
+   "old": "- text - ",
+   "new": "- text + "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:28 - -> +",
+   "old": "- bonus - ",
+   "new": "- bonus + "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:33 === -> !==",
+   "old": "d === ",
+   "new": "d !== "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:66 * -> /",
+   "old": "e * ",
+   "new": "e / "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:72 === -> !==",
+   "old": "e === ",
+   "new": "e !== "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:74 + -> -",
+   "old": "d + ",
+   "new": "d - "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:74 * -> /",
+   "old": "= 0.5 * ",
+   "new": "= 0.5 / "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:74 * -> /",
+   "old": "+ 0.5 * ",
+   "new": "+ 0.5 / "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:85 * -> /",
+   "old": "X * ",
+   "new": "X / "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 === -> !==",
+   "old": "y === ",
+   "new": "y !== "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 !== -> ===",
+   "old": "ey !== ",
+   "new": "ey === "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 !== -> ===",
+   "old": "ly !== ",
+   "new": "ly === "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 >= -> >",
+   "old": " text >= ",
+   "new": " text > "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 && -> ||",
+   "old": "l && ",
+   "new": "l || "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 && -> ||",
+   "old": " text >= SCORING.FRECENCY_MIN_TEXT && ",
+   "new": " text >= SCORING.FRECENCY_MIN_TEXT || "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:87 && -> ||",
+   "old": "ey && ",
+   "new": "ey || "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:93 + -> -",
+   "old": ": text + ",
+   "new": ": text - "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:96 === -> !==",
+   "old": "t === ",
+   "new": "t !== "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:96 && -> ||",
+   "old": "t && ",
+   "new": "t || "
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "scoring.js:102 && -> ||",
+   "old": "= frecency && ",
+   "new": "= frecency || "
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "learning is on whatever the setting",
+   "old": "return this.#log.guard('reading the learn-choices setting', () => this.#learnChoices(), false) === true;",
+   "new": "return true;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a failing setting counts as on",
+   "old": "() => this.#learnChoices(), false) === true;",
+   "new": "() => this.#learnChoices(), true) === true;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a drastic result is learned",
+   "old": "query === '' || item.result.explicitSelectionOnly === true || !this.#learningOn())",
+   "new": "query === '' || !this.#learningOn())"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "learning does not ask the option when recording",
+   "old": "item.result.explicitSelectionOnly === true || !this.#learningOn())\n            return;",
+   "new": "item.result.explicitSelectionOnly === true)\n            return;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the choices are not saved after a choice",
+   "old": "this.#choices.record(query, item.result.frecencyKey, this.#scheduler.now());\n        this.#onChoicesChange();",
+   "new": "this.#choices.record(query, item.result.frecencyKey, this.#scheduler.now());"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the learned result is looked up without the option",
+   "old": "const learnedKey = this.#choices && !matcher.isEmpty && this.#learningOn() ?",
+   "new": "const learnedKey = this.#choices && !matcher.isEmpty ?"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the learned result is not used in the score",
+   "old": ": scoreResult(result, matcher, this.#frecency, now, learnedKey);",
+   "new": ": scoreResult(result, matcher, this.#frecency, now, null);"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "a drastic result gains from learning",
+   "old": "&& result.explicitSelectionOnly !== true)\n        bonus += learnedBonus",
+   "new": ")\n        bonus += learnedBonus"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "learning ignores the key of the result",
+   "old": "result.frecencyKey === learnedKey &&",
+   "new": "true &&"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "learning lifts a weak match",
+   "old": "if (learnedKey !== null && text >= SCORING.FRECENCY_MIN_TEXT &&",
+   "new": "if (learnedKey !== null &&"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "learning may pass a better kind of match",
+   "old": "ceiling - text - bonus - 1e-6",
+   "new": "ceiling - text + 1e-6"
+  }
+ ]
+}

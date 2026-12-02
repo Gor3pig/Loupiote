@@ -85,6 +85,9 @@ export class SearchController {
     #queryHistory;
     #rememberQueries;
     #onQueryHistoryChange;
+    #choices;
+    #learnChoices;
+    #onChoicesChange;
     #gettext;
     #copyText;
     #mergeOptions;
@@ -114,11 +117,14 @@ export class SearchController {
      * @param {import('./query-history.js').QueryHistory} [options.queryHistory] - where useful searches are remembered
      * @param {() => boolean} [options.rememberQueries] - asked at each use: whether searches may be remembered now
      * @param {() => void} [options.onQueryHistoryChange]
+     * @param {import('./choice-memory.js').ChoiceMemory} [options.choices] - what the user chose for the searches they repeat
+     * @param {() => boolean} [options.learnChoices] - asked at each use: whether choices are learned and used now
+     * @param {() => void} [options.onChoicesChange]
      * @param {(text: string) => string} [options.gettext] - for the texts the controller adds itself
      * @param {(text: string) => void} [options.copyText] - puts a text on the clipboard
      * @param {object} [options.mergeOptions]
      */
-    constructor({getProviders, frecency, scheduler, log, onUpdate, onFrecencyChange = () => {}, queryHistory = null, rememberQueries = () => false, onQueryHistoryChange = () => {}, gettext = text => text, copyText = () => {}, mergeOptions = {}}) {
+    constructor({getProviders, frecency, scheduler, log, onUpdate, onFrecencyChange = () => {}, queryHistory = null, rememberQueries = () => false, onQueryHistoryChange = () => {}, choices = null, learnChoices = () => false, onChoicesChange = () => {}, gettext = text => text, copyText = () => {}, mergeOptions = {}}) {
         this.#getProviders = getProviders;
         this.#frecency = frecency;
         this.#scheduler = scheduler;
@@ -128,6 +134,9 @@ export class SearchController {
         this.#queryHistory = queryHistory;
         this.#rememberQueries = rememberQueries;
         this.#onQueryHistoryChange = onQueryHistoryChange;
+        this.#choices = choices;
+        this.#learnChoices = learnChoices;
+        this.#onChoicesChange = onChoicesChange;
         this.#gettext = gettext;
         this.#copyText = copyText;
         this.#mergeOptions = mergeOptions;
@@ -219,10 +228,24 @@ export class SearchController {
         if (done && item.result.frecencyKey) {
             this.#frecency.record(item.result.frecencyKey, this.#scheduler.now());
             this.#onFrecencyChange();
+            this.#learnChoice(query, item);
         }
         if (done)
             this.#rememberQuery(query);
         return done;
+    }
+
+    // What the user chose for a search, kept only while the user allows it (the option is off by default),
+    // and never for a result that does something drastic.
+    #learnChoice(query, item) {
+        if (!this.#choices || query === '' || item.result.explicitSelectionOnly === true || !this.#learningOn())
+            return;
+        this.#choices.record(query, item.result.frecencyKey, this.#scheduler.now());
+        this.#onChoicesChange();
+    }
+
+    #learningOn() {
+        return this.#log.guard('reading the learn-choices setting', () => this.#learnChoices(), false) === true;
     }
 
     // A search is kept only once it led somewhere, and only while the user allows it.
@@ -383,6 +406,8 @@ export class SearchController {
             return;
         }
         const now = this.#scheduler.now();
+        // The result the user's choices put first for this search, only while the option is on.
+        const learnedKey = this.#choices && !matcher.isEmpty && this.#learningOn() ? this.#choices.learned(this.#query, now) : null;
         let store = this.#scored.get(provider.id);
         if (!store) {
             store = new Map();
@@ -400,7 +425,7 @@ export class SearchController {
             }
             const scored = matcher.isEmpty
                 ? scoreForEmptyQuery(result, this.#frecency, now)
-                : scoreResult(result, matcher, this.#frecency, now);
+                : scoreResult(result, matcher, this.#frecency, now, learnedKey);
             if (scored) {
                 const weight = provider.scoreWeight ?? 1;
                 store.set(result.id, {result, final: scored.final * weight, ranges: result.highlight === false ? [] : scored.ranges});

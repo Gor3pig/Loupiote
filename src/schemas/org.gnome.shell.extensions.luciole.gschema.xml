@@ -126,6 +126,12 @@
       <description>Lets the up arrow bring back a previous search. They stay on this computer. Turning it off erases the remembered searches.</description>
     </key>
 
+    <key name="learn-choices" type="b">
+      <default>false</default>
+      <summary>Learn from the results the user chooses</summary>
+      <description>When the same result is chosen twice for the same search, it is put first among the results that match equally well. Nothing is added or hidden. It stays on this computer. Turning it off erases what was learned.</description>
+    </key>
+
     <key name="history-generation" type="i">
       <default>0</default>
       <summary>Incremented by the preferences to ask for the history (usage and searches) to be erased</summary>

@@ -42,6 +42,9 @@ run() { # run <mode> [queries as JSON]: a fresh shell on a fresh D-Bus session, 
             "$now" "$now" "$now" "$now" "$now" "$now" >"$WORK/data/luciole/frecency.json"
         chmod 600 "$WORK/data/luciole/frecency.json"
     fi
+    # What was learned from choices (the option is off at first: this must be erased at the start).
+    printf '{"version":1,"entries":{"zq":{"last":%s,"keys":{"apps:luciole-test-zquok-Cat.desktop":3}}}}' "$(($(date +%s) * 1000))" >"$WORK/data/luciole/choices.json"
+    chmod 600 "$WORK/data/luciole/choices.json"
     printf '{"version":1,"queries":%s}' "${2:-[\"firefox\",\"calculatrice\",\"notes\"]}" >"$WORK/data/luciole/queries.json"
     chmod 600 "$WORK/data/luciole/queries.json"
     echo "######## $1"
@@ -67,4 +70,6 @@ run off
 run types '["/pdf facture","notes"]'
 # The empty field lists recent applications: the up arrow goes back up that list before the searches.
 run recent
+# Learning from choices: off by default (what was there is erased), on when asked, private, erased by Clear History and by turning it off.
+run learn
 echo "PASS"

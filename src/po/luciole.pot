@@ -959,6 +959,17 @@ msgid ""
 msgstr ""
 
 #: src/prefs.js
+msgid "Learn From My Choices"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"A result chosen twice for the same search comes first among results that "
+"match equally well. Nothing is added or hidden. Turning this off erases what "
+"was learned"
+msgstr ""
+
+#: src/prefs.js
 msgid "Clear History"
 msgstr ""
 
