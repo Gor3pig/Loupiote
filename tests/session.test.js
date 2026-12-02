@@ -696,6 +696,19 @@ test('a source may word the main action its own way, and it stays first and alon
     assertEquals(actions[0].label, 'Copy Result');
 });
 
+test('a result with nothing to open has only the actions of its source in its menu', async () => {
+    const t = menuSetup({actions: async () => [{id: 'open', label: 'Again'}, {id: 'cancel', label: 'Cancel'}]});
+    const item = {...t.item, result: {...t.item.result, noOpenAction: true}};
+    assertEquals((await t.controller.actionsFor(item)).map(action => action.id), ['cancel']);
+    const bare = menuSetup();
+    assertEquals(await bare.controller.actionsFor({...bare.item, result: {...bare.item.result, noOpenAction: true}}), []);
+    const broken = menuSetup({actions: async () => {
+        throw new Error('gone');
+    }});
+    assertEquals(await broken.controller.actionsFor({...broken.item, result: {...broken.item.result, noOpenAction: true}}), []);
+    assertEquals((await t.controller.actionsFor(t.item)).map(action => action.id), ['open', 'cancel'], 'a result that can be opened keeps Open');
+});
+
 test('the actions of a result of an unknown source are just Open', async () => {
     const t = menuSetup();
     assertEquals((await t.controller.actionsFor({key: 'x:1', providerId: 'gone', result: result('1', 'X')})).map(action => action.id), ['open']);

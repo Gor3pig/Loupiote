@@ -260,7 +260,8 @@ export class SearchController {
     }
 
     /**
-     * The actions of a result, for its menu: always "Open" first, then what its source offers.
+     * The actions of a result, for its menu: "Open" first, then what its source offers. A result that
+     * says `noOpenAction` has nothing to open (a timer running): its menu holds only what its source offers.
      * What a source hands over is checked (see cleanActions); a source that fails offers only Open.
      *
      * @returns {Promise<Array<object>>}
@@ -269,11 +270,14 @@ export class SearchController {
         const provider = this.#getProviders().find(p => p.id === item.providerId);
         const _ = this.#gettext;
         const open = {id: 'open', label: _('Open'), hint: _('Enter'), group: 'open'};
+        const hasOpen = item.result?.noOpenAction !== true;
         if (!provider?.actions)
-            return [open];
+            return hasOpen ? [open] : [];
         const offered = await this.#log.guardAsync(`listing the actions of ${item.key}`,
             () => provider.actions(item.result), []);
         const actions = cleanActions(offered);
+        if (!hasOpen)
+            return actions.filter(action => action.id !== 'open');
         // A source may word the main action its own way ("Copy Result"); it stays first.
         const own = actions.find(action => action.id === 'open');
         return [own ?? open, ...actions.filter(action => action.id !== 'open')];

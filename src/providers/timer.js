@@ -94,6 +94,8 @@ export class TimerProvider extends Provider {
                     icon: ICON,
                     providerScore: 1,
                     highlight: false,
+                    // Nothing to open: the menu of a running timer only cancels it.
+                    noOpenAction: true,
                     data: {action: 'show', id: timer.id},
                 };
             });

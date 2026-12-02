@@ -77,6 +77,8 @@ test('timer source: the menu of a running timer cancels it, and a row to start h
     await t.provider.activate((await t.search('timer 5 min'))[0]);
     assertEquals(await t.provider.actions((await t.search('timer 5 min'))[0]), []);
     const [running] = await t.search('timer');
+    assertEquals(running.noOpenAction, true, 'a running timer has nothing to open');
+    assertEquals((await t.search('timer 5 min'))[0].noOpenAction, undefined, 'a row to start is opened as usual');
     const [action] = await t.provider.actions(running);
     assertEquals([action.id, action.label, action.confirmation], ['cancel', 'Cancel the Timer', 'Timer cancelled']);
     await t.provider.activateAction(running, action);
