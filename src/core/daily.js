@@ -202,7 +202,7 @@ function divisors(words, ctx) {
     if (!gcd && !lcm)
         return null;
     const numbers = words.filter(isNum);
-    const wording = new Set(['plus', 'grand', 'petit', 'commun', 'diviseur', 'multiple', 'greatest', 'least', 'lowest', 'highest', 'common', 'divisor', 'factor', 'multiple', 'pgcd', 'ppcm', 'gcd', 'lcm',
+    const wording = new Set(['plus', 'grand', 'petit', 'commun', 'diviseur', 'multiple', 'greatest', 'least', 'lowest', 'highest', 'common', 'divisor', 'factor', 'multiple', 'pgcd', 'ppcm', 'gcd', 'lcm', 'gcf', 'hcf',
         'et', 'and', 'avec', 'with', 'entre', 'between', 'de', 'of', 'the', 'les', 'nombres', 'numbers', 'pour', 'for', 'des', 'a', ',']);
     if (numbers.length < 2 || numbers.length > 3 || !words.every(word => isNum(word) || wording.has(word) || FILLER.has(word)))
         return null;

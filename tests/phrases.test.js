@@ -80,6 +80,13 @@ test('everyday calculations: other ways of asking, found in the third cycle', ()
     near('sla 99.9 par an et par mois', 'seconds_per_year', 31536);
     near('sla 99.9 par an et par mois', 'seconds_per_month', 2592);
     near('ascii of 7', 'code', 55);
+    near('salaire annuel 36k en mensuel', 'monthly', 3000);
+    near('2^-2', 'value', 0.25);
+    assertEquals(ask('chr(65)').answer.char, 'A', 'a function call');
+    near('gcf 12 18', 'gcd', 6);
+    assertEquals(ask('ascii 65 en caractere').answer.char, 'A', 'the type asked comes last');
+    near('pto 6 mois', 'days', 15);
+    near('beton 3x4x10cm', 'm3', 1.2);
     near('moyenne 12 x 30 %, 8 x 70 %', 'value', 9.2);
     near('piece 4 m 3 m', 'm2', 12);
     near('conges 6 mois et demi', 'days', 16.25);

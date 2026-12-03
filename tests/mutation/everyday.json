@@ -467,6 +467,48 @@
    "label": "daily.js third cycle: .replace(/\\btimes\\b/gi, 'moments')",
    "old": ".replace(/\\btimes\\b/gi, 'moments')",
    "new": ".replace(/\\btimes\\b/gi, 'times')"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third corpus: out[out.length - 1] = String(num(out.at(",
+   "old": "out[out.length - 1] = String(num(out.at(-1)) * 1000);",
+   "new": "out[out.length - 1] = String(num(out.at(-1)) * 100);"
+  },
+  {
+   "file": "src/core/phrasing.js",
+   "label": "phrasing.js third corpus: '$1 puissance moins $2'",
+   "old": "'$1 puissance moins $2'",
+   "new": "'$1 puissance plus $2'"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third corpus: replace(/\\b(chr|ord)\\(\\s*([^)]*?)\\s*\\)/i",
+   "old": "replace(/\\b(chr|ord)\\(\\s*([^)]*?)\\s*\\)/i, '$1 $2')",
+   "new": "replace(/\\b(chr|ord)\\(\\s*([^)]*?)\\s*\\)/i, '$1')"
+  },
+  {
+   "file": "src/core/daily.js",
+   "label": "daily.js third corpus: /\\b(pgcd|gcd|gcf|hcf)\\b/",
+   "old": "/\\b(pgcd|gcd|gcf|hcf)\\b/",
+   "new": "/\\b(pgcd|gcd)\\b/"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third corpus: parts.splice(-2);",
+   "old": "parts.splice(-2);",
+   "new": "parts.splice(-1);"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third corpus: 'cp', 'pto', 'ouvrables', 'accrual'))",
+   "old": "'cp', 'pto', 'ouvrables', 'accrual'))",
+   "new": "'cp', 'ouvrables', 'accrual'))"
+  },
+  {
+   "file": "src/core/phrasing.js",
+   "label": "phrasing.js third corpus: if (triple) {",
+   "old": "if (triple) {",
+   "new": "if (false && triple) {"
   }
  ]
 }
