@@ -86,33 +86,9 @@
   },
   {
    "file": "src/core/body-work.js",
-   "label": "body-work.js:270 2 -> 3",
-   "old": "[at + 2]), 3]",
-   "new": "[at + 3]), 3]"
-  },
-  {
-   "file": "src/core/body-work.js",
-   "label": "body-work.js:368 2 -> 3",
-   "old": "h !== 2 || !(",
-   "new": "h !== 3 || !("
-  },
-  {
-   "file": "src/core/body-work.js",
-   "label": "body-work.js:341 2 -> 3",
-   "old": "(words[at + 2] ?? '') && ",
-   "new": "(words[at + 3] ?? '') && "
-  },
-  {
-   "file": "src/core/body-work.js",
    "label": "body-work.js:84 10 -> 11",
    "old": "cal = 10 * wei",
    "new": "cal = 11 * wei"
-  },
-  {
-   "file": "src/core/body-work.js",
-   "label": "body-work.js:198 3 -> 4",
-   "old": "e(0, -3)] : [",
-   "new": "e(0, -4)] : ["
   },
   {
    "file": "src/core/body-work.js",
@@ -389,6 +365,108 @@
    "label": "phrasing.js:47 2 -> 3",
    "old": "glued[2]);\n  ",
    "new": "glued[3]);\n  "
+  },
+  {
+   "file": "src/core/kitchen-home.js",
+   "label": "kitchen-home.js third cycle: set('combien', 'how', 'many', 'quel', 'q",
+   "old": "set('combien', 'how', 'many', 'quel', 'quelle', 'what')",
+   "new": "set('zzz')"
+  },
+  {
+   "file": "src/core/kitchen-home.js",
+   "label": "kitchen-home.js third cycle: ['dans', 'in', 'pour', 'for', '=', 'egal",
+   "old": "['dans', 'in', 'pour', 'for', '=', 'egal', 'equals'].includes(word)",
+   "new": "['zzz'].includes(word)"
+  },
+  {
+   "file": "src/core/kitchen-home.js",
+   "label": "kitchen-home.js third cycle: if (lengths.length === 2 && lengths.ever",
+   "old": "if (lengths.length === 2 && lengths.every",
+   "new": "if (lengths.length === 3 && lengths.every"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third cycle: if (words[rm - 1] === '1')",
+   "old": "if (words[rm - 1] === '1')",
+   "new": "if (words[rm - 1] === '9')"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third cycle: : word === '%' && isNum(words[at - 1] ??",
+   "old": ": word === '%' && isNum(words[at - 1] ?? '') ? [] : [word]));",
+   "new": ": word === '%' && isNum(words[at - 1] ?? '') ? [word] : [word]));"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third cycle: const half = words[at + 2] === 'et'",
+   "old": "const half = words[at + 2] === 'et'",
+   "new": "const half = words[at + 2] === 'ou'"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js third cycle: new Set(periods).size !== periods.length",
+   "old": "new Set(periods).size !== periods.length",
+   "new": "false"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third cycle: if (!(value <= 2 ** 53))",
+   "old": "if (!(value <= 2 ** 53))",
+   "new": "if (!(value <= 2 ** 52))"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third cycle: if (kinds.size > 1) {\n        // Several",
+   "old": "if (kinds.size > 1) {\n        // Several",
+   "new": "if (kinds.size > 5) {\n        // Several"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third cycle: const extra = withSeconds ? Number(withS",
+   "old": "const extra = withSeconds ? Number(withSeconds[2]) : 0;",
+   "new": "const extra = withSeconds ? 0 : 0;"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third cycle: n < 1 || n > (minutes ? 59 : 23) || word",
+   "old": "n < 1 || n > (minutes ? 59 : 23) || words.filter(isNum).length !== 1 || !others",
+   "new": "n < 1 || n > (minutes ? 99 : 99) || words.filter(isNum).length !== 1 || !others"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js third cycle: const upper = ['majuscule', 'uppercase']",
+   "old": "const upper = ['majuscule', 'uppercase'].includes(words.at(-1));",
+   "new": "const upper = ['zzz'].includes(words.at(-1));"
+  },
+  {
+   "file": "src/core/daily.js",
+   "label": "daily.js third cycle: || /plus grand (commun )?diviseur( commu",
+   "old": "|| /plus grand (commun )?diviseur( commun)?|greatest",
+   "new": "|| /plus grand commun diviseur|greatest"
+  },
+  {
+   "file": "src/core/daily.js",
+   "label": "daily.js third cycle: {thousands: false}",
+   "old": "{thousands: false}",
+   "new": "{thousands: true}"
+  },
+  {
+   "file": "src/core/phrasing.js",
+   "label": "phrasing.js third cycle: .replace(/\\u221a\\s*(\\d)/g, 'racine $1')",
+   "old": ".replace(/\\u221a\\s*(\\d)/g, 'racine $1')",
+   "new": ""
+  },
+  {
+   "file": "src/core/phrasing.js",
+   "label": "phrasing.js third cycle: /^([12])m(\\d\\d)$/",
+   "old": "/^([12])m(\\d\\d)$/",
+   "new": "/^([12])m(\\d\\d\\d)$/"
+  },
+  {
+   "file": "src/core/daily.js",
+   "label": "daily.js third cycle: .replace(/\\btimes\\b/gi, 'moments')",
+   "old": ".replace(/\\btimes\\b/gi, 'moments')",
+   "new": ".replace(/\\btimes\\b/gi, 'times')"
   }
  ]
 }

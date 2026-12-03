@@ -80,6 +80,17 @@ test('everyday calculations: other ways of asking, found in the third cycle', ()
     near('sla 99.9 par an et par mois', 'seconds_per_year', 31536);
     near('sla 99.9 par an et par mois', 'seconds_per_month', 2592);
     near('ascii of 7', 'code', 55);
+    near('moyenne 12 x 30 %, 8 x 70 %', 'value', 9.2);
+    near('piece 4 m 3 m', 'm2', 12);
+    near('conges 6 mois et demi', 'days', 16.25);
+    assertEquals(ask('timestamp du 01/01/2026 12:00:30').answer.timestamp, 1767268830, 'the seconds of a time');
+    near('ascii de a majuscule', 'code', 65);
+    assertEquals(ask('9007199254740992 en hexa').answer.value, '20000000000000', 'two to the power 53 is kept');
+    assertEquals(ask('salaire 2500 par mois en annuel par mois'), null, 'a period said twice');
+    assertEquals(ask('cron toutes les 75 minutes'), null, 'more minutes than an hour');
+    near('\u221a81', 'value', 9);
+    near('metabolisme homme 1m78 70 kg 30 ans', 'kcal', 1667.5);
+    assert(ask('what times should i go to bed to wake up at 7:00') !== null, 'times is a word for the sleep');
     assertEquals(ask('hex of 255').answer.value, 'ff', 'a base named then of');
     assertEquals(ask('3fa hexa en decimal').answer.value, '1018', 'a hexadecimal that starts with a digit');
     assert(said(ask('cron toutes les 15 minutes')).includes('*/15 * * * *'), 'every 15 minutes');
