@@ -19,11 +19,13 @@ const BED_TRIGGERS = set('coucher', 'couche', 'bed', 'bedtime', 'dormir', 'somme
 const SLEEP_WORDS = set('heure', 'heures', 'quelle', 'quel', 'quand', 'dois', 'doit', 'devrais', 'faut', 'me', 'te', 'se', 'je', 'il', 'si', 'what', 'time', 'should', 'go', 'to', 'up', 'at',
     'a', 'a', 'cycles', 'cycle', 'de', 'du', 'des', 'sommeil', 'sleep', 'for', 'pour', 'vers', 'if', 'i', 'when', 'best', 'meilleure', 'meilleur', 'ideal', 'calcul', 'calculer', 'suis',
     'get', 'fall', 'endormir', 'nuit', 'night', 'with', 'avec', 'then', 'alors', 'et', 'and', 'ou', 'or', 'the', 'my', 'mon', 'ma', 'je', 'dois', 'veux', 'want', 'need', 'l\'', 'le', 'la',
-    'au', 'en', 'in', 'on', 'be', 'am', 'are', 'is', 'ai', 'avoir', 'have', 'cela', 'that', 'it', 'combien', 'c\'', 'est', 'cest', 'ca', ...WAKE_WORDS, ...BED_WORDS);
+    'moments', 'im', 'going', 'do', 'calculator', 'calculateur', 'debout', 'au', 'en', 'in', 'on', 'be', 'am', 'are', 'is', 'ai', 'avoir', 'have', 'cela', 'that', 'it', 'combien', 'c\'', 'est', 'cest', 'ca', ...WAKE_WORDS, ...BED_WORDS);
 const CYCLE = 90;
 const FALL_ASLEEP = 15;
 
-function sleep(text, ctx) {
+function sleep(typed, ctx) {
+    // "times" is a multiplication for the reader of times; here it is a word. "I'm" is one word.
+    const text = typed.replace(/\btimes\b/gi, 'moments').replace(/\bi['\u2019]m\b/gi, 'im');
     const tokens = tokenize(text, {monthFirst: false});
     if (!tokens)
         return null;
@@ -192,7 +194,7 @@ const gcdOf = (a, b) => (b === 0 ? a : gcdOf(b, a % b));
 
 function divisors(words, ctx) {
     const joined = words.join(' ');
-    const gcd = /\b(pgcd|gcd)\b/.test(joined) || /plus grand commun diviseur|greatest common (divisor|factor)|highest common factor/.test(joined);
+    const gcd = /\b(pgcd|gcd)\b/.test(joined) || /plus grand (commun )?diviseur( commun)?|greatest common (divisor|factor)|highest common factor/.test(joined);
     const lcm = /\b(ppcm|lcm)\b/.test(joined) || /plus petit commun multiple|least common multiple|lowest common multiple/.test(joined);
     if (!gcd && !lcm)
         return null;
@@ -229,19 +231,19 @@ function factorsOf(n) {
     return found;
 }
 
-function prime(words, ctx) {
-    if (!words.some(word => /^(premier|premiers|prime|primes|factorisation|factorise|factorize|factoriser|decomposition|decompose|decomposer)$/.test(word)))
+function prime(words, ctx, asked = false) {
+    if (!words.some(word => /^(premier|premiers|prime|primes|factorisation|factorization|factorise|factorize|factoriser|decomposition|decompose|decomposer|factor|factors)$/.test(word)))
         return null;
     const numbers = words.filter(isNum);
     if (numbers.length !== 1)
         return null;
     // "premier 2024" is a search: the bare word needs a word that asks ("est", "is", "nombre"...).
-    if (!words.some(word => /^(factorisation|factorise|factorize|factoriser|decomposition|decompose|decomposer|facteurs|factors|est|est-il|est-ce|is|il|nombre|number)$/.test(word)))
+    if (!asked && !words.some(word => /^(factorisation|factorization|factor|check|factorise|factorize|factoriser|decomposition|decompose|decomposer|facteurs|factors|est|est-il|est-ce|is|il|nombre|number)$/.test(word)))
         return null;
     const wording = new Set(['premier', 'premiers', 'prime', 'primes', 'nombre', 'number', 'est', 'is', 'il', 't', 'est-il', 'ce', 'que', 'en', 'in', 'factors', 'facteurs', 'factor', 'facteur', 'decomposition',
         'decompose', 'decomposer', 'factorisation', 'factorise', 'factorize', 'factoriser', 'of', 'de', 'd\'', 'du', 'a', 'the', 'un', 'une', 'ca', 'cest', 'c\'', 'entier', 'integer', 'whole', 'natural', 'naturel', 'the', 'le',
-        'la', 'l\'', 'what', 'are', 'quels', 'sont', 'les', 'check', 'verifier', 'tester', 'test', 'si', 'if', 'whether', 'is', 'it', 'combien', 'calcul', 'calculer', 'decomp', 'primes', 'pas']);
-    if (!words.every(word => isNum(word) || wording.has(word)))
+        'la', 'l\'', 'what', 'are', 'quels', 'sont', 'les', 'check', 'verifier', 'tester', 'test', 'si', 'if', 'whether', 'is', 'it', 'combien', 'calcul', 'calculer', 'decomp', 'primes', 'pas', 'ou', 'est-ce', 'factorization']);
+    if (!words.every(word => isNum(word) || wording.has(word) || FILLER.has(word)))
         return null;
     const n = num(numbers[0]);
     if (!Number.isInteger(n) || n < 2 || n > 1e9)
@@ -271,11 +273,18 @@ export function evaluateDaily(text, words, ctx) {
             return found;
     }
     // "pgcd(12, 18)": the commas between whole numbers say "and".
+    if (/pgcd|ppcm|gcd|lcm|commun/i.test(text)) {
+        // Numbers apart by a space are several numbers (no thousands here): "pgcd 48 180 360".
+        const plain = readWords(text.replace(/(\d+)\s*[,;]\s*(?=\d)/g, '$1 et '), {thousands: false});
+        const found = plain ? divisors(plain, ctx) : null;
+        if (found)
+            return found;
+    }
     if (/pgcd|ppcm|gcd|lcm/i.test(text) && /\d\s*[,;]\s*\d/.test(text)) {
         const spaced = readWords(text.replace(/(\d+)\s*[,;]\s*(?=\d)/g, '$1 et '));
         const found = spaced ? divisors(spaced, ctx) : null;
         if (found)
             return found;
     }
-    return factorial(words, ctx) ?? divisors(words, ctx) ?? prime(words, ctx) ?? root(words, ctx) ?? power(words, ctx) ?? sleep(text, ctx);
+    return factorial(words, ctx) ?? divisors(words, ctx) ?? prime(words, ctx, /\?\s*$/.test(text)) ?? root(words, ctx) ?? power(words, ctx) ?? sleep(text, ctx);
 }

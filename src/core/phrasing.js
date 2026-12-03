@@ -24,7 +24,7 @@ export const set = (...words) => new Set(words);
  * @param {string} text
  * @returns {string[] | null}
  */
-export function readWords(text) {
+export function readWords(text, {thousands = true} = {}) {
     // A comma then a space before a digit ends a number: "4, 250 g" is not 4250.
     // Contractions are one word ("what's", "I'm", "c'est"); "=" and "/" stand between data; "**" is a power.
     const prepared = text.replace(/\b(what|that|it|here|there|who)['\u2019]s\b/gi, '$1s').replace(/\b(i|you|we|they)['\u2019](m|re|ve|ll|d)\b/gi, '$1$2')
@@ -61,7 +61,7 @@ export function readWords(text) {
     const joined = [];
     for (let i = 0; i < out.length; i++) {
         let word = out[i];
-        if (/^\d{1,3}$/.test(word)) {
+        if (thousands && /^\d{1,3}$/.test(word)) {
             while (/^\d{3}$/.test(out[i + 1] ?? '')) {
                 word += out[i + 1];
                 i++;
