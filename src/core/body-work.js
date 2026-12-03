@@ -193,12 +193,20 @@ function calorieDeficit(words, ctx) {
 
 // --- Marks and averages --------------------------------------------------------------------------
 
-const COEF_WORDS = set('coef', 'coeff', 'coefficient', 'weight', 'poids', 'x');
+const COEF_WORDS = set('coef', 'coeff', 'coefficient', 'coefficients', 'coefs', 'weight', 'weights', 'poids', 'x', 'w', 'wt');
 const GRADE_FILLER = set('moyenne', 'ponderee', 'pondere', 'average', 'mean', 'weighted', 'notes', 'note', 'grades', 'grade', 'marks', 'mark', 'calcul', 'calculer', 'de', 'd\'', 'et',
     'and', 'avec', 'with', 'mon', 'ma', 'my', 'mes', 'pondérée', 'des', 'les', 'the', 'of', 'a', 'on', 'sur', 'for', 'pour', 'got', 'j\'', 'ai', 'i', 'have', 'had');
 
 // "x2" is a weight written glued.
-const unglueCoef = words => words.flatMap(word => (/^x\d+(?:[.,]\d+)?$/.test(word) ? ['x', word.slice(1)] : /^\d+(?:[.,]\d+)?\/20$/.test(word) ? [word.slice(0, -3)] : [word]));
+const unglueCoef = words => words.flatMap((word, at) => (/^[xw]\d+(?:[.,]\d+)?$/.test(word) ? [word[0], word.slice(1)] : /^\d+(?:[.,]\d+)?\/20$/.test(word) ? [word.slice(0, -3)]
+    : word === '%' && isNum(words[at - 1] ?? '') ? [] : [word]));
+// A word of a subject ("maths 14 coef 3"): a name right before a mark is no problem.
+const subjects = (words, pairs, used) => {
+    for (const {at} of pairs) {
+        if (at > 0 && /^\p{L}{3,}$/u.test(words[at - 1]) && !COEF_WORDS.has(words[at - 1]))
+            used.add(at - 1);
+    }
+};
 
 // The pairs "mark weight": [{mark, coef, at}] for a mark followed by a weight word and a number.
 function markPairs(words) {
@@ -212,13 +220,15 @@ function markPairs(words) {
 
 function weightedAverage(raw, ctx) {
     const words = unglueCoef(raw);
-    if (!hasAny(words, set('moyenne', 'average', 'mean', 'ponderee', 'weighted')))
-        return null;
     const pairs = markPairs(words);
+    // The word average, or at least two marks each with its weight and nothing else asked.
+    if (!hasAny(words, set('moyenne', 'average', 'mean', 'ponderee', 'weighted', 'moy', 'avg')) && !(pairs.length >= 2 && hasAny(words, set('note', 'notes', 'grades', 'marks', 'scores'))))
+        return null;
     if (pairs.length < 2)
         return null;
     const used = new Set(pairs.flatMap(({at}) => [at, at + 1, at + 2]));
-    if (!covers(words, used, new Set([...GRADE_FILLER, ...FILLER, 'coef', 'coeff', 'coefficient', 'weight', 'poids', 'x'])))
+    subjects(words, pairs, used);
+    if (!covers(words, used, new Set([...GRADE_FILLER, ...FILLER, ...COEF_WORDS, 'moy', 'avg'])))
         return null;
     const total = pairs.reduce((sum, pair) => sum + pair.coef, 0);
     if (!(total > 0) || pairs.some(pair => pair.coef < 0 || pair.mark < 0))
@@ -231,12 +241,13 @@ function weightedAverage(raw, ctx) {
 
 function neededMark(raw, ctx) {
     const words = unglueCoef(raw);
-    if (!hasAny(words, set('note', 'mark', 'grade', 'score', 'devoir', 'exam', 'examen')))
+    if (!hasAny(words, set('note', 'notes', 'mark', 'marks', 'grade', 'grades', 'score', 'scores', 'devoir', 'exam', 'examen', 'controle', 'test', 'avg', 'moy', 'moyenne', 'average', 'objectif', 'target', 'dernier', 'derniere', 'last', 'final')))
         return null;
     const pairs = markPairs(words);
     if (pairs.length < 1)
         return null;
     const used = new Set(pairs.flatMap(({at}) => [at, at + 1, at + 2]));
+    subjects(words, pairs, used);
     // The mark still to get: a weight word and its number that no mark comes before.
     const open = words.map((word, at) => ({word, at})).filter(({word, at}) => COEF_WORDS.has(word) && word !== 'x' && isNum(words[at + 1] ?? '') && !used.has(at));
     if (open.length !== 1)
@@ -250,7 +261,8 @@ function neededMark(raw, ctx) {
     const target = num(left[0].word);
     const allowed = new Set([...GRADE_FILLER, ...FILLER, 'coef', 'coeff', 'coefficient', 'weight', 'poids', 'x', 'dernier', 'derniere', 'dernieres', 'last', 'final', 'exam', 'examen', 'devoir',
         'necessaire', 'needed', 'need', 'needs', 'quelle', 'what', 'obtenir', 'avoir', 'get', 'reach', 'atteindre', 'sachant', 'given', 'to', 'average', 'moyenne', 'visee', 'target', 'pour',
-        'il', 'faut', 'sur', 'on', 'score', 'what', 'au']);
+        'il', 'faut', 'sur', 'on', 'score', 'what', 'au', 'objectif', 'acquis', 'controle', 'test', 'avg', 'moy', 'actuelle', 'current', 'viser', 'vise', 'deja', 'reste', 'worth', 'overall',
+        'assignment', 'scores', 'tests', 'already', 'aim', 'goal', 'cible', 'notes', 'coefs', 'coefficients', 'w', 'wt', 'weights', 'weight']);
     if (!covers(words, used, allowed) || !(lastWeight > 0) || !(target >= 0))
         return null;
     const total = pairs.reduce((sum, pair) => sum + pair.coef, 0) + lastWeight;
@@ -273,10 +285,14 @@ function markOf(words, at) {
         return [num(words[at]), num(words[at + 2]), 3];
     if (isNum(words[at] ?? '') && words[at + 1] === 'out' && words[at + 2] === 'of' && isNum(words[at + 3] ?? ''))
         return [num(words[at]), num(words[at + 3]), 4];
+    if (isNum(words[at] ?? '') && words[at + 1] === 'of' && isNum(words[at + 2] ?? '') && words.some(word => ['note', 'mark', 'grade', 'score'].includes(word)))
+        return [num(words[at]), num(words[at + 2]), 3];
     return null;
 }
 
-function markOnScale(words, ctx, percentOnly = null) {
+function markOnScale(typed, ctx, percentOnly = null) {
+    // "/20" after "en" or "to": the scale asked.
+    const words = typed.flatMap(word => (/^\/\d+$/.test(word) ? ['sur', word.slice(1)] : [word]));
     const at = words.findIndex((word, k) => markOf(words, k) !== null);
     if (at < 0)
         return null;
@@ -305,7 +321,7 @@ function markOnScale(words, ctx, percentOnly = null) {
         }
     }
     const allowed = new Set([...FILLER, ...PERCENT_WORDS, 'ramene', 'ramener', 'ramenee', 'convert', 'convertir', 'note', 'mark', 'grade', 'score', 'scale', 'echelle', 'base', 'a', 'as', 'to', 'vers', 'en',
-        'sur', 'on', 'of', 'out', 'what', 'is', 'equivaut', 'equivalent', 'equals', 'ca', 'fait', 'donne', 'give']);
+        'sur', 'on', 'of', 'out', 'what', 'is', 'equivaut', 'equivalent', 'equals', 'ca', 'fait', 'donne', 'give', 'converted']);
     if (!covers(words, used, allowed) || !(scale > 0) || mark < 0 || (!asksPercent && !(target > 0)))
         return null;
     const {locale} = ctx;
