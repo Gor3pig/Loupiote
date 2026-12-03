@@ -1857,8 +1857,8 @@
   {
    "file": "src/core/money.js",
    "label": "money.js:427 - -> +",
-   "old": "]) - ",
-   "new": "]) + "
+   "old": "const before = tokens[tokens.indexOf(list[2]) - 1];",
+   "new": "const before = tokens[tokens.indexOf(list[2]) + 1];"
   },
   {
    "file": "src/core/money.js",
