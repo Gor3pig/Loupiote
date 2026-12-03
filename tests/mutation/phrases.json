@@ -4556,9 +4556,9 @@
   },
   {
    "file": "src/core/natural.js",
-   "label": "natural.js:85 && -> ||",
-   "old": " && ",
-   "new": " || "
+   "label": "natural.js:114 && -> ||",
+   "old": "token.type === 'word' && ['inconnue'",
+   "new": "token.type === 'word' || ['inconnue'"
   },
   {
    "file": "src/core/natural.js",
