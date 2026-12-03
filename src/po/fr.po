@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:41+0100\n"
+"POT-Creation-Date: 2026-12-02 23:44+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Luciole contributors\n"
 "Language-Team: fr <>\n"
@@ -50,7 +50,9 @@ msgstr "{kcal} kcal par jour pendant {days} jours, 7 700 kcal par kg"
 
 #: src/core/body-work.js
 msgid "To average {target}, with a weight of {weight} for the last one"
-msgstr "Pour une moyenne de {target}, avec un coefficient de {weight} pour la dernière"
+msgstr ""
+"Pour une moyenne de {target}, avec un coefficient de {weight} pour la "
+"dernière"
 
 #: src/core/body-work.js
 msgid "{amount} per hour"
@@ -284,7 +286,9 @@ msgstr "Le {day} de chaque mois à {time}"
 msgid ""
 "Minutes {minute}, hours {hour}, days {day}, months {month}, weekdays "
 "{weekday}"
-msgstr "Minutes {minute}, heures {hour}, jours {day}, mois {month}, jours de la semaine {weekday}"
+msgstr ""
+"Minutes {minute}, heures {hour}, jours {day}, mois {month}, jours de la "
+"semaine {weekday}"
 
 #: src/core/computing.js
 msgid "Next run: {when} at {time}"
@@ -295,36 +299,19 @@ msgid "character"
 msgstr "caractère"
 
 #: src/core/daily.js
-msgid "{days} days out of {length}, rent of {amount}"
-msgstr "{days} jours sur {length}, loyer de {amount}"
-
-#: src/core/daily.js
-msgid "week"
-msgstr "semaine"
-
-#: src/core/daily.js
-msgid "year"
-msgstr "an"
-
-#: src/core/daily.js
-msgid "month"
-msgstr "mois"
-
-#: src/core/daily.js
-msgid "{amount} per {from}, shown per {to}"
-msgstr "{amount} par {from}, affiché par {to}"
-
-#: src/core/daily.js
 msgid ""
 "To wake up at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
 "asleep"
-msgstr "Pour se réveiller à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour s'endormir"
+msgstr ""
+"Pour se réveiller à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour "
+"s'endormir"
 
 #: src/core/daily.js
 msgid ""
 "Going to bed at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
 "asleep"
-msgstr "Coucher à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour s'endormir"
+msgstr ""
+"Coucher à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour s'endormir"
 
 #: src/core/daily.js
 msgid "Square root of {x}"
@@ -635,14 +622,6 @@ msgstr "{surface} m², carreaux de {a} × {b} cm, {waste} % de chutes"
 #: src/core/kitchen-home.js
 msgid "{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³"
 msgstr "{a} m × {b} m, {thickness} cm d'épaisseur, 2 400 kg par m³"
-
-#: src/core/kitchen-home.js
-msgid "{rise} m over {run} m"
-msgstr "{rise} m sur {run} m"
-
-#: src/core/kitchen-home.js
-msgid "{percent} % over {run} m"
-msgstr "{percent} % sur {run} m"
 
 #: src/core/money.js
 msgid "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
@@ -1659,7 +1638,3 @@ msgstr "Meilleur résultat"
 #: src/ui/search-field.js
 msgid "Search"
 msgstr "Rechercher"
-
-#, fuzzy
-#~ msgid "{date} {zone}"
-#~ msgstr "{rate} pendant {time}"

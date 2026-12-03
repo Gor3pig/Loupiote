@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 23:41+0100\n"
+"POT-Creation-Date: 2026-12-02 23:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -293,26 +293,6 @@ msgstr ""
 
 #: src/core/computing.js
 msgid "character"
-msgstr ""
-
-#: src/core/daily.js
-msgid "{days} days out of {length}, rent of {amount}"
-msgstr ""
-
-#: src/core/daily.js
-msgid "week"
-msgstr ""
-
-#: src/core/daily.js
-msgid "year"
-msgstr ""
-
-#: src/core/daily.js
-msgid "month"
-msgstr ""
-
-#: src/core/daily.js
-msgid "{amount} per {from}, shown per {to}"
 msgstr ""
 
 #: src/core/daily.js
@@ -635,14 +615,6 @@ msgstr ""
 
 #: src/core/kitchen-home.js
 msgid "{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³"
-msgstr ""
-
-#: src/core/kitchen-home.js
-msgid "{rise} m over {run} m"
-msgstr ""
-
-#: src/core/kitchen-home.js
-msgid "{percent} % over {run} m"
 msgstr ""
 
 #: src/core/money.js

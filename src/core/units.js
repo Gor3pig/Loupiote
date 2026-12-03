@@ -33,7 +33,9 @@ const UNITS = [
     {kind: 'volume', symbol: 'ml', names: ['ml', 'millilitre', 'milliliter'], factor: 0.001},
     {kind: 'volume', symbol: 'cl', names: ['cl', 'centilitre', 'centiliter'], factor: 0.01},
     {kind: 'volume', symbol: 'l', names: ['l', 'litre', 'liter'], factor: 1},
-    {kind: 'volume', symbol: 'cup', names: ['cup', 'tasse'], factor: 0.2365882365},
+    {kind: 'volume', symbol: 'cup', names: ['cup'], factor: 0.2365882365},
+    // The French cup of a recipe is 250 ml, not the American one.
+    {kind: 'volume', symbol: 'tasse', names: ['tasse'], factor: 0.25},
     {kind: 'volume', symbol: 'pt', names: ['pt', 'pinte', 'pint'], factor: 0.473176473},
     {kind: 'volume', symbol: 'gal', names: ['gal', 'gallon'], factor: 3.785411784},
     // Time, base: second.

@@ -78,7 +78,10 @@ export const FILLER = set(
     'ca', 'ce', 'cela', 'donc', 'calcul', 'calculer', 'calcule', 'convertir', 'conversion',
     'what', 'how', 'much', 'many', 'is', 'are', 'the', 'of', 'in', 'to', 'for', 'i', 'my', 'me', 'need', 'needs', 'it', 'that', 'this', 'do',
     'does', 'should', 'would', 'with', 'on', 'at', 'from', 'by', 'and', 'if', 'given', 'compute', 'calculate', 'convert', 'whats', 'what\'s',
-    's', 'about', 'get', 'got', 'have', 'has', 'an', 'then', 'will', 'be', 'can', 'could');
+    's', 'about', 'get', 'got', 'have', 'has', 'an', 'then', 'will', 'be', 'can', 'could',
+    'please', 'svp', 'stp', 'plait', 'vous', 'tu', 'te', 'moi', 'donne', 'donnez', 'dis', 'dites', 'peux', 'pouvez', 'you', 'tell', 'give', 'show', 'montre', 'montrez', 'environ',
+    'approx', 'approximately', 'roughly', 'juste', 'just', 'exactement', 'exactly', 'aussi', 'also', 'estime', 'estimate', 'trouve', 'find', 'quelle', 'quelles',
+    'cest', 'c\'', 'voudrais', 'veux', 'want', 'would', 'ca');
 
 /** The number words of a sentence: "one", "deux" ... "ten" and "un" ... "dix". */
 const SPELLED = Object.freeze({

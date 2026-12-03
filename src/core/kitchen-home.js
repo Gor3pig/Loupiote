@@ -383,70 +383,6 @@ function concrete(words, ctx) {
         fill(_('{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³'), {a: plainNumber(found.a, locale), b: plainNumber(found.b, locale), thickness: plainNumber(thickness, locale)}));
 }
 
-const LENGTH_IN_M = Object.freeze({m: 1, metre: 1, metres: 1, meter: 1, meters: 1, cm: 0.01, mm: 0.001, km: 1000});
-const RISE_WORDS = set('denivele', 'denivelee', 'rise', 'hauteur', 'height', 'haut', 'high', 'montee', 'monte');
-const RUN_WORDS = set('long', 'longueur', 'run', 'distance', 'horizontale', 'horizontal', 'length');
-const SLOPE_WORDS = set('pente', 'slope', 'gradient', 'rampe', 'ramp', 'denivele', 'denivelee', 'rise', 'run', 'de', 'd\'', 'sur', 'over', 'in', 'on', 'for', 'pour', 'un', 'une', 'a',
-    'the', 'of', 'hauteur', 'height', 'haut', 'high', 'long', 'longueur', 'distance', 'combien', 'how', 'much', 'quelle', 'what', 'is', 'les', 'les', 'montee', 'monte', 'avec', 'with',
-    'horizontale', 'horizontal', 'length', 'en', 'et', 'and', 'son', 'sa', 'its', 'degres', 'degrees', 'pourcentage', 'percent', 'per', 'par', 'chaque', 'every', 'each', 'au', 'aux');
-
-function slope(words, ctx) {
-    if (!hasAny(words, set('pente', 'slope', 'gradient', 'rampe', 'ramp')))
-        return null;
-    const used = new Set();
-    const lengths = [];
-    let percent = null;
-    for (let at = 0; at < words.length; at++) {
-        if (!isNum(words[at]))
-            continue;
-        used.add(at);
-        const unit = words[at + 1] ?? '';
-        if (Object.hasOwn(LENGTH_IN_M, unit)) {
-            used.add(at + 1);
-            // The label that follows says what it is: "de dénivelé", "rise", "de hauteur", "de long".
-            let label = null;
-            for (let k = at + 2; k < Math.min(words.length, at + 5); k++) {
-                if (isNum(words[k]))
-                    break;
-                if (RISE_WORDS.has(words[k])) {
-                    label = 'rise';
-                    break;
-                }
-                if (RUN_WORDS.has(words[k])) {
-                    label = 'run';
-                    break;
-                }
-            }
-            lengths.push({meters: num(words[at]) * LENGTH_IN_M[unit], label});
-        } else if (words[at + 1] === '%' && percent === null) {
-            used.add(at + 1);
-            percent = num(words[at]);
-        } else {
-            return null;
-        }
-    }
-    if (!covers(words, used, SLOPE_WORDS))
-        return null;
-    const {locale, _} = ctx;
-    if (lengths.length === 2 && percent === null) {
-        let [rise, run] = lengths;
-        if (rise.label === 'run' || run.label === 'rise')
-            [rise, run] = [run, rise];
-        if (!(rise.meters > 0 && run.meters > 0) || rise.label === run.label && rise.label !== null)
-            return null;
-        const ratio = rise.meters / run.meters;
-        const degrees = Math.atan(ratio) * 180 / Math.PI;
-        return reply('pente', {percent: ratio * 100, degrees}, `${plainNumber(ratio * 100, locale, 2)} % · ${plainNumber(degrees, locale, 2)}°`,
-            fill(_('{rise} m over {run} m'), {rise: plainNumber(rise.meters, locale, 3), run: plainNumber(run.meters, locale, 3)}));
-    }
-    if (lengths.length === 1 && percent !== null && percent > 0 && hasAny(words, RISE_WORDS) && lengths[0].meters > 0) {
-        const rise = lengths[0].meters * percent / 100;
-        return reply('pente', {rise}, `${plainNumber(rise, locale, 3)} m`,
-            fill(_('{percent} % over {run} m'), {percent: plainNumber(percent, locale), run: plainNumber(lengths[0].meters, locale, 3)}));
-    }
-    return null;
-}
-
 /**
  * Reads a sentence (words, see phrasing.js) as a calculation of the kitchen or the house, or null.
  *
@@ -454,5 +390,5 @@ function slope(words, ctx) {
  * @param {object} ctx - {locale, _}
  */
 export function evaluateKitchenHome(words, ctx) {
-    return volume(words, ctx) ?? hydration(words, ctx) ?? paint(words, ctx) ?? tiles(words, ctx) ?? concrete(words, ctx) ?? slope(words, ctx) ?? room(words, ctx);
+    return volume(words, ctx) ?? hydration(words, ctx) ?? paint(words, ctx) ?? tiles(words, ctx) ?? concrete(words, ctx) ?? room(words, ctx);
 }

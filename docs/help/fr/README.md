@@ -222,6 +222,53 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 | `180 °C en thermostat`, `th 7` | le thermostat du four, dans les deux sens |
 | `prochaine pleine lune`, `lune le 24/12` | la date et la phase |
 
+
+**Cuisine et maison**
+
+| Vous tapez | Vous obtenez |
+|---|---|
+| `2 tasses en ml`, `3 c. à soupe en ml` | la conversion (tasse française : 250 ml ; `cup` : 236,6 ml) |
+| `recette pour 4 personnes 250 g de farine pour 6` | les quantités pour l’autre nombre de personnes |
+| `pain hydratation 70 % 500 g de farine` | l’eau, ou la farine, à ce taux d’hydratation |
+| `surface pièce 4 m par 3,5 m` | la surface en m² |
+| `peinture 30 m²` | les litres (10 m² par litre, 2 couches) |
+| `carrelage 12 m² carreaux 30x30` | le nombre de carreaux, 10 % de chutes comprises |
+| `béton dalle 4 m par 3 m 12 cm` | le volume et la masse (2 400 kg par m³) |
+
+**Corps et travail**
+
+| Vous tapez | Vous obtenez |
+|---|---|
+| `fc max 40 ans` | la fréquence cardiaque maximale (220 − âge) et la zone d’endurance |
+| `métabolisme homme 80 kg 180 cm 30 ans` | le métabolisme de base (Mifflin-St Jeor) |
+| `1rm 100 kg 5 répétitions` | la charge maximale estimée (Epley) |
+| `perdre 2 kg en 8 semaines déficit` | le déficit par jour (7 700 kcal par kg) |
+| `moyenne 12 coef 2 et 15 coef 3` | la moyenne pondérée |
+| `14 sur 20 en pourcentage`, `14 sur 20 sur 10` | la note en %, ou sur une autre échelle |
+| `quelle note coef 2 pour 10 de moyenne avec 8 coef 2 et 11 coef 3` | la note qu’il reste à obtenir |
+| `15 € de l’heure en mensuel`, `3000 € mensuel en annuel` | le taux horaire, mensuel ou annuel (35 h par semaine, sauf indication) |
+| `congés acquis après 7 mois` | les jours de congés (2,5 par mois) |
+
+**Informatique**
+
+| Vous tapez | Vous obtenez |
+|---|---|
+| `sla 99,9 % par an`, `sla 4 h par an` | l’arrêt toléré, ou le taux de disponibilité |
+| `chmod 755`, `rwxr-xr-x en octal` | les droits, dans les deux sens, expliqués |
+| `timestamp 1700000000`, `timestamp 1er janvier 2030` | la date (UTC et ici), ou l’horodatage |
+| `255 en hexadécimal`, `0xff en décimal` | la conversion entre binaire, octal, décimal et hexadécimal |
+| `cron */5 * * * *`, `cron tous les jours à 22h` | la phrase en clair et la prochaine exécution, ou l’expression |
+| `code ascii de A`, `ascii 97` | le code d’un caractère, ou le caractère d’un code |
+
+**Vie quotidienne**
+
+| Vous tapez | Vous obtenez |
+|---|---|
+| `réveil à 6h30 heure de coucher`, `si je me couche à 23h je me réveille à quelle heure` | les heures de coucher ou de réveil, par cycles de 90 minutes |
+| `racine de 144`, `2 puissance 10`, `factorielle de 5` | le résultat |
+| `pgcd de 12 et 18`, `ppcm de 4 et 6` | le plus grand commun diviseur, le plus petit commun multiple |
+| `91 est-il premier` | la réponse, ou la décomposition en facteurs premiers |
+
 > [!NOTE]
 > En session française, `3/12` se lit jour d’abord (3 décembre) ; en session anglaise, mois d’abord. Écrite avec le nom du mois (`3 déc`), une date n’est jamais ambiguë.
 

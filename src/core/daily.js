@@ -1,8 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Luciole contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Daily life, asked in a sentence and worked out here:
-//   "loyer 850 € du 12 au 31 mars prorata"          the rent of part of a month
-//   "9,99 € par mois en an"                         a price per week, month or year from another
 //   "me réveiller à 7h quand me coucher"            the times to go to bed or to wake up, by cycles of sleep
 //   "racine de 144", "2 puissance 10", "factorielle de 5", "pgcd de 12 et 18", "91 est-il premier"
 // The whole sentence must be understood: a word that is not one of these calculations' leaves it to
@@ -10,129 +8,9 @@
 
 import {tokenize} from './phrase.js';
 import {FILLER, covers, fill, hasAny, isNum, num, readWords, reply, set} from './phrasing.js';
-import {formatMoney, plainNumber} from './quantity.js';
+import {plainNumber} from './quantity.js';
 
 const two = value => String(value).padStart(2, '0');
-const CURRENCY_WORDS = set('€', 'euro', 'euros', 'eur', '$', 'dollar', 'dollars', 'usd', '£', 'gbp', 'livres');
-const CURRENCY_SIGN = Object.freeze({'€': '€', euro: '€', euros: '€', eur: '€', $: '$', dollar: '$', dollars: '$', usd: '$', '£': '£', gbp: '£', livres: '£'});
-
-// --- Rent of part of a month ----------------------------------------------------------------------
-
-const RENT_WORDS = set('loyer', 'rent', 'prorata', 'prorate', 'prorated', 'proratise', 'proratise', 'du', 'au', 'from', 'to', 'le', 'the', 'de', 'd\'', 'entree', 'sortie', 'entrer', 'sortir',
-    'emmenagement', 'demenagement', 'moving', 'move', 'in', 'out', 'on', 'leaving', 'leave', 'arrivee', 'depart', 'departure', 'arrival', 'mensuel', 'monthly', 'jusqu\'', 'jusqu', 'depuis',
-    'since', 'until', 'till', 'through', 'a', 'partir', 'calcul', 'calculer', 'combien', 'pour', 'for', 'mois', 'month', 'dues', 'due', 'part', 'partiel', 'partial', 'jours', 'days', 'et',
-    'and', 'au', 'inclus', 'inclusive', 'quel', 'quelle', 'what', 'is', 'my', 'mon', 'ma', 'je', 'i', 'am', 'suis', 'will', 'pay', 'paie', 'paye', 'payer', 'dois', 'owe', 'montant',
-    'amount', 'then', 'puis', 'fin', 'end', 'debut', 'start', 'of', 'at');
-const LEAVING = set('sortie', 'sortir', 'leaving', 'leave', 'depart', 'departure', 'out');
-const ENTERING = set('entree', 'entrer', 'emmenagement', 'demenagement', 'moving', 'move', 'arrivee', 'arrival', 'in', 'depuis', 'since');
-
-const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
-
-function rent(text, words, ctx) {
-    if (!hasAny(words, set('loyer', 'rent', 'prorata', 'prorate', 'prorated')) || !hasAny(words, set('prorata', 'prorate', 'prorated', 'entree', 'sortie', 'du', 'from', 'moving', 'leaving')))
-        return null;
-    const tokens = tokenize(text, {monthFirst: false});
-    if (!tokens)
-        return null;
-    const dates = tokens.filter(token => token.type === 'date' && token.offset === undefined);
-    const numbers = tokens.filter(token => token.type === 'num');
-    if (dates.length < 1 || dates.length > 2 || numbers.length !== 1 || tokens.some(token => ['pct', 'hm', 'qty', 'dur', 'op'].includes(token.type)))
-        return null;
-    const rest = tokens.filter(token => token.type === 'word').map(token => token.w);
-    if (!rest.every(word => RENT_WORDS.has(word) || CURRENCY_WORDS.has(word)))
-        return null;
-    const amount = numbers[0].v;
-    const sign = CURRENCY_SIGN[rest.find(word => Object.hasOwn(CURRENCY_SIGN, word))] ?? '';
-    const [first, second] = dates.map(token => ctx.dateOf(token));
-    if (!(amount > 0))
-        return null;
-    let from;
-    let to;
-    let year;
-    let month;
-    if (second) {
-        if (first[0] !== second[0] || first[1] !== second[1] || first[2] > second[2])
-            return null;
-        [year, month] = first;
-        [from, to] = [first[2], second[2]];
-    } else {
-        [year, month] = first;
-        const leaving = hasAny(rest, LEAVING) && !hasAny(rest, set('moving'));
-        const entering = hasAny(rest, ENTERING);
-        if (leaving === entering)
-            return null;
-        [from, to] = leaving ? [1, first[2]] : [first[2], daysInMonth(year, month)];
-    }
-    const length = daysInMonth(year, month);
-    if (from < 1 || to > length)
-        return null;
-    const days = to - from + 1;
-    const value = amount * days / length;
-    const {locale, _} = ctx;
-    return reply('prorata-loyer', {value}, formatMoney(value, locale, sign),
-        fill(_('{days} days out of {length}, rent of {amount}'), {days: plainNumber(days, locale), length: plainNumber(length, locale), amount: formatMoney(amount, locale, sign)}));
-}
-
-// --- A price per another period -------------------------------------------------------------------
-
-const PRICE_DAYS = Object.freeze({
-    semaine: 7, semaines: 7, week: 7, weekly: 7, hebdomadaire: 7,
-    mois: 365 / 12, month: 365 / 12, monthly: 365 / 12, mensuel: 365 / 12, mensuelle: 365 / 12,
-    an: 365, ans: 365, annee: 365, year: 365, yearly: 365, annuel: 365, annuelle: 365, annual: 365, annually: 365,
-});
-const PRICE_WORDS = set('pour', 'for', 'par', 'per', 'a', 'en', 'in', 'to', 'vers', 'de', 'd\'', 'du', 'la', 'le', 'combien', 'ca', 'fait', 'donne', 'gives', 'cela', 'coute', 'cost', 'costs', 'si', 'if',
-    'what', 'is', 'my', 'mon', 'ma', 'prix', 'price', 'tarif', 'abonnement', 'subscription', 'convertir', 'convert', 'soit', 'equals', 'equivaut', 'equivalent', 'au', 'on', 'every', 'chaque',
-    'tous', 'les', 'each', 'sur', 'over', 'total', 'au', 'bout', 'faire', 'par', 'an');
-
-function pricePerPeriod(words, ctx) {
-    const periods = [];
-    const periodAt = [];
-    const used = new Set();
-    let amount = null;
-    let amountAt = -1;
-    let sign = '';
-    for (let at = 0; at < words.length; at++) {
-        const word = words[at];
-        if (isNum(word)) {
-            if (amount !== null)
-                return null;
-            amount = num(word);
-            amountAt = at;
-            used.add(at);
-            if (CURRENCY_WORDS.has(words[at + 1] ?? '')) {
-                sign = CURRENCY_SIGN[words[at + 1]];
-                used.add(at + 1);
-            }
-        } else if (Object.hasOwn(PRICE_DAYS, word)) {
-            // "an" is an article before "hour"; "a year" has "a" before.
-            periods.push(word);
-            used.add(at);
-            periodAt.push(at);
-        }
-    }
-    if (amount === null || !(amount > 0) || periods.length !== 2 || PRICE_DAYS[periods[0]] === PRICE_DAYS[periods[1]])
-        return null;
-    // A pay (an hour, a salary) is the other calculation's.
-    if (hasAny(words, set('salaire', 'salary', 'brut', 'net', 'h', 'heure', 'heures', 'hour', 'hourly', 'horaire')))
-        return null;
-    if (!covers(words, used, PRICE_WORDS))
-        return null;
-    // The amount is the price of the period that comes right after it ("9,99 par mois"), the other is asked.
-    const after = amountAt + 1 + (CURRENCY_WORDS.has(words[amountAt + 1] ?? '') ? 1 : 0);
-    const link = new Set(['par', 'per', 'a', 'l\'', 'chaque', 'every', 'each', 'tous', 'les', '/']);
-    const next = periodAt.findIndex(position => position >= after && words.slice(after, position).every(word => link.has(word)));
-    if (next < 0)
-        return null;
-    if (next === 1)
-        periods.reverse();
-    // The price is asked "per" the second period: the words must say so ("en", "per", "par", "to").
-    const value = amount / PRICE_DAYS[periods[0]] * PRICE_DAYS[periods[1]];
-    const {locale, _} = ctx;
-    const label = days => (days === 7 ? _('week') : days === 365 ? _('year') : _('month'));
-    return reply('prix-periode', {value}, formatMoney(value, locale, sign),
-        fill(_('{amount} per {from}, shown per {to}'), {amount: formatMoney(amount, locale, sign), from: label(PRICE_DAYS[periods[0]]), to: label(PRICE_DAYS[periods[1]])}));
-}
-
 // --- Sleep ----------------------------------------------------------------------------------------
 
 const WAKE_WORDS = set('reveil', 'reveiller', 'reveille', 'reveilles', 'lever', 'leve', 'wake', 'waking', 'woke', 'up');
@@ -388,5 +266,5 @@ export function evaluateDaily(text, words, ctx) {
         if (found)
             return found;
     }
-    return factorial(words, ctx) ?? divisors(words, ctx) ?? prime(words, ctx) ?? root(words, ctx) ?? power(words, ctx) ?? rent(text, words, ctx) ?? sleep(text, ctx) ?? pricePerPeriod(words, ctx);
+    return factorial(words, ctx) ?? divisors(words, ctx) ?? prime(words, ctx) ?? root(words, ctx) ?? power(words, ctx) ?? sleep(text, ctx);
 }

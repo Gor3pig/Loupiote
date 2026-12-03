@@ -222,6 +222,53 @@ Luciole understands questions typed the way you would ask them, in English or in
 | `180 °C in thermostat`, `th 7` | oven thermostat, both ways |
 | `next full moon`, `moon on Dec 24` | the date and the phase |
 
+
+**Kitchen and home**
+
+| You type | You get |
+|---|---|
+| `2 cups in ml`, `3 tbsp in ml` | the conversion (French `tasse`: 250 ml; `cup`: 236.6 ml) |
+| `recipe for 4 people 250 g flour for 6` | the amounts for the other number of people |
+| `bread hydration 70% 500 g flour` | the water, or the flour, at that hydration |
+| `room area 4 m by 3.5 m` | the area in m² |
+| `paint 30 m²` | the litres (10 m² per litre, 2 coats) |
+| `tiles 12 m² 30x30` | the number of tiles, 10 % waste included |
+| `concrete slab 4 m by 3 m 12 cm` | the volume and the mass (2,400 kg per m³) |
+
+**Body and work**
+
+| You type | You get |
+|---|---|
+| `max heart rate 40 years` | the maximum heart rate (220 − age) and the endurance zone |
+| `bmr man 80 kg 180 cm 30 years` | the basal metabolism (Mifflin-St Jeor) |
+| `1rm 100 kg 5 reps` | the estimated one-rep max (Epley) |
+| `lose 2 kg in 8 weeks deficit` | the deficit per day (7,700 kcal per kg) |
+| `weighted average 12 weight 2 and 15 weight 3` | the weighted average |
+| `14 out of 20 in percent`, `14 out of 20 on 10` | the mark in %, or on another scale |
+| `needed grade for average 10 with 8 weight 2 and 11 weight 3, last weight 2` | the mark still to get |
+| `15 an hour monthly`, `3000 monthly yearly salary` | the hourly, monthly or yearly pay (35 h a week unless said) |
+| `leave earned after 7 months` | the days of paid leave (2.5 a month) |
+
+**Computing**
+
+| You type | You get |
+|---|---|
+| `sla 99.9% per year`, `sla 4 hours per year` | the downtime allowed, or the availability |
+| `chmod 755`, `rwxr-xr-x to octal` | the permissions, both ways, explained |
+| `timestamp 1700000000`, `timestamp 1 january 2030` | the date (UTC and here), or the timestamp |
+| `255 to hex`, `0xff to decimal` | the conversion between binary, octal, decimal and hexadecimal |
+| `cron */5 * * * *`, `cron every day at 10pm` | the sentence and the next run, or the expression |
+| `ascii code of A`, `ascii 97` | the code of a character, or the character of a code |
+
+**Daily life**
+
+| You type | You get |
+|---|---|
+| `wake up at 8am what time should I go to bed`, `sleep cycles if I go to bed at 22:30` | the times to go to bed or to wake up, by cycles of 90 minutes |
+| `square root of 81`, `2 to the power of 16`, `factorial of 6` | the result |
+| `gcd of 24 and 36`, `lcm of 4 and 6` | the greatest common divisor, the least common multiple |
+| `is 101 prime` | the answer, or the prime factors |
+
 > [!NOTE]
 > In a session in English, `3/12` is read month first (March 12); in French, day first. Written with the name of the month (`Dec 3`), a date is never ambiguous.
 
