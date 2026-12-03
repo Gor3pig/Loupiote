@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # The remembered searches: the up and down arrows bring them back in the open launcher, typing
@@ -29,24 +29,24 @@ Exec=/usr/bin/false
 SERVICE
 
 run() { # run <mode> [queries as JSON]: a fresh shell on a fresh D-Bus session, with a prepared history
-    mkdir -p "$WORK/data/luciole" "$WORK/config-$1/glib-2.0/settings"
+    mkdir -p "$WORK/data/loupiote" "$WORK/config-$1/glib-2.0/settings"
     # Three applications of the test's own, used recently in the "recent" run: the empty field lists them.
     mkdir -p "$WORK/data/applications"
     for name in Ant Bee Cat; do
-        printf '[Desktop Entry]\nType=Application\nName=Zquok %s\nExec=true\n' "$name" >"$WORK/data/applications/luciole-test-zquok-$name.desktop"
+        printf '[Desktop Entry]\nType=Application\nName=Zquok %s\nExec=true\n' "$name" >"$WORK/data/applications/loupiote-test-zquok-$name.desktop"
     done
-    rm -f "$WORK/data/luciole/frecency.json"
+    rm -f "$WORK/data/loupiote/frecency.json"
     if [ "$1" = recent ]; then
         now=$(($(date +%s) * 1000))
-        printf '{"version":1,"entries":{"apps:luciole-test-zquok-Ant.desktop":[%s,%s,%s],"apps:luciole-test-zquok-Bee.desktop":[%s,%s],"apps:luciole-test-zquok-Cat.desktop":[%s]}}' \
-            "$now" "$now" "$now" "$now" "$now" "$now" >"$WORK/data/luciole/frecency.json"
-        chmod 600 "$WORK/data/luciole/frecency.json"
+        printf '{"version":1,"entries":{"apps:loupiote-test-zquok-Ant.desktop":[%s,%s,%s],"apps:loupiote-test-zquok-Bee.desktop":[%s,%s],"apps:loupiote-test-zquok-Cat.desktop":[%s]}}' \
+            "$now" "$now" "$now" "$now" "$now" "$now" >"$WORK/data/loupiote/frecency.json"
+        chmod 600 "$WORK/data/loupiote/frecency.json"
     fi
     # What was learned from choices (the option is off at first: this must be erased at the start).
-    printf '{"version":1,"entries":{"zq":{"last":%s,"keys":{"apps:luciole-test-zquok-Cat.desktop":3}}}}' "$(($(date +%s) * 1000))" >"$WORK/data/luciole/choices.json"
-    chmod 600 "$WORK/data/luciole/choices.json"
-    printf '{"version":1,"queries":%s}' "${2:-[\"firefox\",\"calculatrice\",\"notes\"]}" >"$WORK/data/luciole/queries.json"
-    chmod 600 "$WORK/data/luciole/queries.json"
+    printf '{"version":1,"entries":{"zq":{"last":%s,"keys":{"apps:loupiote-test-zquok-Cat.desktop":3}}}}' "$(($(date +%s) * 1000))" >"$WORK/data/loupiote/choices.json"
+    chmod 600 "$WORK/data/loupiote/choices.json"
+    printf '{"version":1,"queries":%s}' "${2:-[\"firefox\",\"calculatrice\",\"notes\"]}" >"$WORK/data/loupiote/queries.json"
+    chmod 600 "$WORK/data/loupiote/queries.json"
     echo "######## $1"
     SHELL_EXTRA_ARGS="--unsafe-mode" XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config-$1" \
         XDG_CACHE_HOME="$WORK/cache-$1" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" \

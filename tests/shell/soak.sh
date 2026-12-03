@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # Endurance test: thousands of random actions (open, type, erase, arrows, Tab,
@@ -28,10 +28,10 @@ mkdir -p "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$
     "$WORK/services/dbus-1/services"
 ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
 
-cat >"$WORK/data/applications/luciole-test-marker.desktop" <<DESKTOP
+cat >"$WORK/data/applications/loupiote-test-marker.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Luciole Test Marker
+Name=Loupiote Test Marker
 Keywords=zzmark;
 Exec=true
 DESKTOP
@@ -43,7 +43,7 @@ SERVICE
 
 # The random actions, reproducible from the seed. Words start with "zzq" so they
 # match no real application, so validating (Return) finds nothing to launch: launching
-# applications in a screenless shell changes its state in ways unrelated to Luciole,
+# applications in a screenless shell changes its state in ways unrelated to Loupiote,
 # and tests/shell/search.sh covers the activation itself.
 awk -v n="$ACTIONS" -v seed="$SEED" 'BEGIN {
     srand(seed)
@@ -73,5 +73,5 @@ SHELL_EXTRA_ARGS=--unsafe-mode XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK
 
 # Set KEEP_OUTPUT=<file> to keep the output and the shell log (<file>.shell.log) for debugging.
 [ -z "${KEEP_OUTPUT:-}" ] || { cp "$WORK/out.txt" "$KEEP_OUTPUT"; cp "$WORK/shell.log" "$KEEP_OUTPUT.shell.log"; cp "$WORK/actions.txt" "$KEEP_OUTPUT.actions"; }
-grep -E '^(ok:|FAIL|PASS|actions|memory|opened|----)|\[Luciole\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Luciole\] (perf|results|apps index|opened|closed|enabled|search ready|selected|installed|disabling)' || true
+grep -E '^(ok:|FAIL|PASS|actions|memory|opened|----)|\[Loupiote\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Loupiote\] (perf|results|apps index|opened|closed|enabled|search ready|selected|installed|disabling)' || true
 grep -q '^PASS$' "$WORK/out.txt"

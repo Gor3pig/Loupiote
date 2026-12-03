@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {QUICK_SETTINGS, quickSettingResults, quickSettingsFor} from '../src/core/quick-settings.js';

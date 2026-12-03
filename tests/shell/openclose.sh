@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Opens and closes the launcher N times with the real keyboard shortcut inside a
 # private, headless GNOME Shell (keys are injected through Mutter's remote
@@ -14,7 +14,7 @@ set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 CYCLES=${1:-150}
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 
 WORK=$(mktemp -d)
 # A process of the test shell may still be writing there for a moment after it exits.
@@ -23,8 +23,8 @@ trap 'rm -rf "$WORK" 2>/dev/null || { sleep 1; rm -rf "$WORK"; }' EXIT
 glib-compile-schemas "$ROOT/src/schemas"
 . "$ROOT/tests/shell/lib.sh"
 
-mkdir -p "$WORK/luciole-data/gnome-shell/extensions"
-ln -s "$ROOT/src" "$WORK/luciole-data/gnome-shell/extensions/$UUID"
+mkdir -p "$WORK/loupiote-data/gnome-shell/extensions"
+ln -s "$ROOT/src" "$WORK/loupiote-data/gnome-shell/extensions/$UUID"
 
 run() { # run <name> <enable 0|1> <uuid> <data dir>
     mkdir -p "$WORK/config-$1/glib-2.0/settings"
@@ -39,5 +39,5 @@ run() { # run <name> <enable 0|1> <uuid> <data dir>
     }
 }
 
-run luciole 1 "$UUID" "$WORK/luciole-data"
+run loupiote 1 "$UUID" "$WORK/loupiote-data"
 echo "PASS"

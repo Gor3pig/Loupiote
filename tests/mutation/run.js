@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Mutation checks: breaks the code on purpose, one small change at a time, and
@@ -13,7 +13,7 @@
 //   --with-slow  with --changed, also the specs marked "slow" (tests in a real shell)
 //   --lines      with --changed, only the mutants of the changed lines (and a few around them),
 //                the mutants new in their specification, and a random share of the others
-//   --sample     that share (default 0.1); the seed is printed, LUCIOLE_MUTATION_SEED replays it
+//   --sample     that share (default 0.1); the seed is printed, LOUPIOTE_MUTATION_SEED replays it
 //   --base       what "changed" is compared with (default HEAD: what is not committed yet)
 //   --spec       only tests/mutation/<name>.json
 //   --jobs       how many tests in a real shell run at the same time (default 3)
@@ -40,12 +40,12 @@ import {cacheKey, changedLineRanges, isNew, linesOf, sample, testsToRun, touches
 const ROOT = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_parent();
 const SPEC_DIR = ROOT.get_child('tests').get_child('mutation');
 // Left by the earlier version of this runner, which modified the project in place.
-const OLD_BACKUP_DIR = GLib.build_filenamev([GLib.get_tmp_dir(), 'luciole-mutation-backup']);
+const OLD_BACKUP_DIR = GLib.build_filenamev([GLib.get_tmp_dir(), 'loupiote-mutation-backup']);
 const TIMEOUT_SECONDS = 180;
 // What a copy holds: everything a test needs to run.
 const COPIED = ['src', 'tests', 'Makefile', 'package.json', 'eslint.config.js'];
 const FAST_JOBS = 3;
-const CACHE_FILE = GLib.build_filenamev([GLib.get_user_cache_dir(), 'luciole', 'mutation-cache.json']);
+const CACHE_FILE = GLib.build_filenamev([GLib.get_user_cache_dir(), 'loupiote', 'mutation-cache.json']);
 const CACHE_MAX = 5000;
 // What the tree fingerprint leaves out: the specifications (each mutant is part of its own key).
 const NOT_IN_TREE = /^tests\/mutation\/[^/]+\.json$/;
@@ -61,7 +61,7 @@ const slowJobs = Math.max(1, Number(option('--jobs') ?? 3) || 3);
 const share = Number(option('--sample') ?? 0.1);
 const useCache = !args.includes('--no-cache');
 const exhaustive = args.includes('--exhaustive');
-const seed = Number(GLib.getenv('LUCIOLE_MUTATION_SEED') ?? Math.floor(Date.now() / 1000) % 100000);
+const seed = Number(GLib.getenv('LOUPIOTE_MUTATION_SEED') ?? Math.floor(Date.now() / 1000) % 100000);
 
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
@@ -181,7 +181,7 @@ const copies = [];
 
 // A copy of the project for one worker, made once and reused for each of its mutants.
 function makeCopy() {
-    const dir = GLib.dir_make_tmp('luciole-mutation-XXXXXX');
+    const dir = GLib.dir_make_tmp('loupiote-mutation-XXXXXX');
     const present = COPIED.filter(name => ROOT.get_child(name).query_exists(null));
     const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.NONE});
     launcher.set_cwd(ROOT.get_path());

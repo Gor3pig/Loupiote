@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Gio from 'gi://Gio';
@@ -121,7 +121,7 @@ test('a table that cannot be read leaves the emoji out, said once', async () => 
     provider.destroy();
 });
 
-test('the table that comes with Luciole is read, and is sound', async () => {
+test('the table that comes with Loupiote is read, and is sound', async () => {
     const rows = await readEmojiTable();
     const table = emojiTable(rows);
     assert(table.length > 2000 && table.length === rows.length, `${table.length} of ${rows.length}`);

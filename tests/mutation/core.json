@@ -63,7 +63,7 @@
   {
    "file": "src/core/log.js",
    "label": "prefix removed",
-   "old": "const PREFIX = '[Luciole]';",
+   "old": "const PREFIX = '[Loupiote]';",
    "new": "const PREFIX = '';"
   },
   {
@@ -105,7 +105,7 @@
   {
    "file": "src/stylesheet-dark.css",
    "label": "dark stylesheet loses a selector",
-   "old": ".luciole-entry-icon {\n    icon-size: 20px;\n    color: #b4b3bb;\n}\n",
+   "old": ".loupiote-entry-icon {\n    icon-size: 20px;\n    color: #b4b3bb;\n}\n",
    "new": ""
   },
   {
@@ -117,8 +117,8 @@
   {
    "file": "src/stylesheet.css",
    "label": "light stylesheet gets an unscoped selector",
-   "old": ".luciole-overlay {",
-   "new": "StEntry {\n    color: red;\n}\n\n.luciole-overlay {"
+   "old": ".loupiote-overlay {",
+   "new": "StEntry {\n    color: red;\n}\n\n.loupiote-overlay {"
   },
   {
    "file": "src/core/text.js",
@@ -657,8 +657,8 @@
   {
    "file": "src/core/layout.js",
    "label": "any value gets a backdrop class",
-   "old": "return BACKDROPS.includes(level) ? `luciole-backdrop-${level}` : null;",
-   "new": "return typeof level === 'string' && level !== 'none' ? `luciole-backdrop-${level}` : null;"
+   "old": "return BACKDROPS.includes(level) ? `loupiote-backdrop-${level}` : null;",
+   "new": "return typeof level === 'string' && level !== 'none' ? `loupiote-backdrop-${level}` : null;"
   },
   {
    "file": "src/core/layout.js",
@@ -669,14 +669,14 @@
   {
    "file": "src/stylesheet.css",
    "label": "default dimming in the light theme",
-   "old": ".luciole-overlay {\n    background-color: transparent;",
-   "new": ".luciole-overlay {\n    background-color: rgba(0, 0, 0, 0.26);"
+   "old": ".loupiote-overlay {\n    background-color: transparent;",
+   "new": ".loupiote-overlay {\n    background-color: rgba(0, 0, 0, 0.26);"
   },
   {
    "file": "src/stylesheet-dark.css",
    "label": "default dimming in the dark theme",
-   "old": ".luciole-overlay {\n    background-color: transparent;",
-   "new": ".luciole-overlay {\n    background-color: rgba(0, 0, 0, 0.44);"
+   "old": ".loupiote-overlay {\n    background-color: transparent;",
+   "new": ".loupiote-overlay {\n    background-color: rgba(0, 0, 0, 0.44);"
   },
   {
    "file": "src/stylesheet-dark.css",
@@ -1923,8 +1923,8 @@
   {
    "file": "src/stylesheet.css",
    "label": "in the light theme a row's icon touches its text",
-   "old": ".luciole-row-content {\n    spacing: 12px;",
-   "new": ".luciole-row-content {\n    spacing: 0;"
+   "old": ".loupiote-row-content {\n    spacing: 12px;",
+   "new": ".loupiote-row-content {\n    spacing: 0;"
   },
   {
    "file": "src/core/layout.js",
@@ -1965,8 +1965,8 @@
   {
    "file": "src/stylesheet-light.css",
    "label": "the light stylesheet under its own name drifts from stylesheet.css",
-   "old": ".luciole-row-content {\n    spacing: 12px;",
-   "new": ".luciole-row-content {\n    spacing: 10px;"
+   "old": ".loupiote-row-content {\n    spacing: 12px;",
+   "new": ".loupiote-row-content {\n    spacing: 10px;"
   },
   {
    "file": "src/core/calc.js",
@@ -2007,8 +2007,8 @@
   {
    "file": "src/stylesheet.css",
    "label": "in the light theme the row under the pointer looks chosen",
-   "old": ".luciole-row:hover {\n    background-color: rgba(0, 0, 0, 0.06);",
-   "new": ".luciole-row:hover {\n    background-color: rgba(53, 132, 228, 0.18);"
+   "old": ".loupiote-row:hover {\n    background-color: rgba(0, 0, 0, 0.06);",
+   "new": ".loupiote-row:hover {\n    background-color: rgba(53, 132, 228, 0.18);"
   },
   {
    "file": "src/core/help-bar.js",
@@ -2235,8 +2235,8 @@
   {
    "file": "src/core/themes.js",
    "label": "the theme's rules are not scoped to the window",
-   "old": "`${THEME_SCOPE} .luciole-entry:focus { box-shadow:",
-   "new": "`.luciole-entry:focus { box-shadow:"
+   "old": "`${THEME_SCOPE} .loupiote-entry:focus { box-shadow:",
+   "new": "`.loupiote-entry:focus { box-shadow:"
   },
   {
    "file": "src/core/themes.js",
@@ -2247,13 +2247,13 @@
   {
    "file": "src/core/themes.js",
    "label": "a fixed theme leaves the paths in the launcher's own colour",
-   "old": "        inPanel('.luciole-row-subtitle', `color: ${colors.muted};`),\n",
+   "old": "        inPanel('.loupiote-row-subtitle', `color: ${colors.muted};`),\n",
    "new": ""
   },
   {
    "file": "src/core/themes.js",
    "label": "the window of a fixed theme is not scoped",
-   "old": "        rule(`.luciole-overlay ${THEME_SCOPE}`,",
+   "old": "        rule(`.loupiote-overlay ${THEME_SCOPE}`,",
    "new": "        rule(`${THEME_SCOPE}`,"
   },
   {

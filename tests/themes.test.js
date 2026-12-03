@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Gio from 'gi://Gio';
@@ -144,7 +144,7 @@ test('the themes cannot be changed by whoever reads them', () => {
 
 test('the theme setting offers exactly GNOME and the twelve themes, GNOME by default', () => {
     const file = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent()
-        .get_child('src').get_child('schemas').get_child('org.gnome.shell.extensions.luciole.gschema.xml');
+        .get_child('src').get_child('schemas').get_child('org.gnome.shell.extensions.loupiote.gschema.xml');
     const xml = new TextDecoder().decode(file.load_contents(null)[1]);
     const key = xml.match(/<key name="theme" type="s">([\s\S]*?)<\/key>/);
     assert(key, 'no theme key in the schema');

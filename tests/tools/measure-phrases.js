@@ -1,10 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Measures how well the calculations understand a corpus of sentences. It prints the rate of each
 // calculation and the total, never a sentence: a corpus kept apart stays unseen.
 //   gjs -m tests/tools/measure-phrases.js <corpus file or folder> [<negatives file>] [--all]
-// Without --all, only the calculations Luciole answers so far are counted.
+// Without --all, only the calculations Loupiote answers so far are counted.
 
 import {READY, corpusProvider, exists, loadCorpus, verdict} from '../phrase-corpus.js';
 

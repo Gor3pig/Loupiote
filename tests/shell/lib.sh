@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Helpers shared by the headless shell tests. Source it, do not run it.
 # Must be sourced from inside the private D-Bus session started by the outer scripts.
@@ -8,7 +8,7 @@ OBJ=/org/gnome/Shell/Extensions
 STATE_ENABLED=1.0
 STATE_DISABLED=2.0
 # Log lines that mean the extension misbehaved. The temporary directories of the
-# tests contain "luciole", so match the extension's own markers, not the word.
+# tests contain "loupiote", so match the extension's own markers, not the word.
 # Messages of GNOME Shell itself, about what a headless test session lacks (no login session, no
 # parental controls service) or about its own screen sharing indicator, which it may destroy before
 # reading it at the end of a remote desktop session. Exact texts only: any other error still counts.
@@ -19,7 +19,7 @@ log_errors() {
     grep -E "$1" "$LOG" | grep -vE "$SHELL_NOISE"
 }
 
-EXTENSION_ERROR_PATTERN='JS ERROR|CRITICAL.*\[Luciole\]|WARNING.*\[Luciole\]|\[Luciole\] .*(failed|error)|luciole@gor3pig\.github\.io.*(CRITICAL|rror|arning)|already disposed'
+EXTENSION_ERROR_PATTERN='JS ERROR|CRITICAL.*\[Loupiote\]|WARNING.*\[Loupiote\]|\[Loupiote\] .*(failed|error)|loupiote@gor3pig\.github\.io.*(CRITICAL|rror|arning)|already disposed'
 
 # start_shell <logfile>: starts a headless shell and stops it when the script exits.
 start_shell() {
@@ -27,7 +27,7 @@ start_shell() {
     # A name of our own for the shell's display, and the same name announced to
     # everything the private bus starts (a preferences window, a portal...): without
     # it a graphical program would fall back to the real session's display.
-    WAYLAND_NAME="luciole-test-$$"
+    WAYLAND_NAME="loupiote-test-$$"
     # Private settings only (a file in the test's own folder): the screen time history is turned
     # off there, so the test shell does not report usage to the system's screen time service as
     # the real user's (nor collide with another test shell doing so at the same time).
@@ -44,9 +44,9 @@ start_shell() {
     if [ -z "${PIPEWIRE_RUNTIME_DIR:-}" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
         export PIPEWIRE_RUNTIME_DIR="$XDG_RUNTIME_DIR"
     fi
-    # The tests read French labels (the shell's and Luciole's own): the same language on any machine.
-    # (Screenshots may ask for another one with LUCIOLE_TEST_LANG, e.g. en_US.UTF-8.)
-    test_lang=${LUCIOLE_TEST_LANG:-fr_FR.UTF-8}
+    # The tests read French labels (the shell's and Loupiote's own): the same language on any machine.
+    # (Screenshots may ask for another one with LOUPIOTE_TEST_LANG, e.g. en_US.UTF-8.)
+    test_lang=${LOUPIOTE_TEST_LANG:-fr_FR.UTF-8}
     export LANG="$test_lang" LANGUAGE="${test_lang%%.*}:${test_lang%%_*}"
     unset LC_ALL LC_MESSAGES
     PRIVATE_RUNTIME=$(mktemp -d)
@@ -112,7 +112,7 @@ chord() { send "chord $1"; }
 # apps_only: keeps the test on the applications provider, so it never needs the
 # file index. Call it before enabling the extension.
 apps_only() {
-    gsettings set org.gnome.shell.extensions.luciole providers-enabled "['apps']" || fail "could not restrict the providers"
+    gsettings set org.gnome.shell.extensions.loupiote providers-enabled "['apps']" || fail "could not restrict the providers"
 }
 
 ext_call() {
@@ -155,11 +155,11 @@ heap_bytes() {
     [ -n "$_least" ] && echo "$_least"
 }
 
-# luciole_actors: how many actors of the extension (style class "luciole-...") are still in the
+# loupiote_actors: how many actors of the extension (style class "loupiote-...") are still in the
 # scene. Needs the shell started with --unsafe-mode.
-luciole_actors() {
+loupiote_actors() {
     gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.Eval \
-        "(function count(actor) { return ((actor.style_class || '').includes('luciole') ? 1 : 0) + actor.get_children().reduce((sum, child) => sum + count(child), 0); })(global.stage)" \
+        "(function count(actor) { return ((actor.style_class || '').includes('loupiote') ? 1 : 0) + actor.get_children().reduce((sum, child) => sum + count(child), 0); })(global.stage)" \
         2>/dev/null | sed -n "s/^(true, '\\([0-9]*\\)')\$/\\1/p"
 }
 
@@ -195,12 +195,12 @@ corner_look() {
         _tries=$((_tries + 1))
         sleep 0.15
     done
-    shell_eval "(function() { let t = null; (function f(a) { if (t) return; if ((a.style_class || '').split(' ').includes('$1') && a.mapped) { t = a; return; } a.get_children().forEach(f); })(global.stage); if (!t) return 'none'; const {Clutter, Cogl} = imports.gi; const [x, y] = t.get_transformed_position().map(Math.round); const plain = Math.round(t.width / 2); const radius = t.get_theme_node().get_border_radius(imports.gi.St.Corner.TOPLEFT); const dot = Math.max(0, Math.floor(radius - 0.5 - (radius + 1) / Math.SQRT2)); let top = t; while (top.get_parent().get_parent() !== global.stage) top = top.get_parent(); const mk = (c, bx, by, w, h) => new Clutter.Actor({background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255}), x: bx, y: by, width: w, height: h}); const card = mk(255, x - 40, y - 40, plain + 110, 80); card.add_child(mk(0, 40, 40, dot + 1, dot + 1)); card.add_child(mk(0, 70, 40, 4, 40)); top.get_parent().insert_child_below(card, top); globalThis.lucioleCorner = {card, x, y, plain, dot, seen: ''}; return 'placed'; })()" >/dev/null
+    shell_eval "(function() { let t = null; (function f(a) { if (t) return; if ((a.style_class || '').split(' ').includes('$1') && a.mapped) { t = a; return; } a.get_children().forEach(f); })(global.stage); if (!t) return 'none'; const {Clutter, Cogl} = imports.gi; const [x, y] = t.get_transformed_position().map(Math.round); const plain = Math.round(t.width / 2); const radius = t.get_theme_node().get_border_radius(imports.gi.St.Corner.TOPLEFT); const dot = Math.max(0, Math.floor(radius - 0.5 - (radius + 1) / Math.SQRT2)); let top = t; while (top.get_parent().get_parent() !== global.stage) top = top.get_parent(); const mk = (c, bx, by, w, h) => new Clutter.Actor({background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255}), x: bx, y: by, width: w, height: h}); const card = mk(255, x - 40, y - 40, plain + 110, 80); card.add_child(mk(0, 40, 40, dot + 1, dot + 1)); card.add_child(mk(0, 70, 40, 4, 40)); top.get_parent().insert_child_below(card, top); globalThis.loupioteCorner = {card, x, y, plain, dot, seen: ''}; return 'placed'; })()" >/dev/null
     # The card is laid out and drawn with the next frame.
     sleep 0.3
-    shell_eval "(function() { const {Cogl, Gio, GdkPixbuf, Shell} = imports.gi; const probe = globalThis.lucioleCorner; const {card, x, y, plain, dot} = probe; const id = global.stage.connect('after-paint', (_stage, view) => { global.stage.disconnect(id); try { const from = view.get_framebuffer(); const [w, h] = card.get_size(); const texture = Cogl.Texture2D.new_with_size(from.get_context(), w, h); from.blit(Cogl.Offscreen.new_with_texture(texture), x - 40, y - 40, 0, 0, w, h); const stream = Gio.MemoryOutputStream.new_resizable(); Shell.Screenshot.composite_to_stream(texture, 0, 0, w, h, 1, null, 0, 0, 1, stream, (_source, result) => { try { Shell.Screenshot.composite_to_stream_finish(result); stream.close(null); const picture = GdkPixbuf.Pixbuf.new_from_stream(Gio.MemoryInputStream.new_from_bytes(stream.steal_as_bytes()), null); const pixels = picture.get_pixels(); const red = (dx, dy) => pixels[(40 + dy) * picture.get_rowstride() + (40 + dx) * picture.get_n_channels()]; probe.seen = [red(dot, dot), red(31, 5), red(25, 5), [red(plain - 40, 3), red(plain, 3), red(plain + 40, 3)].sort((a, b) => a - b)[1]].join(' '); } catch (e) { probe.seen = 'error: ' + e.message; } }); } catch (e) { probe.seen = 'error: ' + e.message; } card.destroy(); }); global.stage.queue_redraw(); return 'asked'; })()" >/dev/null
+    shell_eval "(function() { const {Cogl, Gio, GdkPixbuf, Shell} = imports.gi; const probe = globalThis.loupioteCorner; const {card, x, y, plain, dot} = probe; const id = global.stage.connect('after-paint', (_stage, view) => { global.stage.disconnect(id); try { const from = view.get_framebuffer(); const [w, h] = card.get_size(); const texture = Cogl.Texture2D.new_with_size(from.get_context(), w, h); from.blit(Cogl.Offscreen.new_with_texture(texture), x - 40, y - 40, 0, 0, w, h); const stream = Gio.MemoryOutputStream.new_resizable(); Shell.Screenshot.composite_to_stream(texture, 0, 0, w, h, 1, null, 0, 0, 1, stream, (_source, result) => { try { Shell.Screenshot.composite_to_stream_finish(result); stream.close(null); const picture = GdkPixbuf.Pixbuf.new_from_stream(Gio.MemoryInputStream.new_from_bytes(stream.steal_as_bytes()), null); const pixels = picture.get_pixels(); const red = (dx, dy) => pixels[(40 + dy) * picture.get_rowstride() + (40 + dx) * picture.get_n_channels()]; probe.seen = [red(dot, dot), red(31, 5), red(25, 5), [red(plain - 40, 3), red(plain, 3), red(plain + 40, 3)].sort((a, b) => a - b)[1]].join(' '); } catch (e) { probe.seen = 'error: ' + e.message; } }); } catch (e) { probe.seen = 'error: ' + e.message; } card.destroy(); }); global.stage.queue_redraw(); return 'asked'; })()" >/dev/null
     sleep 0.6
-    shell_eval "globalThis.lucioleCorner.seen"
+    shell_eval "globalThis.loupioteCorner.seen"
 }
 
 # corner_sharp <"dot bar beside plain">: whether the test card shows as it is, the bar clearly darker than beside it.
@@ -225,12 +225,12 @@ corner_blurred() {
 
 # overlay_alpha: the alpha (0-255) of the background the theme gives the launcher window.
 overlay_alpha() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-overlay')) return String(a.get_theme_node().get_background_color().alpha); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-overlay')) return String(a.get_theme_node().get_background_color().alpha); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 
 # entry_text_length: the number of characters in the launcher's search field.
 entry_text_length() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-entry') && a.get_text) return String(a.get_text().length); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-entry') && a.get_text) return String(a.get_text().length); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 
 rss_kb() {
@@ -240,7 +240,7 @@ rss_kb() {
 fail() {
     echo "FAIL: $1"
     echo "---- extension lines and errors from the shell log ----"
-    grep -E 'Luciole|JS ERROR|CRITICAL' "$LOG" | tail -n 15
+    grep -E 'Loupiote|JS ERROR|CRITICAL' "$LOG" | tail -n 15
     echo "---- last lines of the shell log ----"
     tail -n 6 "$LOG"
     exit 1

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # Runs inside the private D-Bus session started by soak.sh. Do not call directly.
@@ -17,7 +17,7 @@ MAX_HEAP_GROWTH=1048576
 
 start_shell "$LOG_FILE"
 wait_for_extension
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 apps_only
 # SOAK_CONTROL=1: same actions without the extension, to measure the shell's own memory noise.
 if [ -z "${SOAK_CONTROL:-}" ]; then
@@ -26,7 +26,7 @@ if [ -z "${SOAK_CONTROL:-}" ]; then
 fi
 start_keys
 
-count() { grep -c "\[Luciole\] $1" "$LOG" || true; }
+count() { grep -c "\[Loupiote\] $1" "$LOG" || true; }
 
 TOTAL=$(wc -l <"$WORK/actions.txt")
 WARM_UP=$((TOTAL / 5))
@@ -38,10 +38,10 @@ while IFS= read -r action; do
         escape) escape ;;
         enter-test)
             # Wait for the result to be shown (the search is debounced), then validate it.
-            before=$(grep -c '\[Luciole\] results: 1 first=Luciole Test Marker' "$LOG" || true)
+            before=$(grep -c '\[Loupiote\] results: 1 first=Loupiote Test Marker' "$LOG" || true)
             typed zzmark
             waited=0
-            while [ "$(grep -c '\[Luciole\] results: 1 first=Luciole Test Marker' "$LOG" || true)" = "$before" ] && [ "$waited" -lt 40 ]; do
+            while [ "$(grep -c '\[Loupiote\] results: 1 first=Loupiote Test Marker' "$LOG" || true)" = "$before" ] && [ "$waited" -lt 40 ]; do
                 sleep 0.05
                 waited=$((waited + 1))
             done

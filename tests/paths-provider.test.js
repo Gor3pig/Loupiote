@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Gio from 'gi://Gio';
@@ -93,7 +93,7 @@ test('Enter opens the path; the source has no chip and comes first, in a section
 
 test('a real folder is read, at most so many entries', async () => {
     const {readFolder} = await import('../src/providers/paths.js');
-    const dir = GLib.dir_make_tmp('luciole-paths-XXXXXX');
+    const dir = GLib.dir_make_tmp('loupiote-paths-XXXXXX');
     for (const name of ['b', 'a', '.h'])
         GLib.file_set_contents(`${dir}/${name}`, 'x');
     GLib.mkdir_with_parents(`${dir}/sub`, 0o700);

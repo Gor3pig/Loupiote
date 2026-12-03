@@ -1,17 +1,17 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by degrade.sh. Do not call directly.
 set -u
 
 WORK=$1
 LOG_FILE=$2
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 . "$(dirname "$0")/lib.sh"
 
 start_shell "$LOG_FILE"
 wait_for_extension
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 # Providers stay at their defaults: applications and files.
 ext_call EnableExtension "$UUID" >/dev/null
 wait_ext_state "$STATE_ENABLED" || fail "extension not ENABLED (state=$(ext_state))"
@@ -29,7 +29,7 @@ wait_log() { # wait_log <fixed text> [count] [seconds]
 
 wait_log "search ready: apps, files" || fail "both providers did not start"
 combo
-wait_log "[Luciole] opened" || fail "the launcher did not open"
+wait_log "[Loupiote] opened" || fail "the launcher did not open"
 typed fiche
 wait_log "first=Fiche Zèbre query=fiche" 1 8 || fail "applications stopped working without the file index"
 echo "ok: applications still answer while the file index is missing"

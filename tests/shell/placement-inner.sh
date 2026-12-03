@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by placement.sh. Do not call directly.
 set -u
@@ -11,13 +11,13 @@ UUID=$3
 
 start_shell "$LOG_FILE"
 wait_for_extension
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 apps_only
 ext_call EnableExtension "$UUID" >/dev/null
 wait_ext_state "$STATE_ENABLED" || fail "extension not ENABLED (state=$(ext_state))"
 start_keys
 
-count() { grep -c "\[Luciole\] $1" "$LOG" || true; }
+count() { grep -c "\[Loupiote\] $1" "$LOG" || true; }
 wait_count() {
     i=0
     while [ "$i" -lt 100 ]; do
@@ -53,10 +53,10 @@ close_launcher() {
 
 # The pointer on the first monitor: the window covers it and starts at its origin.
 open_at 640 360
-set -- $(actor_geometry luciole-overlay)
+set -- $(actor_geometry loupiote-overlay)
 echo "overlay: first monitor -> x=$1 y=$2 ${3}x${4}"
 [ "$1" = 0 ] && [ "$2" = 0 ] && [ "$3" = 1280 ] && [ "$4" = 720 ] || fail "the window is not on the first monitor"
-set -- $(actor_geometry luciole-panel)
+set -- $(actor_geometry loupiote-panel)
 echo "panel: y=$2 height=$4"
 # The field a quarter down: 720 * 0.25 = 180.
 [ "$2" -ge 178 ] && [ "$2" -le 182 ] || fail "the panel is not a quarter of the way down (y=$2, expected about 180)"
@@ -64,15 +64,15 @@ close_launcher
 
 # The pointer on the second monitor: the window moves there.
 open_at $((SECOND_X + 640)) 360
-set -- $(actor_geometry luciole-overlay)
+set -- $(actor_geometry loupiote-overlay)
 echo "overlay: second monitor -> x=$1 y=$2 ${3}x${4}"
 [ "$1" = "$SECOND_X" ] && [ "$2" = "$SECOND_Y" ] && [ "$3" = 1280 ] || fail "the window did not follow the pointer to the second monitor"
-set -- $(actor_geometry luciole-panel)
+set -- $(actor_geometry loupiote-panel)
 [ "$1" -gt "$SECOND_X" ] || fail "the panel is not on the second monitor (x=$1)"
 echo "ok: the launcher appears on the monitor the pointer is on"
 
 # Stacking (the window is still open): above the top bar (panelBox), below the shell's own dialogs.
-ORDER=$(shell_eval "(function find(a) { const k = a.get_children(); const i = k.findIndex(c => (c.style_class || '').includes('luciole-overlay')); if (i >= 0) { const bar = k.findIndex(c => c.name === 'panelBox'); const dlg = k.findIndex(c => c.name === 'modalDialogGroup'); return (bar >= 0 && dlg >= 0 && bar < i && i < dlg) ? 'between' : 'wrong ' + [bar, i, dlg].join(','); } for (const c of k) { const r = find(c); if (r) return r; } return ''; })(global.stage)")
+ORDER=$(shell_eval "(function find(a) { const k = a.get_children(); const i = k.findIndex(c => (c.style_class || '').includes('loupiote-overlay')); if (i >= 0) { const bar = k.findIndex(c => c.name === 'panelBox'); const dlg = k.findIndex(c => c.name === 'modalDialogGroup'); return (bar >= 0 && dlg >= 0 && bar < i && i < dlg) ? 'between' : 'wrong ' + [bar, i, dlg].join(','); } for (const c of k) { const r = find(c); if (r) return r; } return ''; })(global.stage)")
 echo "stacking: $ORDER"
 [ "$ORDER" = between ] || fail "the window is not stacked between the top bar and the shell dialogs ($ORDER)"
 
@@ -90,15 +90,15 @@ echo "ok: the launcher closes when the monitors change"
 open_at 640 360
 ALPHA_NONE=$(overlay_alpha)
 close_launcher
-gsettings set org.gnome.shell.extensions.luciole backdrop light || fail "could not set the backdrop"
+gsettings set org.gnome.shell.extensions.loupiote backdrop light || fail "could not set the backdrop"
 open_at 640 360
 ALPHA_LIGHT=$(overlay_alpha)
 close_launcher
-gsettings set org.gnome.shell.extensions.luciole backdrop standard || fail "could not set the backdrop"
+gsettings set org.gnome.shell.extensions.loupiote backdrop standard || fail "could not set the backdrop"
 open_at 640 360
 ALPHA_STANDARD=$(overlay_alpha)
 close_launcher
-gsettings reset org.gnome.shell.extensions.luciole backdrop
+gsettings reset org.gnome.shell.extensions.loupiote backdrop
 echo "backdrop: alpha none=$ALPHA_NONE light=$ALPHA_LIGHT standard=$ALPHA_STANDARD"
 [ "$ALPHA_NONE" = 0 ] || fail "there is dimming by default (alpha $ALPHA_NONE)"
 [ "$ALPHA_LIGHT" -ge 52 ] && [ "$ALPHA_LIGHT" -le 60 ] || fail "light dimming is not about 22% (alpha $ALPHA_LIGHT)"

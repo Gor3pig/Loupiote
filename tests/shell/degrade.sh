@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # The file provider is enabled but the file index service is missing (simulated
 # with a D-Bus service that fails to start): applications must keep working and
@@ -13,7 +13,7 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 
 WORK=$(mktemp -d)
 # A process of the test shell may still be writing there for a moment after it exits.
@@ -24,7 +24,7 @@ mkdir -p "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$
     "$WORK/services/dbus-1/services"
 ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
 
-cat >"$WORK/data/applications/luciole-test-fiche.desktop" <<DESKTOP
+cat >"$WORK/data/applications/loupiote-test-fiche.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Fiche Zèbre
@@ -45,5 +45,5 @@ XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/
 # Set KEEP_OUTPUT=<file> to keep the whole output for debugging.
 [ -z "${KEEP_OUTPUT:-}" ] || cp "$WORK/out.txt" "$KEEP_OUTPUT"
 
-grep -E '^(ok:|FAIL|PASS|log lines|----)|\[Luciole\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Luciole\] (perf|results|apps index|opened|closed|enabled|search ready)' || true
+grep -E '^(ok:|FAIL|PASS|log lines|----)|\[Loupiote\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Loupiote\] (perf|results|apps index|opened|closed|enabled|search ready)' || true
 grep -q '^PASS$' "$WORK/out.txt"

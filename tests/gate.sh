@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # The quality gate: nothing is committed unless every step is green.
@@ -65,7 +65,7 @@ finish() {
 fuzz() {
     for seed in 1 2 3; do
         echo "seed $seed"
-        LUCIOLE_SEED=$seed gjs -m tests/run.js --fuzz | tail -n 2 || return 1
+        LOUPIOTE_SEED=$seed gjs -m tests/run.js --fuzz | tail -n 2 || return 1
     done
 }
 

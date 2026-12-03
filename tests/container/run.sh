@@ -1,17 +1,17 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-# Runs the tests of Luciole on GNOME Shell 50, in a podman container: nothing is installed on the
-# host. The image is kept between runs; remove it with "podman rmi localhost/luciole-gnome50-test".
+# Runs the tests of Loupiote on GNOME Shell 50, in a podman container: nothing is installed on the
+# host. The image is kept between runs; remove it with "podman rmi localhost/loupiote-gnome50-test".
 #
 #   sh tests/container/run.sh            unit, random-data and the headless shell tests
 #   sh tests/container/run.sh --capture  also two screenshots (light, dark) in dist/container/
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-IMAGE=localhost/luciole-gnome50-test
-NAME=luciole-gnome50-$$
+IMAGE=localhost/loupiote-gnome50-test
+NAME=loupiote-gnome50-$$
 
 podman build --quiet -t "$IMAGE" -f "$ROOT/tests/container/Containerfile" "$ROOT/tests/container" >/dev/null
 
@@ -47,7 +47,7 @@ run() {
     fi
 }
 run gjs -m tests/run.js
-run sh -c 'for seed in 1 2 3; do LUCIOLE_SEED=$seed gjs -m tests/run.js --fuzz || exit 1; done'
+run sh -c 'for seed in 1 2 3; do LOUPIOTE_SEED=$seed gjs -m tests/run.js --fuzz || exit 1; done'
 for test in "cycle.sh 200" "openclose.sh 80" placement.sh race.sh history.sh search.sh files.sh degrade.sh timer.sh; do
     # shellcheck disable=SC2086
     run sh tests/shell/$test

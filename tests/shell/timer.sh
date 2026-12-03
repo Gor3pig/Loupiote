@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # The timers: one is started from the field, it is listed, it survives the extension being turned off
@@ -19,7 +19,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK" 2>/dev/null || { sleep 1; rm -rf "$WORK"; }' EXIT
 
 glib-compile-schemas "$ROOT/src/schemas"
-mkdir -p "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$WORK/data/luciole" "$WORK/services/dbus-1/services"
+mkdir -p "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$WORK/data/loupiote" "$WORK/services/dbus-1/services"
 ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
 cat >"$WORK/services/dbus-1/services/org.freedesktop.LocalSearch3.service" <<SERVICE
 [D-BUS Service]

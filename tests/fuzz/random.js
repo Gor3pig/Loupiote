@@ -1,13 +1,13 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Seeded random data for the fuzz tests. A failure prints its seed, so the exact
-// run can be replayed with LUCIOLE_SEED=<seed>.
+// run can be replayed with LOUPIOTE_SEED=<seed>.
 
 import GLib from 'gi://GLib';
 
-export const SEED = Number(GLib.getenv('LUCIOLE_SEED') ?? 12345);
-export const ITERATIONS = Number(GLib.getenv('LUCIOLE_FUZZ_ITERATIONS') ?? 3000);
+export const SEED = Number(GLib.getenv('LOUPIOTE_SEED') ?? 12345);
+export const ITERATIONS = Number(GLib.getenv('LOUPIOTE_FUZZ_ITERATIONS') ?? 3000);
 
 /** mulberry32: small, fast, good enough, and identical on every run. */
 export function createRandom(seed = SEED) {

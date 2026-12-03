@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {Frecency, MAX_ACTIVATIONS_PER_KEY, MAX_KEYS} from '../src/core/frecency.js';

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by capture.sh. Do not call directly.
 set -u
@@ -9,21 +9,21 @@ SCHEME=$2
 LOG_FILE=$3
 STATE=${4:-open}
 QUERY=${5:-}
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 . "$(dirname "$0")/lib.sh"
 
 start_shell "$LOG_FILE"
 wait_for_extension
 
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could not set the colour scheme"
-[ -z "${CAPTURE_OPACITY:-}" ] || gsettings set org.gnome.shell.extensions.luciole panel-opacity "$CAPTURE_OPACITY" || fail "could not set the opacity"
-[ "${CAPTURE_BLUR:-0}" != 1 ] || gsettings set org.gnome.shell.extensions.luciole background-blur true || fail "could not set the blur"
-[ -z "${CAPTURE_STRENGTH:-}" ] || gsettings set org.gnome.shell.extensions.luciole blur-strength "$CAPTURE_STRENGTH" || fail "could not set the strength of the blur"
-[ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.luciole theme "$CAPTURE_THEME" || fail "could not set the theme"
-[ -z "${CAPTURE_DETAILS:-}" ] || { gsettings set org.gnome.shell.extensions.luciole show-file-date "$CAPTURE_DETAILS" && gsettings set org.gnome.shell.extensions.luciole show-file-size "$CAPTURE_DETAILS"; } || fail "could not set the details"
+[ -z "${CAPTURE_OPACITY:-}" ] || gsettings set org.gnome.shell.extensions.loupiote panel-opacity "$CAPTURE_OPACITY" || fail "could not set the opacity"
+[ "${CAPTURE_BLUR:-0}" != 1 ] || gsettings set org.gnome.shell.extensions.loupiote background-blur true || fail "could not set the blur"
+[ -z "${CAPTURE_STRENGTH:-}" ] || gsettings set org.gnome.shell.extensions.loupiote blur-strength "$CAPTURE_STRENGTH" || fail "could not set the strength of the blur"
+[ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.loupiote theme "$CAPTURE_THEME" || fail "could not set the theme"
+[ -z "${CAPTURE_DETAILS:-}" ] || { gsettings set org.gnome.shell.extensions.loupiote show-file-date "$CAPTURE_DETAILS" && gsettings set org.gnome.shell.extensions.loupiote show-file-size "$CAPTURE_DETAILS"; } || fail "could not set the details"
 [ -z "${CAPTURE_ACCENT:-}" ] || gsettings set org.gnome.desktop.interface accent-color "$CAPTURE_ACCENT" || fail "could not set the accent colour"
-[ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.luciole max-results "$CAPTURE_MAX" || fail "could not set the number of results"
+[ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.loupiote max-results "$CAPTURE_MAX" || fail "could not set the number of results"
 if [ "${CAPTURE_PLAIN:-0}" = 1 ]; then
     gsettings set org.gnome.desktop.background picture-options none || fail "could not remove the wallpaper"
     gsettings set org.gnome.desktop.background primary-color "${CAPTURE_PLAIN_COLOR:-#3a5a8c}"
@@ -35,7 +35,7 @@ if [ -n "${CAPTURE_WALLPAPER:-}" ]; then
     gsettings set org.gnome.desktop.background picture-uri-dark "file://$CAPTURE_WALLPAPER"
     gsettings set org.gnome.desktop.background picture-options zoom
 fi
-[ -z "${CAPTURE_BACKDROP:-}" ] || gsettings set org.gnome.shell.extensions.luciole backdrop "$CAPTURE_BACKDROP" || fail "could not set the backdrop"
+[ -z "${CAPTURE_BACKDROP:-}" ] || gsettings set org.gnome.shell.extensions.loupiote backdrop "$CAPTURE_BACKDROP" || fail "could not set the backdrop"
 if [ "${CAPTURE_INDEX:-0}" = 1 ]; then
     start_index_service
 else
@@ -77,14 +77,14 @@ if [ -n "$PAGE" ]; then
     if [ "${CAPTURE_PREFS_ENTER:-0}" = 1 ]; then
         press Return
         sleep 1
-        echo "captured theme: $(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.luciole theme 2>/dev/null)"
+        echo "captured theme: $(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.loupiote theme 2>/dev/null)"
     fi
 fi
 
 if [ "$STATE" = open ]; then
     combo
     i=0
-    until grep -q '\[Luciole\] opened' "$LOG"; do
+    until grep -q '\[Loupiote\] opened' "$LOG"; do
         i=$((i + 1))
         [ "$i" -gt 100 ] && fail "the launcher did not open"
         sleep 0.05
@@ -124,7 +124,7 @@ if [ "${CAPTURE_HOVER:-0}" = 1 ]; then
     ROW=''
     n=0
     while [ -z "$ROW" ] && [ "$n" -lt 60 ]; do
-        ROW=$(actor_geometry 'luciole-row')
+        ROW=$(actor_geometry 'loupiote-row')
         [ -n "$ROW" ] || sleep 0.1
         n=$((n + 1))
     done
@@ -141,20 +141,20 @@ if [ "${CAPTURE_SCREEN:-0}" = 1 ]; then
     [ -n "$BAR" ] || fail "CAPTURE_SCREEN: the top bar was not found"
     CROP="0 $BAR 0 0"
 fi
-# CAPTURE_CROP=1: only the window shown (Luciole's, or its preferences), with the same margin of
+# CAPTURE_CROP=1: only the window shown (Loupiote's, or its preferences), with the same margin of
 # the desktop all around it, and never the top bar.
 [ "${CAPTURE_SCREEN:-0}" = 1 ] || CROP=""
 if [ "${CAPTURE_CROP:-0}" = 1 ]; then
     if [ -n "$PAGE" ]; then
-        set -- $(shell_eval "(function() { const w = global.get_window_actors().map(a => a.meta_window).find(m => (m.get_title() || '').includes('Luciole')); if (!w) return ''; const r = w.get_frame_rect(); return [r.x, r.y, r.width, r.height].join(' '); })()")
+        set -- $(shell_eval "(function() { const w = global.get_window_actors().map(a => a.meta_window).find(m => (m.get_title() || '').includes('Loupiote')); if (!w) return ''; const r = w.get_frame_rect(); return [r.x, r.y, r.width, r.height].join(' '); })()")
         [ "$#" = 4 ] || fail "CAPTURE_CROP: the preferences window was not found"
     else
-        set -- $(actor_geometry luciole-panel)
-        [ "$#" = 4 ] || fail "CAPTURE_CROP: the window of Luciole was not found"
+        set -- $(actor_geometry loupiote-panel)
+        [ "$#" = 4 ] || fail "CAPTURE_CROP: the window of Loupiote was not found"
         # Where things are on the screen, for whoever measures the picture.
         echo "captured geometry: panel $*; menu box $(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('popup-menu-content') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return [x, y, w, h].map(Math.round).join(' '); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")"
         # The menu of actions (GNOME's, over the window) may reach past it: the frame takes both.
-        MENU_BOX=$(actor_geometry luciole-context-menu)
+        MENU_BOX=$(actor_geometry loupiote-context-menu)
         if [ -n "$MENU_BOX" ]; then
             # shellcheck disable=SC2086
             set -- $(echo "$1 $2 $3 $4 $MENU_BOX" | awk '{ l = ($1 < $5 ? $1 : $5); t = ($2 < $6 ? $2 : $6);

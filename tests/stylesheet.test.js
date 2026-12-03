@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The shell loads stylesheet.css or stylesheet-dark.css depending on the
@@ -79,10 +79,10 @@ test('both stylesheets give the same sizes, spacing and fonts: only colours diff
     assert(compared > 20, `only ${compared} properties compared`);
 });
 
-test('every rule is scoped to the luciole- class prefix', () => {
+test('every rule is scoped to the loupiote- class prefix', () => {
     const light = parse(readSource('stylesheet.css'));
     for (const selector of Object.keys(light))
-        assert(selector.includes('.luciole-'), `unscoped selector: ${selector}`);
+        assert(selector.includes('.loupiote-'), `unscoped selector: ${selector}`);
 });
 
 function declared(css, selector, property) {
@@ -102,9 +102,9 @@ function declared(css, selector, property) {
 test('in both themes the window is not dimmed unless the backdrop option asks for it', () => {
     for (const name of ['stylesheet.css', 'stylesheet-dark.css']) {
         const css = readSource(name);
-        assertEquals(declared(css, '.luciole-overlay', 'background-color'), 'transparent', `${name}: default`);
-        assertEquals(declared(css, '.luciole-backdrop-light', 'background-color'), 'rgba(0, 0, 0, 0.22)', `${name}: light`);
-        assertEquals(declared(css, '.luciole-backdrop-standard', 'background-color'), 'rgba(0, 0, 0, 0.5)', `${name}: standard`);
+        assertEquals(declared(css, '.loupiote-overlay', 'background-color'), 'transparent', `${name}: default`);
+        assertEquals(declared(css, '.loupiote-backdrop-light', 'background-color'), 'rgba(0, 0, 0, 0.22)', `${name}: light`);
+        assertEquals(declared(css, '.loupiote-backdrop-standard', 'background-color'), 'rgba(0, 0, 0, 0.5)', `${name}: standard`);
     }
 });
 
@@ -118,11 +118,11 @@ test('the light stylesheet is also given under its own name, unchanged', () => {
 test('in every theme, a row under the pointer does not look chosen', () => {
     for (const name of ['stylesheet.css', 'stylesheet-light.css', 'stylesheet-dark.css']) {
         const css = readSource(name);
-        const hover = declared(css, '.luciole-row:hover', 'background-color');
-        const selected = declared(css, '.luciole-row:selected', 'background-color');
+        const hover = declared(css, '.loupiote-row:hover', 'background-color');
+        const selected = declared(css, '.loupiote-row:selected', 'background-color');
         assert(hover && selected, `${name}: both are set`);
         assert(hover !== selected, `${name}: the same tint for both`);
-        assert(css.indexOf('.luciole-row:selected') > css.indexOf('.luciole-row:hover'), `${name}: the chosen one must come last, to win under the pointer`);
+        assert(css.indexOf('.loupiote-row:selected') > css.indexOf('.loupiote-row:hover'), `${name}: the chosen one must come last, to win under the pointer`);
     }
 });
 
@@ -156,7 +156,7 @@ test('a theme stylesheet only restyles rules the launcher has, with properties i
             if (scoped.startsWith(`.${THEMED_MENU_CLASS} `))
                 continue;
             let selector;
-            if (scoped === `.luciole-overlay ${THEME_SCOPE}`)
+            if (scoped === `.loupiote-overlay ${THEME_SCOPE}`)
                 selector = THEME_SCOPE;
             else if (scoped.startsWith(`${THEME_SCOPE} `))
                 selector = scoped.slice(THEME_SCOPE.length + 1);
@@ -172,25 +172,25 @@ test('a theme stylesheet only restyles rules the launcher has, with properties i
 test('a fixed theme recolours everything the launcher colours, but the backdrop, the shadow and the tip', async () => {
     const {THEME_SCOPE, THEMES, themeStylesheet} = await import('../src/core/themes.js');
     const COLOURED = ['color', 'background-color', 'border', 'border-top'];
-    const SHARED = ['.luciole-overlay', '.luciole-backdrop-light', '.luciole-backdrop-standard'];
+    const SHARED = ['.loupiote-overlay', '.loupiote-backdrop-light', '.loupiote-backdrop-standard'];
     // Set to none, not a colour.
-    const COLOURLESS = ['.luciole-entry border'];
+    const COLOURLESS = ['.loupiote-entry border'];
     const own = parse(readSource('stylesheet-dark.css'));
     const wanted = [];
     for (const [selector, props] of Object.entries(own)) {
-        if (SHARED.includes(selector) || selector === '.luciole-tip')
+        if (SHARED.includes(selector) || selector === '.loupiote-tip')
             continue;
         for (const prop of props.filter(p => COLOURED.includes(p)))
             wanted.push(`${selector} ${prop}`);
     }
     for (const item of COLOURLESS)
         wanted.splice(wanted.indexOf(item), 1);
-    wanted.push('.luciole-entry:focus box-shadow');
+    wanted.push('.loupiote-entry:focus box-shadow');
     for (const t of THEMES) {
         const sheet = parse(themeStylesheet(t.colors));
         const got = new Set();
         for (const [scoped, props] of Object.entries(sheet)) {
-            const selector = scoped === `.luciole-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
+            const selector = scoped === `.loupiote-overlay ${THEME_SCOPE}` ? THEME_SCOPE : scoped.replace(`${THEME_SCOPE} `, '');
             for (const prop of props)
                 got.add(`${selector} ${prop}`);
         }

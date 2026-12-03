@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by race.sh. Do not call directly.
 set -u
@@ -14,7 +14,7 @@ wait_for_extension
 apps_only
 ext_call EnableExtension "$UUID" >/dev/null
 wait_ext_state "$STATE_ENABLED" || fail "extension not ENABLED (state=$(ext_state))"
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 start_keys
 # input_mode: the shell's action mode (Shell.ActionMode). A modal grab pushed and never popped
 # leaves it in POPUP mode.
@@ -33,11 +33,11 @@ POPUP_MODE=128 # Shell.ActionMode.POPUP, what the launcher's modal grab sets
 shell_eval "(function() { globalThis.testSettings = imports.gi.St.Settings.get(); Object.defineProperty(globalThis.testSettings, 'enable_animations', {get: () => true, configurable: true}); return 'ok'; })()" >/dev/null
 [ "$(shell_eval "String(imports.gi.St.Settings.get().enable_animations)")" = true ] || fail "animations are still off in the test shell"
 
-count() { grep -c "\[Luciole\] $1" "$LOG" || true; }
+count() { grep -c "\[Loupiote\] $1" "$LOG" || true; }
 
 # overlay_state: "<visible> <opacity>" of the launcher window, or "none" when it does not exist.
 overlay_state() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-overlay')) return String(a.visible) + ' ' + a.opacity; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-overlay')) return String(a.visible) + ' ' + a.opacity; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'"
 }
 
 # grab_state: who holds the keyboard and pointer grab: "none" or the style class of its actor.
@@ -48,14 +48,14 @@ grab_state() {
 # The height of the results list, sampled inside the shell every 8 ms (a call from here is too slow
 # to see a 120 ms animation). start_sampler, then do things, then read_samples.
 start_sampler() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-results-view')) return a; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return null; })(global.stage) && (function() { const find = a => (a.style_class || '').includes('luciole-results-view') ? a : a.get_children().map(find).find(Boolean); const view = find(global.stage); globalThis.heightSamples = []; globalThis.sampling = true; imports.gi.GLib.timeout_add(imports.gi.GLib.PRIORITY_DEFAULT, 8, () => { globalThis.heightSamples.push(Math.round(view.height)); return globalThis.sampling; }); return 'started'; })()" >/dev/null
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-results-view')) return a; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return null; })(global.stage) && (function() { const find = a => (a.style_class || '').includes('loupiote-results-view') ? a : a.get_children().map(find).find(Boolean); const view = find(global.stage); globalThis.heightSamples = []; globalThis.sampling = true; imports.gi.GLib.timeout_add(imports.gi.GLib.PRIORITY_DEFAULT, 8, () => { globalThis.heightSamples.push(Math.round(view.height)); return globalThis.sampling; }); return 'started'; })()" >/dev/null
 }
 read_samples() {
     shell_eval "globalThis.sampling = false; globalThis.heightSamples.join(' ')"
 }
 # list_state: "<height> <natural height> <has a fixed height>" of the results list.
 list_state() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-results-view')) return Math.round(a.height) + ' ' + Math.round(a.get_preferred_height(-1)[1]) + ' ' + a.natural_height_set; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-results-view')) return Math.round(a.height) + ' ' + Math.round(a.get_preferred_height(-1)[1]) + ' ' + a.natural_height_set; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 
 # settle: lets every animation end.
@@ -78,10 +78,10 @@ consistent() {
     case "$DIFF" in
         0) [ "$GRAB" = none ] || fail "$1: closed, but '$GRAB' still holds the grab"
            [ "$(input_mode)" != "$POPUP_MODE" ] || fail "$1: closed, but the shell is still in the modal popup mode (a grab was not released)" ;;
-        1) [ "$GRAB" = luciole-overlay ] || fail "$1: open, but the grab is held by '$GRAB'"
+        1) [ "$GRAB" = loupiote-overlay ] || fail "$1: open, but the grab is held by '$GRAB'"
            [ "$(input_mode)" = "$POPUP_MODE" ] || fail "$1: open, but the shell action mode is $(input_mode), not the modal popup mode" ;;
     esac
-    [ -z "$(log_errors 'JS ERROR|CRITICAL|\[Luciole\] .*error')" ] || fail "$1: errors in the log: $(log_errors 'JS ERROR|CRITICAL|\[Luciole\] .*error' | head -n 3)"
+    [ -z "$(log_errors 'JS ERROR|CRITICAL|\[Loupiote\] .*error')" ] || fail "$1: errors in the log: $(log_errors 'JS ERROR|CRITICAL|\[Loupiote\] .*error' | head -n 3)"
     echo "race: $1 -> $([ "$DIFF" = 1 ] && echo open || echo closed), consistent"
 }
 
@@ -170,7 +170,7 @@ done
 echo "race: height eased from $H1 to $H3 px through $BETWEEN in-between heights, ends exactly natural"
 escape; escape; settle
 
-gsettings set org.gnome.shell.extensions.luciole animations false || fail "could not turn the animations setting off"
+gsettings set org.gnome.shell.extensions.loupiote animations false || fail "could not turn the animations setting off"
 open_and_type
 start_sampler
 typed " be"
@@ -183,7 +183,7 @@ set -- $(list_state)
 [ "$1" = "$H3" ] && [ "$3" = false ] || fail "height: with the setting off the list is '$*'"
 echo "race: with the setting off, the height jumps (no in-between height)"
 escape; escape; settle
-gsettings set org.gnome.shell.extensions.luciole animations true || fail "could not turn the animations setting on"
+gsettings set org.gnome.shell.extensions.loupiote animations true || fail "could not turn the animations setting on"
 consistent "after the height tests"
 
 # 5. The extension disabled while the window animates, then enabled again.
@@ -195,7 +195,7 @@ ext_call DisableExtension "$UUID" >/dev/null
 wait_ext_state "$STATE_DISABLED" || fail "disabled while opening: the extension is not DISABLED (state=$(ext_state))"
 settle
 kill -0 "$SHELL_PID" 2>/dev/null || fail "disabled while opening: the shell died"
-[ "$(luciole_actors)" = 0 ] || fail "disabled while opening: actors left in the scene"
+[ "$(loupiote_actors)" = 0 ] || fail "disabled while opening: actors left in the scene"
 [ "$(input_mode)" != "$POPUP_MODE" ] || fail "disabled while opening: the shell is still in the modal popup mode"
 [ "$(grab_state)" = none ] || fail "disabled while opening: the grab is still held by '$(grab_state)'"
 [ -z "$(log_errors 'JS ERROR|CRITICAL')" ] || fail "disabled while opening: errors in the log: $(log_errors 'JS ERROR|CRITICAL' | head -n 3)"

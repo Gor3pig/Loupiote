@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Enables and disables the extension N times inside a private, headless
 # GNOME Shell, and checks its state, its log and its memory behaviour.
@@ -18,7 +18,7 @@ set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 CYCLES=${1:-100}
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 CONTROL=control@example.invalid
 # Allowed growth above the control, per measured cycle (after the warm-up, a quarter of the
 # cycles), of what the JavaScript heap keeps alive after a garbage collection. A reading of the
@@ -45,9 +45,9 @@ run() { # run <name> <uuid> <extensions dir>
 
 make_control_extension "$WORK/control-data" "$CONTROL"
 
-# Luciole, linked from the working tree.
-mkdir -p "$WORK/luciole-data/gnome-shell/extensions"
-ln -s "$ROOT/src" "$WORK/luciole-data/gnome-shell/extensions/$UUID"
+# Loupiote, linked from the working tree.
+mkdir -p "$WORK/loupiote-data/gnome-shell/extensions"
+ln -s "$ROOT/src" "$WORK/loupiote-data/gnome-shell/extensions/$UUID"
 
 # The pipeline in run() hides the exit status of the inner script, so each run
 # must have printed its own PASS line.
@@ -60,27 +60,27 @@ passed() {
 
 run control "$CONTROL" "$WORK/control-data"
 passed control
-run luciole "$UUID" "$WORK/luciole-data"
-passed luciole
+run loupiote "$UUID" "$WORK/loupiote-data"
+passed loupiote
 
 growth() { sed -n 's/^heap_growth=//p' "$WORK/$1.out" | tail -n 1; }
 CG=$(growth control)
-LG=$(growth luciole)
+LG=$(growth loupiote)
 if [ -z "$CG" ] || [ -z "$LG" ]; then
     echo "FAIL: heap growth could not be measured (need at least 8 cycles)"
     exit 1
 fi
 # A control whose heap shrank is no baseline to subtract. One that grew a lot (a busy machine) is
-# not a reason to forgive Luciole as much: at most MAX_CONTROL_CREDIT is taken off, so a real leak
+# not a reason to forgive Loupiote as much: at most MAX_CONTROL_CREDIT is taken off, so a real leak
 # cannot hide behind a noisy control (a quiet control grows by about 30 kB).
 MAX_CONTROL_CREDIT=100000
 [ "$CG" -lt 0 ] && CG=0
 [ "$CG" -gt "$MAX_CONTROL_CREDIT" ] && CG=$MAX_CONTROL_CREDIT
 EXTRA=$((LG - CG))
 echo
-echo "heap growth after warm-up: control ${CG} bytes, Luciole ${LG} bytes, extra ${EXTRA} bytes (limit ${MAX_EXTRA_BYTES} bytes)"
+echo "heap growth after warm-up: control ${CG} bytes, Loupiote ${LG} bytes, extra ${EXTRA} bytes (limit ${MAX_EXTRA_BYTES} bytes)"
 if [ "$EXTRA" -gt "$MAX_EXTRA_BYTES" ]; then
-    echo "FAIL: Luciole keeps more alive than the empty control"
+    echo "FAIL: Loupiote keeps more alive than the empty control"
     exit 1
 fi
 echo "PASS"

@@ -28,8 +28,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the backdrop setting is not applied",
-   "old": "this.#overlay.set_style_class_name(extra ? `luciole-overlay ${extra}` : 'luciole-overlay');",
-   "new": "this.#overlay.set_style_class_name('luciole-overlay');"
+   "old": "this.#overlay.set_style_class_name(extra ? `loupiote-overlay ${extra}` : 'loupiote-overlay');",
+   "new": "this.#overlay.set_style_class_name('loupiote-overlay');"
   },
   {
    "file": "src/extension.js",

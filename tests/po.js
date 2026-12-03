@@ -1,8 +1,8 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The texts of a translation file (src/po/<language>.po), so that a test can say what a session in
-// that language reads. Reads what the files hold: no plurals, no contexts (Luciole has none).
+// that language reads. Reads what the files hold: no plurals, no contexts (Loupiote has none).
 
 import Gio from 'gi://Gio';
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Takes a PNG screenshot of the open launcher inside a private, headless GNOME
 # Shell: no real desktop is captured.
@@ -22,13 +22,13 @@
 # CAPTURE_PLAIN=1 puts a plain background behind the window (no wallpaper), of CAPTURE_PLAIN_COLOR
 # if given (#rrggbb), so a screenshot can blend into a picture of that colour.
 # CAPTURE_MAX=<n> shows at most n results per source.
-# CAPTURE_CROP=1 keeps only the window shown (Luciole's or its preferences) with an even margin; the
+# CAPTURE_CROP=1 keeps only the window shown (Loupiote's or its preferences) with an even margin; the
 # preferences need a taller screen for it (TEST_MONITOR=1280x900).
 # CAPTURE_TABS=<n> presses Tab n times in the preferences, to scroll down the page; with
 # CAPTURE_PREFS_ENTER=1 it then presses Enter and prints the theme set.
 # CAPTURE_OPACITY=<60..100> lets the background through; CAPTURE_BLUR=1 blurs what shows through,
 # as much as CAPTURE_STRENGTH says (light, medium, strong).
-# CAPTURE_THEME=<id> sets Luciole's theme (gnome, gruvbox-dark... see src/core/themes.js).
+# CAPTURE_THEME=<id> sets Loupiote's theme (gnome, gruvbox-dark... see src/core/themes.js).
 # CAPTURE_DETAILS=true|false shows or hides the date and the size of the files (both settings at once).
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
 # CAPTURE_HOVER=1 rests the pointer on the first row (its tip, when its folder is cut short, shows).
@@ -45,14 +45,14 @@ case ${2:-light} in
     dark) SCHEME=prefer-dark ;;
     *) echo "unknown theme: $2 (use light or dark)" >&2; exit 2 ;;
 esac
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 
 WORK=$(mktemp -d)
 # A process of the test shell may still be writing there for a moment after it exits.
 trap 'rm -rf "$WORK" 2>/dev/null || { sleep 1; rm -rf "$WORK"; }' EXIT
 if [ -n "${CAPTURE_UP:-}" ]; then
-    mkdir -p "$WORK/data/luciole"
-    printf '{"version":1,"queries":["firefox","calculatrice","notes"]}' >"$WORK/data/luciole/queries.json"
+    mkdir -p "$WORK/data/loupiote"
+    printf '{"version":1,"queries":["firefox","calculatrice","notes"]}' >"$WORK/data/loupiote/queries.json"
 fi
 mkdir -p "$(dirname "$OUTPUT")" "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$WORK/services/dbus-1/services"
 # If a stand-in were late, the bus must not start the real indexer instead.
@@ -76,7 +76,7 @@ if [ "${CAPTURE_GNOME_APPS:-0}" = 1 ]; then
     done
 fi
 
-XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LUCIOLE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] || [ "${CAPTURE_SCREEN:-0}" = 1 ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" INDEX_REAL_FILE="${INDEX_REAL_FILE:-}" CAPTURE_CHORD_WAIT="${CAPTURE_CHORD_WAIT:-1}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
+XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LOUPIOTE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] || [ "${CAPTURE_SCREEN:-0}" = 1 ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" INDEX_REAL_FILE="${INDEX_REAL_FILE:-}" CAPTURE_CHORD_WAIT="${CAPTURE_CHORD_WAIT:-1}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
     GSETTINGS_SCHEMA_DIR="$ROOT/src/schemas" G_MESSAGES_DEBUG=all XDG_SESSION_TYPE=wayland \
     dbus-run-session -- sh "$ROOT/tests/shell/capture-inner.sh" "$OUTPUT" "$SCHEME" "$WORK/shell.log" "${3:-open}" "${4:-}" \
     >"$WORK/out.txt" 2>&1 || true

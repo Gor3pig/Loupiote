@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip, tipAnchor} from '../src/core/layout.js';
@@ -52,8 +52,8 @@ test('the layout never fails on an absurd height', () => {
 });
 
 test('the backdrop setting gives a style class, and nothing for none or anything unknown', () => {
-    assertEquals(backdropClass('light'), 'luciole-backdrop-light');
-    assertEquals(backdropClass('standard'), 'luciole-backdrop-standard');
+    assertEquals(backdropClass('light'), 'loupiote-backdrop-light');
+    assertEquals(backdropClass('standard'), 'loupiote-backdrop-standard');
     assertEquals(backdropClass('none'), null);
     for (const odd of ['', 'LIGHT', 'dark', 'standard ', undefined, null, 3, {}, ['light']])
         assertEquals(backdropClass(odd), null, `for ${JSON.stringify(odd)}`);

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by openclose.sh. Do not call directly.
 set -u
@@ -11,7 +11,7 @@ UUID=$4
 LOG_FILE=$5
 . "$(dirname "$0")/lib.sh"
 
-SCHEMA=org.gnome.shell.extensions.luciole
+SCHEMA=org.gnome.shell.extensions.loupiote
 # Budget for the synchronous part of opening the launcher (ms). The first open
 # builds the actors, so it is the slowest.
 OPEN_BUDGET_MS=50
@@ -30,7 +30,7 @@ if [ "$ENABLE" = 1 ]; then
 fi
 
 start_keys
-count() { grep -c "\[Luciole\] $1" "$LOG" || true; }
+count() { grep -c "\[Loupiote\] $1" "$LOG" || true; }
 wait_count() { # wait_count <message> <at least n>: polls for up to 5 s
     i=0
     while [ "$i" -lt 100 ]; do
@@ -120,11 +120,11 @@ if [ "$ENABLE" = 1 ]; then
     combo
     wait_count 'opened' $((OPENED + 1)) || fail "click inside: the launcher did not open"
     sleep 0.3
-    set -- $(actor_geometry luciole-panel)
+    set -- $(actor_geometry loupiote-panel)
     PANEL_X=$1
     PANEL_Y=$2
     PANEL_W=$3
-    set -- $(actor_geometry luciole-entry)
+    set -- $(actor_geometry loupiote-entry)
     ENTRY_X=$1
     ENTRY_Y=$2
     MARGIN_X=$((PANEL_X + (ENTRY_X - PANEL_X) / 2))
@@ -198,14 +198,14 @@ if [ "$ENABLE" = 1 ]; then
     OPENED=$(count opened)
     combo
     wait_count 'opened' $((OPENED + 1)) || fail "the launcher did not open before the disable test"
-    [ "$(luciole_actors)" -gt 0 ] || fail "the actor check is blind: no actor of the extension found while the launcher is open"
+    [ "$(loupiote_actors)" -gt 0 ] || fail "the actor check is blind: no actor of the extension found while the launcher is open"
     ext_call DisableExtension "$UUID" >/dev/null
     wait_ext_state "$STATE_DISABLED" || fail "disable while open: not DISABLED (state=$(ext_state))"
     OPENED=$(count opened)
     combo
     sleep 0.5
     [ "$(count opened)" = "$OPENED" ] || fail "the shortcut still works after the extension was disabled"
-    [ "$(luciole_actors)" = 0 ] || fail "disable: actors of the extension are still in the scene ($(luciole_actors))"
+    [ "$(loupiote_actors)" = 0 ] || fail "disable: actors of the extension are still in the scene ($(loupiote_actors))"
     echo "disable while open: clean, the shortcut is freed, no actor is left in the scene"
     ext_call EnableExtension "$UUID" >/dev/null
     wait_ext_state "$STATE_ENABLED" || fail "re-enable: not ENABLED (state=$(ext_state))"
@@ -218,9 +218,9 @@ if [ "$ENABLE" = 1 ]; then
     # The style follows the session while it runs: dark, light, then dark again (the shell reloads
     # an extension's stylesheet only if its name says which style it is for).
     panel_bg() {
-        shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-panel')) { const c = a.get_theme_node().get_background_color(); return (c.red + c.green + c.blue > 382 ? 'light' : 'dark') + ' ' + [c.red, c.green, c.blue, c.alpha].join(','); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-panel')) { const c = a.get_theme_node().get_background_color(); return (c.red + c.green + c.blue > 382 ? 'light' : 'dark') + ' ' + [c.red, c.green, c.blue, c.alpha].join(','); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
     }
-    style_now() { # style_now <color-scheme>: the style Luciole's window shows under it
+    style_now() { # style_now <color-scheme>: the style Loupiote's window shows under it
         gsettings set org.gnome.desktop.interface color-scheme "$1" >/dev/null 2>&1
         sleep 0.8
         OPENED=$(count opened)
@@ -243,10 +243,10 @@ if [ "$ENABLE" = 1 ]; then
     # sheet for that accent and style, which must win over the launcher's own stylesheet, reloaded
     # by the shell when the style changes.
     field_outline() {
-        shell_eval "(function find(a) { if ((a.style_class || '').split(' ').includes('luciole-entry') && a.mapped) { const s = a.get_theme_node().get_box_shadow(); if (!s) return 'none'; const c = s.color; return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+        shell_eval "(function find(a) { if ((a.style_class || '').split(' ').includes('loupiote-entry') && a.mapped) { const s = a.get_theme_node().get_box_shadow(); if (!s) return 'none'; const c = s.color; return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
     }
     sheet_outline() { # sheet_outline <accent> <dark|light>: the outline colour the generated sheet sets
-        sed -n 's/^\.luciole-panel \.luciole-entry:focus { box-shadow: inset 0 0 0 2px \(#[0-9a-f]*\);.*/\1/p' "$(dirname "$0")/../../src/themes/gnome-$1-$2.css"
+        sed -n 's/^\.loupiote-panel \.loupiote-entry:focus { box-shadow: inset 0 0 0 2px \(#[0-9a-f]*\);.*/\1/p' "$(dirname "$0")/../../src/themes/gnome-$1-$2.css"
     }
     accent_now() { # accent_now <accent> <color-scheme>: the field's outline under them
         gsettings set org.gnome.desktop.interface accent-color "$1" >/dev/null 2>&1
@@ -275,7 +275,7 @@ if [ "$ENABLE" = 1 ]; then
 
     # A fixed theme replaces the window's colours at once, and the GNOME theme comes back as it was.
     theme_now() { # theme_now <theme>: the window's background under it
-        gsettings set org.gnome.shell.extensions.luciole theme "$1" >/dev/null 2>&1
+        gsettings set org.gnome.shell.extensions.loupiote theme "$1" >/dev/null 2>&1
         sleep 0.5
         OPENED=$(count opened)
         combo
@@ -292,18 +292,18 @@ if [ "$ENABLE" = 1 ]; then
     T1=$(theme_now gruvbox-dark); [ "$T1" = "dark 40,40,40,255" ] || fail "theme: Gruvbox dark gave '$T1', expected the background #282828"
     T2=$(theme_now catppuccin-latte); [ "$T2" = "light 239,241,245,255" ] || fail "theme: Catppuccin Latte gave '$T2', expected the background #eff1f5 (even in GNOME's dark style)"
     T3=$(theme_now gnome); [ "$T3" = "$GNOME_BG" ] || fail "theme: back to GNOME gave '$T3', expected '$GNOME_BG' as before"
-    gsettings reset org.gnome.shell.extensions.luciole theme >/dev/null 2>&1
+    gsettings reset org.gnome.shell.extensions.loupiote theme >/dev/null 2>&1
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
     echo "theme: a fixed theme recolours the window while the session runs, and GNOME's comes back as it was"
 
     # Transparency: only the background is let through; the blur is there while the window is open,
     # and only when something shows through (the blur and what ends it: two effects, none after).
     panel_blur() {
-        shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-panel')) { const e = a.get_effect('luciole-blur'); const n = a.get_effects().length; return e ? 'blur' + Math.round(e.radius) + (n === 2 ? '' : '+' + n + 'effects') : n === 0 ? 'none' : n + 'effects'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-panel')) { const e = a.get_effect('loupiote-blur'); const n = a.get_effects().length; return e ? 'blur' + Math.round(e.radius) + (n === 2 ? '' : '+' + n + 'effects') : n === 0 ? 'none' : n + 'effects'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
     }
     look_now() { # look_now <opacity> <blur>: "<background> <blur>" while open, then the blur once closed
-        gsettings set org.gnome.shell.extensions.luciole panel-opacity "$1" >/dev/null 2>&1
-        gsettings set org.gnome.shell.extensions.luciole background-blur "$2" >/dev/null 2>&1
+        gsettings set org.gnome.shell.extensions.loupiote panel-opacity "$1" >/dev/null 2>&1
+        gsettings set org.gnome.shell.extensions.loupiote background-blur "$2" >/dev/null 2>&1
         sleep 0.3
         OPENED=$(count opened)
         combo
@@ -311,7 +311,7 @@ if [ "$ENABLE" = 1 ]; then
         sleep 0.3
         LOOK="$(panel_bg) $(panel_blur)"
         # (look_now runs in a subshell: what the screen shows at the corner goes through a file.)
-        corner_look luciole-panel >"$LOG.corner"
+        corner_look loupiote-panel >"$LOG.corner"
         CLOSED=$(count closed)
         escape
         wait_count 'closed' $((CLOSED + 1)) || fail "transparency: the launcher did not close"
@@ -326,24 +326,24 @@ if [ "$ENABLE" = 1 ]; then
     L2=$(look_now 75 true); case "$L2" in "dark 42,42,45,19"[12]" blur30 none") ;; *) false ;; esac || fail "transparency: at 75 % with the blur got '$L2' (medium blur, 30, expected; it must go when the window closes)"
     CORNER=$(cat "$LOG.corner")
     corner_blurred "$CORNER" "$SHARP" || fail "transparency: with the blur, the screen at the window's corner shows '$CORNER' (dot, bar, beside, plain; '$SHARP' without blur): the bar should be smoothed away inside the window, the dot outside its rounded corner as sharp as without blur, and the plain place unchanged"
-    gsettings set org.gnome.shell.extensions.luciole blur-strength strong
+    gsettings set org.gnome.shell.extensions.loupiote blur-strength strong
     L4=$(look_now 75 true); case "$L4" in *" blur40 none") ;; *) false ;; esac || fail "transparency: the strong blur gave '$L4', expected a radius of 40"
-    gsettings set org.gnome.shell.extensions.luciole blur-strength light
+    gsettings set org.gnome.shell.extensions.loupiote blur-strength light
     L5=$(look_now 75 true); case "$L5" in *" blur15 none") ;; *) false ;; esac || fail "transparency: the light blur gave '$L5', expected a radius of 15"
-    gsettings reset org.gnome.shell.extensions.luciole blur-strength
+    gsettings reset org.gnome.shell.extensions.loupiote blur-strength
     L3=$(look_now 100 true); [ "$L3" = "dark 42,42,45,255 none none" ] || fail "transparency: fully opaque, the blur must not be used (got '$L3')"
-    gsettings reset org.gnome.shell.extensions.luciole panel-opacity
-    gsettings reset org.gnome.shell.extensions.luciole background-blur
+    gsettings reset org.gnome.shell.extensions.loupiote panel-opacity
+    gsettings reset org.gnome.shell.extensions.loupiote background-blur
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
     echo "transparency: the background is let through, the blur at the strength chosen, inside the rounded outline, only while open and only when something shows"
 
-    # The magnifier in the top bar: a click opens Luciole, a right click its menu, whose first entry
-    # opens Luciole too; the setting shows or hides it at once.
+    # The magnifier in the top bar: a click opens Loupiote, a right click its menu, whose first entry
+    # opens Loupiote too; the setting shows or hides it at once.
     top_bar_button() { # "<x> <y>" of its centre, or "none"
-        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-top-bar-button') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
     }
     top_bar_menu() { # "open" or "closed"
-        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button')) return a.menu.isOpen ? 'open' : 'closed'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-top-bar-button')) return a.menu.isOpen ? 'open' : 'closed'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage) || 'none'"
     }
     WHERE=$(top_bar_button)
     [ "$WHERE" != none ] || fail "top bar: the magnifier is not shown by default"
@@ -352,11 +352,11 @@ if [ "$ENABLE" = 1 ]; then
     pointer "$1" "$2"
     sleep 0.2
     click
-    wait_count 'opened' $((OPENED + 1)) || fail "top bar: a click on the magnifier did not open Luciole"
+    wait_count 'opened' $((OPENED + 1)) || fail "top bar: a click on the magnifier did not open Loupiote"
     [ "$(top_bar_menu)" = closed ] || fail "top bar: a left click opened the menu as well"
     CLOSED=$(count closed)
     escape
-    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Luciole did not close"
+    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Loupiote did not close"
     sleep 0.3
     set -- $(top_bar_button)
     OPENED=$(count opened)
@@ -365,38 +365,38 @@ if [ "$ENABLE" = 1 ]; then
     send rclick
     sleep 0.4
     [ "$(top_bar_menu)" = open ] || fail "top bar: a right click did not show the menu"
-    [ "$(count opened)" = "$OPENED" ] || fail "top bar: a right click opened Luciole instead of only the menu"
-    # The first entry says the shortcut that opens Luciole.
-    MENU_TEXTS=$(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-top-bar-button')) { const t = []; (function g(b) { if (b.text !== undefined && b.text !== null && b.text !== '') t.push(b.text); b.get_children().forEach(g); })(a.menu.box); return t.join('|'); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
+    [ "$(count opened)" = "$OPENED" ] || fail "top bar: a right click opened Loupiote instead of only the menu"
+    # The first entry says the shortcut that opens Loupiote.
+    MENU_TEXTS=$(shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-top-bar-button')) { const t = []; (function g(b) { if (b.text !== undefined && b.text !== null && b.text !== '') t.push(b.text); b.get_children().forEach(g); })(a.menu.box); return t.join('|'); } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)")
     case "$MENU_TEXTS" in *"Ctrl+Alt+"*) ;; *) fail "top bar: the menu does not show the shortcut ('$MENU_TEXTS')" ;; esac
     case "$MENU_TEXTS" in *"Guide d’utilisation"*) ;; *) fail "top bar: the menu has no entry for the user guide ('$MENU_TEXTS')" ;; esac
     press Down
     press Return
-    wait_count 'opened' $((OPENED + 1)) || fail "top bar: Open Luciole in the menu did not open it"
+    wait_count 'opened' $((OPENED + 1)) || fail "top bar: Open Loupiote in the menu did not open it"
     CLOSED=$(count closed)
     escape
-    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Luciole did not close after the menu"
-    gsettings set org.gnome.shell.extensions.luciole show-indicator false
+    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Loupiote did not close after the menu"
+    gsettings set org.gnome.shell.extensions.loupiote show-indicator false
     sleep 0.5
     [ "$(top_bar_button)" = none ] || fail "top bar: the magnifier is still there with the setting off"
-    gsettings set org.gnome.shell.extensions.luciole show-indicator true
+    gsettings set org.gnome.shell.extensions.loupiote show-indicator true
     sleep 0.5
     [ "$(top_bar_button)" != none ] || fail "top bar: the magnifier did not come back with the setting on"
-    gsettings reset org.gnome.shell.extensions.luciole show-indicator
-    echo "top bar: a click opens Luciole, a right click its menu, which opens it too; the setting shows and hides it at once"
+    gsettings reset org.gnome.shell.extensions.loupiote show-indicator
+    echo "top bar: a click opens Loupiote, a right click its menu, which opens it too; the setting shows and hides it at once"
     # Taken away and put back five times, the magnifier leaves nothing behind: the shell keeps a
     # link to the menu of each button in the top bar (its signal tracker), undone for ours.
     n=0
     while [ "$n" -lt 5 ]; do
-        gsettings set org.gnome.shell.extensions.luciole show-indicator false
+        gsettings set org.gnome.shell.extensions.loupiote show-indicator false
         sleep 0.2
-        gsettings set org.gnome.shell.extensions.luciole show-indicator true
+        gsettings set org.gnome.shell.extensions.loupiote show-indicator true
         sleep 0.2
         n=$((n + 1))
     done
-    shell_eval "import('resource:///org/gnome/shell/misc/signalTracker.js').then(m => { globalThis.lucioleTrackers = [...m.debugGetSignalTrackers().keys()].filter(owner => (owner?.sourceActor?.style_class ?? '').includes('luciole-top-bar-button')).length; }); 'asked'" >/dev/null
+    shell_eval "import('resource:///org/gnome/shell/misc/signalTracker.js').then(m => { globalThis.loupioteTrackers = [...m.debugGetSignalTrackers().keys()].filter(owner => (owner?.sourceActor?.style_class ?? '').includes('loupiote-top-bar-button')).length; }); 'asked'" >/dev/null
     sleep 0.5
-    TRACKED=$(shell_eval "String(globalThis.lucioleTrackers)")
+    TRACKED=$(shell_eval "String(globalThis.loupioteTrackers)")
     [ "$TRACKED" = 1 ] || fail "top bar: the shell still holds the menus of magnifiers taken away ($TRACKED links, 1 expected)"
     echo "top bar: a magnifier taken away and put back five times leaves nothing behind"
 

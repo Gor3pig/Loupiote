@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {createLogger} from '../src/core/log.js';
@@ -23,7 +23,7 @@ test('debug messages are silent unless debug is enabled', () => {
     log.debug('hidden');
     debug = true;
     log.debug('shown');
-    assertEquals(sink.lines, ['debug:[Luciole] shown']);
+    assertEquals(sink.lines, ['debug:[Loupiote] shown']);
 });
 
 test('a throwing isDebug counts as disabled', () => {
@@ -43,8 +43,8 @@ test('warn and error carry the prefix; error appends the cause', () => {
     const log = createLogger({sink});
     log.warn('careful');
     log.error('failed', new Error('why'));
-    assertEquals(sink.lines[0], 'warn:[Luciole] careful');
-    assert(sink.lines[1].startsWith('error:[Luciole] failed: why'), sink.lines[1]);
+    assertEquals(sink.lines[0], 'warn:[Loupiote] careful');
+    assert(sink.lines[1].startsWith('error:[Loupiote] failed: why'), sink.lines[1]);
 });
 
 test('guard returns the result when nothing throws', () => {

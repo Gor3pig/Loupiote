@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # File results through the whole stack: a stand-in index published on the test
 # bus under LocalSearch's name, the real provider, the real window.
@@ -12,7 +12,7 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 
 WORK=$(mktemp -d)
 # A process of the test shell may still be writing there for a moment after it exits.
@@ -23,7 +23,7 @@ mkdir -p "$WORK/config/glib-2.0/settings" "$WORK/data/gnome-shell/extensions" "$
     "$WORK/services/dbus-1/services"
 ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
 
-cat >"$WORK/data/applications/luciole-test-facture.desktop" <<DESKTOP
+cat >"$WORK/data/applications/loupiote-test-facture.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Facture Express
@@ -35,11 +35,11 @@ Name=Nouvelle fenetre de test
 Exec=true
 DESKTOP
 # A Settings panel of our own (the name pattern is the real panels'): opening it must run this.
-cat >"$WORK/data/applications/gnome-luciole-test-panel.desktop" <<DESKTOP
+cat >"$WORK/data/applications/gnome-loupiote-test-panel.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Panneau Luciole de test
-Keywords=lucioletest;
+Name=Panneau Loupiote de test
+Keywords=loupiotetest;
 Exec=touch $WORK/panel-ran
 NoDisplay=true
 DESKTOP
@@ -69,12 +69,12 @@ Exec=ptyxis
 Categories=System;TerminalEmulator;
 X-TerminalArgDir=--working-directory=
 DESKTOP
-cp "$WORK/bin/ptyxis" "$WORK/bin/lucioleterm"
-cat >"$WORK/data/applications/luciole-test-terminal.desktop" <<DESKTOP
+cp "$WORK/bin/ptyxis" "$WORK/bin/loupioteterm"
+cat >"$WORK/data/applications/loupiote-test-terminal.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Terminal de test
-Exec=lucioleterm %U
+Exec=loupioteterm %U
 Categories=System;TerminalEmulator;
 X-TerminalArgDir=-d
 DESKTOP
@@ -108,5 +108,5 @@ SHELL_EXTRA_ARGS=--unsafe-mode XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK
 # Set KEEP_OUTPUT=<file> to keep the whole output for debugging.
 [ -z "${KEEP_OUTPUT:-}" ] || { cp "$WORK/out.txt" "$KEEP_OUTPUT"; cp "$WORK/shell.log" "$KEEP_OUTPUT.shell.log"; }
 
-grep -E '^(ok:|FAIL|PASS|preview|keystroke to|log lines|----)|\[Luciole\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Luciole\] (perf|results|apps index|opened|closed|enabled|search ready)' || true
+grep -E '^(ok:|FAIL|PASS|preview|keystroke to|log lines|----)|\[Loupiote\]|JS ERROR|CRITICAL' "$WORK/out.txt" | grep -vE 'DEBUG.*\[Loupiote\] (perf|results|apps index|opened|closed|enabled|search ready)' || true
 grep -q '^PASS$' "$WORK/out.txt"

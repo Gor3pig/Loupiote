@@ -1,10 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {helpUrl} from '../src/core/help-url.js';
 import {assertEquals, test} from './harness.js';
 
-const BASE = 'https://github.com/Gor3pig/Luciole/blob/main/docs/help';
+const BASE = 'https://github.com/Gor3pig/Loupiote/blob/main/docs/help';
 
 test('help: a French desktop opens the French guide', () => {
     assertEquals(helpUrl(['fr_FR.UTF-8', 'fr_FR', 'fr', 'C']), `${BASE}/fr/README.md`);

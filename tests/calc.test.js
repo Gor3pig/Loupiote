@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {evaluateQuery, formatNumber, MAX_DEPTH, MAX_INPUT, MAX_TOKENS} from '../src/core/calc.js';

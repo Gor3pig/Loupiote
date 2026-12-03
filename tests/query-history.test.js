@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {HistoryCursor, MAX_QUERIES, MAX_QUERY_CHARS, QueryHistory} from '../src/core/query-history.js';

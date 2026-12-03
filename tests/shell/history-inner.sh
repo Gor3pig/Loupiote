@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by history.sh. Do not call directly.
 set -u
@@ -10,9 +10,9 @@ UUID=$3
 MODE=$4
 . "$(dirname "$0")/lib.sh"
 
-SCHEMA=org.gnome.shell.extensions.luciole
-QUERIES_FILE="$WORK/data/luciole/queries.json"
-CHOICES_FILE="$WORK/data/luciole/choices.json"
+SCHEMA=org.gnome.shell.extensions.loupiote
+QUERIES_FILE="$WORK/data/loupiote/queries.json"
+CHOICES_FILE="$WORK/data/loupiote/choices.json"
 
 start_shell "$LOG_FILE"
 wait_for_extension
@@ -22,7 +22,7 @@ wait_ext_state "$STATE_ENABLED" || fail "extension not ENABLED (state=$(ext_stat
 gsettings set "$SCHEMA" debug-timings true || fail "could not set debug-timings"
 start_keys
 
-count() { grep -c "\[Luciole\] $1" "$LOG" || true; }
+count() { grep -c "\[Loupiote\] $1" "$LOG" || true; }
 wait_count() {
     i=0
     while [ "$i" -lt 100 ]; do
@@ -48,11 +48,11 @@ close_launcher() {
 }
 # field_text: what the search field holds.
 field_text() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-entry') && a.get_text) return a.get_text() || '-'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || '-'"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-entry') && a.get_text) return a.get_text() || '-'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || '-'"
 }
 # hint_state: "shown <text>" or "hidden" for the note that says which remembered search is on screen.
 hint_state() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-history-hint')) return a.visible ? 'shown ' + a.get_text() : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-history-hint')) return a.visible ? 'shown ' + a.get_text() : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 # expect <what> <field text> <hint>: the field and the hint are what they should be.
 expect() {
@@ -70,10 +70,10 @@ expect() {
 }
 # type_label: the type of file shown in the field ("PDF"), or "hidden".
 type_label() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-type-chip')) return a.visible ? a.get_text() : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'hidden'"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-type-chip')) return a.visible ? a.get_text() : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'hidden'"
 }
 # last_query: the query of the latest results.
-last_query() { grep -F '[Luciole] results:' "$LOG" | tail -n 1 | sed 's/.* query=//'; }
+last_query() { grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | sed 's/.* query=//'; }
 queries_in_file() {
     sleep 0.3
     sed -n 's/.*"queries":\[\([^]]*\)\].*/\1/p' "$QUERIES_FILE" 2>/dev/null
@@ -83,20 +83,20 @@ case "$MODE" in
 recent)
     open_launcher
     sleep 0.4
-    last_selected() { grep -F '[Luciole] selected: ' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
-    grep -F '[Luciole] results:' "$LOG" | tail -n 1 | grep -qE 'results: 3 first=Zquok Ant query=$' ||
-        fail "recent: the empty field should list the three recent applications ($(grep -F '[Luciole] results:' "$LOG" | tail -n 1))"
+    last_selected() { grep -F '[Loupiote] selected: ' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
+    grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | grep -qE 'results: 3 first=Zquok Ant query=$' ||
+        fail "recent: the empty field should list the three recent applications ($(grep -F '[Loupiote] results:' "$LOG" | tail -n 1))"
     press Down
     press Down
     sleep 0.3
-    [ "$(last_selected)" = apps:luciole-test-zquok-Cat.desktop ] || fail "recent: two down arrows should reach the third ('$(last_selected)')"
+    [ "$(last_selected)" = apps:loupiote-test-zquok-Cat.desktop ] || fail "recent: two down arrows should reach the third ('$(last_selected)')"
     press Up
     sleep 0.3
-    [ "$(last_selected)" = apps:luciole-test-zquok-Bee.desktop ] || fail "recent: the up arrow should go back up the list ('$(last_selected)')"
+    [ "$(last_selected)" = apps:loupiote-test-zquok-Bee.desktop ] || fail "recent: the up arrow should go back up the list ('$(last_selected)')"
     [ "$(field_text)" = - ] || fail "recent: the up arrow brought a search back ('$(field_text)') instead of moving up the list"
     press Up
     sleep 0.3
-    [ "$(last_selected)" = apps:luciole-test-zquok-Ant.desktop ] && [ "$(field_text)" = - ] || fail "recent: the second up arrow should reach the first ('$(last_selected)', '$(field_text)')"
+    [ "$(last_selected)" = apps:loupiote-test-zquok-Ant.desktop ] && [ "$(field_text)" = - ] || fail "recent: the second up arrow should reach the first ('$(last_selected)', '$(field_text)')"
     press Up
     expect "up at the top of the list" firefox "1 3"
     echo "history: in the list of recent items the up arrow goes up first, then brings searches back"
@@ -247,5 +247,5 @@ learn)
 esac
 
 kill -0 "$SHELL_PID" 2>/dev/null || fail "the shell died"
-[ -z "$(log_errors 'JS ERROR|CRITICAL|\[Luciole\] .*error')" ] || fail "errors in the log: $(log_errors 'JS ERROR|CRITICAL|\[Luciole\] .*error' | head -n 6)"
+[ -z "$(log_errors 'JS ERROR|CRITICAL|\[Loupiote\] .*error')" ] || fail "errors in the log: $(log_errors 'JS ERROR|CRITICAL|\[Loupiote\] .*error' | head -n 6)"
 echo "PASS"

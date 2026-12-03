@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // What extensions.gnome.org checks in metadata.json, kept true by a test.
@@ -16,7 +16,7 @@ function metadata() {
 test('the description says when the clipboard is written, as extensions.gnome.org requires', () => {
     const {description} = metadata();
     assert(/clipboard/i.test(description), 'the clipboard is not mentioned');
-    // Every way Luciole writes to it is named.
+    // Every way Loupiote writes to it is named.
     for (const way of ['Enter on a calculation', 'Ctrl+C copies the chosen file or folder', "a file's path or name"])
         assert(description.includes(way), `the description does not say "${way}"`);
     assert(description.length < 800, 'a reasonable length');
@@ -24,7 +24,7 @@ test('the description says when the clipboard is written, as extensions.gnome.or
 
 test('metadata.json holds what extensions.gnome.org expects, and nothing it sets itself', () => {
     const data = metadata();
-    assertEquals(data.uuid, 'luciole@gor3pig.github.io');
+    assertEquals(data.uuid, 'loupiote@gor3pig.github.io');
     assert(/^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$/.test(data.uuid), 'uuid form');
     assert(!('version' in data), 'version is set by extensions.gnome.org');
     assert(/^(?!^[. ]+$)[a-zA-Z0-9 .]{1,16}$/.test(data['version-name']), 'version-name form');

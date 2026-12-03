@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The sentences of a corpus put to the calculator source, and its answers compared with the
@@ -10,7 +10,7 @@ import GLib from 'gi://GLib';
 
 import {CalcProvider} from '../src/providers/calc.js';
 
-/** The calculations Luciole answers so far: the others in a corpus are counted apart. */
+/** The calculations Loupiote answers so far: the others in a corpus are counted apart. */
 export const READY = Object.freeze([
     'ecart-heures', 'ecart-dates', 'heure-plus-duree', 'somme-durees', 'jour-semaine', 'numero-semaine', 'date-plus-duree',
     'anciennete', 'heures-decimales', 'temps-restant', 'jours-ouvres', 'feries', 'pourcentage-durees',

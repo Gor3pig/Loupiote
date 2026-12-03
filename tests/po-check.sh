@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # Every translation file must compile and leave nothing untranslated or fuzzy, and the template
@@ -27,12 +27,12 @@ A=$(mktemp)
 B=$(mktemp)
 trap 'rm -f "$TMP" "$A" "$B"' EXIT
 xgettext --from-code=UTF-8 --language=JavaScript --keyword=_ --add-comments=Translators \
-    --add-location=file --package-name=luciole --msgid-bugs-address= -o "$TMP" \
+    --add-location=file --package-name=loupiote --msgid-bugs-address= -o "$TMP" \
     $(find src -name '*.js' -not -path 'src/locale/*' | sort) 2>/dev/null
 grep -v '^"POT-Creation-Date' "$TMP" >"$A"
-grep -v '^"POT-Creation-Date' src/po/luciole.pot >"$B"
+grep -v '^"POT-Creation-Date' src/po/loupiote.pot >"$B"
 if ! diff -q "$A" "$B" >/dev/null 2>&1; then
-    echo "FAIL: src/po/luciole.pot is out of date: run make po"
+    echo "FAIL: src/po/loupiote.pot is out of date: run make po"
     fail=1
 fi
 exit "$fail"

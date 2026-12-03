@@ -142,8 +142,8 @@
   {
    "file": "src/stylesheet-dark.css",
    "label": "a row's icon touches its text",
-   "old": ".luciole-row-content {\n    spacing: 12px;",
-   "new": ".luciole-row-content {\n    spacing: 0;",
+   "old": ".loupiote-row-content {\n    spacing: 12px;",
+   "new": ".loupiote-row-content {\n    spacing: 0;",
    "command": [
     "env",
     "FILES_PARTS=basics",

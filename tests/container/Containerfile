@@ -1,7 +1,7 @@
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-# GNOME Shell 50 (Fedora 44) for running the tests of Luciole on the older supported version.
+# GNOME Shell 50 (Fedora 44) for running the tests of Loupiote on the older supported version.
 # Built and used by tests/container/run.sh; nothing is installed on the host.
 FROM registry.fedoraproject.org/fedora:44
 

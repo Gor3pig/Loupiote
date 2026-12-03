@@ -1,22 +1,22 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by files.sh. Do not call directly.
 set -u
 
 WORK=$1
 LOG_FILE=$2
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 . "$(dirname "$0")/lib.sh"
 # Budget for the time from a keystroke to the file results being shown (ms), in this VM.
 FILES_BUDGET_MS=400
 
-# The test shell starts in the overview and this test leaves it there: Luciole is used over the
+# The test shell starts in the overview and this test leaves it there: Loupiote is used over the
 # overview, which is also what a preview must cope with (the keyboard must go to its window).
 start_shell "$LOG_FILE"
 start_index_service
 wait_for_extension
-gsettings set org.gnome.shell.extensions.luciole debug-timings true || fail "could not set debug-timings"
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
 # GNOME offers Log Out only with several accounts or sessions, or when this asks it to: the test
 # must not depend on the accounts of the machine it runs on.
 gsettings set org.gnome.shell always-show-log-out true || fail "could not show Log Out"
@@ -45,69 +45,69 @@ clear_entry() {
 
 # chip_info: "<number of chips> <index of the checked one>" ("hidden" when the row is not shown).
 chip_info() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-chips')) { const k = a.get_children(); return a.visible ? k.length + ' ' + k.findIndex(c => c.checked) : 'hidden'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-chips')) { const k = a.get_children(); return a.visible ? k.length + ' ' + k.findIndex(c => c.checked) : 'hidden'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 # chip_center <index>: where to click to hit that chip.
 chip_center() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-chips')) { const c = a.get_children()[$1]; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-chips')) { const c = a.get_children()[$1]; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 empty_hint_shown() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-empty-hint')) return String(a.visible); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-empty-hint')) return String(a.visible); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 help_text() {
-    shell_eval "(function() { let bar = null; (function w(a) { if (bar) return; if ((a.style_class || '') === 'luciole-help-bar') { bar = a; return; } a.get_children().forEach(w); })(global.stage); if (!bar || !bar.visible || !bar.mapped) return 'hidden'; return bar.get_children().filter(p => p.get_n_children() > 0).map(p => p.get_children().map(l => l.text).join(' ')).join(' · '); })()"
+    shell_eval "(function() { let bar = null; (function w(a) { if (bar) return; if ((a.style_class || '') === 'loupiote-help-bar') { bar = a; return; } a.get_children().forEach(w); })(global.stage); if (!bar || !bar.visible || !bar.mapped) return 'hidden'; return bar.get_children().filter(p => p.get_n_children() > 0).map(p => p.get_children().map(l => l.text).join(' ')).join(' · '); })()"
 }
 empty_hint_text() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-empty-hint')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-empty-hint')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 # wait_last <regex>: the most recent "results:" line of the log matches it (polls for 4 s).
 wait_last() {
     i=0
     while [ "$i" -lt 80 ]; do
-        grep -F '[Luciole] results:' "$LOG" | tail -n 1 | grep -qE "$1" && return 0
+        grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | grep -qE "$1" && return 0
         sleep 0.05
         i=$((i + 1))
     done
     return 1
 }
-last_results() { grep -F '[Luciole] results:' "$LOG" | tail -n 1 | sed 's/.*results: //'; }
+last_results() { grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | sed 's/.*results: //'; }
 # The menu of actions is GNOME's own (a popup menu over the window).
 # menu_state: "hidden", or "<number of actions> <index highlighted> <labels>".
 menu_state() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'hidden'; const rows = m._getMenuItems().filter(i => i.reactive && i.label); const f = global.stage.key_focus; return rows.length + ' ' + rows.findIndex(i => f && (i === f || i.contains(f))) + ' ' + rows.map(i => i.label.text).join(';'); })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'hidden'; const rows = m._getMenuItems().filter(i => i.reactive && i.label); const f = global.stage.key_focus; return rows.length + ' ' + rows.findIndex(i => f && (i === f || i.contains(f))) + ' ' + rows.map(i => i.label.text).join(';'); })()"
 }
 # context_menus: how many of the launcher's menus exist (shown or not): none once one is closed.
 context_menus() {
-    shell_eval "(function() { let n = 0; (function f(a) { if ((a.style_class || '').includes('luciole-context-menu')) n++; a.get_children().forEach(f); })(global.stage); return String(n); })()"
+    shell_eval "(function() { let n = 0; (function f(a) { if ((a.style_class || '').includes('loupiote-context-menu')) n++; a.get_children().forEach(f); })(global.stage); return String(n); })()"
 }
 # focus_in_field: whether the keyboard is in the search field.
 focus_in_field() {
-    shell_eval "(function() { const f = global.stage.key_focus; let p = f; while (p) { if ((p.style_class || '').includes('luciole-entry')) return 'yes'; p = p.get_parent(); } return 'no'; })()"
+    shell_eval "(function() { const f = global.stage.key_focus; let p = f; while (p) { if ((p.style_class || '').includes('loupiote-entry')) return 'yes'; p = p.get_parent(); } return 'no'; })()"
 }
 results_visible() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-results-view')) return String(a.visible); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-results-view')) return String(a.visible); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 confirmation_shown() {
-    shell_eval "(function find(a) { if (a.style_class === 'luciole-menu-confirmation' && a.mapped) return 'yes'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'no'"
+    shell_eval "(function find(a) { if (a.style_class === 'loupiote-menu-confirmation' && a.mapped) return 'yes'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'no'"
 }
 clipboard_text() {
     shell_eval "(function() { globalThis.clipValue = '?'; imports.gi.St.Clipboard.get_default().get_text(imports.gi.St.ClipboardType.CLIPBOARD, (c, t) => { globalThis.clipValue = t; }); return 'asked'; })()" >/dev/null
     sleep 0.4
     shell_eval "String(globalThis.clipValue)"
 }
-launcher_closed_count() { grep -cF "[Luciole] closed" "$LOG"; }
+launcher_closed_count() { grep -cF "[Loupiote] closed" "$LOG"; }
 reopen_launcher() {
-    OPENED_NOW=$(grep -cF "[Luciole] opened" "$LOG")
+    OPENED_NOW=$(grep -cF "[Loupiote] opened" "$LOG")
     combo
-    wait_log "[Luciole] opened" $((OPENED_NOW + 1)) || fail "the launcher did not reopen"
+    wait_log "[Loupiote] opened" $((OPENED_NOW + 1)) || fail "the launcher did not reopen"
     sleep 0.4
 }
 # selected_row: the title of the highlighted result, or "none".
 selected_row() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-row') && a.has_style_pseudo_class && a.has_style_pseudo_class('selected')) return (function t(b) { if ((b.style_class || '').includes('luciole-row-title')) return b.get_children().map(c => c.text || '').join(''); for (const c of b.get_children()) { const r = t(c); if (r) return r; } return ''; })(a) || 'untitled'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-row') && a.has_style_pseudo_class && a.has_style_pseudo_class('selected')) return (function t(b) { if ((b.style_class || '').includes('loupiote-row-title')) return b.get_children().map(c => c.text || '').join(''); for (const c of b.get_children()) { const r = t(c); if (r) return r; } return ''; })(a) || 'untitled'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'"
 }
 type_label() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-type-chip')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-type-chip')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
 }
 # menu_highlighted: the label of the highlighted action. menu_go <label>: Down until it is highlighted.
 menu_highlighted() {
@@ -124,16 +124,16 @@ menu_go() {
 
 # menu_separators: how many lines divide the actions into families (the one under the heading aside).
 menu_separators() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'hidden'; const items = m._getMenuItems(); return String(items.filter((i, n) => n > 1 && i.constructor.name.includes('Separator')).length); })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'hidden'; const items = m._getMenuItems(); return String(items.filter((i, n) => n > 1 && i.constructor.name.includes('Separator')).length); })()"
 }
 
 # menu_row_center <index>: where to click to hit that action.
 # result_row_center <index>: where to click to hit that row of results; result_row_title <index>: its title.
 result_row_center() {
-    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); const c = rows[$1]; if (!c) return ''; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); })()"
+    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'loupiote-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); const c = rows[$1]; if (!c) return ''; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); })()"
 }
 menu_title() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'none'; const h = m._getMenuItems().find(i => (i.style_class || '').includes('luciole-context-heading')); if (!h) return 'none'; const labels = []; (function w(a) { if (a instanceof imports.gi.St.Label) labels.push(a.get_text()); a.get_children().forEach(w); })(h); return labels.join(' | '); })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return 'none'; const h = m._getMenuItems().find(i => (i.style_class || '').includes('loupiote-context-heading')); if (!h) return 'none'; const labels = []; (function w(a) { if (a instanceof imports.gi.St.Label) labels.push(a.get_text()); a.get_children().forEach(w); })(h); return labels.join(' | '); })()"
 }
 # escape_preview <count of "back" before>: Escape to the preview until it is closed. Just after it
 # opens, the previewer may not handle keys yet and ignores an Escape: then another is sent (four at most).
@@ -147,7 +147,7 @@ escape_preview() {
     return 1
 }
 menu_row_center() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return ''; const rows = m._getMenuItems().filter(i => i.reactive && i.label); const c = rows[$1]; if (!c) return ''; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); const m = bp && bp._delegate; if (!m || !m.isOpen) return ''; const rows = m._getMenuItems().filter(i => i.reactive && i.label); const c = rows[$1]; if (!c) return ''; const [x, y] = c.get_transformed_position(); const [w, h] = c.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); })()"
 }
 # wait_menu: until the menu is shown (the actions are listed first), two seconds at most.
 wait_menu() {
@@ -165,7 +165,7 @@ part() {
 # keyboard layout: whatever the part before it left.
 # The window is asked about, not guessed from the log: after the races a close may still be under way.
 launcher_shown() {
-    shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-overlay')) return a.visible && a.opacity === 255 ? 'yes' : 'no'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'no'"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-overlay')) return a.visible && a.opacity === 255 ? 'yes' : 'no'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'no'"
 }
 fresh_start() {
     gsettings reset org.gnome.desktop.input-sources sources 2>/dev/null || true
@@ -184,9 +184,9 @@ wait_log "search ready: apps, files" || fail "both providers did not start"
 combo
 # The first keys of a session may be lost while the key helper settles in on a loaded machine: the
 # shortcut is pressed again once, then the window must open.
-if ! wait_log "[Luciole] opened"; then
+if ! wait_log "[Loupiote] opened"; then
     combo
-    wait_log "[Luciole] opened" 1 10 || fail "the launcher did not open"
+    wait_log "[Loupiote] opened" 1 10 || fail "the launcher did not open"
 fi
 
 if part basics; then
@@ -202,7 +202,7 @@ if grep -E "results: [4-9] .*query=quok" "$LOG" >/dev/null; then
 fi
 echo "ok: files are found, hidden and excluded folders are left out"
 # The icon of a row and its text are apart (measured on screen: the space is the box's, not the button's).
-GAP=$(shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-row-content') && a.visible) { const [icon, text] = a.get_children(); return String(Math.round(text.x - (icon.x + icon.width))); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'")
+GAP=$(shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-row-content') && a.visible) { const [icon, text] = a.get_children(); return String(Math.round(text.x - (icon.x + icon.width))); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'")
 [ "$GAP" = 12 ] || fail "a row's icon and text should be 12 px apart, they are $GAP"
 echo "ok: a row's icon and text are 12 px apart"
 clear_entry 4
@@ -217,7 +217,7 @@ press Tab
 wait_log "selected: files:file:///home/tester/Documents/Facture" 1 || fail "Tab did not move to the files section"
 press ISO_Left_Tab
 wait_log "selected: " 2 || fail "Shift+Tab did not select anything"
-grep 'selected: ' "$LOG" | tail -n 1 | grep -qF "selected: apps:luciole-test-facture.desktop" || fail "Shift+Tab did not come back to the top hit"
+grep 'selected: ' "$LOG" | tail -n 1 | grep -qF "selected: apps:loupiote-test-facture.desktop" || fail "Shift+Tab did not come back to the top hit"
 echo "ok: Tab and Shift+Tab move between sections"
 fi
 
@@ -245,14 +245,14 @@ sleep 0.4
 [ "$(wc -l <"$WORK/closed-count" 2>/dev/null || echo 0)" = 0 ] || true
 echo "ok: a digit with no source behind it does nothing"
 
-CLOSED_BEFORE=$(grep -cF "[Luciole] closed" "$LOG")
+CLOSED_BEFORE=$(grep -cF "[Loupiote] closed" "$LOG")
 set -- $(chip_center 2)
 pointer "$1" "$2"
 sleep 0.3
 click
 wait_last 'results: 1 first=Facture m.* query=factu' || fail "a click on the Files chip did not restrict to files (last: $(last_results))"
 [ "$(chip_info)" = "7 2" ] || fail "the click did not check the Files chip ('$(chip_info)')"
-[ "$(grep -cF "[Luciole] closed" "$LOG")" = "$CLOSED_BEFORE" ] || fail "a click on a chip closed the launcher"
+[ "$(grep -cF "[Loupiote] closed" "$LOG")" = "$CLOSED_BEFORE" ] || fail "a click on a chip closed the launcher"
 typed ab
 sleep 0.3
 [ "$(entry_text_length)" = 7 ] || fail "after a click on a chip the keyboard does not reach the field ($(entry_text_length) characters, expected 7)"
@@ -275,10 +275,10 @@ echo "ok: the empty-field hint shows only for an empty field; nothing found is s
 escape
 sleep 0.2
 escape
-wait_log "[Luciole] closed" $((CLOSED_BEFORE + 1)) || fail "the launcher did not close"
+wait_log "[Loupiote] closed" $((CLOSED_BEFORE + 1)) || fail "the launcher did not close"
 sleep 0.4
 combo
-wait_log "[Luciole] opened" 2 || fail "the launcher did not reopen"
+wait_log "[Loupiote] opened" 2 || fail "the launcher did not reopen"
 sleep 0.4
 [ "$(chip_info)" = "7 0" ] || fail "reopening did not start on All ('$(chip_info)')"
 [ "$(empty_hint_shown)" = false ] || fail "the hint shows on a fresh opening"
@@ -297,7 +297,7 @@ while [ "$i" -lt 40 ]; do
     [ "$(entry_text_length)" = 1 ] && break
     i=$((i + 1))
 done
-FIELD=$(shell_eval "(function find(a) { if ((a.style_class || '').includes('luciole-entry') && a.get_text) return a.get_text(); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)")
+FIELD=$(shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-entry') && a.get_text) return a.get_text(); for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)")
 case "$FIELD" in
     "2") fail "the test shell did not switch to the French layout (the key typed '2')" ;;
     "") fail "the key typed nothing" ;;
@@ -325,33 +325,33 @@ fresh_start
 # The System source: Settings panels and the shell's own actions. What ends the session is never
 # chosen for the user.
 clear_entry 8
-typed "panneau luciole"
-wait_last 'results: 1 first=Panneau Luciole de test query=panneau luciole' || fail "the test panel was not found (last: $(last_results))"
+typed "panneau loupiote"
+wait_last 'results: 1 first=Panneau Loupiote de test query=panneau loupiote' || fail "the test panel was not found (last: $(last_results))"
 sleep 0.3
 [ "$(selected_row)" != none ] || fail "system: an ordinary panel should be selected for the user"
 CLOSED_SYS=$(launcher_closed_count)
 rm -f "$WORK/panel-ran"
 press Return
-wait_log "[Luciole] closed" $((CLOSED_SYS + 1)) || fail "system: the window did not close after Enter on a panel"
+wait_log "[Loupiote] closed" $((CLOSED_SYS + 1)) || fail "system: the window did not close after Enter on a panel"
 i=0; while [ ! -e "$WORK/panel-ran" ] && [ "$i" -lt 60 ]; do sleep 0.1; i=$((i + 1)); done
 [ -e "$WORK/panel-ran" ] || fail "system: opening the panel did not run its launcher"
 echo "ok: a Settings panel is found by its name, and Enter opens it after the window closes"
 # The same through the menu (Ctrl+K, then Open): the window is gone before the panel is opened.
 sleep 0.4
 reopen_launcher
-typed "panneau luciole"
-wait_last 'results: 1 first=Panneau Luciole de test query=panneau luciole' || fail "the test panel was not found again (last: $(last_results))"
+typed "panneau loupiote"
+wait_last 'results: 1 first=Panneau Loupiote de test query=panneau loupiote' || fail "the test panel was not found again (last: $(last_results))"
 CLOSED_SYS=$(launcher_closed_count)
-ACTIVATED=$(grep -cF '[Luciole] activating ' "$LOG")
+ACTIVATED=$(grep -cF '[Loupiote] activating ' "$LOG")
 rm -f "$WORK/panel-ran"
 chord Control_L+k
 wait_menu || fail "system: Ctrl+K did not open the menu"
 press Return
-wait_log "[Luciole] closed" $((CLOSED_SYS + 1)) || fail "system: the window did not close after Open in the menu"
+wait_log "[Loupiote] closed" $((CLOSED_SYS + 1)) || fail "system: the window did not close after Open in the menu"
 i=0; while [ ! -e "$WORK/panel-ran" ] && [ "$i" -lt 60 ]; do sleep 0.1; i=$((i + 1)); done
 [ -e "$WORK/panel-ran" ] || fail "system: Open in the menu did not open the panel"
-[ "$(grep -cF '[Luciole] activating ' "$LOG")" = $((ACTIVATED + 1)) ] &&
-    grep -F '[Luciole] activating ' "$LOG" | tail -n 1 | grep -qF '(window closed first)' ||
+[ "$(grep -cF '[Loupiote] activating ' "$LOG")" = $((ACTIVATED + 1)) ] &&
+    grep -F '[Loupiote] activating ' "$LOG" | tail -n 1 | grep -qF '(window closed first)' ||
     fail "system: Open in the menu did not run the panel the usual way, once the window was closed"
 echo "ok: Open in the menu of a panel also closes the window first"
 sleep 0.4
@@ -409,9 +409,9 @@ sleep 0.3
 case "$(help_text)" in *"Aperçu Espace"*) ;; *) fail "preview: the help does not say that Space previews the chosen file ('$(help_text)')" ;; esac
 HIDDEN=$(grep -cF "hidden for the preview" "$LOG")
 BACK=$(grep -cF "back from the preview" "$LOG")
-# overlay_state: "<parent> <visible> <opacity> <reactive>" of Luciole's window.
+# overlay_state: "<parent> <visible> <opacity> <reactive>" of Loupiote's window.
 overlay_state() {
-    shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); if (!o) return 'none'; return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.visible, o.opacity, o.reactive].join(' '); })()"
+    shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('loupiote-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); if (!o) return 'none'; return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.visible, o.opacity, o.reactive].join(' '); })()"
 }
 # Started cold, the previewer can take seconds to show its window: it is held for two seconds as
 # soon as it starts (stopped, then let go), like a slow first start.
@@ -434,13 +434,13 @@ pkill -f "libexec/org[.]gnome[.]NautilusPreviewer" 2>/dev/null
 HOLD=$!
 typed " "
 wait_log "hidden for the preview" $((HIDDEN + 1)) || fail "preview: Space on a chosen file did not step aside"
-# Hidden at once, before the preview's window exists: whenever it comes, nothing of Luciole is over it.
-[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Luciole should be hidden as soon as the preview is asked for ('$(overlay_state)')"
+# Hidden at once, before the preview's window exists: whenever it comes, nothing of Loupiote is over it.
+[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Loupiote should be hidden as soon as the preview is asked for ('$(overlay_state)')"
 wait "$HOLD"
 [ -f "$WORK/previewer-held" ] || fail "preview: the previewer was not held, the slow start was not tried"
 rm -f "$WORK/previewer-held"
 echo "preview: previewer held 2 s as it started"
-echo "preview: $(grep -F 'previewer' "$LOG" | tail -n 1 | sed 's/.*\[Luciole\] //')"
+echo "preview: $(grep -F 'previewer' "$LOG" | tail -n 1 | sed 's/.*\[Loupiote\] //')"
 i=0
 while [ "$i" -lt 50 ]; do
     shell_eval "global.get_window_actors().map(a => a.meta_window.get_wm_class()).join(',')" | grep -qi previewer && break
@@ -458,31 +458,31 @@ while [ "$i" -lt 40 ]; do
 done
 echo "preview: keyboard focus on $FOCUSED"
 [ "$FOCUSED" = org.gnome.NautilusPreviewer ] || fail "preview: the preview window did not get the keyboard"
-# Luciole stays hidden the whole time the preview is on screen.
-[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Luciole should stay hidden during the preview ('$(overlay_state)')"
-echo "ok: Luciole is hidden as soon as the preview is asked for, and a slow preview still gets the keyboard"
+# Loupiote stays hidden the whole time the preview is on screen.
+[ "$(overlay_state)" = "shell false 255 true" ] || fail "preview: Loupiote should stay hidden during the preview ('$(overlay_state)')"
+echo "ok: Loupiote is hidden as soon as the preview is asked for, and a slow preview still gets the keyboard"
 [ -z "${PREVIEW_SHOT:-}" ] || shell_eval "(function() { const s = new imports.gi.Shell.Screenshot(); const f = imports.gi.Gio.File.new_for_path('$PREVIEW_SHOT').replace(null, false, 0, null); s.screenshot(false, f, () => f.close(null)); return 'asked'; })()" >/dev/null
 [ -z "${PREVIEW_SHOT:-}" ] || sleep 1
 sleep 0.5
-escape_preview "$BACK" || fail "preview: the window did not come back after the preview (grab: $(shell_eval "(function() { const g = global.stage.get_grab_actor(); return (!g || g === global.stage) ? 'none' : (g.style_class || g.constructor.name); })()"); key focus: $(shell_eval "String(global.stage.key_focus?.constructor?.name ?? 'none') + ' ' + String(global.stage.key_focus?.style_class ?? '')"); windows: $(shell_eval "global.get_window_actors().map(a => a.meta_window.get_wm_class()).join(',')"); focus: $(shell_eval "String(global.display.focus_window?.get_wm_class() ?? 'none')"); log: $(grep -F '[Luciole] preview' "$LOG" | tail -n 3 | sed 's/.*\[Luciole\] //' | tr '\n' ';'))"
-grep -F "back from the preview" "$LOG" | tail -n 1 | sed 's/.*\[Luciole\] /preview: /'
+escape_preview "$BACK" || fail "preview: the window did not come back after the preview (grab: $(shell_eval "(function() { const g = global.stage.get_grab_actor(); return (!g || g === global.stage) ? 'none' : (g.style_class || g.constructor.name); })()"); key focus: $(shell_eval "String(global.stage.key_focus?.constructor?.name ?? 'none') + ' ' + String(global.stage.key_focus?.style_class ?? '')"); windows: $(shell_eval "global.get_window_actors().map(a => a.meta_window.get_wm_class()).join(',')"); focus: $(shell_eval "String(global.display.focus_window?.get_wm_class() ?? 'none')"); log: $(grep -F '[Loupiote] preview' "$LOG" | tail -n 3 | sed 's/.*\[Loupiote\] //' | tr '\n' ';'))"
+grep -F "back from the preview" "$LOG" | tail -n 1 | sed 's/.*\[Loupiote\] /preview: /'
 # Back over the windows, opaque and within reach of the pointer.
-BACK_STATE=$(shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('luciole-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.opacity, o.reactive].join(' '); })()")
+BACK_STATE=$(shell_eval "(function() { let o = null; (function f(a) { if ((a.style_class || '').includes('loupiote-overlay')) o = a; else a.get_children().forEach(f); })(global.stage); return [o.get_parent() === global.window_group ? 'windows' : 'shell', o.opacity, o.reactive].join(' '); })()")
 [ "$BACK_STATE" = "shell 255 true" ] || fail "preview: the window did not come back over the windows, opaque and within reach ('$BACK_STATE')"
 sleep 0.4
 [ "$(entry_text_length)" = 7 ] || fail "preview: the search was not kept ($(entry_text_length) characters, expected 7)"
 echo "ok: Space on a file chosen with the arrows shows the preview; the window comes back with the same search"
 
-# Ctrl+Y works without the arrows; the shortcut of Luciole during a preview opens it fresh, and the
+# Ctrl+Y works without the arrows; the shortcut of Loupiote during a preview opens it fresh, and the
 # end of that preview does not bring the old search back.
 HIDDEN=$(grep -cF "hidden for the preview" "$LOG")
 BACK=$(grep -cF "back from the preview" "$LOG")
-OPENED_NOW=$(grep -cF "[Luciole] opened" "$LOG")
+OPENED_NOW=$(grep -cF "[Loupiote] opened" "$LOG")
 chord Control_L+y
 wait_log "hidden for the preview" $((HIDDEN + 1)) || fail "preview: Ctrl+Y did not show the preview"
 sleep 1
 combo
-wait_log "[Luciole] opened" $((OPENED_NOW + 1)) || fail "preview: the shortcut did not open the launcher during the preview"
+wait_log "[Loupiote] opened" $((OPENED_NOW + 1)) || fail "preview: the shortcut did not open the launcher during the preview"
 sleep 0.4
 [ "$(entry_text_length)" = 0 ] || fail "preview: the launcher opened during a preview should start empty"
 escape
@@ -490,7 +490,7 @@ sleep 0.5
 shell_eval "global.get_window_actors().filter(a => a.meta_window.get_wm_class() === 'org.gnome.NautilusPreviewer').forEach(a => a.meta_window.delete(global.get_current_time())); 'closed'" >/dev/null
 sleep 1.5
 [ "$(grep -cF "back from the preview" "$LOG")" = "$BACK" ] || fail "preview: the old search came back after the launcher had been opened again"
-echo "ok: Ctrl+Y previews; opening Luciole during a preview starts fresh and nothing comes back afterwards"
+echo "ok: Ctrl+Y previews; opening Loupiote during a preview starts fresh and nothing comes back afterwards"
 # A preview already on screen when another is asked for: it shows the new file without saying it
 # became visible. The window must stay out of the way until that preview is closed.
 reopen_launcher
@@ -515,7 +515,7 @@ echo "ok: with a preview already on screen, the window waits for it to be closed
 clear_entry 8
 CLOSED_PV=$(launcher_closed_count)
 escape
-wait_log "[Luciole] closed" $((CLOSED_PV + 1)) || fail "preview: Escape did not close the window afterwards"
+wait_log "[Loupiote] closed" $((CLOSED_PV + 1)) || fail "preview: Escape did not close the window afterwards"
 sleep 0.4
 reopen_launcher
 typed rapport
@@ -591,7 +591,7 @@ sleep 0.6
 [ "$(type_label)" = PDF ] || fail "type filter: the label did not come for the reopening check"
 CLOSED_T=$(launcher_closed_count)
 combo
-wait_log "[Luciole] closed" $((CLOSED_T + 1)) || fail "type filter: the launcher did not close"
+wait_log "[Loupiote] closed" $((CLOSED_T + 1)) || fail "type filter: the launcher did not close"
 sleep 0.4
 reopen_launcher
 [ "$(type_label)" = hidden ] || fail "type filter: reopening kept the type ('$(type_label)')"
@@ -623,7 +623,7 @@ sleep 0.1
 [ "$(confirmation_shown)" = yes ] || fail "calculator: no confirmation after Enter on the answer"
 [ "$(results_visible)" = false ] || fail "calculator: the results are still shown behind the confirmation"
 [ "$(clipboard_text)" = "8" ] || fail "calculator: the clipboard holds '$(clipboard_text)', expected 8"
-wait_log "[Luciole] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close after the confirmation"
 echo "ok: a calculation is answered first; Enter copies the answer, confirms, then closes"
 sleep 0.4
 reopen_launcher
@@ -650,7 +650,7 @@ press Return
 sleep 0.1
 [ "$(confirmation_shown)" = yes ] || fail "calculator: no confirmation after copying the whole calculation"
 [ "$(clipboard_text)" = "5 km = 5000 m" ] || fail "calculator: the clipboard holds '$(clipboard_text)', expected the whole calculation"
-wait_log "[Luciole] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close"
+wait_log "[Loupiote] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close"
 echo "ok: a conversion is answered, and the menu copies the whole calculation"
 sleep 0.4
 # While the confirmation is shown the window ignores the keyboard: no second copy, no typing.
@@ -664,7 +664,7 @@ COPIES=$(grep -cF "copied the answer" "$LOG")
 SHOWN=$(grep -cF "confirmation shown" "$LOG")
 press Return
 wait_log "confirmation shown" $((SHOWN + 1)) || fail "calculator: no confirmation for 3*3"
-SEARCHES=$(grep -cF '[Luciole] results:' "$LOG")
+SEARCHES=$(grep -cF '[Loupiote] results:' "$LOG")
 typed z
 press Return
 chord Control_L+k
@@ -672,10 +672,10 @@ chord Control_L+1
 sleep 0.15
 [ "$(menu_state)" = hidden ] || fail "calculator: Ctrl+K during the confirmation opened the menu ('$(menu_state)')"
 # A category chosen would search again, and say so in the log.
-[ "$(grep -cF '[Luciole] results:' "$LOG")" = "$SEARCHES" ] || fail "calculator: Ctrl+1 during the confirmation searched again ($(last_results))"
+[ "$(grep -cF '[Loupiote] results:' "$LOG")" = "$SEARCHES" ] || fail "calculator: Ctrl+1 during the confirmation searched again ($(last_results))"
 [ "$(entry_text_length)" = 3 ] || fail "calculator: typing during the confirmation reached the field ($(entry_text_length) characters, expected 3)"
 [ "$(grep -cF "copied the answer" "$LOG")" = $((COPIES + 1)) ] || fail "calculator: Enter during the confirmation copied again ($(grep -cF "copied the answer" "$LOG") copies, expected $((COPIES + 1)))"
-wait_log "[Luciole] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close after the confirmation"
 echo "ok: during the confirmation the keyboard does nothing"
 sleep 0.4
 # The menu's first action copies the answer, like Enter, and says so.
@@ -689,7 +689,7 @@ press Return
 sleep 0.1
 [ "$(confirmation_shown)" = yes ] || fail "calculator: no confirmation after Copy Result in the menu"
 [ "$(clipboard_text)" = "42" ] || fail "calculator: the clipboard holds '$(clipboard_text)', expected 42"
-wait_log "[Luciole] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close"
+wait_log "[Loupiote] closed" $((CLOSED_CALC + 1)) || fail "calculator: the window did not close"
 echo "ok: Copy Result in the menu copies the answer and confirms"
 sleep 0.4
 reopen_launcher
@@ -716,17 +716,17 @@ fresh_start
 # Folders: a section and a category of their own, the folder icon, their own menu, no preview.
 # section_titles: the headings of the list, in order; row_icons: each row's icon name.
 section_titles() {
-    shell_eval "(function() { const t = []; (function w(a) { if ((a.style_class || '') === 'luciole-section-title' && a.visible) t.push(a.text); a.get_children().forEach(w); })(global.stage); return t.join(';'); })()"
+    shell_eval "(function() { const t = []; (function w(a) { if ((a.style_class || '') === 'loupiote-section-title' && a.visible) t.push(a.text); a.get_children().forEach(w); })(global.stage); return t.join(';'); })()"
 }
 row_icons() {
-    shell_eval "(function() { const t = []; (function w(a) { if ((a.style_class || '') === 'luciole-row-icon' && a.mapped) t.push(a.icon_name || (a.gicon ? a.gicon.to_string() : '?')); a.get_children().forEach(w); })(global.stage); return t.join(';'); })()"
+    shell_eval "(function() { const t = []; (function w(a) { if ((a.style_class || '') === 'loupiote-row-icon' && a.mapped) t.push(a.icon_name || (a.gicon ? a.gicon.to_string() : '?')); a.get_children().forEach(w); })(global.stage); return t.join(';'); })()"
 }
 clear_entry 8
 typed pinson
 wait_last 'results: 3 first=.*query=pinson' || fail "folders: expected the two folders and the file (last: $(last_results))"
 case ";$(section_titles);" in *";Dossiers;"*) ;; *) fail "folders: no section of their own ('$(section_titles)')" ;; esac
 case "$(row_icons)" in *folder*) ;; *) fail "folders: no row has the folder icon ('$(row_icons)')" ;; esac
-grep -F '[Luciole] results:' "$LOG" | tail -n 1 | grep -q 'pinsonnet-cache' && fail "folders: a hidden folder was listed"
+grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | grep -q 'pinsonnet-cache' && fail "folders: a hidden folder was listed"
 echo "ok: folders have a section of their own ($(section_titles)) and the folder icon"
 chord Control_L+3
 wait_last 'results: 2 first=Pinsonnet.* query=pinson' || fail "folders: Ctrl+3 did not keep the folders only (last: $(last_results))"
@@ -791,7 +791,7 @@ SHOWN=$(grep -cF "confirmation shown" "$LOG")
 press Return
 wait_log "confirmation shown" $((SHOWN + 1)) || fail "help: no confirmation for 6*7"
 [ "$(help_text)" = hidden ] || fail "help: the bar is shown during the confirmation ('$(help_text)')"
-wait_log "[Luciole] closed" $((CLOSED_HELP + 1)) || fail "help: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_HELP + 1)) || fail "help: the window did not close after the confirmation"
 echo "ok: the bar under the results says what Enter, Space and Ctrl+K do for a file, a folder, a calculation; not during a confirmation"
 sleep 0.4
 reopen_launcher
@@ -834,7 +834,7 @@ echo "ok: Ctrl+K opens GNOME's menu with the 9 actions of a file in three famili
 # A fixed theme gives the menu its colours (its background, its muted keys), whatever its
 # transparency.
 menu_colour() { # menu_colour <style class> <bg|fg>: that part of the open menu, as #rrggbb
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('$1')) { part = a; return; } a.get_children().forEach(g); })(bp); if (!part) return 'none'; const n = part.get_theme_node(); const c = '$2' === 'bg' ? n.get_background_color() : n.get_foreground_color(); return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('$1')) { part = a; return; } a.get_children().forEach(g); })(bp); if (!part) return 'none'; const n = part.get_theme_node(); const c = '$2' === 'bg' ? n.get_background_color() : n.get_foreground_color(); return '#' + [c.red, c.green, c.blue].map(v => v.toString(16).padStart(2, '0')).join(''); })()"
 }
 menu_again() {
     escape
@@ -844,21 +844,21 @@ menu_again() {
     sleep 0.2
 }
 GNOME_MENU=$(menu_colour popup-menu-content bg)
-gsettings set org.gnome.shell.extensions.luciole theme gruvbox-dark
+gsettings set org.gnome.shell.extensions.loupiote theme gruvbox-dark
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "#32302f" ] || fail "menu: with Gruvbox the menu is '$(menu_colour popup-menu-content bg)', expected the theme's #32302f"
-[ "$(menu_colour luciole-context-hint fg)" = "#a89984" ] || fail "menu: with Gruvbox the keys are '$(menu_colour luciole-context-hint fg)', expected the theme's muted #a89984"
-gsettings set org.gnome.shell.extensions.luciole menu-transparency false
+[ "$(menu_colour loupiote-context-hint fg)" = "#a89984" ] || fail "menu: with Gruvbox the keys are '$(menu_colour loupiote-context-hint fg)', expected the theme's muted #a89984"
+gsettings set org.gnome.shell.extensions.loupiote menu-transparency false
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "#32302f" ] || fail "menu: with an opaque menu the menu is '$(menu_colour popup-menu-content bg)', still expected the theme's #32302f"
-[ "$(menu_colour luciole-context-hint fg)" = "#a89984" ] || fail "menu: with an opaque menu the keys are '$(menu_colour luciole-context-hint fg)', still expected the theme's #a89984"
-gsettings reset org.gnome.shell.extensions.luciole menu-transparency
-gsettings reset org.gnome.shell.extensions.luciole theme
+[ "$(menu_colour loupiote-context-hint fg)" = "#a89984" ] || fail "menu: with an opaque menu the keys are '$(menu_colour loupiote-context-hint fg)', still expected the theme's #a89984"
+gsettings reset org.gnome.shell.extensions.loupiote menu-transparency
+gsettings reset org.gnome.shell.extensions.loupiote theme
 menu_again
 [ "$(menu_colour popup-menu-content bg)" = "$GNOME_MENU" ] || fail "menu: back to the GNOME theme the menu is '$(menu_colour popup-menu-content bg)', expected $GNOME_MENU"
 echo "ok: a fixed theme colours the menu of actions, transparent or not; GNOME's theme leaves it as GNOME draws it"
 menu_alpha() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('popup-menu-content')) { part = a; return; } a.get_children().forEach(g); })(bp); return part ? String(part.get_theme_node().get_background_color().alpha) : 'none'; })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); if (!bp) return 'none'; let part = null; (function g(a) { if (part) return; if ((a.style_class || '').split(' ').includes('popup-menu-content')) { part = a; return; } a.get_children().forEach(g); })(bp); return part ? String(part.get_theme_node().get_background_color().alpha) : 'none'; })()"
 }
 # The look is read when the window opens (the preferences are changed while it is closed).
 menu_reopened() {
@@ -866,7 +866,7 @@ menu_reopened() {
     sleep 0.3
     CLOSED_LOOK=$(launcher_closed_count)
     combo
-    wait_log "[Luciole] closed" $((CLOSED_LOOK + 1)) || fail "menu: the window did not close"
+    wait_log "[Loupiote] closed" $((CLOSED_LOOK + 1)) || fail "menu: the window did not close"
     sleep 0.4
     reopen_launcher
     typed rapport
@@ -875,11 +875,11 @@ menu_reopened() {
     wait_menu || fail "menu: Ctrl+K did not open the menu after reopening"
     sleep 0.2
 }
-gsettings set org.gnome.shell.extensions.luciole panel-opacity 75
+gsettings set org.gnome.shell.extensions.loupiote panel-opacity 75
 # With the blur, the menu is drawn on the screen (GNOME draws its menus through a buffer, where a
 # background blur would see nothing); without it, as GNOME draws it.
 menu_redirect() {
-    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('luciole-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
+    shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
 }
 # See-through without the blur, the results under the menu would read through it: it stays opaque.
 menu_reopened
@@ -890,19 +890,19 @@ menu_reopened
 set -- $(corner_look popup-menu-content)
 [ "$#" = 4 ] || fail "menu: the screen at the menu's corner could not be read ('$*')"
 DOT_SHARP=$1
-gsettings set org.gnome.shell.extensions.luciole background-blur true
+gsettings set org.gnome.shell.extensions.loupiote background-blur true
 menu_reopened
 case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % with the blur the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
 [ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
 MENU_CORNER=$(corner_look popup-menu-content)
 set -- $MENU_CORNER
 corner_blurred "$MENU_CORNER" "$DOT_SHARP $2 $3 $4" || fail "menu: with the blur, the screen at the menu's corner shows '$MENU_CORNER' (dot, bar, beside, plain; the dot was $DOT_SHARP without blur): the bar should be smoothed away inside the menu, the dot outside its rounded corner left sharp"
-gsettings set org.gnome.shell.extensions.luciole menu-transparency false
+gsettings set org.gnome.shell.extensions.loupiote menu-transparency false
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: with the option off the menu should stay opaque, even blurred (alpha $(menu_alpha))"
-gsettings reset org.gnome.shell.extensions.luciole menu-transparency
-gsettings reset org.gnome.shell.extensions.luciole background-blur
-gsettings reset org.gnome.shell.extensions.luciole panel-opacity
+gsettings reset org.gnome.shell.extensions.loupiote menu-transparency
+gsettings reset org.gnome.shell.extensions.loupiote background-blur
+gsettings reset org.gnome.shell.extensions.loupiote panel-opacity
 menu_reopened
 [ "$(menu_alpha)" = 255 ] || fail "menu: back to 100 % the menu is not opaque (alpha $(menu_alpha))"
 echo "ok: the menu of actions is as see-through as the window when it is blurred; opaque without the blur or with the option off"
@@ -912,7 +912,7 @@ CLOSED_BEFORE=$(launcher_closed_count)
 # below the row, never over the field.
 # When it does not fit below the row (a short screen), it opens as low as it can, still under the
 # field, and whole on screen.
-set -- $(actor_geometry luciole-context-menu) $(actor_geometry luciole-entry) $(result_row_center 0)
+set -- $(actor_geometry loupiote-context-menu) $(actor_geometry loupiote-entry) $(result_row_center 0)
 MENU_X=$1; MENU_Y=$2; MENU_H=$4; ENTRY_Y=$6; ENTRY_H=$8; ROW_Y=${10}
 if [ $((ROW_Y + MENU_H)) -le 720 ]; then
     [ "$MENU_Y" -gt "$ROW_Y" ] || fail "menu: the menu of Ctrl+K is not below its row (menu at y=$MENU_Y, row centre at y=$ROW_Y)"
@@ -927,14 +927,14 @@ sleep 0.4
 [ "$(launcher_closed_count)" = "$CLOSED_BEFORE" ] || fail "menu: Ctrl+K again closed the whole window"
 [ "$(focus_in_field)" = yes ] || fail "menu: the keyboard did not come back to the field after Ctrl+K"
 LENGTH=$(entry_text_length)
-SEARCHES=$(grep -cF '[Luciole] results:' "$LOG")
+SEARCHES=$(grep -cF '[Loupiote] results:' "$LOG")
 chord Control_L+k
 wait_menu || fail "menu: Ctrl+K did not open the menu again"
 typed s
 sleep 0.5
 [ "$(menu_state)" = hidden ] || fail "menu: a letter typed did not close the menu"
 [ "$(entry_text_length)" = $((LENGTH + 1)) ] || fail "menu: the letter typed in the menu did not reach the field ($(entry_text_length) characters)"
-[ "$(grep -cF '[Luciole] results:' "$LOG")" -gt "$SEARCHES" ] || fail "menu: the letter typed in the menu did not search"
+[ "$(grep -cF '[Loupiote] results:' "$LOG")" -gt "$SEARCHES" ] || fail "menu: the letter typed in the menu did not search"
 clear_entry 1
 wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
 echo "ok: Ctrl+K closes the menu it opened; a letter typed in the menu goes to the search"
@@ -973,7 +973,7 @@ press Return
 i=0; while [ "$i" -lt 20 ] && [ "$(confirmation_shown)" != yes ]; do sleep 0.05; i=$((i + 1)); done
 [ "$(confirmation_shown)" = yes ] || fail "menu: no confirmation after Copy Path"
 [ "$(clipboard_text)" = "$WORK/docs/rapport-test.txt" ] || fail "menu: the clipboard holds '$(clipboard_text)', expected the path"
-wait_log "[Luciole] closed" $((CLOSED_BEFORE + 1)) || fail "menu: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_BEFORE + 1)) || fail "menu: the window did not close after the confirmation"
 echo "ok: Copy Path puts the path on the clipboard, confirms, then closes"
 sleep 0.4
 reopen_launcher
@@ -986,7 +986,7 @@ sleep 0.2
 press Return
 sleep 0.4
 [ "$(clipboard_text)" = "rapport-test.txt" ] || fail "menu: the clipboard holds '$(clipboard_text)', expected the file name"
-wait_log "[Luciole] closed" $((CLOSED_BEFORE + 2)) || fail "menu: the window did not close after Copy Name"
+wait_log "[Loupiote] closed" $((CLOSED_BEFORE + 2)) || fail "menu: the window did not close after Copy Name"
 echo "ok: Copy Name puts the name on the clipboard"
 sleep 0.4
 
@@ -1002,7 +1002,7 @@ wait_menu || fail "menu: Ctrl+K did not open the menu"
 press Return
 wait_log "menu action: open" $((RAN + 1)) || fail "menu: Enter on the first action (Open) ran nothing"
 grep -F "menu action: " "$LOG" | tail -n 1 | grep -qx '.*menu action: open' || fail "menu: Enter on the first action ran '$(grep -F "menu action: " "$LOG" | tail -n 1)'"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after Open"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after Open"
 echo "ok: the first action of the menu (Open) runs with Enter"
 sleep 0.4
 
@@ -1027,7 +1027,7 @@ press Return
 i=0; while [ "$i" -lt 30 ] && [ ! -s "$PORTAL_RECORD" ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(cat "$PORTAL_RECORD" 2>/dev/null)" = "OpenFile $WORK/docs/rapport-test.txt ask=true" ] ||
     fail "menu: Open With asked the portal '$(cat "$PORTAL_RECORD" 2>/dev/null)', expected the file and ask=true"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after Open With"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after Open With"
 echo "ok: Open With hands the file to GNOME's chooser (the portal, asked to ask) and closes the window"
 sleep 0.4
 reopen_launcher
@@ -1047,7 +1047,7 @@ chord Control_L+c
 wait_log "confirmation shown" $((SHOWN + 1)) || fail "copy: Ctrl+C on a file did not say it was copied"
 [ "$(confirmation_shown)" = yes ] || fail "copy: no confirmation on screen after Ctrl+C"
 case ";$(clipboard_types);" in *";x-special/gnome-copied-files;"*) ;; *) fail "copy: the clipboard does not hold a file for Files ('$(clipboard_types)')" ;; esac
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "copy: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "copy: the window did not close after the confirmation"
 sleep 0.4
 reopen_launcher
 typed rapport
@@ -1075,13 +1075,13 @@ press Return
 i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(cat "$TERMINAL_RECORD" 2>/dev/null)" = "$(printf -- '--new-window\n--working-directory=%s' "$WORK/docs")" ] ||
     fail "terminal: the terminal was asked '$(cat "$TERMINAL_RECORD" 2>/dev/null)'"
-wait_log "[Luciole] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the terminal was asked for"
+wait_log "[Loupiote] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the terminal was asked for"
 echo "ok: a terminal opens in the file's folder, its folder given as one argument, and the window closes"
 sleep 0.4
 reopen_launcher
 clear_entry 8
 # The terminal chosen in the preferences is the one named and started, its folder given apart.
-gsettings set org.gnome.shell.extensions.luciole terminal luciole-test-terminal.desktop
+gsettings set org.gnome.shell.extensions.loupiote terminal loupiote-test-terminal.desktop
 typed rapport
 wait_last 'results: 1 first=rapport' || fail "results did not come back (last: $(last_results))"
 rm -f "$TERMINAL_RECORD"
@@ -1096,8 +1096,8 @@ press Return
 i=0; while [ ! -s "$TERMINAL_RECORD" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(cat "$TERMINAL_RECORD" 2>/dev/null)" = "$(printf -- '-d\n%s' "$WORK/docs")" ] ||
     fail "terminal: the terminal chosen was asked '$(cat "$TERMINAL_RECORD" 2>/dev/null)'"
-wait_log "[Luciole] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the chosen terminal was asked for"
-gsettings reset org.gnome.shell.extensions.luciole terminal
+wait_log "[Loupiote] closed" $((CLOSED_TERM + 1)) || fail "terminal: the window did not close once the chosen terminal was asked for"
+gsettings reset org.gnome.shell.extensions.loupiote terminal
 echo "ok: the terminal chosen in the preferences is named in the menu and opened in the folder"
 sleep 0.4
 reopen_launcher
@@ -1106,16 +1106,16 @@ clear_entry 8
 # A path typed: the entries of its folder that begin so, the rest of the name in grey after the
 # text, and Tab completing it (a folder gets its "/", and its own entries follow).
 ghost_text() {
-    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-entry-ghost')) return a.visible ? a.text : '(hidden)'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-entry-ghost')) return a.visible ? a.text : '(hidden)'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
 }
 entry_text() {
-    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('luciole-entry')) return a.get_text(); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-entry')) return a.get_text(); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
 }
 typed "$WORK/do"
 wait_last 'results: 1 first=docs ' || fail "path: the folder typed was not listed (last: $(last_results))"
 [ "$(ghost_text)" = "cs/" ] || fail "path: the rest of the name should show in grey after the text (got '$(ghost_text)')"
 # Where it is: on the line of the text, just past the cursor (not under it, not far from it).
-GAP=$(shell_eval "(function() { let g = null, e = null; (function f(a) { const c = (a.style_class || '').split(' '); if (c.includes('luciole-entry-ghost')) g = a; if (c.includes('luciole-entry')) e = a; a.get_children().forEach(f); })(global.stage); const t = e.clutter_text; const [, x, y] = t.position_to_coords(-1); const [tx, ty] = t.get_transformed_position(); const [gx, gy] = g.get_transformed_position(); return Math.round(gx - tx - x) + ' ' + Math.round(gy - ty - y); })()")
+GAP=$(shell_eval "(function() { let g = null, e = null; (function f(a) { const c = (a.style_class || '').split(' '); if (c.includes('loupiote-entry-ghost')) g = a; if (c.includes('loupiote-entry')) e = a; a.get_children().forEach(f); })(global.stage); const t = e.clutter_text; const [, x, y] = t.position_to_coords(-1); const [tx, ty] = t.get_transformed_position(); const [gx, gy] = g.get_transformed_position(); return Math.round(gx - tx - x) + ' ' + Math.round(gy - ty - y); })()")
 case "$GAP" in "2 0"|"3 0"|"4 0") ;; *) fail "path: the grey rest is not just past the cursor, on the line (gap, rise: '$GAP')" ;; esac
 press Tab
 i=0; while [ "$(entry_text)" != "$WORK/docs/" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
@@ -1130,7 +1130,7 @@ echo "ok: a path typed lists its folder's entries, shows the rest in grey, and T
 # Under the pointer a row takes a light tint, unlike the chosen one; the chosen one under the pointer
 # keeps its own. row_tint <index>: "<red>,<green>,<blue>,<alpha>" of that row's background.
 row_tint() {
-    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); const r = rows[$1]; if (!r) return ''; const c = r.get_theme_node().get_background_color(); return [c.red, c.green, c.blue, c.alpha].join(','); })()"
+    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'loupiote-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); const r = rows[$1]; if (!r) return ''; const c = r.get_theme_node().get_background_color(); return [c.red, c.green, c.blue, c.alpha].join(','); })()"
 }
 hover_check() { # hover_check <style>: the tints of the rows under the pointer, in that style
     STYLE=$1
@@ -1167,7 +1167,7 @@ wait_last 'results: 3 first=.*query=quok' || fail "results did not come back (la
 # The list is read and clicked once it is no longer redrawn (the files arrive after the
 # applications): the same rows twice in a row.
 row_names() {
-    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows.map(r => r.get_accessible_name?.() ?? '').join(';'); })()"
+    shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'loupiote-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows.map(r => r.get_accessible_name?.() ?? '').join(';'); })()"
 }
 PREVIOUS=''; i=0
 while [ "$i" -lt 30 ]; do CURRENT=$(row_names); [ -n "$CURRENT" ] && [ "$CURRENT" = "$PREVIOUS" ] && break; PREVIOUS=$CURRENT; sleep 0.25; i=$((i + 1)); done
@@ -1175,7 +1175,7 @@ CLOSED_RC=$(launcher_closed_count)
 # (The list may still be redrawn for a moment after the results are logged.)
 i=0; while [ "$i" -lt 20 ]; do set -- $(result_row_center 1); [ "$#" = 2 ] && break; sleep 0.1; i=$((i + 1)); done
 [ "$#" = 2 ] || fail "right click: the second row was not found"
-SECOND=$(shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows[1] ? rows[1].get_accessible_name?.() ?? '' : ''; })()")
+SECOND=$(shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'loupiote-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows[1] ? rows[1].get_accessible_name?.() ?? '' : ''; })()")
 [ -n "$SECOND" ] || fail "right click: the second row has no name"
 pointer "$1" "$2"
 # A click that lands while the list is redrawn (the files arrive after the applications) is lost:
@@ -1192,7 +1192,7 @@ done
 TITLE=$(menu_title | sed 's/ | .*//')
 [ "$TITLE" != none ] && [ -n "$TITLE" ] || fail "right click: the menu has no title"
 case "$SECOND" in *"$TITLE"*) ;; *) fail "right click: the menu is for '$TITLE', not for the row clicked ('$SECOND')" ;; esac
-grep -F '[Luciole] selected: ' "$LOG" | tail -n 1 | grep -qF "$(printf '%s' "$TITLE" | cut -c1-6)" || fail "right click: the row clicked was not chosen"
+grep -F '[Loupiote] selected: ' "$LOG" | tail -n 1 | grep -qF "$(printf '%s' "$TITLE" | cut -c1-6)" || fail "right click: the row clicked was not chosen"
 escape
 sleep 0.3
 [ "$(menu_state)" = hidden ] || fail "right click: Escape did not close the menu"
@@ -1200,7 +1200,7 @@ sleep 0.3
 [ "$(focus_in_field)" = yes ] || fail "right click: the keyboard did not come back to the field"
 # Another row right-clicked while a menu is open: its own menu, at once. (The menu's corner is at
 # the pointer: the part of the rows left of it stays in sight.)
-FIRST=$(shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'luciole-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows[0] ? rows[0].get_accessible_name?.() ?? '' : ''; })()")
+FIRST=$(shell_eval "(function() { const rows = []; (function walk(a) { if (a.style_class === 'loupiote-row' && a.visible) rows.push(a); a.get_children().forEach(walk); })(global.stage); return rows[0] ? rows[0].get_accessible_name?.() ?? '' : ''; })()")
 set -- $(result_row_center 1)
 pointer "$1" "$2"
 send rclick
@@ -1237,14 +1237,14 @@ send rclick
 wait_menu || fail "right click: the menu did not open before the click outside"
 pointer 60 650
 click
-wait_log "[Luciole] closed" $((CLOSED_RC + 1)) || fail "right click: a click outside the window, menu open, did not close the window"
+wait_log "[Loupiote] closed" $((CLOSED_RC + 1)) || fail "right click: a click outside the window, menu open, did not close the window"
 sleep 0.4
 [ "$(context_menus)" = 0 ] || fail "right click: the menu is still there after the window closed ($(context_menus))"
 reopen_launcher
 CLOSED_RC=$(launcher_closed_count)
 pointer 60 650
 send rclick
-wait_log "[Luciole] closed" $((CLOSED_RC + 1)) || fail "right click outside the window did not close it"
+wait_log "[Loupiote] closed" $((CLOSED_RC + 1)) || fail "right click outside the window did not close it"
 echo "ok: a right click shows the actions of the row clicked; Escape or a click beside closes the menu only; a click outside the window closes both"
 sleep 0.4
 reopen_launcher
@@ -1256,7 +1256,7 @@ typed rapport
 wait_last 'results: 1 first=rapport' || fail "the real file was not found (last: $(last_results))"
 CLOSED_SF=$(launcher_closed_count)
 chord Control_L+Return
-wait_log "[Luciole] closed" $((CLOSED_SF + 1)) || fail "show in folder: the window did not close"
+wait_log "[Loupiote] closed" $((CLOSED_SF + 1)) || fail "show in folder: the window did not close"
 i=0; while ! grep -q "ShowItems" "$FILEMANAGER_RECORD" 2>/dev/null && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
 grep -qx "ShowItems file://$INDEX_REAL_FILE" "$FILEMANAGER_RECORD" ||
     fail "show in folder: the file manager was not asked to show the file ($(cat "$FILEMANAGER_RECORD" 2>/dev/null))"
@@ -1271,7 +1271,7 @@ typed rapport
 wait_last 'results: 1 first=rapport' || fail "the real file was not found (last: $(last_results))"
 CLOSED_PR=$(launcher_closed_count)
 chord Alt_L+Return
-wait_log "[Luciole] closed" $((CLOSED_PR + 1)) || fail "properties: the window did not close"
+wait_log "[Loupiote] closed" $((CLOSED_PR + 1)) || fail "properties: the window did not close"
 i=0; while ! grep -q "ShowItemProperties" "$FILEMANAGER_RECORD" 2>/dev/null && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
 grep -qx "ShowItemProperties file://$INDEX_REAL_FILE" "$FILEMANAGER_RECORD" ||
     fail "properties: the file manager was not asked for the properties of the file ($(cat "$FILEMANAGER_RECORD" 2>/dev/null))"
@@ -1307,8 +1307,8 @@ set -- $(menu_state)
 press Down
 sleep 0.2
 press Return
-wait_log "action app-action:new-test on apps:luciole-test-facture.desktop done" 1 || fail "menu: the application's own action did not run"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after the application's action"
+wait_log "action app-action:new-test on apps:loupiote-test-facture.desktop done" 1 || fail "menu: the application's own action did not run"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after the application's action"
 echo "ok: an application's own action runs and the window closes"
 sleep 0.4
 
@@ -1325,7 +1325,7 @@ sleep 0.3
 click
 sleep 0.2
 [ "$(clipboard_text)" = "rapport-test.txt" ] || fail "menu: a click on Copy Name did not copy the name (clipboard: '$(clipboard_text)')"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after the click"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "menu: the window did not close after the click"
 echo "ok: a click on an action runs it"
 sleep 0.4
 reopen_launcher
@@ -1342,7 +1342,7 @@ reopen_launcher
 echo "ok: closing the window with the menu shown leaves no menu behind"
 clear_entry 8
 escape
-wait_log "[Luciole] closed" $((CLOSED_NOW + 3)) || fail "the launcher did not close"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 3)) || fail "the launcher did not close"
 sleep 0.4
 
 # Races: the menu asked for and the window closed, reopened, typed into at once.
@@ -1372,8 +1372,8 @@ if log_errors 'JS ERROR|CRITICAL' | grep -vF 'the file is no longer there' | gre
     fail "menu: errors in the log after the race"
 fi
 echo "ok: asking for the menu while closing, reopening and typing leaves no error behind"
-OPENED_NOW=$(grep -cF "[Luciole] opened" "$LOG")
-CLOSED_NOW=$(grep -cF "[Luciole] closed" "$LOG")
+OPENED_NOW=$(grep -cF "[Loupiote] opened" "$LOG")
+CLOSED_NOW=$(grep -cF "[Loupiote] closed" "$LOG")
 if [ $((OPENED_NOW - CLOSED_NOW)) = 0 ]; then
     reopen_launcher
 fi
@@ -1395,7 +1395,7 @@ fresh_start
 typed quok
 wait_last 'results: 3 first=.*query=quok' || fail "results did not come back (last: $(last_results))"
 sleep 0.6
-gsettings set org.gnome.shell.extensions.luciole open-click double
+gsettings set org.gnome.shell.extensions.loupiote open-click double
 sleep 0.5
 ACTIVATED=$(grep -cF "activating " "$LOG")
 FIRST=$(selected_row)
@@ -1418,10 +1418,10 @@ click_row 1
 click
 click
 wait_log "activating " $((ACTIVATED + 1)) || fail "clicks: a double click did not open the result"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "clicks: the window did not close after the double click"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "clicks: the window did not close after the double click"
 echo "ok: a double click opens the result"
 sleep 0.4
-gsettings set org.gnome.shell.extensions.luciole open-click single
+gsettings set org.gnome.shell.extensions.loupiote open-click single
 sleep 0.5
 reopen_launcher
 typed quok
@@ -1431,7 +1431,7 @@ CLOSED_NOW=$(launcher_closed_count)
 click_row 1
 click
 wait_log "activating " $((ACTIVATED + 2)) || fail "clicks: back to the single click, one click did not open the result"
-wait_log "[Luciole] closed" $((CLOSED_NOW + 1)) || fail "clicks: the window did not close after the click"
+wait_log "[Loupiote] closed" $((CLOSED_NOW + 1)) || fail "clicks: the window did not close after the click"
 echo "ok: back to the single click, one click opens the result"
 sleep 0.4
 fi
@@ -1443,7 +1443,7 @@ G="gsettings"
 SCHEME=$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)
 G_MESSAGES_DEBUG= $G set org.gnome.desktop.interface color-scheme default
 badge_of() { # badge_of <title>: the state shown on the right of that row, or "none"
-    shell_eval "(function() { let found = 'none'; (function walk(a) { if (a.style_class === 'luciole-row') { const labels = []; (function all(b) { if (b instanceof imports.gi.St.Label) labels.push(b); b.get_children().forEach(all); })(a); if (labels.map(l => l.text).join('').startsWith('$1')) { const badge = labels.find(l => (l.style_class || '').includes('luciole-row-badge')); found = badge ? badge.text + (badge.style_class.includes('luciole-row-badge-on') ? ' on' : ' off') : 'no badge'; } } a.get_children().forEach(walk); })(global.stage); return found; })()"
+    shell_eval "(function() { let found = 'none'; (function walk(a) { if (a.style_class === 'loupiote-row') { const labels = []; (function all(b) { if (b instanceof imports.gi.St.Label) labels.push(b); b.get_children().forEach(all); })(a); if (labels.map(l => l.text).join('').startsWith('$1')) { const badge = labels.find(l => (l.style_class || '').includes('loupiote-row-badge')); found = badge ? badge.text + (badge.style_class.includes('loupiote-row-badge-on') ? ' on' : ' off') : 'no badge'; } } a.get_children().forEach(walk); })(global.stage); return found; })()"
 }
 typed sombre
 wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the dark style was not found (last: $(last_results))"
@@ -1453,14 +1453,14 @@ wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the 
 sleep 0.8
 [ "$(badge_of 'Style sombre')" = "Désactivé off" ] || fail "quick: the row should say the dark style is off ('$(badge_of 'Style sombre')')"
 # A document holds the word too: it comes after, in its own section, and is not the one chosen.
-grep -F "[Luciole] results:" "$LOG" | tail -n 1 | grep -qF "first=Style sombre" || fail "quick: the dark style should be the first result, before the content ($(last_results))"
+grep -F "[Loupiote] results:" "$LOG" | tail -n 1 | grep -qF "first=Style sombre" || fail "quick: the dark style should be the first result, before the content ($(last_results))"
 SHOWN=$(grep -cF "confirmation shown" "$LOG")
 CLOSED_Q=$(launcher_closed_count)
 press Return
 wait_log "confirmation shown" $((SHOWN + 1)) || fail "quick: no confirmation once turned"
 i=0; while [ "$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)" != "'prefer-dark'" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(G_MESSAGES_DEBUG= $G get org.gnome.desktop.interface color-scheme 2>/dev/null)" = "'prefer-dark'" ] || fail "quick: Enter did not turn the dark style on"
-wait_log "[Luciole] closed" $((CLOSED_Q + 1)) || fail "quick: the window did not close after the confirmation"
+wait_log "[Loupiote] closed" $((CLOSED_Q + 1)) || fail "quick: the window did not close after the confirmation"
 reopen_launcher
 typed sombre
 wait_last 'results: [0-9]+ first=Style sombre query=sombre' || fail "quick: the dark style was not found again (last: $(last_results))"
@@ -1473,9 +1473,9 @@ fi
 if part emoji; then
 fresh_start
 tiles() { # the number of tiles shown, and the characters of the first row
-    shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').split(' ').includes('luciole-tile')) t.push(a); a.get_children().forEach(walk); })(global.stage); return t.length + ' ' + t.slice(0, 6).map(x => x.get_child().get_first_child().text).join(''); })()"
+    shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').split(' ').includes('loupiote-tile')) t.push(a); a.get_children().forEach(walk); })(global.stage); return t.length + ' ' + t.slice(0, 6).map(x => x.get_child().get_first_child().text).join(''); })()"
 }
-last_selected() { grep -F '[Luciole] selected:' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
+last_selected() { grep -F '[Loupiote] selected:' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
 typed :coeur
 wait_last 'results: 12 first=' || fail "emoji: ':coeur' did not fill the grid (last: $(last_results))"
 TILES=$(tiles)
@@ -1489,7 +1489,7 @@ selected_after() {
 FIRST=$(last_selected)
 # Before going into the grid, left and right move the cursor in the field, to fix what was typed.
 entry_cursor() {
-    shell_eval "(function() { let e = null; (function f(a) { if (e) return; if (a.mapped && (a.style_class || '').split(' ').includes('luciole-entry')) e = a; else a.get_children().forEach(f); })(global.stage); if (!e) return ''; const p = e.clutter_text.get_cursor_position(); return String(p === -1 ? e.get_text().length : p); })()"
+    shell_eval "(function() { let e = null; (function f(a) { if (e) return; if (a.mapped && (a.style_class || '').split(' ').includes('loupiote-entry')) e = a; else a.get_children().forEach(f); })(global.stage); if (!e) return ''; const p = e.clutter_text.get_cursor_position(); return String(p === -1 ? e.get_text().length : p); })()"
 }
 [ "$(entry_cursor)" = 6 ] || fail "emoji: the cursor should be at the end of ':coeur' ($(entry_cursor))"
 press Left
@@ -1514,7 +1514,7 @@ CLOSED_E=$(launcher_closed_count)
 press Return
 wait_log "confirmation shown" $((SHOWN + 1)) || fail "emoji: no confirmation once copied"
 [ "$(clipboard_text)" = "❤️" ] || fail "emoji: Enter did not copy the red heart (clipboard: '$(clipboard_text)')"
-wait_log "[Luciole] closed" $((CLOSED_E + 1)) || fail "emoji: the window did not close after the copy"
+wait_log "[Loupiote] closed" $((CLOSED_E + 1)) || fail "emoji: the window did not close after the copy"
 sleep 0.4
 reopen_launcher
 echo "ok: ':' shows a grid of emoji, the arrows go through it by rows, Enter copies the character"
@@ -1525,13 +1525,13 @@ fi
 if part content; then
 fresh_start
 section_rows() { # section_rows: "<section title>=<row titles>;..." as shown
-    shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'luciole-section-title') out.push('|' + a.text + ':'); if ((a.style_class || '') === 'luciole-row' && a.visible) out.push((a.get_accessible_name?.() ?? '').split(',')[0] + ';'); a.get_children().forEach(walk); })(global.stage); return out.join(''); })()"
+    shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'loupiote-section-title') out.push('|' + a.text + ':'); if ((a.style_class || '') === 'loupiote-row' && a.visible) out.push((a.get_accessible_name?.() ?? '').split(',')[0] + ';'); a.get_children().forEach(walk); })(global.stage); return out.join(''); })()"
 }
 typed zibel
 wait_log "query=zibel" 1 8 || fail "content: no search for 'zibel'"
 i=0; while ! section_rows | grep -qF 'Dans le contenu:Notes diverses.txt'; do [ "$i" -lt 30 ] || break; sleep 0.1; i=$((i + 1)); done
 section_rows | grep -qF '|Dans le contenu:Notes diverses.txt' || fail "content: a word of a document's content did not find it ('$(section_rows)')"
-MARKED=$(shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').includes('luciole-row-subtitle-match')) t.push(a.text); a.get_children().forEach(walk); })(global.stage); return t.join(','); })()")
+MARKED=$(shell_eval "(function() { const t = []; (function walk(a) { if ((a.style_class || '').includes('loupiote-row-subtitle-match')) t.push(a.text); a.get_children().forEach(walk); })(global.stage); return t.join(','); })()")
 [ "$MARKED" = "zibeline" ] || fail "content: the word found should be marked in the passage ('$MARKED')"
 clear_entry 6
 typed quokk
@@ -1551,13 +1551,13 @@ CHIPS=$(chip_info)
 typed quok
 wait_last 'results: 3 first=.*query=quok' || fail "sources: results did not come back (last: $(last_results))"
 # (Without the debug messages of GLib, which this shell would print with the value.)
-ENABLED=$(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.luciole providers-enabled 2>/dev/null)
-gsettings set org.gnome.shell.extensions.luciole providers-enabled "['apps']"
-wait_log "[Luciole] sources restarted: apps" || fail "sources: switching the files off did not restart the sources"
+ENABLED=$(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.loupiote providers-enabled 2>/dev/null)
+gsettings set org.gnome.shell.extensions.loupiote providers-enabled "['apps']"
+wait_log "[Loupiote] sources restarted: apps" || fail "sources: switching the files off did not restart the sources"
 wait_last 'results: 0 first=- query=quok' || fail "sources: the files still answer once switched off (last: $(last_results))"
 [ "$(chip_info)" = hidden ] || fail "sources: with one source left there is nothing to choose, yet the chips show ('$(chip_info)')"
-gsettings set org.gnome.shell.extensions.luciole providers-enabled "$ENABLED"
-wait_log "[Luciole] sources restarted: apps, files, paths" || fail "sources: switching the files back on did not start them with their paths"
+gsettings set org.gnome.shell.extensions.loupiote providers-enabled "$ENABLED"
+wait_log "[Loupiote] sources restarted: apps, files, paths" || fail "sources: switching the files back on did not start them with their paths"
 wait_last 'results: 3 first=.*query=quok' || fail "sources: the files did not come back (last: $(last_results))"
 [ "$(chip_info)" = "$CHIPS" ] || fail "sources: the chips did not come back ('$(chip_info)', were '$CHIPS')"
 echo "ok: a source switched off or on takes effect at once, results and chips"
@@ -1569,11 +1569,11 @@ fresh_start
 # and the whole path comes in a tip when the pointer rests on the row, and goes with the pointer.
 # subtitle_info: "<folder>|<cut or whole>|<date and size>|<cut or whole>" of the first row with such a line.
 subtitle_info() {
-    shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'luciole-row-subtitle-line' && a.mapped) { const [h, t] = a.get_children(); out = [h.text, h.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', t.text, t.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', h.clutter_text.ellipsize, t.clutter_text.ellipsize].join('|'); return; } a.get_children().forEach(w); })(global.stage); return out; })()"
+    shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'loupiote-row-subtitle-line' && a.mapped) { const [h, t] = a.get_children(); out = [h.text, h.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', t.text, t.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', h.clutter_text.ellipsize, t.clutter_text.ellipsize].join('|'); return; } a.get_children().forEach(w); })(global.stage); return out; })()"
 }
 # tip_text: what the tip says, 'hidden' when it is not shown, 'none' when it was never made.
 tip_text() {
-    shell_eval "(function() { let out = 'none'; (function w(a) { if ((a.style_class || '').includes('luciole-tip')) out = a.visible && a.mapped ? a.text : 'hidden'; a.get_children().forEach(w); })(global.stage); return out; })()"
+    shell_eval "(function() { let out = 'none'; (function w(a) { if ((a.style_class || '').includes('loupiote-tip')) out = a.visible && a.mapped ? a.text : 'hidden'; a.get_children().forEach(w); })(global.stage); return out; })()"
 }
 wait_tip() { # wait_tip <expected text> <seconds>
     i=0
@@ -1599,7 +1599,7 @@ case "$FOLDER" in *"Pièces justificatives numérisées en attente de classement
 echo "ok: the folder of a long path is cut short, its date and size stay whole"
 
 # Not before the pointer has stayed still on the row, and every movement starts the wait again.
-GEOMETRY=$(actor_geometry 'luciole-row')
+GEOMETRY=$(actor_geometry 'loupiote-row')
 set -- $GEOMETRY
 PX=$(($1 + $3 / 2))
 PY=$(($2 + $4 / 2))
@@ -1612,7 +1612,7 @@ sleep 0.6
 [ "$(tip_text)" != "$FOLDER" ] || fail "long path: a movement did not start the wait again"
 wait_tip "$FOLDER" 3 || fail "long path: the tip did not show the whole path ($(tip_text))"
 # Inside the screen.
-TIP_BOX=$(shell_eval "(function() { let out = ''; (function w(a) { if ((a.style_class || '').includes('luciole-tip') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); out = [x, y, x + w, y + h].map(Math.round).join(' '); } a.get_children().forEach(w); })(global.stage); return out; })()")
+TIP_BOX=$(shell_eval "(function() { let out = ''; (function w(a) { if ((a.style_class || '').includes('loupiote-tip') && a.mapped) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); out = [x, y, x + w, y + h].map(Math.round).join(' '); } a.get_children().forEach(w); })(global.stage); return out; })()")
 set -- $TIP_BOX
 [ "$1" -ge 0 ] && [ "$2" -ge 0 ] && [ "$3" -le 1280 ] && [ "$4" -le 800 ] || fail "long path: the tip is not inside the screen ($TIP_BOX)"
 # Next to the pointer: a little to its right, and under it.
@@ -1635,7 +1635,7 @@ sleep 0.4
 # And when the list changes with no key at all (the text set from the shell): no result is left.
 move 3 0
 wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back after the key ($(tip_text))"
-shell_eval "(function() { (function w(a) { if ((a.style_class || '').includes('luciole-entry') && a.set_text) a.set_text('sphinxz'); a.get_children().forEach(w); })(global.stage); return 'set'; })()" >/dev/null
+shell_eval "(function() { (function w(a) { if ((a.style_class || '').includes('loupiote-entry') && a.set_text) a.set_text('sphinxz'); a.get_children().forEach(w); })(global.stage); return 'set'; })()" >/dev/null
 wait_last 'results: 0 first=- query=sphinxz' || fail "long path: the text set did not empty the list (last: $(last_results))"
 sleep 0.4
 [ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after the list changed ($(tip_text))"
@@ -1647,7 +1647,7 @@ clear_entry 8
 typed quok
 wait_last 'results: 3 first=.*query=quok' || fail "long path: the short paths were not found (last: $(last_results))"
 sleep 0.4
-GEOMETRY=$(actor_geometry 'luciole-row')
+GEOMETRY=$(actor_geometry 'loupiote-row')
 set -- $GEOMETRY
 pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
 sleep 2.2
@@ -1656,13 +1656,13 @@ echo "ok: no tip when the folder is not cut"
 pointer 5 5
 
 # The tip can be turned off: the folder is still cut short, nothing shows.
-LUC=org.gnome.shell.extensions.luciole
+LUC=org.gnome.shell.extensions.loupiote
 gsettings set $LUC path-tip false || fail "could not turn the tip off"
 clear_entry 8
 typed sphinx
 wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "setting: the file was not found (last: $(last_results))"
 sleep 0.5
-GEOMETRY=$(actor_geometry 'luciole-row')
+GEOMETRY=$(actor_geometry 'loupiote-row')
 set -- $GEOMETRY
 pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
 sleep 2.2
@@ -1698,12 +1698,12 @@ search_sphinx
 [ -z "$(subtitle_info)" ] || fail "details: a split line is shown with nothing to follow the folder ($(subtitle_info))"
 ALONE=''
 for _try in 1 2 3 4 5 6 7 8 9 10; do
-    ALONE=$(shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'luciole-row-subtitle' && a.mapped && (a.text.startsWith('/') || a.text.startsWith('~'))) out = [a.text, a.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', a.clutter_text.ellipsize].join('|'); a.get_children().forEach(w); })(global.stage); return out; })()")
+    ALONE=$(shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'loupiote-row-subtitle' && a.mapped && (a.text.startsWith('/') || a.text.startsWith('~'))) out = [a.text, a.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', a.clutter_text.ellipsize].join('|'); a.get_children().forEach(w); })(global.stage); return out; })()")
     case "$ALONE" in *"|cut|"*) break ;; esac
     sleep 0.5
 done
 case "$ALONE" in *"|cut|2") ;; *) fail "details: the folder alone is not cut in the middle ($ALONE)" ;; esac
-GEOMETRY=$(actor_geometry 'luciole-row')
+GEOMETRY=$(actor_geometry 'loupiote-row')
 set -- $GEOMETRY
 pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
 wait_tip "$FOLDER" 3 || fail "details: the folder alone has no tip ($(tip_text))"
@@ -1724,7 +1724,7 @@ WORST=$(sort -n "$LOG.q" | tail -n 1)
 echo "keystroke to complete results, files included, 50 ms debounce included (this VM): worst ${WORST} ms, budget ${FILES_BUDGET_MS} ms"
 awk -v w="$WORST" -v b="$FILES_BUDGET_MS" 'BEGIN { exit !(w + 0 <= b + 0) }' || fail "results took longer than ${FILES_BUDGET_MS} ms"
 
-# GNOME 51 warns at each use of a deprecated name: Luciole uses none.
+# GNOME 51 warns at each use of a deprecated name: Loupiote uses none.
 DEPRECATED=$(grep -cE "St\.ButtonMask\.(ONE|THREE) is deprecated" "$LOG")
 [ "$DEPRECATED" = 0 ] || fail "deprecated names of the mouse buttons are used ($DEPRECATED warnings)"
 # (The failure of Show in Folder provoked on purpose in the menu test is the one error expected.)

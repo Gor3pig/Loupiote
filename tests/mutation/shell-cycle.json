@@ -12,7 +12,7 @@
    "file": "src/extension.js",
    "label": "a leak of about 16 kB per enable",
    "old": "        this._disposables = disposables;\n",
-   "new": "        this._disposables = disposables;\n        (globalThis.luciolePile ??= []).push(new Array(2000).fill('x'));\n"
+   "new": "        this._disposables = disposables;\n        (globalThis.loupiotePile ??= []).push(new Array(2000).fill('x'));\n"
   }
  ]
 }

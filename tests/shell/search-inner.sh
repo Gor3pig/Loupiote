@@ -1,14 +1,14 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Runs inside the private D-Bus session started by search.sh. Do not call directly.
 set -u
 
 WORK=$1
 LOG_FILE=$2
-UUID=luciole@gor3pig.github.io
+UUID=loupiote@gor3pig.github.io
 . "$(dirname "$0")/lib.sh"
-SCHEMA=org.gnome.shell.extensions.luciole
+SCHEMA=org.gnome.shell.extensions.loupiote
 # Budgets for the time from a keystroke to the results being shown (ms), in this VM.
 QUERY_BUDGET_MS=50
 MEDIAN_BUDGET_MS=16
@@ -47,11 +47,11 @@ expect_first() { # expect_first <query> <title>: types the query and waits for t
 
 wait_log "search ready" || fail "the search never became ready"
 combo
-wait_log "[Luciole] opened" || fail "the launcher did not open"
+wait_log "[Loupiote] opened" || fail "the launcher did not open"
 
 # Matching: name, keyword, accents, initials.
-expect_first zzmark "Luciole Test Marker"
-expect_first luc "Luciole Test Marker"
+expect_first zzmark "Loupiote Test Marker"
+expect_first luc "Loupiote Test Marker"
 expect_first fantome "Éditeur Fantôme"
 expect_first editeur "Éditeur Fantôme"
 expect_first azr "Application Zèbre Rapide"
@@ -59,7 +59,7 @@ expect_first zebre "Application Zèbre Rapide"
 
 # Activation with Enter launches the application and records it.
 typed zzmark
-wait_log "first=Luciole Test Marker query=zzmark" 2 || fail "results for the activation query never came"
+wait_log "first=Loupiote Test Marker query=zzmark" 2 || fail "results for the activation query never came"
 press Return
 i=0
 until [ -e "$WORK/launched" ]; do
@@ -67,46 +67,46 @@ until [ -e "$WORK/launched" ]; do
     [ "$i" -gt 100 ] && fail "Enter did not launch the application"
     sleep 0.05
 done
-wait_log "[Luciole] closed" || fail "the launcher stayed open after the activation"
+wait_log "[Loupiote] closed" || fail "the launcher stayed open after the activation"
 echo "ok: Enter launches the application and closes the launcher"
 
 # The history is written a moment later, to a private file.
-HISTORY="$WORK/data/luciole/frecency.json"
+HISTORY="$WORK/data/loupiote/frecency.json"
 i=0
 until [ -s "$HISTORY" ]; do
     i=$((i + 1))
     [ "$i" -gt 100 ] && fail "the history file was not written"
     sleep 0.1
 done
-grep -q 'apps:luciole-test-marker.desktop' "$HISTORY" || fail "the history does not mention the application"
+grep -q 'apps:loupiote-test-marker.desktop' "$HISTORY" || fail "the history does not mention the application"
 [ "$(stat -c %a "$HISTORY")" = 600 ] || fail "the history file is not private (mode $(stat -c %a "$HISTORY"))"
 echo "ok: the history is saved, in a private file"
 
 # Recent items appear for an empty query.
 combo
-wait_log "first=Luciole Test Marker query= " 1 || wait_log "results: 1 first=Luciole Test Marker query=" 1 || fail "the used application is not offered as a recent item"
+wait_log "first=Loupiote Test Marker query= " 1 || wait_log "results: 1 first=Loupiote Test Marker query=" 1 || fail "the used application is not offered as a recent item"
 echo "ok: the used application is offered when the query is empty"
 escape
-wait_log "[Luciole] closed" 2 || fail "the launcher did not close"
+wait_log "[Loupiote] closed" 2 || fail "the launcher did not close"
 
 # An application installed while the shell runs is found without restarting.
 CHANGES=$(grep -cF 'installed applications changed' "$LOG")
-cat >"$WORK/data/applications/luciole-test-late.desktop" <<DESKTOP
+cat >"$WORK/data/applications/loupiote-test-late.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Luciole Late Arrival
+Name=Loupiote Late Arrival
 Exec=true
 DESKTOP
 wait_log 'installed applications changed' $((CHANGES + 1)) 15 || fail "the shell never reported the new application"
 combo
-wait_log "[Luciole] opened" 3 || fail "the launcher did not reopen"
-expect_first latearr "Luciole Late Arrival"
+wait_log "[Loupiote] opened" 3 || fail "the launcher did not reopen"
+expect_first latearr "Loupiote Late Arrival"
 CHANGES=$(grep -cF 'installed applications changed' "$LOG")
-rm -f "$WORK/data/applications/luciole-test-late.desktop"
+rm -f "$WORK/data/applications/loupiote-test-late.desktop"
 wait_log 'installed applications changed' $((CHANGES + 1)) 15 || fail "the shell never reported the removal"
 typed lateX
 wait_log "query=lateX" 1 || fail "no answer after the application was removed"
-if grep -F "first=Luciole Late Arrival query=lateX" "$LOG" >/dev/null; then
+if grep -F "first=Loupiote Late Arrival query=lateX" "$LOG" >/dev/null; then
     fail "a removed application is still offered"
 fi
 echo "ok: installed and removed applications are noticed"

@@ -54,7 +54,7 @@
    "file": "src/ui/launcher.js",
    "label": "a leak of about 16 kB per opening",
    "old": "        this.#log.debug('opened');\n",
-   "new": "        this.#log.debug('opened');\n        (globalThis.luciolePile ??= []).push(new Array(2000).fill('x'));\n"
+   "new": "        this.#log.debug('opened');\n        (globalThis.loupiotePile ??= []).push(new Array(2000).fill('x'));\n"
   },
   {
    "file": "src/extension.js",
@@ -212,7 +212,7 @@
   },
   {
    "file": "src/shell/indicator.js",
-   "label": "Open Luciole in the menu does nothing",
+   "label": "Open Loupiote in the menu does nothing",
    "old": "        openItem.connect('activate', () => onOpen());\n",
    "new": ""
   },

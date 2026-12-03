@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The usage history file, against a real temporary directory.
@@ -16,7 +16,7 @@ import {assert, assertEquals, test} from './harness.js';
 const NOW = 1_700_000_000_000;
 
 function setup() {
-    const directory = GLib.dir_make_tmp('luciole-history-XXXXXX');
+    const directory = GLib.dir_make_tmp('loupiote-history-XXXXXX');
     const log = recordingLog();
     const store = new FrecencyStore({log, scheduler: new FakeScheduler(), directory});
     const file = Gio.File.new_for_path(GLib.build_filenamev([directory, 'frecency.json']));
@@ -95,7 +95,7 @@ test('a history file just under the limit is still read', async () => {
 
 // The searches file: same machinery, its own file.
 function setupQueries() {
-    const directory = GLib.dir_make_tmp('luciole-queries-XXXXXX');
+    const directory = GLib.dir_make_tmp('loupiote-queries-XXXXXX');
     const log = recordingLog();
     const store = new QueryHistoryStore({log, scheduler: new FakeScheduler(), directory});
     const file = Gio.File.new_for_path(GLib.build_filenamev([directory, 'queries.json']));

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 # Races: the launcher opened and closed faster than its animations, closed while it opens,
@@ -27,7 +27,7 @@ ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
 mkdir -p "$WORK/data/applications"
 for name in Ant Bee Bat Cat; do
     printf '[Desktop Entry]\nType=Application\nName=Zquok %s\nExec=true\n' "$name" \
-        >"$WORK/data/applications/luciole-test-zquok-$name.desktop"
+        >"$WORK/data/applications/loupiote-test-zquok-$name.desktop"
 done
 cat >"$WORK/services/dbus-1/services/org.freedesktop.LocalSearch3.service" <<SERVICE
 [D-BUS Service]
