@@ -414,6 +414,10 @@ function ruleOfThree(tokens, ctx) {
     const connectors = tokens.filter((token, i) => token.type === 'word' && ['pour', 'for', 'coutent', 'coute', 'cost', 'costs', 'covers', 'cover', 'couvre', 'parcourt', 'makes', 'sur', 'donc'].includes(token.w) ||
         token.type === 'word' && ['est', 'is'].includes(token.w) && ['a', 'to'].includes(wordOf(tokens[i + 1])) ||
         token.type === 'word' && token.w === 'is' && wordOf(tokens[i + 1]) === 'to' || token.type === 'op' && ['=', '>'].includes(token.op) || token.type === 'word' && token.w === 'vers').length;
+    // "pour 6 personnes si 250 g pour 4": what follows "si" is what is known, the question came first.
+    const condition = tokens.findIndex(token => token.type === 'word' && ['si', 'if', 'sachant', 'given'].includes(token.w));
+    if (condition > tokens.indexOf(list[0]))
+        return null;
     const asked = hasWord(tokens, set('inconnue', 'combien', 'how', 'regledetrois'));
     const kindOf = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type === 'dur' ? 'time' : null);
     const sameKind = kindOf(list[0]) !== null && kindOf(list[0]) === kindOf(list[2]) && kindOf(list[0]) !== kindOf(list[1]);

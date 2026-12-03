@@ -375,7 +375,7 @@
   {
    "file": "src/core/kitchen-home.js",
    "label": "kitchen-home.js third cycle: ['dans', 'in', 'pour', 'for', '=', 'egal",
-   "old": "['dans', 'in', 'pour', 'for', '=', 'egal', 'equals'].includes(word)",
+   "old": "['dans', 'in', 'pour', 'for', '=', 'egal', 'equals', 'is', 'est', 'font', 'fait', 'make'].includes(word)",
    "new": "['zzz'].includes(word)"
   },
   {
@@ -471,8 +471,8 @@
   {
    "file": "src/core/body-work.js",
    "label": "body-work.js third corpus: out[out.length - 1] = String(num(out.at(",
-   "old": "out[out.length - 1] = String(num(out.at(-1)) * 1000);",
-   "new": "out[out.length - 1] = String(num(out.at(-1)) * 100);"
+   "old": "out[out.length - 1] = String(num(out.at(-1)) * 1000);\n            out.push(word[1]);",
+   "new": "out[out.length - 1] = String(num(out.at(-1)) * 100);\n            out.push(word[1]);"
   },
   {
    "file": "src/core/phrasing.js",
@@ -509,6 +509,36 @@
    "label": "phrasing.js third corpus: if (triple) {",
    "old": "if (triple) {",
    "new": "if (false && triple) {"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js fourth corpus: if (condition > tokens.indexOf(list[0]))",
+   "old": "if (condition > tokens.indexOf(list[0]))",
+   "new": "if (condition > tokens.length)"
+  },
+  {
+   "file": "src/core/kitchen-home.js",
+   "label": "kitchen-home.js fourth corpus: const flipped = between && amounts[0].at",
+   "old": "const flipped = between && amounts[0].at > marker;",
+   "new": "const flipped = false;"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js fourth corpus: !asking.has(words[position - 1] ?? '') &",
+   "old": "!asking.has(words[position - 1] ?? '') && words.slice(position + 1, amountAt)",
+   "new": "words.slice(position + 1, amountAt)"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js fourth corpus: const fromIndex = pair >= 0 ? pair : pre",
+   "old": "const fromIndex = pair >= 0 ? pair : previous >= 0 ? previous : next;",
+   "new": "const fromIndex = previous >= 0 ? previous : next;"
+  },
+  {
+   "file": "src/core/body-work.js",
+   "label": "body-work.js fourth corpus: out.push(word[1]);",
+   "old": "out.push(word[1]);",
+   "new": "out.push('');"
   }
  ]
 }

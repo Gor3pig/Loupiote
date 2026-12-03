@@ -80,6 +80,11 @@ test('everyday calculations: other ways of asking, found in the third cycle', ()
     near('sla 99.9 par an et par mois', 'seconds_per_year', 31536);
     near('sla 99.9 par an et par mois', 'seconds_per_month', 2592);
     near('ascii of 7', 'code', 55);
+    near('salaire horaire to mensuel 15 €', 'monthly', 2275);
+    near('monthly to hourly 2500', 'hourly', 16.48);
+    near('de l\'horaire au mensuel 15 euros', 'monthly', 2275);
+    near('pour 6 personnes si 250 g pour 4', 'value', 375);
+    near('salaire annuel 36k€ en mensuel', 'monthly', 3000);
     near('salaire annuel 36k en mensuel', 'monthly', 3000);
     near('2^-2', 'value', 0.25);
     assertEquals(ask('chr(65)').answer.char, 'A', 'a function call');

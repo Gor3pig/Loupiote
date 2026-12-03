@@ -29,7 +29,7 @@ const PERIOD_WORDS = Object.freeze({
 const SLA_WORDS = set('sla', 'uptime', 'disponibilite', 'availability', 'downtime', 'indisponibilite', 'arret', 'arrets', 'dispo', 'temps', 'd\'', 'de', 'du', 'des', 'tolere',
     'toleree', 'maximum', 'max', 'allowed', 'permis', 'autorise', 'par', 'per', 'a', 'par', 'chaque', 'every', 'each', 'sur', 'over', 'on', 'quelle', 'quel', 'what', 'is', 'the', 'of', 'for',
     'pour', 'un', 'une', 'taux', 'rate', 'percent', 'pourcent', '%', 'service', 'cest', 'ca', 'veut', 'dire', 'means', 'mean', 'equivaut', 'equals', 'gives', 'donne', 'combien', 'how', 'much',
-    'panne', 'outage', 'hors', 'ligne', 'offline', 'down', 'maximal', 'garanti', 'guaranteed', 'en', 'in', 'une', 'moyen', 'indispo', 'secondes', 'seconds', 'minutes', 'seconde', 'second', 'tolerated', 'percentage', 'eu', 'l\'', 'acceptable', 'accepte', 'max');
+    'panne', 'outage', 'hors', 'ligne', 'offline', 'down', 'maximal', 'garanti', 'guaranteed', 'en', 'in', 'une', 'moyen', 'indispo', 'secondes', 'seconds', 'minutes', 'seconde', 'second', 'tolerated', 'percentage', 'eu', 'l\'', 'acceptable', 'accepte', 'max', 'budget', 'error');
 const DURATION_UNITS = Object.freeze({
     s: 1, sec: 1, secs: 1, seconde: 1, secondes: 1, second: 1, seconds: 1,
     min: 60, mins: 60, minute: 60, minutes: 60, mn: 60,

@@ -25,8 +25,8 @@ const VOLUME_NAMES = Object.freeze({
     cl: ['cl', 'centilitre', 'centilitres', 'centiliter', 'centiliters'],
     dl: ['dl', 'decilitre', 'decilitres', 'deciliter', 'deciliters'],
     l: ['l', 'litre', 'litres', 'liter', 'liters'],
-    tsp: ['cuillere a cafe', 'cuilleres a cafe', 'c a c', 'c a cafe', 'cac', 'cuillere cafe', 'cuilleres cafe', 'teaspoon', 'teaspoons', 'tsp', 'tsps'],
-    tbsp: ['cuillere a soupe', 'cuilleres a soupe', 'c a s', 'c a soupe', 'cas', 'cuillere soupe', 'cuilleres soupe', 'tablespoon', 'tablespoons', 'tbsp', 'tbsps', 'tbs'],
+    tsp: ['cuillere a cafe', 'cuilleres a cafe', 'c a c', 'c a cafe', 'cac', 'cc', 'cuil a cafe', 'cuill a cafe', 'cuillere cafe', 'cuilleres cafe', 'teaspoon', 'teaspoons', 'tsp', 'tsps'],
+    tbsp: ['cuillere a soupe', 'cuilleres a soupe', 'c a s', 'c a soupe', 'cas', 'cs', 'cuil a soupe', 'cuill a soupe', 'cuillere soupe', 'cuilleres soupe', 'tablespoon', 'tablespoons', 'tbsp', 'tbsps', 'tbs'],
     tasse: ['tasse', 'tasses'],
     cup: ['cup', 'cups'],
     verre: ['verre', 'verres'],
@@ -63,7 +63,7 @@ function volume(words, ctx) {
         const between = words.slice(k + found.used, at);
         // A question word before and a link after: "combien de ml dans 2 tasses", "how many ml in 2 cups".
         if (hasAny(words.slice(0, k), set('combien', 'how', 'many', 'quel', 'quelle', 'what')) && covers(words.slice(0, k), new Set(), linking) &&
-            covers(between, new Set(), linking) && between.some(word => ['dans', 'in', 'pour', 'for', '=', 'egal', 'equals'].includes(word))) {
+            covers(between, new Set(), linking) && between.some(word => ['dans', 'in', 'pour', 'for', '=', 'egal', 'equals', 'is', 'est', 'font', 'fait', 'make'].includes(word))) {
             asked = found;
             start = k;
         }
@@ -105,11 +105,11 @@ function volume(words, ctx) {
 
 // --- A recipe for another number of people -----------------------------------------------------
 
-const PEOPLE = set('pers', 'personne', 'personnes', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts');
-const COUNT_BEFORE = set('sera', 'serons', 'sommes', 'a', 'adapter', 'pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
+const PEOPLE = set('ppl', 'pers', 'personne', 'personnes', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts');
+const COUNT_BEFORE = set('est', 'sera', 'serons', 'sommes', 'a', 'adapter', 'pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
 const RECIPE_WORDS = set('recette', 'recipe', 'scale', 'scaling', 'ajuster', 'adapter', 'uses', 'use', 'utilise', 'servings', 'serving', 'personnes', 'personne',
     'people', 'persons', 'person', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts', 'combien', 'quantite', 'quantity', 'cuisine', 'cook', 'cooking',
-    'cuisiner', 'faut', 'need', 'needs', 'want', 'serves', 'serve', 'feed', 'feeds', 'vers', 'pr', 'pour', 'for', 'to', 'from', 'i', 'je', 'j\'', 'ai', 'besoin', 'recettes');
+    'cuisiner', 'faut', 'need', 'needs', 'want', 'serves', 'serve', 'feed', 'feeds', 'vers', 'pr', 'pour', 'for', 'to', 'from', 'i', 'je', 'j\'', 'ai', 'besoin', 'recettes', 'adjust', 'adjusted', 'make', 'makes');
 const KITCHEN_UNITS = set('g', 'kg', 'ml', 'cl', 'dl', 'l', 'mg', 'oz', 'lb', 'lbs', 'cup', 'cups', 'tasse', 'tasses', 'tsp', 'tbsp', 'cuilleres', 'cuillere', 'tablespoons',
     'tablespoon', 'teaspoons', 'teaspoon', 'pincee', 'pincees', 'gousse', 'gousses', 'tranche', 'tranches', 'oeuf', 'oeufs', 'eggs', 'egg', 'verre', 'verres', 'sachet', 'sachets', 'litre', 'litres');
 
@@ -125,7 +125,11 @@ export function evaluateRecipe(words, ctx) {
     const amounts = numbers.filter(entry => !isCount(entry));
     if (counts.length !== 2 || amounts.length !== 1)
         return null;
-    const [source, target] = counts.map(({word}) => num(word));
+    // A word of condition between the two counts ("pour 6 si 250 g pour 4"): the count on the side of the amount is the known one.
+    const marker = words.findIndex(word => ['si', 'if', 'sachant', 'given', 'quand', 'when'].includes(word));
+    const between = marker > counts[0].at && marker < counts[1].at;
+    const flipped = between && amounts[0].at > marker;
+    const [source, target] = (flipped ? [counts[1], counts[0]] : counts).map(({word}) => num(word));
     const amount = num(amounts[0].word);
     if (!(source > 0 && target > 0 && amount > 0))
         return null;
@@ -170,10 +174,10 @@ const FLOUR = set('farine', 'flour');
 const MASS = Object.freeze({ml: 1, cl: 10, l: 1000, litre: 1000, litres: 1000, g: 1, gr: 1, grammes: 1, gramme: 1, grams: 1, gram: 1, kg: 1000, kilo: 1000, kilos: 1000, kilogramme: 1000, kilogrammes: 1000, kilograms: 1000, kilogram: 1000});
 const HYDRATION_WORDS = set('hydratation', 'hydration', 'taux', 'rate', 'pate', 'dough', 'pain', 'bread', 'pate', 'a', 'de', 'd\'', 'of', 'avec', 'with', 'at', 'quelle',
     'quel', 'combien', 'how', 'much', 'many', 'need', 'needed', 'needs', 'for', 'pour', 'faut', 'il', 'et', 'and', 'la', 'le', 'l\'', 'en', 'in', 'is', 'what', 'my',
-    'water', 'eau', 'flour', 'farine', 'g', 'kg', 'percent', 'pourcent', '%', 'grammes', 'gramme', 'grams', 'gram', 'kilo', 'kilos');
+    'pizza', 'focaccia', 'baguette', 'bakers', 'boulanger', 'percentage', 'pourcentage', 'hydra', 'hydrat', 'water', 'eau', 'flour', 'farine', 'g', 'kg', 'percent', 'pourcent', '%', 'grammes', 'gramme', 'grams', 'gram', 'kilo', 'kilos');
 
 function hydration(words, ctx) {
-    const named = hasAny(words, set('hydratation', 'hydration', 'hydrat', 'pate', 'dough'));
+    const named = hasAny(words, set('hydratation', 'hydration', 'hydrat', 'hydra', 'pate', 'dough', 'bakers', 'boulanger'));
     // Without the word, a mass of flour or of water and a percentage say it as well.
     if (!named && !(hasAny(words, FLOUR) || hasAny(words, WATER)) || !named && !words.some(word => word === '%' || word === 'percent' || word === 'pourcent'))
         return null;
@@ -368,13 +372,13 @@ function paint(words, ctx) {
         fill(_('{surface} m², {coats} coats, {yield} m² per litre'), {surface: plainNumber(surface, locale), coats: plainNumber(coats, locale), yield: plainNumber(yieldPerLitre, locale)}));
 }
 
-const TILE_WORDS = set('carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling', 'de', 'd\'', 'pour', 'for', 'un', 'une', 'the', 'of', 'a', 'combien', 'how', 'many', 'with',
+const TILE_WORDS = set('faience', 'carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling', 'de', 'd\'', 'pour', 'for', 'un', 'une', 'the', 'of', 'a', 'combien', 'how', 'many', 'with',
     'avec', 'cm', 'sans', 'chute', 'chutes', 'waste', 'no', 'without', 'marge', 'margin', 'surface', 'area', 'dalles', 'dalle', 'nombre', 'count', 'need', 'needed', 'faut', 'il',
     'sur', 'on', 'size', 'taille', 'format', 'of', 'x', 'par', 'by');
 
 function tiles(words, ctx) {
     // "dalles" with a size in cm and no thickness is a tiling as well.
-    if (!hasAny(words, set('carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling', 'dalles', 'dalle')) || hasAny(words, set('epaisseur', 'thickness', 'thick', 'beton', 'concrete', 'ep', 'slab')))
+    if (!hasAny(words, set('carrelage', 'faience', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling', 'dalles', 'dalle')) || hasAny(words, set('epaisseur', 'thickness', 'thick', 'beton', 'concrete', 'ep', 'slab')))
         return null;
     const used = new Set();
     let surface = null;

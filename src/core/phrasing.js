@@ -28,8 +28,8 @@ export function readWords(text, {thousands = true} = {}) {
     // A comma then a space before a digit ends a number: "4, 250 g" is not 4250.
     // Contractions are one word ("what's", "I'm", "c'est"); "=" and "/" stand between data; "**" is a power.
     const prepared = text.replace(/\b(what|that|it|here|there|who)['\u2019]s\b/gi, '$1s').replace(/\b(i|you|we|they)['\u2019](m|re|ve|ll|d)\b/gi, '$1$2')
-        .replace(/\bc['\u2019]est\b/gi, 'cest').replace(/(\d)\s*(?:\*\*|\^)\s*-\s*(\d)/g, '$1 puissance moins $2').replace(/(\d)\s*(?:\*\*|\^)\s*(\d)/g, '$1^$2').replace(/\u221a\s*(\d)/g, 'racine $1').replace(/=/g, ' = ');
-    const first = normalize(prepared.replace(/,\s+(?=\d)/g, ' \u00a6 ')).split(' ');
+        .replace(/\bc['\u2019]est\b/gi, 'cest').replace(/\bbaker['\u2019]s\b/gi, 'bakers').replace(/(\d)\s*m\s*\^\s*2\b/gi, '$1 m2').replace(/(\d)\s*m(?:\^3|\u00b3)/gi, '$1 m3').replace(/(\d)\s*(?:\*\*|\^)\s*-\s*(\d)/g, '$1 puissance moins $2').replace(/(\d)\s*(?:\*\*|\^)\s*(\d)/g, '$1^$2').replace(/\u221a\s*(\d)/g, 'racine $1').replace(/=/g, ' = ');
+    const first = normalize(prepared.replace(/[,:;]\s+(?=\d)/g, ' \u00a6 ')).split(' ');
     if (first.length === 0 || first.length > 24 || first[0] === '')
         return null;
     const out = [];
@@ -97,7 +97,7 @@ export const FILLER = set(
     's', 'about', 'get', 'got', 'have', 'has', 'an', 'then', 'will', 'be', 'can', 'could',
     'please', 'svp', 'stp', 'plait', 'vous', 'tu', 'te', 'moi', 'donne', 'donnez', 'dis', 'dites', 'peux', 'pouvez', 'you', 'tell', 'give', 'show', 'montre', 'montrez', 'environ',
     'approx', 'approximately', 'roughly', 'juste', 'just', 'exactement', 'exactly', 'aussi', 'also', 'estime', 'estimate', 'trouve', 'find', 'quelle', 'quelles',
-    '=', '/', 'cest', 'c\'', 'voudrais', 'veux', 'want', 'would', 'ca', 'font', 'fait', 'lieu', 'besoin', 'ou', 'pas', 'quand', 'using', 'use', 'im', 'ive', 'ill', 'whats', 'si', 'faut', 'fais', 'suis', 'est-ce', 'est-il');
+    '=', '/', 'cest', 'c\'', 'voudrais', 'veux', 'want', 'would', 'ca', 'font', 'fait', 'calc', 'evaluate', 'eval', 'lieu', 'besoin', 'ou', 'pas', 'quand', 'using', 'use', 'im', 'ive', 'ill', 'whats', 'si', 'faut', 'fais', 'suis', 'est-ce', 'est-il');
 
 /** The number words of a sentence: "one", "deux" ... "ten" and "un" ... "dix". */
 const SPELLED = Object.freeze({
@@ -125,7 +125,7 @@ export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) =
 export const PLACES = set('sol', 'floor', 'cave', 'basement', 'hall', 'hallway', 'entree', 'entrance', 'garage', 'patio', 'driveway', 'bathroom', 'cuisine', 'kitchen', 'salle', 'bain', 'bains', 'wall', 'walls',
     'mur', 'murs', 'living', 'room', 'bedroom', 'chambre', 'terrasse', 'terrace', 'deck', 'shed', 'abri', 'cellier', 'couloir', 'escalier', 'many', 'nb', 'nombre', 'extra', 'marge', 'margin', 'waste', 'chutes',
     'cover', 'covers', 'couvrir', 'couvre', 'ep', 'epaisseur', 'deep', 'thick', 'thickness', 'pese', 'weigh', 'weighs', 'poids', 'surface', 'area', 'aire', 'piece', 'zone', 'total', 'au', 'sq', 'carre',
-    'carres', 'square', 'squares', 'needed', 'necessaire', 'faut', 'il', 'number', 'quantite', 'quantity', 'superficie', 'pot', 'pots', 'can', 'cans', 'bidon', 'cubic', 'cube', 'pad', 'footing', 'sera', 'serons', 'sommes', 'on', 'meaning', 'clair', 'explication', 'explain', 'journalier', 'journaliere', 'single', 'long', 'large', 'longueur', 'largeur', 'length', 'width', 'wide', 'lieu');
+    'carres', 'square', 'squares', 'needed', 'necessaire', 'faut', 'il', 'number', 'quantite', 'quantity', 'superficie', 'pot', 'pots', 'can', 'cans', 'bidon', 'cubic', 'cube', 'pad', 'footing', 'sera', 'serons', 'sommes', 'on', 'base', 'foundation', 'fondation', 'meaning', 'clair', 'explication', 'explain', 'journalier', 'journaliere', 'single', 'long', 'large', 'longueur', 'largeur', 'length', 'width', 'wide', 'lieu');
 
 const COMMON = new WeakMap();
 /** A list of words and the common ones (little words, places): what a calculation allows around its data. */
