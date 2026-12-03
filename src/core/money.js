@@ -418,6 +418,11 @@ function ruleOfThree(tokens, ctx) {
     const condition = tokens.findIndex(token => token.type === 'word' && ['si', 'if', 'sachant', 'given'].includes(token.w));
     if (condition > tokens.indexOf(list[0]))
         return null;
+    // "pour 6 personnes ... 200 g pour 4": a pair of counts with a quantity between is the business of the recipe, which reads the order.
+    const peopleWords = set('personnes', 'personne', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'guests', 'pers', 'ppl');
+    const recipeWordAfter = tokens.slice(tokens.indexOf(list[0])).some(token => token.type === 'word' && ['recette', 'recettes', 'recipe', 'recipes', 'uses', 'utilise'].includes(token.w));
+    if (recipeWordAfter && tokens.some(token => token.type === 'word' && peopleWords.has(token.w)) && ['pour', 'for'].includes(wordOf(tokens[tokens.indexOf(list[0]) - 1]) ?? '') && ['pour', 'for'].includes(wordOf(tokens[tokens.indexOf(list[2]) - 1]) ?? ''))
+        return null;
     const asked = hasWord(tokens, set('inconnue', 'combien', 'how', 'regledetrois'));
     const kindOf = token => (token.type === 'qty' ? token.unit.kind + token.unit.name : token.type === 'dur' ? 'time' : null);
     const sameKind = kindOf(list[0]) !== null && kindOf(list[0]) === kindOf(list[2]) && kindOf(list[0]) !== kindOf(list[1]);

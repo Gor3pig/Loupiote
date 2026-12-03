@@ -129,6 +129,14 @@ export function evaluateRecipe(words, ctx) {
     const marker = words.findIndex(word => ['si', 'if', 'sachant', 'given', 'quand', 'when'].includes(word));
     const between = marker > counts[0].at && marker < counts[1].at;
     const flipped = between && amounts[0].at > marker;
+    // The order of reading says which count is known only when the amount comes first; otherwise it is a question.
+    // Amount first: the known count is the first. Amount between the counts: only when "recette" or "recipe" comes
+    // before the first count ("recipe for 4 uses 300 g, for 6"); "for 6 people? the recipe is 300 g for 4" is a question first.
+    if (!flipped && amounts[0].at > counts[0].at) {
+        const recipeBefore = words.slice(0, counts[0].at).some(word => ['recette', 'recettes', 'recipe', 'recipes'].includes(word));
+        if (!(amounts[0].at < counts[1].at && recipeBefore))
+            return null;
+    }
     const [source, target] = (flipped ? [counts[1], counts[0]] : counts).map(({word}) => num(word));
     const amount = num(amounts[0].word);
     if (!(source > 0 && target > 0 && amount > 0))

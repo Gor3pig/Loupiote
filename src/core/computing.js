@@ -435,7 +435,26 @@ function cronFromWords(text, words, ctx) {
         const days = [...new Set(rest.filter(word => Object.hasOwn(WEEKDAYS, word)).map(word => WEEKDAYS[word]))];
         const through = rest.some(word => ['au', 'to', 'through', 'thru', 'jusqu', 'jusqu\''].includes(word)) && days.length === 2;
         const every = hasAny(rest, EVERY) || hasAny(rest, set('daily', 'quotidien', 'quotidienne', 'weekly', 'hebdomadaire', 'monthly', 'mensuel', 'mensuelle'));
-        const monthDay = restAll.findIndex((word, at) => isNum(word) && ['le', 'the', 'on', 'day', 'jour', 'du'].includes(restAll[at - 1] ?? ''));
+        // "first day of the month", "premier jour du mois": the day 1, said in letters.
+        const spelledAt = restAll.findIndex((word, at) => ['premier', 'first'].includes(word) && (() => {
+            let k = at + 1;
+            if (['jour', 'day'].includes(restAll[k] ?? ''))
+                k++;
+            if (!['de', 'du', 'of'].includes(restAll[k] ?? ''))
+                return false;
+            k++;
+            if (['chaque', 'each', 'every', 'the', 'le'].includes(restAll[k] ?? ''))
+                k++;
+            return ['mois', 'month'].includes(restAll[k] ?? '');
+        })());
+        if (spelledAt >= 0)
+            restAll[spelledAt] = '1';
+        const monthDay = spelledAt >= 0 ? spelledAt : restAll.findIndex((word, at) => isNum(word) && ['le', 'the', 'on', 'day', 'jour', 'du'].includes(restAll[at - 1] ?? ''));
+        // What is said and not read is no small thing: a second day, a day of the week with the day of the month, an ordinal left over.
+        if (monthDay >= 0 && (restAll.filter(isNum).length > 1 || days.length > 0 || restAll.some(word => ['premier', 'first', 'second', 'third', 'last', 'dernier'].includes(word))))
+            return null;
+        if (monthDay < 0 && restAll.some(word => ['premier', 'first', 'second', 'third', 'last', 'dernier', 'deuxieme', 'troisieme'].includes(word)))
+            return null;
         let dayOfWeek = '*';
         let dayOfMonth = '*';
         if (!every && monthDay < 0 && !(through && days.length === 2))

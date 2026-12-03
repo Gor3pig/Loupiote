@@ -539,6 +539,30 @@
    "label": "body-work.js fourth corpus: out.push(word[1]);",
    "old": "out.push(word[1]);",
    "new": "out.push('');"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js fifth corpus: if (spelledAt >= 0)\n            restAll[",
+   "old": "if (spelledAt >= 0)\n            restAll[spelledAt] = '1';",
+   "new": "if (spelledAt >= 0)\n            restAll[spelledAt] = '9';"
+  },
+  {
+   "file": "src/core/computing.js",
+   "label": "computing.js fifth corpus: restAll.filter(isNum).length > 1 || days",
+   "old": "restAll.filter(isNum).length > 1 || days.length > 0",
+   "new": "restAll.filter(isNum).length > 9 || days.length > 0"
+  },
+  {
+   "file": "src/core/kitchen-home.js",
+   "label": "kitchen-home.js fifth corpus: if (!(amounts[0].at < counts[1].at && re",
+   "old": "if (!(amounts[0].at < counts[1].at && recipeBefore))",
+   "new": "if (!(amounts[0].at < counts[1].at))"
+  },
+  {
+   "file": "src/core/money.js",
+   "label": "money.js fifth corpus: if (recipeWordAfter && tokens.some",
+   "old": "if (recipeWordAfter && tokens.some",
+   "new": "if (false && tokens.some"
   }
  ]
 }

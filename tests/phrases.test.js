@@ -80,6 +80,12 @@ test('everyday calculations: other ways of asking, found in the third cycle', ()
     near('sla 99.9 par an et par mois', 'seconds_per_year', 31536);
     near('sla 99.9 par an et par mois', 'seconds_per_month', 2592);
     near('ascii of 7', 'code', 55);
+    near('recette pour 4 personnes 250 g de farine, pour 6', 'value', 375);
+    // A question first, then what is known: silence, never the figure turned round.
+    for (const phrase of ['for 9 people? recipe is 200 g flour for 6', 'cron chaque premier lundi du mois a 9h', 'cron le 1er et le 15 du mois a 8h'])
+        assertEquals(ask(phrase), null, phrase);
+    assert(said(ask('cron premier jour du mois a 9h')).includes('0 9 1 * *'), 'the first day in letters');
+    assert(said(ask('crontab first day of every month at noon')).includes('0 12 1 * *'), 'the first day, in english');
     near('salaire horaire to mensuel 15 €', 'monthly', 2275);
     near('monthly to hourly 2500', 'hourly', 16.48);
     near('de l\'horaire au mensuel 15 euros', 'monthly', 2275);
