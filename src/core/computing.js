@@ -123,10 +123,8 @@ function permissions(text, ctx) {
     const symbolic = modeOf(octal);
     const {_} = ctx;
     const names = [_('owner'), _('group'), _('others')];
-    const wording = [...octal].map((digit, i) => {
-        const bits = [Number(digit) & 4 ? _('read') : null, Number(digit) & 2 ? _('write') : null, Number(digit) & 1 ? _('execute') : null].filter(Boolean);
-        return `${names[i]}: ${bits.length ? bits.join(', ') : _('nothing')}`;
-    }).join(' · ');
+    const triples = symbolic.match(/.../g);
+    const wording = names.map((name, i) => `${name} ${triples[i]}`).join(' \u00b7 ');
     return OCTAL.test(given[0])
         ? reply('chmod', {octal, symbolic}, symbolic, `chmod ${octal} · ${wording}`)
         : reply('chmod', {octal, symbolic}, octal, `${symbolic} · ${wording}`);
