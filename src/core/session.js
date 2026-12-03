@@ -269,7 +269,9 @@ export class SearchController {
     async actionsFor(item) {
         const provider = this.#getProviders().find(p => p.id === item.providerId);
         const _ = this.#gettext;
-        const open = {id: 'open', label: _('Open'), hint: _('Enter'), group: 'open'};
+        // Enter on an emoji copies it: its menu says so.
+        const copies = typeof item.result?.glyph === 'string';
+        const open = {id: 'open', label: copies ? _('Copy') : _('Open'), hint: _('Enter'), group: 'open'};
         const hasOpen = item.result?.noOpenAction !== true;
         if (!provider?.actions)
             return hasOpen ? [open] : [];

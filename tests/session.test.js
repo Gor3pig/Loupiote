@@ -673,6 +673,14 @@ test('the menu of a result starts with Open, then what its source offers', async
     assertEquals((await t.controller.actionsFor(t.item))[0].group, 'open', 'Open heads the open family');
 });
 
+test('the menu of an emoji words its main action Copy, as Enter copies it', async () => {
+    const t = menuSetup();
+    const emoji = {...t.item, result: {...t.item.result, glyph: '😀'}};
+    assertEquals((await t.controller.actionsFor(emoji))[0].label, '[Copy]');
+    assertEquals((await t.controller.actionsFor(emoji))[0].id, 'open');
+    assertEquals((await t.controller.actionsFor(t.item))[0].label, '[Open]', 'any other result still says Open');
+});
+
 test('a source with no actions, or one that fails, offers only Open', async () => {
     const none = menuSetup();
     assertEquals((await none.controller.actionsFor(none.item)).map(action => action.id), ['open']);
