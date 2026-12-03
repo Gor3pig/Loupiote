@@ -230,7 +230,7 @@ function bases(typed, ctx) {
     if (!covers(words, used, withCommon(BASE_WORDS)))
         return null;
     // "oct 2026" is a search: a short name of a base needs "en", "to"... (a prefix such as 0xff says enough).
-    const longName = named.length === 1 && !['oct', 'dec', 'bin', 'hex'].includes(words[named[0].at]) && named[0].at < at && ['of', 'de', 'd\''].includes(words[at - 1]);
+    const longName = named.length === 1 && !['oct', 'dec'].includes(words[named[0].at]) && named[0].at < at && ['of', 'de', 'd\''].includes(words[at - 1]);
     if (!/^0[xbo]/.test(word) && !longName && !hasAny(words, set('en', 'in', 'to', 'vers', 'as', 'into', 'base', 'convertir', 'convert', 'conversion')))
         return null;
     const prefixed = /^0([xbo])/.exec(word);

@@ -64,6 +64,32 @@ test('everyday calculations: the cases found by the audit', () => {
         assertEquals(ask(phrase), null, phrase);
 });
 
+test('everyday calculations: other ways of asking, found in the third cycle', () => {
+    const near = (phrase, field, expected) => {
+        const found = ask(phrase);
+        assert(found !== null, `${phrase}: an answer`);
+        assert(Math.abs(found.answer[field] - expected) <= Math.max(0.0051 * Math.abs(expected), 0.01), `${phrase}: ${field} is ${found.answer[field]}, not ${expected}`);
+    };
+    near('combien de ml dans 2 tasses', 'value', 500);
+    near('sol 5 x 4 m', 'm2', 20);
+    near('pgcd 48 180', 'gcd', 12);
+    near('plus grand diviseur commun 12 18', 'gcd', 6);
+    near('salaire 15 €/h en mensuel', 'monthly', 2275);
+    near('moyenne 12 coef 2 / 8 coef 1', 'value', 32 / 3);
+    near('fc max 40 ans endurance', 'bpm', 180);
+    near('sla 99.9 par an et par mois', 'seconds_per_year', 31536);
+    near('sla 99.9 par an et par mois', 'seconds_per_month', 2592);
+    near('ascii of 7', 'code', 55);
+    assertEquals(ask('hex of 255').answer.value, 'ff', 'a base named then of');
+    assertEquals(ask('3fa hexa en decimal').answer.value, '1018', 'a hexadecimal that starts with a digit');
+    assert(said(ask('cron toutes les 15 minutes')).includes('*/15 * * * *'), 'every 15 minutes');
+    assert(said(ask('cron le 1er du mois a 9h30')).includes('30 9 1 * *'), 'the first of the month');
+    assert(said(ask('cron du lundi au vendredi a 9h')).includes('0 9 * * 1-5'), 'a range of days');
+    // What looks alike but asks for nothing.
+    for (const phrase of ['sol 2024', 'hex of the day', 'ascii art', 'cron toutes les'])
+        assertEquals(ask(phrase), null, phrase);
+});
+
 test('the corpus of what is not a calculation gets no answer', async () => {
     const read = await corpusProvider();
     const answered = [];
