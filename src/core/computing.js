@@ -29,7 +29,7 @@ const PERIOD_WORDS = Object.freeze({
 const SLA_WORDS = set('sla', 'uptime', 'disponibilite', 'availability', 'downtime', 'indisponibilite', 'arret', 'arrets', 'dispo', 'temps', 'd\'', 'de', 'du', 'des', 'tolere',
     'toleree', 'maximum', 'max', 'allowed', 'permis', 'autorise', 'par', 'per', 'a', 'par', 'chaque', 'every', 'each', 'sur', 'over', 'on', 'quelle', 'quel', 'what', 'is', 'the', 'of', 'for',
     'pour', 'un', 'une', 'taux', 'rate', 'percent', 'pourcent', '%', 'service', 'cest', 'ca', 'veut', 'dire', 'means', 'mean', 'equivaut', 'equals', 'gives', 'donne', 'combien', 'how', 'much',
-    'panne', 'outage', 'hors', 'ligne', 'offline', 'down', 'maximal', 'garanti', 'guaranteed', 'en', 'in', 'une', 'moyen');
+    'panne', 'outage', 'hors', 'ligne', 'offline', 'down', 'maximal', 'garanti', 'guaranteed', 'en', 'in', 'une', 'moyen', 'indispo', 'secondes', 'seconds', 'minutes', 'seconde', 'second', 'tolerated', 'percentage', 'eu', 'l\'', 'acceptable', 'accepte', 'max');
 const DURATION_UNITS = Object.freeze({
     s: 1, sec: 1, secs: 1, seconde: 1, secondes: 1, second: 1, seconds: 1,
     min: 60, mins: 60, minute: 60, minutes: 60, mn: 60,
@@ -38,7 +38,7 @@ const DURATION_UNITS = Object.freeze({
 });
 
 function availability(words, ctx) {
-    if (!hasAny(words, set('sla', 'uptime', 'disponibilite', 'availability', 'downtime', 'indisponibilite', 'dispo')))
+    if (!hasAny(words, set('sla', 'uptime', 'disponibilite', 'availability', 'downtime', 'indisponibilite', 'dispo', 'indispo')) && !(hasAny(words, set('arret', 'arrets', 'panne', 'outage')) && words.some(word => word === '%' || word === 'percent' || word === 'pourcent')))
         return null;
     const used = new Set();
     let percent = null;
@@ -64,7 +64,7 @@ function availability(words, ctx) {
     // The period asked: "par an", "per month", "annuel".
     const periods = words.map((word, at) => ({kind: PERIOD_WORDS[word] ?? null, at})).filter(({kind, at}) => kind && !used.has(at));
     const kinds = new Set(periods.map(({kind}) => kind));
-    if ((percent === null) === (seconds === null) || kinds.size > 1 || (kinds.size === 0 && percent === null))
+    if ((percent === null) === (seconds === null) || (kinds.size > 1 && percent === null) || (kinds.size === 0 && percent === null))
         return null;
     for (const {at} of periods)
         used.add(at);
@@ -72,6 +72,15 @@ function availability(words, ctx) {
         return null;
     const [kind] = kinds;
     const {locale, _} = ctx;
+    if (kinds.size > 1) {
+        // Several periods asked: one figure for each.
+        if (!(percent >= 0 && percent <= 100))
+            return null;
+        const names = {day: _('per day'), month: _('per month'), year: _('per year')};
+        const order = ['year', 'month', 'day'].filter(each => kinds.has(each));
+        const fields = Object.fromEntries(order.map(each => [`seconds_per_${each}`, PERIOD_SECONDS[each] * (1 - percent / 100)]));
+        return reply('sla', fields, order.map(each => `${formatSeconds(PERIOD_SECONDS[each] * (1 - percent / 100), locale)} ${names[each]}`).join(' \u00b7 '), `${plainNumber(percent, locale, 4)} %`);
+    }
     if (kind === undefined) {
         // No period said: the three.
         if (!(percent >= 0 && percent <= 100))
@@ -118,7 +127,7 @@ function permissions(text, ctx) {
     if (!named && !(LETTERS.test(given[0]) && given[0].replace(/^d/i, '').length === 9))
         return null;
     const rest = readWords(parts.filter(part => part !== given[0]).join(' '));
-    if (!rest || !covers(rest, new Set(), PERMISSION_WORDS))
+    if (!rest || !covers(rest, new Set(), withCommon(PERMISSION_WORDS)) && !covers(rest, new Set(), new Set([...PERMISSION_WORDS, ...FILLER, 'lettres', 'letters', 'version', 'numerique', 'numeric', 'chiffres', 'number', 'notation', 'signification', 'quoi', 'lisible', 'form', 'forme', 'format', 'digits', 'octal', 'symbolic'])))
         return null;
     const octal = OCTAL.test(given[0]) ? given[0].slice(-3) : [...given[0].toLowerCase().slice(-9).match(/.../g)].map(triple => (triple[0] === 'r' ? 4 : 0) + (triple[1] === 'w' ? 2 : 0) + (triple[2] === 'x' ? 1 : 0)).join('');
     const symbolic = modeOf(octal);
@@ -156,7 +165,10 @@ function unixTime(text, words, ctx) {
         return reply('unix-time', {iso_utc: isoOf(ms)}, `${format('UTC')} UTC`, `${format(zone)} (${zone}) · ${plainNumber(ms / 1000, locale, 3)} s`);
     }
     // A date (and a time) to its Unix time: in UTC, unless the time zone here is asked for.
-    const tokens = tokenize(text, {monthFirst: false});
+    // "14:30:15": the seconds are set apart (the reader of times knows hours and minutes).
+    const withSeconds = /\b(\d{1,2}:\d{2}):(\d{2})\b/.exec(text);
+    const extra = withSeconds ? Number(withSeconds[2]) : 0;
+    const tokens = tokenize(withSeconds ? text.replace(withSeconds[0], withSeconds[1]) : text, {monthFirst: false});
     const dates = tokens?.filter(token => token.type === 'date' && token.y !== undefined) ?? [];
     if (dates.length !== 1)
         return null;
@@ -165,7 +177,7 @@ function unixTime(text, words, ctx) {
         return null;
     const rest = tokens.filter(token => token.type === 'word').map(token => token.w);
     const here = rest.some(word => ['paris', 'local', 'locale', 'locale'].includes(word));
-    const allowed = new Set([...UNIX_WORDS, 'paris', 'local', 'locale', 'heure', 'heures', 'h', 'midi', 'minuit', 'noon', 'midnight', 'zone', 'fuseau']);
+    const allowed = new Set([...withCommon(UNIX_WORDS), 'paris', 'local', 'locale', 'heure', 'heures', 'h', 'midi', 'minuit', 'noon', 'midnight', 'zone', 'fuseau']);
     if (!rest.every(word => allowed.has(word)))
         return null;
     const [{y, m, d}] = dates;
@@ -175,8 +187,8 @@ function unixTime(text, words, ctx) {
         return null;
     // The wall time in the zone here, or in UTC: the moment it names (clocks changes included).
     const ms = here ? momentAt(zone, [y, m, d], hour, minute) : Date.UTC(y, m - 1, d, hour, minute);
-    const seconds = ms / 1000;
-    const wall = here ? new Intl.DateTimeFormat('sv-SE', {timeZone: zone, dateStyle: 'short', timeStyle: 'medium'}).format(ms) : isoOf(ms).replace('T', ' ');
+    const seconds = ms / 1000 + extra;
+    const wall = here ? new Intl.DateTimeFormat('sv-SE', {timeZone: zone, dateStyle: 'short', timeStyle: 'medium'}).format(ms + extra * 1000) : isoOf(ms + extra * 1000).replace('T', ' ');
     return reply('unix-time', {timestamp: seconds}, new Intl.NumberFormat('en-US', {useGrouping: false}).format(seconds), `${wall} ${here ? zone : 'UTC'}`);
 }
 
