@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: luciole\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 08:08+0100\n"
+"POT-Creation-Date: 2026-12-03 10:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -214,7 +214,7 @@ msgid "of {total} in {year} · metropolitan France"
 msgstr ""
 
 #: src/core/computing.js
-msgid "per year"
+msgid "per day"
 msgstr ""
 
 #: src/core/computing.js
@@ -222,7 +222,7 @@ msgid "per month"
 msgstr ""
 
 #: src/core/computing.js
-msgid "per day"
+msgid "per year"
 msgstr ""
 
 #: src/core/computing.js
