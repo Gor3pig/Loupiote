@@ -203,7 +203,16 @@ const BASE_NAMES = Object.freeze({
 const BASE_WORDS = set('en', 'in', 'to', 'vers', 'as', 'into', 'convertir', 'convert', 'conversion', 'de', 'from', 'nombre', 'number', 'value', 'valeur', 'what', 'is', 'donne', 'give',
     'ecrit', 'written', 'ecriture', 'base', 'quel', 'quelle', 'le', 'la', 'un', 'une', 'the', 'of', 'a', 'au', 'format', 'sous', 'forme', 'l\'', 'd\'', 'entier', 'integer', 'et', 'ca', 'fait');
 
-function bases(words, ctx) {
+function bases(typed, ctx) {
+    // "3fa" is read as a number then letters: with a hexadecimal named, they are one value.
+    const hexNamed = typed.some(word => BASE_NAMES[word] === 16);
+    const words = hexNamed ? typed.reduce((out, word) => {
+        if (/^[a-f][0-9a-f]*$/.test(word) && /^\d+$/.test(out.at(-1) ?? '') && !BASE_NAMES[word])
+            out[out.length - 1] += word;
+        else
+            out.push(word);
+        return out;
+    }, []) : typed;
     const named = words.map((word, at) => ({base: BASE_NAMES[word] ?? null, at})).filter(({base}) => base !== null);
     // "base 16": a word of its own.
     words.forEach((word, at) => {
@@ -221,7 +230,8 @@ function bases(words, ctx) {
     if (!covers(words, used, withCommon(BASE_WORDS)))
         return null;
     // "oct 2026" is a search: a short name of a base needs "en", "to"... (a prefix such as 0xff says enough).
-    if (!/^0[xbo]/.test(word) && !hasAny(words, set('en', 'in', 'to', 'vers', 'as', 'into', 'base', 'convertir', 'convert', 'conversion')))
+    const longName = named.length === 1 && !['oct', 'dec', 'bin', 'hex'].includes(words[named[0].at]) && named[0].at < at && ['of', 'de', 'd\''].includes(words[at - 1]);
+    if (!/^0[xbo]/.test(word) && !longName && !hasAny(words, set('en', 'in', 'to', 'vers', 'as', 'into', 'base', 'convertir', 'convert', 'conversion')))
         return null;
     const prefixed = /^0([xbo])/.exec(word);
     const prefixBase = prefixed ? {x: 16, b: 2, o: 8}[prefixed[1]] : null;
@@ -239,10 +249,10 @@ function bases(words, ctx) {
         return null;
     const digits = prefixed ? word.slice(2) : word;
     const valid = {2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^\d+$/, 16: /^[0-9a-f]+$/}[from];
-    if (!valid.test(digits) || digits.length > 16)
+    if (!valid.test(digits) || digits.length > 64)
         return null;
     const value = parseInt(digits, from);
-    if (!Number.isSafeInteger(value))
+    if (!(value <= 2 ** 53))
         return null;
     const text = value.toString(to);
     const prefix = {2: '0b', 8: '0o', 10: '', 16: '0x'}[to];
@@ -333,7 +343,7 @@ function cronAnswer(expression, texts, sets, ctx, as) {
 
 const CRON_NOISE = set('cron', 'crontab', 'expression', 'what', 'does', 'do', 'is', 'mean', 'means', 'signifie', 'que', 'veut', 'dire', 'explique', 'expliquer', 'explain', 'this', 'ca', 'cela', 'ce',
     'la', 'le', 'the', 'of', 'de', 'd\'', 'du', 'prochaine', 'next', 'execution', 'run', 'quand', 'when', 'will', 'tourne', 'lancee', 'planifiee', 'schedule', 'scheduled', 'job', 'tache', 'une', 'un',
-    'est', 'c\'', 'cest', 'quoi', 'in', 'plain', 'english', 'words', 'texte', 'clair', 'en', 'traduire', 'translate', 'decrire', 'describe', 'pour', 'for', 'a', 'about');
+    'est', 'c\'', 'cest', 'quoi', 'prochain', 'lancement', 'fois', 'it', 'first', 'next', 'in', 'plain', 'english', 'words', 'texte', 'clair', 'en', 'traduire', 'translate', 'decrire', 'describe', 'pour', 'for', 'a', 'about');
 
 function cronExpression(text, ctx) {
     const parts = text.trim().replace(/\s*\?+\s*$/, '').split(/\s+/);
@@ -380,12 +390,28 @@ const SCHEDULE_MORE = set('en', 'semaine', 'weekdays', 'weekday', 'weekend', 'we
 function cronFromWords(text, words, ctx) {
     if (!hasAny(words, set('cron', 'crontab')))
         return null;
+    const allowed = new Set([...SCHEDULE_WORDS, ...SCHEDULE_MORE, ...WEEKDAY_NAMES, ...CRON_NOISE, 'min', 'mn']);
+    // "every 15 minutes", "toutes les 2 heures": read on the words, the reader of times would take the figure for a duration or an hour.
+    const skip = at => (['les', 'the'].includes(words[at + 1] ?? '') ? 1 : 0);
+    const step = words.findIndex((word, at) => EVERY.has(word) && isNum(words[at + 1 + skip(at)] ?? '') && ['minutes', 'minute', 'min', 'mn', 'heures', 'heure', 'hours', 'hour', 'h'].includes(words[at + 2 + skip(at)] ?? ''));
+    if (step >= 0) {
+        const first = step + 1 + skip(step);
+        const n = num(words[first]);
+        const minutes = ['minutes', 'minute', 'min', 'mn'].includes(words[first + 1]);
+        const others = words.filter((word, at) => at !== first && at !== first + 1);
+        if (!Number.isInteger(n) || n < 1 || n > (minutes ? 59 : 23) || words.filter(isNum).length !== 1 || !others.every(word => allowed.has(word)))
+            return null;
+        const texts = minutes ? [`*/${n}`, '*', '*', '*', '*'] : ['0', `*/${n}`, '*', '*', '*'];
+        return cronAnswer(texts.join(' '), texts, [cronField(texts[0], 0, 59), cronField(texts[1], 0, 23), cronField(texts[2], 1, 31), cronField(texts[3], 1, 12, MONTH_NAMES), cronField(texts[4], 0, 7, DAY_NAMES)], ctx, 'text');
+    }
     const tokens = tokenize(text, {monthFirst: false});
     if (!tokens)
         return null;
     const times = tokens.filter(token => token.type === 'hm');
-    const rest = tokens.filter(token => token.type === 'word').map(token => token.w);
-    const allowed = new Set([...SCHEDULE_WORDS, ...SCHEDULE_MORE, ...WEEKDAY_NAMES]);
+    // "1er", "1st": the number of the day.
+    const ordinal = word => /^(\d{1,2})(?:er|st|nd|rd|th|eme|e)$/.exec(word)?.[1] ?? word;
+    const rest = tokens.filter(token => token.type === 'word').map(token => ordinal(token.w));
+    const restAll = tokens.filter(token => token.type === 'word' || token.type === 'num').map(token => (token.type === 'word' ? ordinal(token.w) : String(token.v)));
     if (!rest.every(word => allowed.has(word) || isNum(word)) || tokens.some(token => !['word', 'hm', 'num'].includes(token.type)))
         return null;
     let texts;
@@ -409,13 +435,13 @@ function cronFromWords(text, words, ctx) {
         const days = [...new Set(rest.filter(word => Object.hasOwn(WEEKDAYS, word)).map(word => WEEKDAYS[word]))];
         const through = rest.some(word => ['au', 'to', 'through', 'thru', 'jusqu', 'jusqu\''].includes(word)) && days.length === 2;
         const every = hasAny(rest, EVERY) || hasAny(rest, set('daily', 'quotidien', 'quotidienne', 'weekly', 'hebdomadaire', 'monthly', 'mensuel', 'mensuelle'));
-        const monthDay = rest.findIndex((word, at) => isNum(word) && ['le', 'the', 'on', 'day', 'jour', 'du'].includes(rest[at - 1] ?? ''));
+        const monthDay = restAll.findIndex((word, at) => isNum(word) && ['le', 'the', 'on', 'day', 'jour', 'du'].includes(restAll[at - 1] ?? ''));
         let dayOfWeek = '*';
         let dayOfMonth = '*';
-        if (!every && monthDay < 0)
+        if (!every && monthDay < 0 && !(through && days.length === 2))
             return null;
         if (monthDay >= 0 && hasAny(rest, MONTHLY)) {
-            const day = num(rest[monthDay]);
+            const day = num(restAll[monthDay]);
             if (!Number.isInteger(day) || day < 1 || day > 31)
                 return null;
             dayOfMonth = String(day);
