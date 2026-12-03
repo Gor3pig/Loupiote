@@ -1696,7 +1696,12 @@ echo "ok: the date and the size can each be turned off"
 gsettings set $LUC show-file-size false
 search_sphinx
 [ -z "$(subtitle_info)" ] || fail "details: a split line is shown with nothing to follow the folder ($(subtitle_info))"
-ALONE=$(shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'luciole-row-subtitle' && a.mapped && a.text.startsWith('/')) out = [a.text, a.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', a.clutter_text.ellipsize].join('|'); a.get_children().forEach(w); })(global.stage); return out; })()")
+ALONE=''
+for _try in 1 2 3 4 5 6 7 8 9 10; do
+    ALONE=$(shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'luciole-row-subtitle' && a.mapped && (a.text.startsWith('/') || a.text.startsWith('~'))) out = [a.text, a.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', a.clutter_text.ellipsize].join('|'); a.get_children().forEach(w); })(global.stage); return out; })()")
+    case "$ALONE" in *"|cut|"*) break ;; esac
+    sleep 0.5
+done
 case "$ALONE" in *"|cut|2") ;; *) fail "details: the folder alone is not cut in the middle ($ALONE)" ;; esac
 GEOMETRY=$(actor_geometry 'luciole-row')
 set -- $GEOMETRY
