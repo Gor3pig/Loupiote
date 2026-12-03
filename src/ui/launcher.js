@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -644,7 +644,7 @@ export class Launcher {
         this.#hold.release();
         this.#overlay.remove_all_transitions();
         // Hidden while the preview is on screen: whenever the previewer's window comes (it may take
-        // seconds to start), nothing of Luciole can be over it.
+        // seconds to start), nothing of Loupiote can be over it.
         this.#overlay.hide();
         this.#log.debug('hidden for the preview');
     }
@@ -972,7 +972,7 @@ export class Launcher {
     #applyBackdrop() {
         const level = this.#log.guard('reading the backdrop setting', () => this.#getBackdrop(), 'none');
         const extra = backdropClass(level);
-        this.#overlay.set_style_class_name(extra ? `luciole-overlay ${extra}` : 'luciole-overlay');
+        this.#overlay.set_style_class_name(extra ? `loupiote-overlay ${extra}` : 'loupiote-overlay');
     }
 
     #ensureBuilt() {
@@ -992,12 +992,12 @@ export class Launcher {
         });
 
         const panel = new St.BoxLayout({
-            style_class: 'luciole-panel',
+            style_class: 'loupiote-panel',
             orientation: Clutter.Orientation.VERTICAL,
             reactive: true,
         });
         const chips = new CategoryChips();
-        const emptyHint = new St.Label({style_class: 'luciole-empty-hint', visible: false});
+        const emptyHint = new St.Label({style_class: 'loupiote-empty-hint', visible: false});
         const helpBar = new HelpBar();
         const confirmation = new Confirmation();
         panel.add_child(field.actor);
@@ -1015,13 +1015,13 @@ export class Launcher {
         // (St.Bin ignores the alignment here, so it is not used.)
         panel.x_align = Clutter.ActorAlign.CENTER;
         const overlay = new St.BoxLayout({
-            style_class: 'luciole-overlay',
+            style_class: 'loupiote-overlay',
             orientation: Clutter.Orientation.VERTICAL,
             reactive: true,
             visible: false,
         });
         overlay.add_child(panel);
-        describeWindow(overlay, _('Luciole search'));
+        describeWindow(overlay, _('Loupiote search'));
 
         const text = entry.clutter_text;
         text.connect('text-changed', () => {

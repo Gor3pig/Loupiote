@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // What the search field says when it holds a calculation or a conversion: "(12,5 + 7,5) * 3 - 4",

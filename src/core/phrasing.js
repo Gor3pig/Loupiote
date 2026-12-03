@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // What the calculations of everyday life (kitchen, home, body, work, computing, daily life) have in
 // common: a sentence read as words (numbers and their units set apart, thousands joined), and a way

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Daily life, asked in a sentence and worked out here:
 //   "me réveiller à 7h quand me coucher"            the times to go to bed or to wake up, by cycles of sleep

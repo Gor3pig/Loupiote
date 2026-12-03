@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Pango from 'gi://Pango';
@@ -24,7 +24,7 @@ export class PathTip {
         if (!monitor)
             return;
         if (!this.#actor) {
-            const actor = new St.Label({style_class: 'luciole-tip', reactive: false, visible: false});
+            const actor = new St.Label({style_class: 'loupiote-tip', reactive: false, visible: false});
             actor.clutter_text.line_wrap = true;
             actor.clutter_text.line_wrap_mode = Pango.WrapMode.WORD_CHAR;
             actor.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;

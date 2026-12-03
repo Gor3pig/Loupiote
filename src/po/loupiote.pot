@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the luciole package.
+# This file is distributed under the same license as the loupiote package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: luciole\n"
+"Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 10:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -1003,7 +1003,7 @@ msgid "After “:”, for example “:heart”"
 msgstr ""
 
 #: src/prefs.js
-msgid "Luciole icon: a firefly glowing in a jar"
+msgid "Loupiote icon: a firefly glowing in a jar"
 msgstr ""
 
 #: src/prefs.js
@@ -1015,7 +1015,7 @@ msgid "Backdrop"
 msgstr ""
 
 #: src/prefs.js
-msgid "Dims the rest of the screen while Luciole is open"
+msgid "Dims the rest of the screen while Loupiote is open"
 msgstr ""
 
 #: src/prefs.js
@@ -1127,7 +1127,7 @@ msgstr ""
 
 #: src/prefs.js
 msgid ""
-"A click opens Luciole, a right click offers its preferences and the guide"
+"A click opens Loupiote, a right click offers its preferences and the guide"
 msgstr ""
 
 #: src/prefs.js
@@ -1232,7 +1232,7 @@ msgstr ""
 
 #: src/prefs.js
 msgid ""
-"Luciole remembers which results you open and the searches that led to them, "
+"Loupiote remembers which results you open and the searches that led to them, "
 "only on this computer."
 msgstr ""
 
@@ -1261,7 +1261,7 @@ msgid "Clear History"
 msgstr ""
 
 #: src/prefs.js src/shell/indicator.js
-msgid "Open Luciole"
+msgid "Open Loupiote"
 msgstr ""
 
 #: src/prefs.js
@@ -1302,7 +1302,7 @@ msgid "Sources"
 msgstr ""
 
 #: src/prefs.js
-msgid "What Luciole searches."
+msgid "What Loupiote searches."
 msgstr ""
 
 #: src/prefs.js
@@ -1574,7 +1574,7 @@ msgid "Previous search %d of %d"
 msgstr ""
 
 #: src/ui/launcher.js
-msgid "Luciole search"
+msgid "Loupiote search"
 msgstr ""
 
 #: src/ui/results-view.js

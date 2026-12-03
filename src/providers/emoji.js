@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Emoji and symbols after ":" (":coeur"): found in the table that comes with Luciole, read once, at
+// Emoji and symbols after ":" (":coeur"): found in the table that comes with Loupiote, read once, at
 // the first search for them, without blocking. Enter copies the character.
 
 import Gio from 'gi://Gio';
@@ -11,7 +11,7 @@ import {Provider} from '../core/provider.js';
 // The table is not much larger than this; a file far larger is not it.
 const MAX_TABLE_BYTES = 2 * 1024 * 1024;
 
-/** The table that comes with Luciole (data/emoji.json), read without blocking. */
+/** The table that comes with Loupiote (data/emoji.json), read without blocking. */
 export function readEmojiTable(cancellable = null) {
     const file = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_child('data').get_child('emoji.json');
     return new Promise((resolve, reject) => {

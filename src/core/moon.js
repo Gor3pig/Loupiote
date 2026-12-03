@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The phases of the Moon asked in a sentence, worked out here (nothing leaves the machine):
 //   "prochaine pleine lune", "next new moon", "dernier quartier"     when it comes

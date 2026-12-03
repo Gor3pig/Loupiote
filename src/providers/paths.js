@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A path typed in the field ("~/Doc", "/etc/ho"): the entries of that folder that begin so, read
 // from the disk (not from the index: a path works for a file the index does not know). Opened,

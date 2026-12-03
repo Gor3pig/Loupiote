@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Conversions between units of speed, area, pressure and energy asked in a sentence:
 //   "90 km/h en m/s", "60 mph to km/h", "20 nœuds en km/h"

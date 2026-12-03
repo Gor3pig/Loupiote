@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Calculations asked in a sentence, in French or in English: hours and durations (durations.js),
 // dates and the calendar (calendar.js). The sentence is cut once (phrase.js) and each kind of

@@ -1,15 +1,15 @@
-# Luciole translations (en).
-# This file is distributed under the same license as the luciole package.
-# This file is distributed under the same license as the luciole package.
+# Loupiote translations (en).
+# This file is distributed under the same license as the loupiote package.
+# This file is distributed under the same license as the loupiote package.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: luciole\n"
+"Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 10:55+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
-"Last-Translator: Luciole contributors\n"
+"Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -1009,8 +1009,8 @@ msgid "After “:”, for example “:heart”"
 msgstr "After “:”, for example “:heart”"
 
 #: src/prefs.js
-msgid "Luciole icon: a firefly glowing in a jar"
-msgstr "Luciole icon: a firefly glowing in a jar"
+msgid "Loupiote icon: a firefly glowing in a jar"
+msgstr "Loupiote icon: a firefly glowing in a jar"
 
 #: src/prefs.js
 msgid "A search launcher for GNOME"
@@ -1021,8 +1021,8 @@ msgid "Backdrop"
 msgstr "Backdrop"
 
 #: src/prefs.js
-msgid "Dims the rest of the screen while Luciole is open"
-msgstr "Dims the rest of the screen while Luciole is open"
+msgid "Dims the rest of the screen while Loupiote is open"
+msgstr "Dims the rest of the screen while Loupiote is open"
 
 #: src/prefs.js
 msgid "None"
@@ -1139,9 +1139,9 @@ msgstr "Magnifier in the Top Bar"
 
 #: src/prefs.js
 msgid ""
-"A click opens Luciole, a right click offers its preferences and the guide"
+"A click opens Loupiote, a right click offers its preferences and the guide"
 msgstr ""
-"A click opens Luciole, a right click offers its preferences and the guide"
+"A click opens Loupiote, a right click offers its preferences and the guide"
 
 #: src/prefs.js
 msgid "Behavior"
@@ -1251,10 +1251,10 @@ msgstr "History"
 
 #: src/prefs.js
 msgid ""
-"Luciole remembers which results you open and the searches that led to them, "
+"Loupiote remembers which results you open and the searches that led to them, "
 "only on this computer."
 msgstr ""
-"Luciole remembers which results you open and the searches that led to them, "
+"Loupiote remembers which results you open and the searches that led to them, "
 "only on this computer."
 
 #: src/prefs.js
@@ -1286,8 +1286,8 @@ msgid "Clear History"
 msgstr "Clear History"
 
 #: src/prefs.js src/shell/indicator.js
-msgid "Open Luciole"
-msgstr "Open Luciole"
+msgid "Open Loupiote"
+msgstr "Open Loupiote"
 
 #: src/prefs.js
 msgid "Disabled"
@@ -1328,8 +1328,8 @@ msgid "Sources"
 msgstr "Sources"
 
 #: src/prefs.js
-msgid "What Luciole searches."
-msgstr "What Luciole searches."
+msgid "What Loupiote searches."
+msgstr "What Loupiote searches."
 
 #: src/prefs.js
 msgid "Excluded Folders"
@@ -1603,8 +1603,8 @@ msgid "Previous search %d of %d"
 msgstr "Previous search %d of %d"
 
 #: src/ui/launcher.js
-msgid "Luciole search"
-msgstr "Luciole search"
+msgid "Loupiote search"
+msgstr "Loupiote search"
 
 #: src/ui/results-view.js
 msgid "Results"

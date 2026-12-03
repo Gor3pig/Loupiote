@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -25,22 +25,22 @@ export class SearchField {
     constructor(gettext) {
         const _ = gettext;
         const entry = new St.Entry({
-            style_class: 'luciole-entry',
+            style_class: 'loupiote-entry',
             hint_text: _('Search applications and files'),
             can_focus: true,
             x_expand: true,
         });
         const prefix = new St.BoxLayout({y_align: Clutter.ActorAlign.CENTER});
         prefix.add_child(new St.Icon({
-            style_class: 'luciole-entry-icon',
+            style_class: 'loupiote-entry-icon',
             icon_name: 'edit-find-symbolic',
         }));
-        const typeLabel = new St.Label({style_class: 'luciole-type-chip', y_align: Clutter.ActorAlign.CENTER, visible: false});
+        const typeLabel = new St.Label({style_class: 'loupiote-type-chip', y_align: Clutter.ActorAlign.CENTER, visible: false});
         prefix.add_child(typeLabel);
         entry.set_primary_icon(prefix);
         entry.accessible_name = _('Search');
         // Shown while a remembered search is on screen.
-        const hint = new St.Label({style_class: 'luciole-history-hint', y_align: Clutter.ActorAlign.CENTER, visible: false});
+        const hint = new St.Label({style_class: 'loupiote-history-hint', y_align: Clutter.ActorAlign.CENTER, visible: false});
         entry.set_secondary_icon(hint);
         entry.clutter_text.max_length = MAX_QUERY_LENGTH;
 
@@ -51,7 +51,7 @@ export class SearchField {
         // (Bound to the field itself: laid out by its own content, it would move when that changes.)
         const ghostLayer = new Clutter.Actor();
         ghostLayer.add_constraint(new Clutter.BindConstraint({source: entry, coordinate: Clutter.BindCoordinate.ALL}));
-        const ghost = new St.Label({style_class: 'luciole-entry-ghost', visible: false});
+        const ghost = new St.Label({style_class: 'loupiote-entry-ghost', visible: false});
         ghostLayer.add_child(ghost);
         box.add_child(ghostLayer);
 

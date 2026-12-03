@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -11,22 +11,22 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {shortcutLabel} from '../core/shortcut-label.js';
 import * as compat from './compat.js';
 
-const ROLE = 'luciole';
+const ROLE = 'loupiote';
 
 const TopBarButton = GObject.registerClass(
-class LucioleTopBarButton extends PanelMenu.Button {
+class LoupioteTopBarButton extends PanelMenu.Button {
     _init({gettext, onOpen, onPreferences, onGuide}) {
         const _ = gettext;
-        super._init(0.5, 'Luciole');
-        this.add_style_class_name('luciole-top-bar-button');
+        super._init(0.5, 'Loupiote');
+        this.add_style_class_name('loupiote-top-bar-button');
         this.add_child(new St.Icon({icon_name: 'system-search-symbolic', style_class: 'system-status-icon'}));
-        // A left click opens Luciole, as the shortcut; a right click (or Enter on the button) shows
+        // A left click opens Loupiote, as the shortcut; a right click (or Enter on the button) shows
         // the menu.
         compat.splitTopBarClicks(this, onOpen);
 
         // The items belong to the menu, which the button destroys with itself: nothing of them is
         // kept here but the label of the shortcut, reached through setShortcut while the button lives.
-        const openItem = new PopupMenu.PopupMenuItem(_('Open Luciole'));
+        const openItem = new PopupMenu.PopupMenuItem(_('Open Loupiote'));
         const shortcut = new St.Label({opacity: 150, style: 'padding-left: 24px;', x_expand: true, x_align: Clutter.ActorAlign.END});
         openItem.add_child(shortcut);
         openItem.connect('activate', () => onOpen());
@@ -52,8 +52,8 @@ class LucioleTopBarButton extends PanelMenu.Button {
 });
 
 /**
- * The magnifier of Luciole in the top bar, shown while the setting `show-indicator` is on: a click
- * opens Luciole, a right click shows a menu to open it, its preferences or its user guide.
+ * The magnifier of Loupiote in the top bar, shown while the setting `show-indicator` is on: a click
+ * opens Loupiote, a right click shows a menu to open it, its preferences or its user guide.
  */
 export class TopBarIndicator {
     #settings;

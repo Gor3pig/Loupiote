@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import GLib from 'gi://GLib';
@@ -33,7 +33,7 @@ const SHORTCUT_KEY = 'toggle-shortcut';
 // Most results the window shows, whatever the providers return.
 const MAX_TOTAL_RESULTS = 12;
 
-export default class LucioleExtension extends Extension {
+export default class LoupioteExtension extends Extension {
     // Nothing is created at import time or in the constructor: everything is
     // built in enable() and released by disable().
 
@@ -139,7 +139,7 @@ export default class LucioleExtension extends Extension {
         this._teardown();
     }
 
-    // The shell's notification for a timer that ended (and, for one that ended while Luciole was away, when).
+    // The shell's notification for a timer that ended (and, for one that ended while Loupiote was away, when).
     #timerEnded(timer, late, withSound) {
         const _ = this.gettext.bind(this);
         const options = new Intl.DateTimeFormat().resolvedOptions();
@@ -148,7 +148,7 @@ export default class LucioleExtension extends Extension {
             ? _('{what} (ended at {time})').replace('{what}', () => what)
                 .replace('{time}', () => new Intl.DateTimeFormat(options.locale, {timeZone: options.timeZone, hour: 'numeric', minute: '2-digit'}).format(timer.endsAt))
             : what;
-        // A timer that ended while Luciole was away rang a while ago: said, not rung.
+        // A timer that ended while Loupiote was away rang a while ago: said, not rung.
         const rings = withSound && !late;
         this._log?.debug(`timer ended: ${what}${late ? ' (late)' : ''} (${rings ? 'sound' : 'silent'})`);
         compat.notify(_('Timer finished'), body, {iconName: 'alarm-symbolic', soundName: rings ? 'alarm-clock-elapsed' : null});

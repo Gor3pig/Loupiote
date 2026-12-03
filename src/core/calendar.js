@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Dates asked in a sentence, worked out here on the calendar:
 //   "jours entre le 1/11 et le 15/12"          days between two dates

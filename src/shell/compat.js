@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The only module that talks to GNOME Shell internals and the only place where
@@ -120,7 +120,7 @@ export function connectMonitorsChanged(disposables, handler) {
     disposables.connect(Main.layoutManager, 'monitors-changed', handler);
 }
 
-// GNOME's accent colours (St.SystemAccentColor) by the names Luciole's themes use.
+// GNOME's accent colours (St.SystemAccentColor) by the names Loupiote's themes use.
 const ACCENT_NAMES = new Map([
     ['BLUE', 'blue'], ['TEAL', 'teal'], ['GREEN', 'green'], ['YELLOW', 'yellow'], ['ORANGE', 'orange'],
     ['RED', 'red'], ['PINK', 'pink'], ['PURPLE', 'purple'], ['SLATE', 'slate'],
@@ -240,7 +240,7 @@ export function openUri(uri, onError) {
     });
 }
 
-/** Puts a text on the clipboard. Luciole only ever writes to it; it never reads it. */
+/** Puts a text on the clipboard. Loupiote only ever writes to it; it never reads it. */
 export function copyText(text) {
     St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, text);
 }
@@ -256,7 +256,7 @@ export function spawn(argv) {
     Util.trySpawn(argv);
 }
 
-// Luciole's source in the notification list of the shell, made when the first notification comes and
+// Loupiote's source in the notification list of the shell, made when the first notification comes and
 // gone with its last one (the tray destroys a source left empty) or when the extension is turned off.
 let notificationSource = null;
 
@@ -271,7 +271,7 @@ let notificationSource = null;
  */
 export function notify(title, body, {iconName = null, soundName = null} = {}) {
     if (!notificationSource) {
-        const source = new MessageTray.Source({title: 'Luciole', iconName: 'system-search-symbolic'});
+        const source = new MessageTray.Source({title: 'Loupiote', iconName: 'system-search-symbolic'});
         source.connect('destroy', () => {
             if (notificationSource === source)
                 notificationSource = null;
@@ -289,7 +289,7 @@ export function notify(title, body, {iconName = null, soundName = null} = {}) {
     notificationSource.addNotification(notification);
 }
 
-/** Takes Luciole's notifications away (the extension is turned off): the source and what it holds are destroyed. */
+/** Takes Loupiote's notifications away (the extension is turned off): the source and what it holds are destroyed. */
 export function removeNotifications() {
     const source = notificationSource;
     notificationSource = null;

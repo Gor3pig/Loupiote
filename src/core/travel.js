@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Trips, transfers and fuel asked in a sentence, worked out here:
 //   "4 Go à 100 Mb/s", "1 To en 2 h"               the time of a transfer, or the rate it needs

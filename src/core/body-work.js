@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The body and the work, asked in a sentence and worked out here:
 //   "fc max 45 ans", "métabolisme de base homme 80 kg 180 cm 30 ans"      heart rate, basal metabolism

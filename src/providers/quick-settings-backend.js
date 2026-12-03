@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Reads and turns the quick settings of GNOME, where GNOME's own quick settings do: the settings
 // of the desktop (dark style, Do Not Disturb, night light), the radio switches of GNOME's settings

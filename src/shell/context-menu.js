@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -81,7 +81,7 @@ export class ContextMenu {
         this.#onClosed = onClosed;
         // Alignment 0 and a point as the source: the menu's left edge is at that point.
         const menu = new PopupMenu.PopupMenu(Main.layoutManager.dummyCursor, 0, St.Side.TOP);
-        menu.actor.add_style_class_name('luciole-context-menu');
+        menu.actor.add_style_class_name('loupiote-context-menu');
         if (themed)
             menu.actor.add_style_class_name(THEMED_MENU_CLASS);
         this.#themed = themed;
@@ -137,7 +137,7 @@ export class ContextMenu {
     // greyed out like one that is unavailable.
     #heading(title, subtitle) {
         const heading = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
-        heading.add_style_class_name('luciole-context-heading');
+        heading.add_style_class_name('loupiote-context-heading');
         heading.remove_style_pseudo_class('insensitive');
         const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
         text.add_child(new St.Label({text: title, style: 'font-weight: bold;'}));

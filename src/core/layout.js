@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Where the launcher goes on the screen. Pure arithmetic, so it is tested
@@ -67,7 +67,7 @@ const BACKDROPS = ['light', 'standard'];
  * @returns {string | null}
  */
 export function backdropClass(level) {
-    return BACKDROPS.includes(level) ? `luciole-backdrop-${level}` : null;
+    return BACKDROPS.includes(level) ? `loupiote-backdrop-${level}` : null;
 }
 
 /**

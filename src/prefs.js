@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Adw from 'gi://Adw';
@@ -17,7 +17,7 @@ import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedCol
 import {MAX_LIST_BYTES, listFiles, usableInstalledTerminals} from './providers/terminals.js';
 
 // The icon shipped next to the code (see `make icon`).
-const ICON_FILE = 'luciole-128x128.png';
+const ICON_FILE = 'loupiote-128x128.png';
 
 // Schemas whose shortcuts could collide with ours.
 const SHORTCUT_SCHEMAS = [
@@ -183,7 +183,7 @@ function preferredTerminalsNow() {
     return ids;
 }
 
-export default class LucioleExtensionPreferences extends ExtensionPreferences {
+export default class LoupioteExtensionPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         // Keep the settings object alive as long as the window.
@@ -206,10 +206,10 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             picture.set_size_request(96, 96);
             picture.set_halign(Gtk.Align.CENTER);
             picture.set_accessible_role?.(Gtk.AccessibleRole.IMG);
-            picture.set_alternative_text(_('Luciole icon: a firefly glowing in a jar'));
+            picture.set_alternative_text(_('Loupiote icon: a firefly glowing in a jar'));
             box.append(picture);
         }
-        box.append(new Gtk.Label({label: 'Luciole', css_classes: ['title-1']}));
+        box.append(new Gtk.Label({label: 'Loupiote', css_classes: ['title-1']}));
         box.append(new Gtk.Label({label: _('A search launcher for GNOME'), css_classes: ['dim-label']}));
         const group = new Adw.PreferencesGroup();
         group.add(box);
@@ -220,7 +220,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         const levels = ['none', 'light', 'standard'];
         const row = new Adw.ComboRow({
             title: _('Backdrop'),
-            subtitle: _('Dims the rest of the screen while Luciole is open'),
+            subtitle: _('Dims the rest of the screen while Loupiote is open'),
             model: Gtk.StringList.new([_('None'), _('Light'), _('Standard')]),
         });
         row.selected = Math.max(0, levels.indexOf(settings.get_string('backdrop')));
@@ -272,7 +272,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             usable = usableInstalledTerminals();
             automatic = chooseTerminal(usable, '', preferredTerminalsNow());
         } catch (error) {
-            console.error(`[Luciole] listing the terminals failed: ${error.message}`);
+            console.error(`[Loupiote] listing the terminals failed: ${error.message}`);
         }
         const automaticLabel = automatic ? _('Automatic (%s)').replace('%s', () => automatic.name) : _('Automatic');
         const ids = ['', ...usable.map(terminal => terminal.id)];
@@ -314,7 +314,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
-    // How Luciole is opened and how it behaves.
+    // How Loupiote is opened and how it behaves.
     _generalPage(window, settings) {
         const page = new Adw.PreferencesPage({title: _('General'), icon_name: 'preferences-system-symbolic'});
 
@@ -331,7 +331,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
             try {
                 Gtk.show_uri(window, helpUrl(GLib.get_language_names()), Gdk.CURRENT_TIME);
             } catch (error) {
-                console.error(`Luciole: could not open the guide: ${error.message}`);
+                console.error(`Loupiote: could not open the guide: ${error.message}`);
             }
         });
         helpGroup.add(help);
@@ -341,7 +341,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         shortcutGroup.add(this._shortcutRow(window, settings));
         const topBar = new Adw.SwitchRow({
             title: _('Magnifier in the Top Bar'),
-            subtitle: _('A click opens Luciole, a right click offers its preferences and the guide'),
+            subtitle: _('A click opens Loupiote, a right click offers its preferences and the guide'),
         });
         settings.bind('show-indicator', topBar, 'active', Gio.SettingsBindFlags.DEFAULT);
         shortcutGroup.add(topBar);
@@ -531,7 +531,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
     _historyGroup(settings) {
         const group = new Adw.PreferencesGroup({
             title: _('History'),
-            description: _('Luciole remembers which results you open and the searches that led to them, only on this computer.'),
+            description: _('Loupiote remembers which results you open and the searches that led to them, only on this computer.'),
         });
         const remember = new Adw.SwitchRow({
             title: _('Remember Searches'),
@@ -554,7 +554,7 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
     }
 
     _shortcutRow(window, settings) {
-        const row = new Adw.ActionRow({title: _('Open Luciole')});
+        const row = new Adw.ActionRow({title: _('Open Loupiote')});
         const label = new Gtk.ShortcutLabel({
             valign: Gtk.Align.CENTER,
             disabled_text: _('Disabled'),
@@ -609,14 +609,14 @@ export default class LucioleExtensionPreferences extends ExtensionPreferences {
         ].includes(keyval);
     }
 
-    // What Luciole searches, what it leaves out, and what it remembers.
+    // What Loupiote searches, what it leaves out, and what it remembers.
     _searchPage(window, settings) {
         // Translators: the name of the preferences page about searching (a noun)
         const page = new Adw.PreferencesPage({title: pgettext('preferences page', 'Search'), icon_name: 'system-search-symbolic'});
 
         const providers = new Adw.PreferencesGroup({
             title: _('Sources'),
-            description: _('What Luciole searches.'),
+            description: _('What Loupiote searches.'),
         });
         for (const provider of PROVIDERS) {
             const row = new Adw.SwitchRow({title: provider.title(), ...provider.subtitle ? {subtitle: provider.subtitle()} : {}});

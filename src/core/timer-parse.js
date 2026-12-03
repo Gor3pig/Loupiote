@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Reads what is typed to start a timer: "timer 10 min", "minuteur 1h30 thé", "timer 25m", "timer for 90 s".

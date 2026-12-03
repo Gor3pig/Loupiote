@@ -1,10 +1,10 @@
-# SPDX-FileCopyrightText: 2026 Luciole contributors
+# SPDX-FileCopyrightText: 2026 Loupiote contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-UUID    := luciole@gor3pig.github.io
+UUID    := loupiote@gor3pig.github.io
 SRC     := src
 DIST    := dist
-SCHEMA  := schemas/org.gnome.shell.extensions.luciole.gschema.xml
+SCHEMA  := schemas/org.gnome.shell.extensions.loupiote.gschema.xml
 
 # Every source directory of the extension except those pack handles itself.
 DIRS    := $(patsubst $(SRC)/%/,%,$(wildcard $(SRC)/*/))
@@ -12,13 +12,13 @@ DIRS    := $(patsubst $(SRC)/%/,%,$(wildcard $(SRC)/*/))
 # stylesheet.css, schemas, po): the dark and light stylesheets and every source directory.
 # Translations are compiled by pack itself from src/po; src/locale is for local runs only.
 # The icon shown in the preferences (a copy of the 128 px one from data/icons, see `make icon`).
-ICON    := luciole-128x128.png
+ICON    := loupiote-128x128.png
 EXTRA   := stylesheet-dark.css stylesheet-light.css $(ICON) $(filter-out schemas po locale,$(DIRS))
 PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 	$(foreach d,$(EXTRA),--extra-source=$(d)) \
 	$(if $(wildcard $(SRC)/po),--podir=po)
 
-POT     := $(SRC)/po/luciole.pot
+POT     := $(SRC)/po/loupiote.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
 .PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer capture clean
@@ -30,13 +30,13 @@ help:
 	@echo "make gate-push   the quality gate before a push: every mutant of what changed since the last push"
 	@echo "make gate-full   the quality gate at the end of a lot: every mutant, longer cycles"
 	@echo "make test-gnome50  the tests on GNOME Shell 50, in a podman container (nothing installed on the host)"
-	@echo "make fuzz        random-data tests, fixed seeds (replay one with LUCIOLE_SEED=n)"
+	@echo "make fuzz        random-data tests, fixed seeds (replay one with LOUPIOTE_SEED=n)"
 	@echo "make mutation    break the code on purpose; the tests must notice (all mutants)"
 	@echo "make soak        thousands of random actions in a headless shell (endurance)"
 	@echo "make zipcheck    build the package and check its content"
 	@echo "make test        unit tests (plain gjs, no shell needed)"
 	@echo "make schemas     compile GSettings schemas for local runs"
-	@echo "make pot         extract the texts to translate into src/po/luciole.pot"
+	@echo "make pot         extract the texts to translate into src/po/loupiote.pot"
 	@echo "make po          update every src/po/<language>.po from the template"
 	@echo "make locale      compile the translations for local runs (src/locale)"
 	@echo "make icon        copy the 128 px icon into src for local runs and for the package"
@@ -59,7 +59,7 @@ test:
 	gjs -m tests/run.js
 
 fuzz:
-	@for seed in 1 2 3; do echo "seed $$seed"; LUCIOLE_SEED=$$seed gjs -m tests/run.js --fuzz | tail -n 1 || exit 1; done
+	@for seed in 1 2 3; do echo "seed $$seed"; LOUPIOTE_SEED=$$seed gjs -m tests/run.js --fuzz | tail -n 1 || exit 1; done
 
 mutation:
 	gjs -m tests/mutation/run.js
@@ -88,7 +88,7 @@ schemas:
 pot:
 	mkdir -p $(SRC)/po
 	xgettext --from-code=UTF-8 --language=JavaScript --keyword=_ --add-comments=Translators \
-		--add-location=file --package-name=luciole --msgid-bugs-address= \
+		--add-location=file --package-name=loupiote --msgid-bugs-address= \
 		-o $(POT) $$(find $(SRC) -name '*.js' -not -path '$(SRC)/locale/*' | sort)
 
 po: pot
@@ -97,7 +97,7 @@ po: pot
 locale:
 	for lang in $(LANGS); do \
 		mkdir -p $(SRC)/locale/$$lang/LC_MESSAGES; \
-		msgfmt --check --output-file=$(SRC)/locale/$$lang/LC_MESSAGES/luciole.mo $(SRC)/po/$$lang.po; \
+		msgfmt --check --output-file=$(SRC)/locale/$$lang/LC_MESSAGES/loupiote.mo $(SRC)/po/$$lang.po; \
 	done
 
 icon:

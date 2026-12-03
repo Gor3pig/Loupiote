@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Computing, asked in a sentence and worked out here:
 //   "sla 99,9 % par an", "downtime de 4 h par an"          the downtime an availability allows, or the availability of a downtime

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A path typed in the search field ("~/Doc", "/etc/ho"): whether the text is one, the folder to
 // look in and the beginning of the name, which entries of that folder it means, and how the field

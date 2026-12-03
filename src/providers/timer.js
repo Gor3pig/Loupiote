@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Timers: "timer 10 min" offers to start one, "timer" alone lists the ones that are running, and the menu of
 // a running one cancels it. The timers themselves are kept by the TimerService, which the shell gives it.

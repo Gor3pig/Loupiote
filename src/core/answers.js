@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // What the calculations on amounts have in common: a set of words, a text with holes to fill, the
 // shape of an answer and a few ways to read tokens (quantity.js).

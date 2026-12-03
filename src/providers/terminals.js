@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The terminals installed, as their desktop entries describe them, and the ones the system prefers
 // (xdg-terminals.list). Used by the shell and by the preferences: only Gio and GLib, nothing of the

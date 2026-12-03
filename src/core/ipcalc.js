@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A network typed in the search field, worked out here: "192.168.1.0/24", "10.0.0.5 255.255.252.0",
 // "10.0.0.5/22", "2001:db8::/48". IPv4: the usable range and its number of hosts, the mask, the

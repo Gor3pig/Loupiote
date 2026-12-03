@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Money asked in a sentence, worked out here (no currency is converted):
 //   "120 TTC en HT", "50 HT à 5,5 %"              tax added or taken off (20 % by default)

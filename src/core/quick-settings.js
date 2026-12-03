@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The quick settings of GNOME that the search reaches: the dark style, Do Not Disturb, the night
 // light, and, when the computer has them, Wi-Fi, Bluetooth and airplane mode. Each one shows

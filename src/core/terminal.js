@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Which terminal opens a folder, and how. Each installed terminal says, in its desktop entry, how it
 // is started (Exec) and how it is told a folder to open in (X-TerminalArgDir, the key of the

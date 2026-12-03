@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Emoji and symbols found by their name after ":" (":coeur", ":arrow", ":euro"), in French and in
 // English whatever the language of the session; the name shown is the session's. The table comes

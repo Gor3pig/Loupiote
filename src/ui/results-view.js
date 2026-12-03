@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -47,13 +47,13 @@ export class ResultsView {
         this.#onClick = onClick;
         this.#onContextMenu = onContextMenu;
         this.#box = new St.BoxLayout({
-            style_class: 'luciole-results',
+            style_class: 'loupiote-results',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
         });
         // The list scrolls when it is taller than the room the window leaves it.
         this.#actor = new St.ScrollView({
-            style_class: 'luciole-results-view',
+            style_class: 'loupiote-results-view',
             hscrollbar_policy: St.PolicyType.NEVER,
             vscrollbar_policy: St.PolicyType.AUTOMATIC,
             overlay_scrollbars: true,
@@ -229,14 +229,14 @@ export class ResultsView {
     }
 
     #addHeading(text) {
-        this.#box.add_child(new St.Label({style_class: 'luciole-section-title', text}));
+        this.#box.add_child(new St.Label({style_class: 'loupiote-section-title', text}));
     }
 
     // Rows of GRID_COLUMNS tiles of the same width: the character big, its name under it. A tile
     // is chosen, clicked and read out as a row is.
     #addGrid(items) {
         for (let first = 0; first < items.length; first += GRID_COLUMNS) {
-            const line = new St.BoxLayout({style_class: 'luciole-grid-line', x_expand: true});
+            const line = new St.BoxLayout({style_class: 'loupiote-grid-line', x_expand: true});
             line.layout_manager.homogeneous = true;
             const slice = items.slice(first, first + GRID_COLUMNS);
             for (const item of slice)
@@ -251,11 +251,11 @@ export class ResultsView {
     #tile(item) {
         const {result} = item;
         const content = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
-        content.add_child(new St.Label({text: result.glyph, style_class: 'luciole-tile-glyph', x_align: Clutter.ActorAlign.CENTER}));
-        const name = new St.Label({text: result.title, style_class: 'luciole-tile-name', x_align: Clutter.ActorAlign.CENTER});
+        content.add_child(new St.Label({text: result.glyph, style_class: 'loupiote-tile-glyph', x_align: Clutter.ActorAlign.CENTER}));
+        const name = new St.Label({text: result.title, style_class: 'loupiote-tile-name', x_align: Clutter.ActorAlign.CENTER});
         name.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         content.add_child(name);
-        const tile = this.#button('luciole-row luciole-tile', content, item);
+        const tile = this.#button('loupiote-row loupiote-tile', content, item);
         describeResult(tile, result.title, result.glyph);
         this.#rows.set(item.key, tile);
         this.#itemsByKey.set(item.key, item);
@@ -284,11 +284,11 @@ export class ResultsView {
     #addRow(item) {
         const {result} = item;
 
-        const title = new St.BoxLayout({style_class: 'luciole-row-title'});
+        const title = new St.BoxLayout({style_class: 'loupiote-row-title'});
         for (const part of splitByRanges(result.title, item.ranges)) {
             title.add_child(new St.Label({
                 text: part.text,
-                style_class: part.match ? 'luciole-row-match' : 'luciole-row-text',
+                style_class: part.match ? 'loupiote-row-match' : 'loupiote-row-text',
                 y_align: Clutter.ActorAlign.CENTER,
             }));
         }
@@ -302,11 +302,11 @@ export class ResultsView {
         text.add_child(title);
         if (result.subtitle && Array.isArray(result.subtitleRanges) && result.subtitleRanges.length > 0) {
             // A passage of a document: the words found in it marked.
-            const line = new St.BoxLayout({style_class: 'luciole-row-subtitle-line'});
+            const line = new St.BoxLayout({style_class: 'loupiote-row-subtitle-line'});
             for (const part of splitByRanges(result.subtitle, result.subtitleRanges)) {
                 line.add_child(new St.Label({
                     text: part.text,
-                    style_class: part.match ? 'luciole-row-subtitle luciole-row-subtitle-match' : 'luciole-row-subtitle',
+                    style_class: part.match ? 'loupiote-row-subtitle loupiote-row-subtitle-match' : 'loupiote-row-subtitle',
                 }));
             }
             text.add_child(line);
@@ -315,10 +315,10 @@ export class ResultsView {
             // date and size, which never do.
             const parts = splitSubtitle(result.subtitle, result.subtitleTail);
             if (parts) {
-                const line = new St.BoxLayout({style_class: 'luciole-row-subtitle-line'});
-                const head = new St.Label({text: parts.head, style_class: 'luciole-row-subtitle'});
+                const line = new St.BoxLayout({style_class: 'loupiote-row-subtitle-line'});
+                const head = new St.Label({text: parts.head, style_class: 'loupiote-row-subtitle'});
                 head.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
-                const tail = new St.Label({text: parts.tail, style_class: 'luciole-row-subtitle'});
+                const tail = new St.Label({text: parts.tail, style_class: 'loupiote-row-subtitle'});
                 tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
                 line.add_child(head);
                 line.add_child(tail);
@@ -327,7 +327,7 @@ export class ResultsView {
             } else {
                 const line = new St.Label({
                     text: result.subtitle,
-                    style_class: 'luciole-row-subtitle',
+                    style_class: 'loupiote-row-subtitle',
                 });
                 if (result.subtitlePath === result.subtitle) {
                     line.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
@@ -337,9 +337,9 @@ export class ResultsView {
             }
         }
 
-        const content = new St.BoxLayout({style_class: 'luciole-row-content', x_expand: true});
+        const content = new St.BoxLayout({style_class: 'loupiote-row-content', x_expand: true});
         content.add_child(new St.Icon({
-            style_class: 'luciole-row-icon',
+            style_class: 'loupiote-row-icon',
             ...(result.icon instanceof Gio.Icon
                 ? {gicon: result.icon}
                 : {icon_name: typeof result.icon === 'string' ? result.icon : FALLBACK_ICON}),
@@ -349,12 +349,12 @@ export class ResultsView {
         if (typeof result.badge?.text === 'string' && result.badge.text !== '') {
             content.add_child(new St.Label({
                 text: result.badge.text,
-                style_class: result.badge.on ? 'luciole-row-badge luciole-row-badge-on' : 'luciole-row-badge',
+                style_class: result.badge.on ? 'loupiote-row-badge loupiote-row-badge-on' : 'loupiote-row-badge',
                 y_align: Clutter.ActorAlign.CENTER,
             }));
         }
 
-        const row = this.#button('luciole-row', content, item);
+        const row = this.#button('loupiote-row', content, item);
         // (The state, when there is one, is read out with the rest.)
         describeResult(row, result.title, [result.subtitle, result.badge?.text].filter(part => typeof part === 'string' && part !== '').join(' · '));
 

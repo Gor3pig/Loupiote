@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A web address typed in the search field ("github.com", "www.gnome.org", "https://…"): the
 // address the browser is asked to open. Only what is clearly an address: with "http(s)://" or
 // "www.", or a name ending with a common ending of web sites. Those that are also endings of files
-// (".md", ".py", ".sh"…) are left out, so that "notes.md" stays a file. Luciole opens nothing
+// (".md", ".py", ".sh"…) are left out, so that "notes.md" stays a file. Loupiote opens nothing
 // itself: the browser does. Pure.
 
 const MAX_INPUT = 2048;

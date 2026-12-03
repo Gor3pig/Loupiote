@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
-// A web address typed in the field: Enter asks the browser to open it. Luciole itself connects to
+// A web address typed in the field: Enter asks the browser to open it. Loupiote itself connects to
 // nothing. Only an http or https address is ever handed on.
 
 import Gio from 'gi://Gio';

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Numbers asked in a sentence, worked out here:
 //   "1990 en lettres", "write 2027 in words"       a whole number in words, up to the billions (French spelling of 1990, American English)

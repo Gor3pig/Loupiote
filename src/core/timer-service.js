@@ -1,9 +1,9 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // Keeps the timers running and says when one ends. It looks at the clock at least every 30 seconds
 // rather than trusting one long wait, so that a suspended computer or a changed clock is noticed.
-// A timer that ended while Luciole was not running (the session locked, logged out) is said once, when the
+// A timer that ended while Loupiote was not running (the session locked, logged out) is said once, when the
 // service starts. Everything it needs from the shell comes in as arguments.
 
 const CHECK_EVERY_MS = 30_000;
@@ -33,7 +33,7 @@ export class TimerService {
         this.#log = log;
     }
 
-    /** Announces the timers that ended while Luciole was away, then starts watching the clock. */
+    /** Announces the timers that ended while Loupiote was away, then starts watching the clock. */
     start() {
         this.#announce(true);
         this.#arm();

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Electricity and hardware asked in a sentence, worked out here:
 //   "2000 W pendant 3 h à 0,25 le kWh", "15 W toute l'année"   the energy of a device and what it costs

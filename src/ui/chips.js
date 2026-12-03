@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Atk from 'gi://Atk';
@@ -12,7 +12,7 @@ export class CategoryChips {
     #chips = new Map();
 
     constructor() {
-        this.actor = new St.BoxLayout({style_class: 'luciole-chips', visible: false});
+        this.actor = new St.BoxLayout({style_class: 'loupiote-chips', visible: false});
     }
 
     /**
@@ -24,7 +24,7 @@ export class CategoryChips {
         this.#chips.clear();
         for (const category of categories) {
             const chip = new St.Button({
-                style_class: 'luciole-chip',
+                style_class: 'loupiote-chip',
                 label: category.name,
                 // Reached with Ctrl+digit or the pointer: Tab keeps jumping between sections.
                 can_focus: false,

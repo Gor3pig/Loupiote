@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-FileCopyrightText: 2026 Luciole contributors -->
+<!-- SPDX-FileCopyrightText: 2026 Loupiote contributors -->
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<schemalist gettext-domain="luciole">
-  <schema id="org.gnome.shell.extensions.luciole" path="/org/gnome/shell/extensions/luciole/">
+<schemalist gettext-domain="loupiote">
+  <schema id="org.gnome.shell.extensions.loupiote" path="/org/gnome/shell/extensions/loupiote/">
 
     <key name="toggle-shortcut" type="as">
       <default>["&lt;Control&gt;&lt;Alt&gt;space"]</default>
@@ -12,7 +12,7 @@
     <key name="show-indicator" type="b">
       <default>true</default>
       <summary>Show a magnifier in the top bar</summary>
-      <description>A click opens Luciole, as the shortcut does; a right click shows a menu to open it, its preferences or its user guide.</description>
+      <description>A click opens Loupiote, as the shortcut does; a right click shows a menu to open it, its preferences or its user guide.</description>
     </key>
 
     <key name="timer-sound" type="b">

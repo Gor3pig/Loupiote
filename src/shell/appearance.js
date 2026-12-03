@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
@@ -10,26 +10,26 @@ import St from 'gi://St';
 
 import {backgroundWithAlpha} from '../core/appearance.js';
 
-const BLUR_NAME = 'luciole-blur';
-const BLUR_END_NAME = 'luciole-blur-end';
+const BLUR_NAME = 'loupiote-blur';
+const BLUR_END_NAME = 'loupiote-blur-end';
 
 // How much of a pixel is inside the actor's rounded outline (its size and the radii of its corners,
 // in pixels): 1 inside, 0 outside, in between on the pixels the outline crosses.
 const OUTLINE_DECLARATIONS = `
-uniform vec2 luciole_size;
-uniform vec4 luciole_radii;
+uniform vec2 loupiote_size;
+uniform vec4 loupiote_radii;
 
-float luciole_inside(vec2 point) {
-    vec2 middle = luciole_size * 0.5;
+float loupiote_inside(vec2 point) {
+    vec2 middle = loupiote_size * 0.5;
     vec2 from_middle = point - middle;
-    vec2 pair = from_middle.y < 0.0 ? luciole_radii.xy : luciole_radii.wz;
+    vec2 pair = from_middle.y < 0.0 ? loupiote_radii.xy : loupiote_radii.wz;
     float radius = from_middle.x < 0.0 ? pair.x : pair.y;
     vec2 past = abs(from_middle) - middle + radius;
     float distance = length(max(past, 0.0)) + min(max(past.x, past.y), 0.0) - radius;
     return clamp(0.5 - distance, 0.0, 1.0);
 }`;
-const OUTLINE_CODE = 'cogl_color_out *= luciole_inside(cogl_tex_coord0_in.xy * luciole_size);';
-// St.Corner in the order of luciole_radii.
+const OUTLINE_CODE = 'cogl_color_out *= loupiote_inside(cogl_tex_coord0_in.xy * loupiote_size);';
+// St.Corner in the order of loupiote_radii.
 const CORNERS = [St.Corner.TOPLEFT, St.Corner.TOPRIGHT, St.Corner.BOTTOMRIGHT, St.Corner.BOTTOMLEFT];
 
 /**
@@ -38,7 +38,7 @@ const CORNERS = [St.Corner.TOPLEFT, St.Corner.TOPRIGHT, St.Corner.BOTTOMRIGHT, S
  * drawn into a picture of the actor's size first, and only what is inside the outline goes from
  * there to the screen. The blur itself is the shell's, untouched.
  */
-const RoundedBlur = GObject.registerClass(class LucioleRoundedBlur extends Shell.BlurEffect {
+const RoundedBlur = GObject.registerClass(class LoupioteRoundedBlur extends Shell.BlurEffect {
     // The picture the blur is drawn into, the pipeline that draws it on the screen, and what they
     // were made for.
     _picture = null;
@@ -77,7 +77,7 @@ const RoundedBlur = GObject.registerClass(class LucioleRoundedBlur extends Shell
             return this._prepare(actor, width, height, paintContext);
         } catch (error) {
             this._failed = true;
-            console.error(`[Luciole] outlining the blur failed: ${error.message}`);
+            console.error(`[Loupiote] outlining the blur failed: ${error.message}`);
             return false;
         }
     }
@@ -111,8 +111,8 @@ const RoundedBlur = GObject.registerClass(class LucioleRoundedBlur extends Shell
         projection.init_translate(new Graphene.Point3D({x: -width / 2, y: -height / 2, z: 0}));
         projection.scale(2 / width, -2 / height, 1);
         this._picture.set_projection_matrix(projection);
-        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('luciole_size'), 2, 1, [pixelWidth, pixelHeight]);
-        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('luciole_radii'), 4, 1, radii);
+        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('loupiote_size'), 2, 1, [pixelWidth, pixelHeight]);
+        this._pipeline.set_uniform_float(this._pipeline.get_uniform_location('loupiote_radii'), 4, 1, radii);
         this._made = made;
         return true;
     }
@@ -122,7 +122,7 @@ const RoundedBlur = GObject.registerClass(class LucioleRoundedBlur extends Shell
  * Goes after a RoundedBlur on the same actor: the actor is not drawn into the blur's picture, only
  * on the screen.
  */
-const BlurEnd = GObject.registerClass(class LucioleBlurEnd extends Clutter.Effect {
+const BlurEnd = GObject.registerClass(class LoupioteBlurEnd extends Clutter.Effect {
     _blur;
 
     constructor(blur) {

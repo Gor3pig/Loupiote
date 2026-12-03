@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A sentence typed in the search field, cut into what it says: times ("13h45", "9 am", "midi et
 // demie"), durations ("45 min", "1,75 h", "3 semaines"), dates ("25/12", "1er mai 2027",

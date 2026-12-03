@@ -1,7 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-const PREFIX = '[Luciole]';
+const PREFIX = '[Loupiote]';
 
 function describe(error) {
     if (error instanceof Error)

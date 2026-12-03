@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Hours and durations asked in a sentence, worked out here:
 //   "combien d'heures entre 13h45 et 18h30"   the time between two times (past midnight if need be)

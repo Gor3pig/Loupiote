@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Luciole contributors
+// SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The kitchen and the house, asked in a sentence and worked out here:
 //   "2 cuillères à soupe en ml", "1 cup in ml"            spoons, cups and glasses, in millilitres and back
