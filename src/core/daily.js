@@ -13,13 +13,13 @@ import {plainNumber} from './quantity.js';
 const two = value => String(value).padStart(2, '0');
 // --- Sleep ----------------------------------------------------------------------------------------
 
-const WAKE_WORDS = set('reveil', 'reveiller', 'reveille', 'reveilles', 'lever', 'leve', 'wake', 'waking', 'woke', 'up');
+const WAKE_WORDS = set('debout', 'reveil', 'reveiller', 'reveille', 'reveilles', 'lever', 'leve', 'wake', 'waking', 'woke', 'up');
 const BED_WORDS = set('coucher', 'couche', 'bed', 'bedtime', 'dormir', 'endormir', 'endors', 'asleep', 'sleep');
 const BED_TRIGGERS = set('coucher', 'couche', 'bed', 'bedtime', 'dormir', 'sommeil', 'sleep', 'cycles', 'cycle');
 const SLEEP_WORDS = set('heure', 'heures', 'quelle', 'quel', 'quand', 'dois', 'doit', 'devrais', 'faut', 'me', 'te', 'se', 'je', 'il', 'si', 'what', 'time', 'should', 'go', 'to', 'up', 'at',
     'a', 'a', 'cycles', 'cycle', 'de', 'du', 'des', 'sommeil', 'sleep', 'for', 'pour', 'vers', 'if', 'i', 'when', 'best', 'meilleure', 'meilleur', 'ideal', 'calcul', 'calculer', 'suis',
     'get', 'fall', 'endormir', 'nuit', 'night', 'with', 'avec', 'then', 'alors', 'et', 'and', 'ou', 'or', 'the', 'my', 'mon', 'ma', 'je', 'dois', 'veux', 'want', 'need', 'l\'', 'le', 'la',
-    'moments', 'im', 'going', 'do', 'calculator', 'calculateur', 'debout', 'au', 'en', 'in', 'on', 'be', 'am', 'are', 'is', 'ai', 'avoir', 'have', 'cela', 'that', 'it', 'combien', 'c\'', 'est', 'cest', 'ca', ...WAKE_WORDS, ...BED_WORDS);
+    'ideale', 'ideales', 'ideaux', 'moments', 'im', 'going', 'do', 'calculator', 'calculateur', 'debout', 'au', 'en', 'in', 'on', 'be', 'am', 'are', 'is', 'ai', 'avoir', 'have', 'cela', 'that', 'it', 'combien', 'c\'', 'est', 'cest', 'ca', ...WAKE_WORDS, ...BED_WORDS);
 const CYCLE = 90;
 const FALL_ASLEEP = 15;
 
@@ -40,7 +40,7 @@ function sleep(typed, ctx) {
     let kind = null;
     for (let k = at - 1; k >= 0 && kind === null; k--) {
         const word = words[k];
-        if (!word || word === 'up' && !WAKE_WORDS.has(words[k - 1] ?? ''))
+        if (!word || word === 'up' && !WAKE_WORDS.has(words[k - 1] ?? '') && !['be', 'get'].includes(words[k - 1] ?? ''))
             continue;
         const side = BED_WORDS.has(word) && !WAKE_WORDS.has(word) ? 'bed' : WAKE_WORDS.has(word) ? 'wake' : null;
         if (side === null)
@@ -75,7 +75,7 @@ function shown(value, locale) {
 }
 
 function root(words, ctx) {
-    const at = words.findIndex(word => ['racine', 'sqrt', 'root', 'radical', 'cbrt'].includes(word));
+    const at = words.findIndex(word => ['racine', 'sqrt', 'root', 'radical', 'cbrt', 'rac'].includes(word));
     if (at < 0)
         return null;
     const used = new Set([at]);
@@ -197,7 +197,7 @@ const gcdOf = (a, b) => (b === 0 ? a : gcdOf(b, a % b));
 
 function divisors(words, ctx) {
     const joined = words.join(' ');
-    const gcd = /\b(pgcd|gcd)\b/.test(joined) || /plus grand (commun )?diviseur( commun)?|greatest common (divisor|factor)|highest common factor/.test(joined);
+    const gcd = /\b(pgcd|gcd|gcf|hcf)\b/.test(joined) || /plus grand (commun )?diviseur( commun)?|greatest common (divisor|factor)|highest common factor/.test(joined);
     const lcm = /\b(ppcm|lcm)\b/.test(joined) || /plus petit commun multiple|least common multiple|lowest common multiple/.test(joined);
     if (!gcd && !lcm)
         return null;

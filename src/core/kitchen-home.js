@@ -106,7 +106,7 @@ function volume(words, ctx) {
 // --- A recipe for another number of people -----------------------------------------------------
 
 const PEOPLE = set('pers', 'personne', 'personnes', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts');
-const COUNT_BEFORE = set('a', 'adapter', 'pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
+const COUNT_BEFORE = set('sera', 'serons', 'sommes', 'a', 'adapter', 'pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
 const RECIPE_WORDS = set('recette', 'recipe', 'scale', 'scaling', 'ajuster', 'adapter', 'uses', 'use', 'utilise', 'servings', 'serving', 'personnes', 'personne',
     'people', 'persons', 'person', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts', 'combien', 'quantite', 'quantity', 'cuisine', 'cook', 'cooking',
     'cuisiner', 'faut', 'need', 'needs', 'want', 'serves', 'serve', 'feed', 'feeds', 'vers', 'pr', 'pour', 'for', 'to', 'from', 'i', 'je', 'j\'', 'ai', 'besoin', 'recettes');
@@ -154,7 +154,7 @@ export function evaluateRecipe(words, ctx) {
         for (let n = 0; n < 4 && k < words.length && /^\p{L}+$/u.test(words[k]) && !COUNT_BEFORE.has(words[k]) && !PEOPLE.has(words[k]) && !RECIPE_WORDS.has(words[k]); n++)
             used.add(k++);
     }
-    const loose = new Set([...FILLER, ...RECIPE_WORDS, ',']);
+    const loose = new Set([...FILLER, ...RECIPE_WORDS, ...PEOPLE, 'on', 'sera', 'serons', 'sommes', ',']);
     if (!covers(words, used, loose) || !(unit === '' ? true : /^\p{L}+$/u.test(unit)) || unit === '' && !hasAny(words, set('recette', 'recipe', 'scale', 'ajuster', 'adapter')))
         return null;
     const value = amount * target / source;
@@ -296,7 +296,7 @@ function areaAt(words, at) {
         return {value: num(words[at]), used: 2};
     if (METRES.has(words[at + 1] ?? '') && ['carres', 'carre', 'squared', 'square'].includes(words[at + 2] ?? ''))
         return {value: num(words[at]), used: 3};
-    if (words[at + 1] === 'sq' && METRES.has(words[at + 2] ?? ''))
+    if (['sq', 'square'].includes(words[at + 1] ?? '') && METRES.has(words[at + 2] ?? ''))
         return {value: num(words[at]), used: 3};
     return null;
 }
@@ -345,8 +345,12 @@ function paint(words, ctx) {
             return null;
         }
     }
-    // "one coat", "deux couches": a number spelled out.
+    // "one coat", "deux couches", "single coat": a number spelled out.
     for (let at = 1; at < words.length; at++) {
+        if (['couche', 'coat'].includes(words[at]) && words[at - 1] === 'single' && coats === null) {
+            coats = 1;
+            used.add(at).add(at - 1);
+        }
         if (['couche', 'couches', 'coat', 'coats'].includes(words[at]) && !used.has(at) && valueOfWord(words[at - 1]) !== null && !isNum(words[at - 1]) && coats === null) {
             coats = valueOfWord(words[at - 1]);
             used.add(at).add(at - 1);

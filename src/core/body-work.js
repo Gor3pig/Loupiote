@@ -12,7 +12,7 @@
 import {FILLER, covers, fill, hasAny, isNum, num, reply, set, withCommon} from './phrasing.js';
 import {formatMoney, plainNumber} from './quantity.js';
 
-const AGE_WORDS = set('ans', 'an', 'years', 'year', 'yo', 'y', 'old', 'age', 'ageing');
+const AGE_WORDS = set('ans', 'an', 'years', 'year', 'yo', 'y', 'yrs', 'yr', 'old', 'age', 'ageing');
 const PERSON_WORDS = set('homme', 'hommes', 'femme', 'femmes', 'man', 'men', 'woman', 'women', 'male', 'female', 'masculin', 'feminin', 'garcon', 'fille', 'h', 'f', 'person', 'personne');
 const CALC_WORDS = set('calcul', 'calculer', 'combien', 'quel', 'quelle', 'what', 'is', 'my', 'mon', 'ma', 'de', 'd\'', 'du', 'la', 'le', 'the', 'of', 'a', 'for', 'pour', 'zone',
     'zones', 'plage', 'bpm', 'kcal', 'cal', 'calories', 'jour', 'per', 'day', 'par', 'avec', 'with', 'et', 'and', 'en', 'in', 'at', 'à', 'a', 'sur', 'on');
@@ -22,7 +22,7 @@ const CALC_WORDS = set('calcul', 'calculer', 'combien', 'quel', 'quelle', 'what'
 const HEART_WORDS = set('endurance', 'cardio', 'battements', 'pulsations', 'bpm', 'zone', 'zones', 'minute', 'beats', 'fc', 'fcm', 'fcmax', 'hr', 'hrmax', 'frequence', 'cardiaque', 'heart', 'rate', 'max', 'maximum', 'maximale', 'maximal', 'maxi');
 
 function heartRate(words, ctx) {
-    const trigger = hasAny(words, set('fcm', 'fcmax', 'hrmax')) || (hasAny(words, set('endurance', 'cardio', 'battements', 'pulsations', 'bpm', 'zone')) && hasAny(words, AGE_WORDS)) || (hasAny(words, set('fc', 'hr')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi', 'ans', 'years', 'year', 'age'))) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
+    const trigger = hasAny(words, set('fcm', 'fcmax', 'hrmax')) || (hasAny(words, set('endurance', 'cardio', 'battements', 'pulsations', 'bpm', 'zone')) && (hasAny(words, AGE_WORDS) || hasAny(words, set('heart', 'fc', 'cardiaque', 'frequence')))) || (hasAny(words, set('fc', 'hr')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi', 'ans', 'years', 'year', 'age'))) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
     if (!trigger)
         return null;
     const at = words.findIndex(isNum);
@@ -44,7 +44,7 @@ function heartRate(words, ctx) {
 }
 
 function metabolism(words, ctx) {
-    if (!hasAny(words, set('metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'rmr', 'repos', 'resting')) && !(hasAny(words, set('besoin', 'besoins')) && hasAny(words, set('base'))))
+    if (!hasAny(words, set('metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'rmr', 'repos', 'resting', 'mifflin', 'jeor')) && !(hasAny(words, set('burn', 'burned', 'burnt')) && hasAny(words, set('rest', 'resting'))) && !(hasAny(words, set('besoin', 'besoins')) && hasAny(words, set('base'))))
         return null;
     let weight = null;
     let height = null;
@@ -78,7 +78,7 @@ function metabolism(words, ctx) {
     const female = words.some(word => ['femme', 'femmes', 'woman', 'women', 'female', 'feminin', 'fille', 'f'].includes(word));
     if (weight === null || height === null || age === null || male === female)
         return null;
-    const allowed = new Set([...FILLER, ...CALC_WORDS, ...PERSON_WORDS, ...AGE_WORDS, 'metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'base', 'rate', 'de', 'sexe', 'sex', 'rmr', 'repos', 'resting', 'besoin', 'besoins', 'calories', 'au', 'kcal', 'weight', 'height', 'poids', 'taille', 'age', 'tall']);
+    const allowed = new Set([...FILLER, ...CALC_WORDS, ...PERSON_WORDS, ...AGE_WORDS, 'metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'base', 'rate', 'de', 'sexe', 'sex', 'rmr', 'repos', 'resting', 'besoin', 'besoins', 'calories', 'au', 'kcal', 'weight', 'height', 'poids', 'taille', 'age', 'tall', 'depense', 'energetique', 'mifflin', 'jeor', 'st', 'burn', 'burned', 'burnt', 'rest']);
     if (!covers(words, used, allowed) || !(weight > 20 && weight < 400 && height > 80 && height < 260 && age >= 5 && age <= 110))
         return null;
     const kcal = 10 * weight + 6.25 * height - 5 * age + (male ? 5 : -161);
@@ -93,7 +93,7 @@ const REP_WORDS = set('rep', 'reps', 'repetition', 'repetitions', 'repet', 'fois
 const LIFT_UNITS = Object.freeze({kg: 'kg', kilo: 'kg', kilos: 'kg', lb: 'lb', lbs: 'lb', pounds: 'lb', livres: 'lb'});
 
 function oneRepMax(words, ctx) {
-    const rm = words.findIndex(word => word === 'rm');
+    const rm = words.findIndex(word => word === 'rm' || word === 'e1rm');
     const trigger = rm >= 0 || (hasAny(words, REP_WORDS) && hasAny(words, set('max', 'maximale'))) || (hasAny(words, set('charge')) && hasAny(words, set('max', 'maximale', 'maximum')));
     if (!trigger)
         return null;
@@ -147,12 +147,12 @@ function daysAt(words, at) {
     return size === null ? null : {days: num(words[at]) * size, used: 2};
 }
 
-const DEFICIT_WORDS = set('perdus', 'lost', 'mange', 'moins', 'lose', 'perdre', 'maigrir', 'losing', 'j', 'deficit', 'calorique', 'kcal', 'calorie', 'calories', 'cal', 'par', 'jour', 'per', 'day', 'daily', 'quotidien', 'a', 'de', 'd\'', 'pendant', 'for', 'sur',
+const DEFICIT_WORDS = set('perds', 'perd', 'journalier', 'journaliere', 'perdus', 'lost', 'mange', 'moins', 'lose', 'perdre', 'maigrir', 'losing', 'j', 'deficit', 'calorique', 'kcal', 'calorie', 'calories', 'cal', 'par', 'jour', 'per', 'day', 'daily', 'quotidien', 'a', 'de', 'd\'', 'pendant', 'for', 'sur',
     'en', 'in', 'over', 'perdre', 'lose', 'losing', 'maigrir', 'pour', 'combien', 'how', 'many', 'much', 'de', 'kg', 'faut', 'il', 'need', 'needed', 'un', 'my', 'mon', 'quel', 'quelle',
     'what', 'is', 'the', 'of', 'to', 'kilos', 'kilo', 'perte', 'weight', 'poids', 'ce', 'avec', 'with', 'au', 'bout');
 
 function calorieDeficit(words, ctx) {
-    if (!hasAny(words, set('deficit', 'perdre', 'lose', 'losing', 'maigrir', 'perdus', 'lost')))
+    if (!hasAny(words, set('deficit', 'perdre', 'lose', 'losing', 'maigrir', 'perdus', 'lost', 'perds', 'perd')))
         return null;
     let kilos = null;
     let kcal = null;
@@ -262,7 +262,7 @@ function neededMark(raw, ctx) {
     const allowed = new Set([...GRADE_FILLER, ...FILLER, 'coef', 'coeff', 'coefficient', 'weight', 'poids', 'x', 'dernier', 'derniere', 'dernieres', 'last', 'final', 'exam', 'examen', 'devoir',
         'necessaire', 'needed', 'need', 'needs', 'quelle', 'what', 'obtenir', 'avoir', 'get', 'reach', 'atteindre', 'sachant', 'given', 'to', 'average', 'moyenne', 'visee', 'target', 'pour',
         'il', 'faut', 'sur', 'on', 'score', 'what', 'au', 'objectif', 'acquis', 'controle', 'test', 'avg', 'moy', 'actuelle', 'current', 'viser', 'vise', 'deja', 'reste', 'worth', 'overall',
-        'assignment', 'scores', 'tests', 'already', 'aim', 'goal', 'cible', 'notes', 'coefs', 'coefficients', 'w', 'wt', 'weights', 'weight']);
+        'assignment', 'scores', 'prochain', 'prochaine', 'next', 'partiel', 'partiels', 'bac', 'oral', 'tests', 'already', 'aim', 'goal', 'cible', 'notes', 'coefs', 'coefficients', 'w', 'wt', 'weights', 'weight']);
     if (!covers(words, used, allowed) || !(lastWeight > 0) || !(target >= 0))
         return null;
     const total = pairs.reduce((sum, pair) => sum + pair.coef, 0) + lastWeight;
@@ -321,7 +321,7 @@ function markOnScale(typed, ctx, percentOnly = null) {
         }
     }
     const allowed = new Set([...FILLER, ...PERCENT_WORDS, 'ramene', 'ramener', 'ramenee', 'convert', 'convertir', 'note', 'mark', 'grade', 'score', 'scale', 'echelle', 'base', 'a', 'as', 'to', 'vers', 'en',
-        'sur', 'on', 'of', 'out', 'what', 'is', 'equivaut', 'equivalent', 'equals', 'ca', 'fait', 'donne', 'give', 'converted']);
+        'sur', 'on', 'of', 'out', 'what', 'is', 'equivaut', 'equivalent', 'equals', 'ca', 'fait', 'donne', 'give', 'converted', 'rescale', 'rescaled']);
     if (!covers(words, used, allowed) || !(scale > 0) || mark < 0 || (!asksPercent && !(target > 0)))
         return null;
     const {locale} = ctx;
@@ -346,7 +346,14 @@ const PAY_WORDS = set('pour', 'for', 'salaire', 'salary', 'brut', 'net', 'taux',
 
 function pay(typed, ctx) {
     // "35 €/h", "$50", "39 h/sem": the glued forms are set apart.
-    const words = typed.flatMap(word => {
+    const thousands = typed.reduce((out, word) => {
+        if (word === 'k' && isNum(out.at(-1) ?? ''))
+            out[out.length - 1] = String(num(out.at(-1)) * 1000);
+        else
+            out.push(word);
+        return out;
+    }, []);
+    const words = thousands.flatMap(word => {
         let found = /^([€$])\/(\p{L}+)$/u.exec(word);
         if (found)
             return [found[1], '/', found[2]];
@@ -412,7 +419,7 @@ function pay(typed, ctx) {
     // The amount is that of the period right after it ("2500 par mois") or of the adjective right before it
     // ("annuel 30000"); the other is asked.
     const after = amountAt + 1 + (Object.hasOwn(CURRENCIES, words[amountAt + 1] ?? '') ? 1 : 0);
-    const link = new Set(['de', 'd\'', 'l\'', 'par', 'per', 'a', 'an', '/', 'au', 'la', 'le', 'chaque', 'every', 'each']);
+    const link = new Set(['brut', 'net', 'gross', 'de', 'd\'', 'l\'', 'par', 'per', 'a', 'an', '/', 'au', 'la', 'le', 'chaque', 'every', 'each']);
     const before = new Set(['brut', 'net', 'gross', 'salaire', 'salary', 'taux', 'rate', 'de', 'd\'']);
     const next = periodAt.findIndex(position => position >= after && words.slice(after, position).every(word => link.has(word)));
     const previous = periodAt.findIndex(position => position < amountAt && words.slice(position + 1, amountAt).every(word => before.has(word)));
@@ -434,7 +441,7 @@ function pay(typed, ctx) {
 }
 
 function paidLeave(words, ctx) {
-    if (!hasAny(words, set('conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations', 'cp', 'ouvrables', 'accrual')) && !(words.includes('off') && words.includes('days')) && !(hasAny(words, set('acquis', 'acquises')) && hasAny(words, set('jours', 'jour'))))
+    if (!hasAny(words, set('conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations', 'cp', 'pto', 'ouvrables', 'accrual')) && !(words.includes('time') && words.includes('off')) && !(words.includes('off') && words.includes('days')) && !(hasAny(words, set('acquis', 'acquises')) && hasAny(words, set('jours', 'jour'))))
         return null;
     const at = words.findIndex((word, k) => isNum(word) && ['mois', 'month', 'months'].includes(words[k + 1] ?? ''));
     if (at < 0 || words.filter(isNum).length !== 1)
@@ -444,7 +451,7 @@ function paidLeave(words, ctx) {
     const months = num(words[at]) + (half ? 0.5 : 0);
     const allowed = new Set([...FILLER, 'conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations', 'acquis', 'acquise', 'acquires', 'earned', 'accrued', 'accrue', 'apres', 'after',
         'travail', 'work', 'worked', 'working', 'travailles', 'jours', 'jour', 'days', 'day', 'paid', 'payes', 'paye', 'pay', 'de', 'pour', 'mois', 'month', 'months', 'combien', 'ai', 'j\'',
-        'droit', 'a', 'entitled', 'entitlement', 'cumule', 'cumules', 'depuis', 'since', 'for', 'of', 'in', 'on', 'my', 'mes', 'mon', 'cp', 'rtt', 'off', 'ouvrables', 'ouvres', 'accrual', 'employed', 'france', 'bosse', 'bossé', 'et', 'demi', 'acquises', 'hours', 'time', 'been', 'ive', 'im']);
+        'droit', 'a', 'entitled', 'entitlement', 'cumule', 'cumules', 'pto', 'accumulated', 'cumulated', 'nombre', 'time', 'paid', 'depuis', 'since', 'for', 'of', 'in', 'on', 'my', 'mes', 'mon', 'cp', 'rtt', 'off', 'ouvrables', 'ouvres', 'accrual', 'employed', 'france', 'bosse', 'bossé', 'et', 'demi', 'acquises', 'hours', 'time', 'been', 'ive', 'im']);
     if (words.includes('rtt') || !covers(words, new Set(half ? [at, at + 1, at + 2, at + 3] : [at, at + 1]), allowed) || !(months > 0 && months <= 120))
         return null;
     const days = months * 2.5;

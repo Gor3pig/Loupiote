@@ -127,7 +127,7 @@ function permissions(text, ctx) {
     if (!named && !(LETTERS.test(given[0]) && given[0].replace(/^d/i, '').length === 9))
         return null;
     const rest = readWords(parts.filter(part => part !== given[0]).join(' '));
-    if (!rest || !covers(rest, new Set(), withCommon(PERMISSION_WORDS)) && !covers(rest, new Set(), new Set([...PERMISSION_WORDS, ...FILLER, 'lettres', 'letters', 'version', 'numerique', 'numeric', 'chiffres', 'number', 'notation', 'signification', 'quoi', 'lisible', 'form', 'forme', 'format', 'digits', 'octal', 'symbolic'])))
+    if (!rest || !covers(rest, new Set(), withCommon(PERMISSION_WORDS)) && !covers(rest, new Set(), new Set([...PERMISSION_WORDS, ...FILLER, 'lettres', 'letters', 'version', 'numerique', 'numeric', 'chiffres', 'number', 'notation', 'signification', 'quoi', 'lisible', 'clair', 'meaning', 'explication', 'explain', 'form', 'forme', 'format', 'digits', 'octal', 'symbolic'])))
         return null;
     const octal = OCTAL.test(given[0]) ? given[0].slice(-3) : [...given[0].toLowerCase().slice(-9).match(/.../g)].map(triple => (triple[0] === 'r' ? 4 : 0) + (triple[1] === 'w' ? 2 : 0) + (triple[2] === 'x' ? 1 : 0)).join('');
     const symbolic = modeOf(octal);
@@ -480,11 +480,16 @@ const CASE_WORDS = set('minuscule', 'majuscule', 'lowercase', 'uppercase');
 
 function asciiCode(text, ctx) {
     // A question mark at the end is the character asked when nothing else is: "code ascii de ?" is kept whole.
-    const bare = text.trim();
+    const bare = text.trim().replace(/\b(chr|ord)\(\s*([^)]*?)\s*\)/i, '$1 $2');
     const parts = (/^\S+(?:\s+\S+)*\s+\?$/.test(bare) ? bare : bare.replace(/\s*\?+\s*$/, '')).split(/\s+/).map((part, at, all) => (at === all.length - 1 ? part.replace(/^["'\u00ab\u201c\u2018`]+|["'\u00bb\u201d\u2019`]+$/g, '') : part));
     if (parts.length < 2 || parts.length > 6 || parts.at(-1) === '')
         return null;
     let words = parts.map(part => part.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+    // "ascii 65 en caractere": the type asked, said last, goes.
+    if (parts.length >= 4 && ['caractere', 'char', 'character', 'lettre', 'letter'].includes(words.at(-1)) && ['en', 'in', 'to', 'vers', 'as', 'into'].includes(words.at(-2))) {
+        parts.splice(-2);
+        words.splice(-2);
+    }
     // "character 65 ascii": the word that names the table comes last, the item before it.
     if (['ascii', 'unicode'].includes(words.at(-1)) && parts.length >= 3) {
         parts.unshift(parts.pop());
@@ -498,7 +503,7 @@ function asciiCode(text, ctx) {
         parts[parts.length - 1] = upper ? parts.at(-1).toUpperCase() : parts.at(-1).toLowerCase();
         words = parts.map(part => part.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
     }
-    if (!words.some(word => ['ascii', 'unicode', 'charcode', 'char', 'caractere', 'character', 'chr', 'ord', 'lettre', 'letter', 'symbole', 'symbol'].includes(word)))
+    if (!words.some(word => ['ascii', 'unicode', 'charcode', 'char', 'caractere', 'character', 'chr', 'ord', 'lettre', 'letter', 'symbole', 'symbol'].includes(word)) && !(words.includes('code') && words.some(word => ['decimal', 'hex', 'hexa'].includes(word))))
         return null;
     // The last word is what is asked about, one character or one number; the others are known words.
     const item = parts.at(-1);
@@ -506,7 +511,7 @@ function asciiCode(text, ctx) {
         return null;
     const {locale, _} = ctx;
     // A number is the code of a character only for the words that say so ("lettre 2024" is a search).
-    const strong = words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord'].includes(word)) || (words.includes('code') && words.some(word => ['caractere', 'char', 'character'].includes(word)));
+    const strong = words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord'].includes(word)) || (words.includes('code') && words.some(word => ['caractere', 'char', 'character', 'decimal', 'hex', 'hexa'].includes(word)));
     const named = Object.hasOwn(CHAR_NAMES, item.toLowerCase()) ? CHAR_NAMES[item.toLowerCase()] : null;
     if (named !== null)
         return reply('ascii', {code: named}, plainNumber(named, locale, 0), `U+${named.toString(16).toUpperCase().padStart(4, '0')} · 0x${named.toString(16)}`);
