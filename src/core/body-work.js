@@ -344,7 +344,18 @@ const PAY_WORDS = set('pour', 'for', 'salaire', 'salary', 'brut', 'net', 'taux',
     'pay', 'paye', 'remuneration', 'revenu', 'income', 'wage', 'gagne', 'earn', 'earns', 'combien', 'what', 'is', 'my', 'mon', 'ca', 'fait', 'gives', 'donne', 'quel', 'quelle', 'equivaut',
     'equals', 'equivalent', 'semaine', 'week', 'h', 'heures', 'hours', 'hour', 'sur', 'on', 'base', 'temps', 'plein', 'full', 'time', 'et', 'and', 'avec', 'with', 'travaille', 'work', 'se');
 
-function pay(words, ctx) {
+function pay(typed, ctx) {
+    // "35 €/h", "$50", "39 h/sem": the glued forms are set apart.
+    const words = typed.flatMap(word => {
+        let found = /^([€$])\/(\p{L}+)$/u.exec(word);
+        if (found)
+            return [found[1], '/', found[2]];
+        found = /^([€$])(\d+(?:[.,]\d+)?)$/u.exec(word);
+        if (found)
+            return [found[2], found[1]];
+        found = /^(h|hr|hrs)\/(sem|semaine|week|wk)$/.exec(word);
+        return found ? [found[1], '/', found[2]] : [word];
+    });
     // The periods named, in the order they come: the first is that of the amount, the other what is asked.
     const periods = [];
     const periodAt = [];
@@ -357,7 +368,7 @@ function pay(words, ctx) {
         const word = words[at];
         if (isNum(word)) {
             // "39 h par semaine": the hours of a week.
-            if (['h', 'heures', 'hours', 'hrs'].includes(words[at + 1] ?? '') && ['par', 'per', 'a', '/'].includes(words[at + 2] ?? '') && ['semaine', 'week'].includes(words[at + 3] ?? '')) {
+            if (['h', 'heures', 'hours', 'hrs'].includes(words[at + 1] ?? '') && ['par', 'per', 'a', '/'].includes(words[at + 2] ?? '') && ['semaine', 'week', 'sem'].includes(words[at + 3] ?? '')) {
                 weekHours = num(word);
                 for (let k = 0; k < 4; k++)
                     used.add(at + k);
@@ -372,6 +383,13 @@ function pay(words, ctx) {
             } else {
                 return null;
             }
+        } else if ((word === 'h' || word === 'hr') && words[at - 1] === '/' && !used.has(at)) {
+            // "35 €/h": the hour after a slash.
+            if (periods.at(-1) !== 'hourly') {
+                periods.push('hourly');
+                periodAt.push(at);
+            }
+            used.add(at);
         } else if (Object.hasOwn(PERIODS, word) && !used.has(at)) {
             // "an hour": the article, not the year.
             if (word === 'an' && ['hour', 'hr'].includes(words[at + 1] ?? ''))
@@ -384,7 +402,7 @@ function pay(words, ctx) {
             used.add(at);
         }
     }
-    if (amount === null || periods.length !== 2 || !(amount > 0) || !(weekHours > 0 && weekHours <= 80))
+    if (amount === null || periods.length < 2 || periods.length > 3 || new Set(periods).size !== periods.length || !(amount > 0) || !(weekHours > 0 && weekHours <= 80))
         return null;
     // An adjective ("mensuel", "yearly", "hourly", "salaire") or an hour says it is pay, not a price.
     if (!periods.includes('hourly') && !hasAny(words, set('salaire', 'salary', 'mensuel', 'mensuelle', 'annuel', 'annuelle', 'monthly', 'yearly', 'annual', 'annually', 'brut', 'net', 'wage', 'paye')))
@@ -402,28 +420,32 @@ function pay(words, ctx) {
     if (fromIndex < 0)
         return null;
     const from = periods[fromIndex];
-    const to = periods[1 - fromIndex];
-    if (from === to)
-        return null;
+    const targets = periods.filter((kind, k) => k !== fromIndex);
     const yearly = {hourly: amount * 52 * weekHours, monthly: amount * 12, yearly: amount}[from];
-    const value = {hourly: yearly / (52 * weekHours), monthly: yearly / 12, yearly}[to];
     const {locale, _} = ctx;
-    const shown = to === 'hourly' ? fill(_('{amount} per hour'), {amount: formatMoney(value, locale, sign)})
-        : to === 'monthly' ? fill(_('{amount} per month'), {amount: formatMoney(value, locale, sign)}) : fill(_('{amount} per year'), {amount: formatMoney(value, locale, sign)});
-    return reply('salaire', {[to]: value}, shown, fill(_('{hours} h per week, 52 weeks'), {hours: plainNumber(weekHours, locale)}));
+    const values = {};
+    const shownAll = targets.map(to => {
+        const value = {hourly: yearly / (52 * weekHours), monthly: yearly / 12, yearly}[to];
+        values[to] = value;
+        return to === 'hourly' ? fill(_('{amount} per hour'), {amount: formatMoney(value, locale, sign)})
+            : to === 'monthly' ? fill(_('{amount} per month'), {amount: formatMoney(value, locale, sign)}) : fill(_('{amount} per year'), {amount: formatMoney(value, locale, sign)});
+    });
+    return reply('salaire', values, shownAll.join(' · '), fill(_('{hours} h per week, 52 weeks'), {hours: plainNumber(weekHours, locale)}));
 }
 
 function paidLeave(words, ctx) {
-    if (!hasAny(words, set('conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations')))
+    if (!hasAny(words, set('conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations', 'cp', 'ouvrables', 'accrual')) && !(words.includes('off') && words.includes('days')) && !(hasAny(words, set('acquis', 'acquises')) && hasAny(words, set('jours', 'jour'))))
         return null;
     const at = words.findIndex((word, k) => isNum(word) && ['mois', 'month', 'months'].includes(words[k + 1] ?? ''));
     if (at < 0 || words.filter(isNum).length !== 1)
         return null;
-    const months = num(words[at]);
+    // "6 mois et demi": half a month more.
+    const half = words[at + 2] === 'et' && words[at + 3] === 'demi';
+    const months = num(words[at]) + (half ? 0.5 : 0);
     const allowed = new Set([...FILLER, 'conges', 'conge', 'leave', 'holiday', 'holidays', 'vacation', 'vacations', 'acquis', 'acquise', 'acquires', 'earned', 'accrued', 'accrue', 'apres', 'after',
         'travail', 'work', 'worked', 'working', 'travailles', 'jours', 'jour', 'days', 'day', 'paid', 'payes', 'paye', 'pay', 'de', 'pour', 'mois', 'month', 'months', 'combien', 'ai', 'j\'',
-        'droit', 'a', 'entitled', 'entitlement', 'cumule', 'cumules', 'depuis', 'since', 'for', 'of', 'in', 'on', 'my', 'mes', 'mon', 'cp', 'rtt']);
-    if (words.includes('rtt') || !covers(words, new Set([at, at + 1]), allowed) || !(months > 0 && months <= 120))
+        'droit', 'a', 'entitled', 'entitlement', 'cumule', 'cumules', 'depuis', 'since', 'for', 'of', 'in', 'on', 'my', 'mes', 'mon', 'cp', 'rtt', 'off', 'ouvrables', 'ouvres', 'accrual', 'employed', 'france', 'bosse', 'bossé', 'et', 'demi', 'acquises', 'hours', 'time', 'been', 'ive', 'im']);
+    if (words.includes('rtt') || !covers(words, new Set(half ? [at, at + 1, at + 2, at + 3] : [at, at + 1]), allowed) || !(months > 0 && months <= 120))
         return null;
     const days = months * 2.5;
     const {locale, _} = ctx;
