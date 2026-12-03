@@ -38,6 +38,12 @@ export function readWords(text) {
             out.push(word);
             continue;
         }
+        // "1m78" is a height: 178 cm.
+        const tall = /^([12])m(\d\d)$/.exec(word);
+        if (tall) {
+            out.push(tall[1] + tall[2], 'cm');
+            continue;
+        }
         const times = TIMES.exec(word);
         if (times) {
             out.push(times[1], 'x', times[2]);

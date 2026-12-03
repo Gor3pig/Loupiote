@@ -19,10 +19,10 @@ const CALC_WORDS = set('calcul', 'calculer', 'combien', 'quel', 'quelle', 'what'
 
 // --- Heart rate and basal metabolism -------------------------------------------------------------
 
-const HEART_WORDS = set('fc', 'fcm', 'fcmax', 'hr', 'hrmax', 'frequence', 'cardiaque', 'heart', 'rate', 'max', 'maximum', 'maximale', 'maximal', 'maxi');
+const HEART_WORDS = set('endurance', 'cardio', 'battements', 'pulsations', 'bpm', 'zone', 'zones', 'minute', 'beats', 'fc', 'fcm', 'fcmax', 'hr', 'hrmax', 'frequence', 'cardiaque', 'heart', 'rate', 'max', 'maximum', 'maximale', 'maximal', 'maxi');
 
 function heartRate(words, ctx) {
-    const trigger = hasAny(words, set('fcm', 'fcmax', 'hrmax')) || (hasAny(words, set('fc', 'hr')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi', 'ans', 'years', 'year', 'age'))) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
+    const trigger = hasAny(words, set('fcm', 'fcmax', 'hrmax')) || (hasAny(words, set('endurance', 'cardio', 'battements', 'pulsations', 'bpm', 'zone')) && hasAny(words, AGE_WORDS)) || (hasAny(words, set('fc', 'hr')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi', 'ans', 'years', 'year', 'age'))) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
     if (!trigger)
         return null;
     const at = words.findIndex(isNum);
@@ -44,7 +44,7 @@ function heartRate(words, ctx) {
 }
 
 function metabolism(words, ctx) {
-    if (!hasAny(words, set('metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic')))
+    if (!hasAny(words, set('metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'rmr', 'repos', 'resting')) && !(hasAny(words, set('besoin', 'besoins')) && hasAny(words, set('base'))))
         return null;
     let weight = null;
     let height = null;
@@ -78,7 +78,7 @@ function metabolism(words, ctx) {
     const female = words.some(word => ['femme', 'femmes', 'woman', 'women', 'female', 'feminin', 'fille', 'f'].includes(word));
     if (weight === null || height === null || age === null || male === female)
         return null;
-    const allowed = new Set([...FILLER, ...CALC_WORDS, ...PERSON_WORDS, ...AGE_WORDS, 'metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'base', 'rate', 'de', 'sexe', 'sex']);
+    const allowed = new Set([...FILLER, ...CALC_WORDS, ...PERSON_WORDS, ...AGE_WORDS, 'metabolisme', 'metabolism', 'bmr', 'mb', 'basal', 'basale', 'metabolic', 'base', 'rate', 'de', 'sexe', 'sex', 'rmr', 'repos', 'resting', 'besoin', 'besoins', 'calories', 'au', 'kcal', 'weight', 'height', 'poids', 'taille', 'age', 'tall']);
     if (!covers(words, used, allowed) || !(weight > 20 && weight < 400 && height > 80 && height < 260 && age >= 5 && age <= 110))
         return null;
     const kcal = 10 * weight + 6.25 * height - 5 * age + (male ? 5 : -161);
@@ -89,17 +89,20 @@ function metabolism(words, ctx) {
 
 // --- One-rep max and calorie deficit -------------------------------------------------------------
 
-const REP_WORDS = set('rep', 'reps', 'repetition', 'repetitions', 'repet');
+const REP_WORDS = set('rep', 'reps', 'repetition', 'repetitions', 'repet', 'fois', 'times');
 const LIFT_UNITS = Object.freeze({kg: 'kg', kilo: 'kg', kilos: 'kg', lb: 'lb', lbs: 'lb', pounds: 'lb', livres: 'lb'});
 
 function oneRepMax(words, ctx) {
-    const rm = words.findIndex((word, at) => word === 'rm' && words[at - 1] === '1');
-    const trigger = rm >= 0 || (hasAny(words, set('rep', 'repetition')) && hasAny(words, set('max', 'maximale'))) || (hasAny(words, set('charge')) && hasAny(words, set('max', 'maximale', 'maximum')));
+    const rm = words.findIndex(word => word === 'rm');
+    const trigger = rm >= 0 || (hasAny(words, REP_WORDS) && hasAny(words, set('max', 'maximale'))) || (hasAny(words, set('charge')) && hasAny(words, set('max', 'maximale', 'maximum')));
     if (!trigger)
         return null;
     const used = new Set();
-    if (rm >= 0)
-        used.add(rm).add(rm - 1);
+    if (rm >= 0) {
+        used.add(rm);
+        if (words[rm - 1] === '1')
+            used.add(rm - 1);
+    }
     let weight = null;
     let unit = null;
     let reps = null;
@@ -144,12 +147,12 @@ function daysAt(words, at) {
     return size === null ? null : {days: num(words[at]) * size, used: 2};
 }
 
-const DEFICIT_WORDS = set('deficit', 'calorique', 'kcal', 'calorie', 'calories', 'cal', 'par', 'jour', 'per', 'day', 'daily', 'quotidien', 'a', 'de', 'd\'', 'pendant', 'for', 'sur',
+const DEFICIT_WORDS = set('perdus', 'lost', 'mange', 'moins', 'lose', 'perdre', 'maigrir', 'losing', 'j', 'deficit', 'calorique', 'kcal', 'calorie', 'calories', 'cal', 'par', 'jour', 'per', 'day', 'daily', 'quotidien', 'a', 'de', 'd\'', 'pendant', 'for', 'sur',
     'en', 'in', 'over', 'perdre', 'lose', 'losing', 'maigrir', 'pour', 'combien', 'how', 'many', 'much', 'de', 'kg', 'faut', 'il', 'need', 'needed', 'un', 'my', 'mon', 'quel', 'quelle',
     'what', 'is', 'the', 'of', 'to', 'kilos', 'kilo', 'perte', 'weight', 'poids', 'ce', 'avec', 'with', 'au', 'bout');
 
 function calorieDeficit(words, ctx) {
-    if (!hasAny(words, set('deficit', 'perdre', 'lose', 'losing', 'maigrir')) || !hasAny(words, set('deficit', 'kcal', 'calorie', 'calories', 'calorique', 'cal')))
+    if (!hasAny(words, set('deficit', 'perdre', 'lose', 'losing', 'maigrir', 'perdus', 'lost')))
         return null;
     let kilos = null;
     let kcal = null;
@@ -175,7 +178,7 @@ function calorieDeficit(words, ctx) {
     if (days === null || !covers(words, used, withCommon(DEFICIT_WORDS)) || !(days > 0))
         return null;
     const {locale, _} = ctx;
-    if (kilos !== null && kcal === null && kilos > 0 && hasAny(words, set('perdre', 'lose', 'losing', 'maigrir'))) {
+    if (kilos !== null && kcal === null && kilos > 0 && hasAny(words, set('perdre', 'lose', 'losing', 'maigrir', 'deficit'))) {
         const perDay = kilos * 7700 / days;
         return reply('deficit-calorique', {kcal_per_day: perDay}, fill(_('{kcal} kcal per day'), {kcal: plainNumber(perDay, locale, 0)}),
             fill(_('{kg} kg in {days} days, 7,700 kcal per kg'), {kg: plainNumber(kilos, locale), days: plainNumber(days, locale)}));
