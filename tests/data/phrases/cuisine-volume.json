@@ -40,7 +40,7 @@
   "lang": "fr",
   "phrase": "5 cl en cuillères à soupe",
   "expected": {
-   "value": 3.3333,
+   "value": 3.333,
    "unit": "cuillère à soupe"
   }
  },

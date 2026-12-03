@@ -8,7 +8,7 @@ import {formatDuration} from '../src/core/durations.js';
 import {evaluateSentence} from '../src/core/natural.js';
 import {normalize, tokenize} from '../src/core/phrase.js';
 import {CalcProvider} from '../src/providers/calc.js';
-import {CORPUS_NOW, READY, corpusProvider, loadCorpus, verdict} from './phrase-corpus.js';
+import {CORPUS_NOW, READY, corpusProvider, loadCorpus, sameValue, verdict} from './phrase-corpus.js';
 import {assert, assertEquals, test} from './harness.js';
 import {translator} from './po.js';
 
@@ -33,6 +33,25 @@ test('the sentences of the development corpus are all understood, with the right
             failed.push(`${entry.id} ${outcome}: ${entry.phrase}`);
     }
     assertEquals(failed, [], 'sentences not understood');
+});
+
+// The comparison above allows half a percent; the conventions of the everyday calculations (a cup of
+// 250 ml, a day of 86,400 seconds...) are checked to the rounding of the expected figure instead.
+const EVERYDAY = ['cuisine-volume', 'recette-personnes', 'hydratation-pain', 'surface-piece', 'peinture', 'carrelage', 'beton', 'fc-max', 'metabolisme', 'rm-estime', 'deficit-calorique',
+    'moyenne-ponderee', 'note-sur', 'note-necessaire', 'salaire', 'conges-acquis', 'sla', 'chmod', 'unix-time', 'bases', 'cron', 'ascii', 'sommeil', 'racine', 'puissance', 'factorielle',
+    'pgcd-ppcm', 'premier'];
+
+test('the everyday calculations give the expected figures to the rounding of those figures', async () => {
+    const read = await corpusProvider();
+    const wrong = [];
+    for (const entry of loadCorpus('tests/data/phrases').filter(item => item.expected && EVERYDAY.includes(item.calc))) {
+        const readings = (await read(entry.phrase)).filter(reading => reading.calc === entry.calc);
+        const exact = readings.some(reading => Object.entries(entry.expected).every(([key, value]) =>
+            (typeof value === 'number' ? typeof reading[key] === 'number' && Math.abs(reading[key] - value) <= 0.0051 : sameValue(reading[key], value, key))));
+        if (!exact)
+            wrong.push(`${entry.id}: ${entry.phrase} -> ${JSON.stringify(readings)}`);
+    }
+    assertEquals(wrong, [], 'figures off by more than the rounding');
 });
 
 test('the corpus of what is not a calculation gets no answer', async () => {
