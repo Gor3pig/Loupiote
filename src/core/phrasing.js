@@ -28,7 +28,7 @@ export function readWords(text, {thousands = true} = {}) {
     // A comma then a space before a digit ends a number: "4, 250 g" is not 4250.
     // Contractions are one word ("what's", "I'm", "c'est"); "=" and "/" stand between data; "**" is a power.
     const prepared = text.replace(/\b(what|that|it|here|there|who)['\u2019]s\b/gi, '$1s').replace(/\b(i|you|we|they)['\u2019](m|re|ve|ll|d)\b/gi, '$1$2')
-        .replace(/\bc['\u2019]est\b/gi, 'cest').replace(/(\d)\s*\*\*\s*(-?\d)/g, '$1^$2').replace(/=/g, ' = ');
+        .replace(/\bc['\u2019]est\b/gi, 'cest').replace(/(\d)\s*(?:\*\*|\^)\s*(-?\d)/g, '$1^$2').replace(/\u221a\s*(\d)/g, 'racine $1').replace(/=/g, ' = ');
     const first = normalize(prepared.replace(/,\s+(?=\d)/g, ' \u00a6 ')).split(' ');
     if (first.length === 0 || first.length > 24 || first[0] === '')
         return null;

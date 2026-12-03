@@ -75,7 +75,7 @@ function shown(value, locale) {
 }
 
 function root(words, ctx) {
-    const at = words.findIndex(word => ['racine', 'sqrt', 'root', 'radical'].includes(word));
+    const at = words.findIndex(word => ['racine', 'sqrt', 'root', 'radical', 'cbrt'].includes(word));
     if (at < 0)
         return null;
     const used = new Set([at]);
@@ -84,6 +84,9 @@ function root(words, ctx) {
         if (['carree', 'square', 'sqrt'].includes(words[k])) {
             used.add(k);
         } else if (['cubique', 'cube', 'cubic'].includes(words[k])) {
+            degree = 3;
+            used.add(k);
+        } else if (words[k] === 'cbrt') {
             degree = 3;
             used.add(k);
         } else if (words[k] === 'root' || words[k] === 'racine') {
@@ -175,10 +178,10 @@ function power(spoken, ctx) {
 }
 
 function factorial(words, ctx) {
-    if (!hasAny(words, set('factorielle', 'factorial', 'factoriel')))
+    if (!hasAny(words, set('factorielle', 'factorial', 'factoriel', 'fact')))
         return null;
     const numbers = words.filter(isNum);
-    if (numbers.length !== 1 || !covers(words, new Set(words.map((word, k) => (isNum(word) || /^factori/.test(word) ? k : -1))), new Set([...MATH_WORDS, ...FILLER])))
+    if (numbers.length !== 1 || !covers(words, new Set(words.map((word, k) => (isNum(word) || /^factori|^fact$/.test(word) ? k : -1))), new Set([...MATH_WORDS, ...FILLER])))
         return null;
     const n = num(numbers[0]);
     if (!Number.isInteger(n) || n < 0 || n > 20)
