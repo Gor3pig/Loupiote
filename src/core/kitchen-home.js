@@ -9,7 +9,7 @@
 // The whole sentence must be understood: a word that is not one of these calculations' leaves it to
 // the search. Pure: the language is given.
 
-import {FILLER, covers, fill, hasAny, isNum, num, reply, set, valueOfWord} from './phrasing.js';
+import {FILLER, covers, fill, hasAny, isNum, num, reply, set, valueOfWord, withCommon} from './phrasing.js';
 import {plainNumber} from './quantity.js';
 
 // --- Spoons, cups and glasses -----------------------------------------------------------------
@@ -50,16 +50,41 @@ function volumeAt(words, at) {
 
 function volume(words, ctx) {
     const at = words.findIndex(isNum);
-    if (at < 0 || words.filter(isNum).length !== 1 || !covers(words.slice(0, at), new Set(), FILLER))
+    if (at < 0 || words.filter(isNum).length !== 1)
+        return null;
+    const linking = new Set([...FILLER, ...SEPARATORS]);
+    // "how many ml in 2 cups": the unit asked comes first, then the amount and its unit.
+    let asked = null;
+    let start = 0;
+    for (let k = 0; k < at && asked === null; k++) {
+        const found = volumeAt(words, k);
+        if (!found)
+            continue;
+        const between = words.slice(k + found.used, at);
+        // A question word before and a link after: "combien de ml dans 2 tasses", "how many ml in 2 cups".
+        if (hasAny(words.slice(0, k), set('combien', 'how', 'many', 'quel', 'quelle', 'what')) && covers(words.slice(0, k), new Set(), linking) &&
+            covers(between, new Set(), linking) && between.some(word => ['dans', 'in', 'pour', 'for', '=', 'egal', 'equals'].includes(word))) {
+            asked = found;
+            start = k;
+        }
+    }
+    if (asked === null && !covers(words.slice(0, at), new Set(), FILLER))
         return null;
     const from = volumeAt(words, at + 1);
     if (!from)
         return null;
     let i = at + 1 + from.used;
-    while (SEPARATORS.has(words[i]))
-        i++;
-    const to = volumeAt(words, i);
-    if (!to || i + to.used !== words.length || from.unit === to.unit)
+    let to = asked;
+    if (to === null) {
+        while (linking.has(words[i]))
+            i++;
+        to = volumeAt(words, i);
+        if (!to || !covers(words.slice(i + to.used), new Set(), linking))
+            return null;
+    } else if (!covers(words.slice(i), new Set(), linking) || start < 0) {
+        return null;
+    }
+    if (from.unit === to.unit)
         return null;
     // Between metric units there is nothing of the kitchen: the calculator of units says it.
     if (!VOLUMES[from.unit][1] && !VOLUMES[to.unit][1])
@@ -80,8 +105,8 @@ function volume(words, ctx) {
 
 // --- A recipe for another number of people -----------------------------------------------------
 
-const PEOPLE = set('personne', 'personnes', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts');
-const COUNT_BEFORE = set('pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
+const PEOPLE = set('pers', 'personne', 'personnes', 'people', 'persons', 'person', 'servings', 'serving', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts');
+const COUNT_BEFORE = set('a', 'adapter', 'pour', 'for', 'to', 'from', 'need', 'needs', 'want', 'cook', 'cooking', 'cuisine', 'cuisiner', 'serves', 'serve', 'feed', 'feeds', 'vers', 'scale', 'faut', 'pr');
 const RECIPE_WORDS = set('recette', 'recipe', 'scale', 'scaling', 'ajuster', 'adapter', 'uses', 'use', 'utilise', 'servings', 'serving', 'personnes', 'personne',
     'people', 'persons', 'person', 'portions', 'portion', 'convives', 'couverts', 'guests', 'parts', 'combien', 'quantite', 'quantity', 'cuisine', 'cook', 'cooking',
     'cuisiner', 'faut', 'need', 'needs', 'want', 'serves', 'serve', 'feed', 'feeds', 'vers', 'pr', 'pour', 'for', 'to', 'from', 'i', 'je', 'j\'', 'ai', 'besoin', 'recettes');
@@ -108,7 +133,18 @@ export function evaluateRecipe(words, ctx) {
     const used = new Set(numbers.map(({at}) => at));
     let unit = '';
     const next = words[amounts[0].at + 1];
-    if (next && !isNum(next) && !FILLER.has(next) && !RECIPE_WORDS.has(next)) {
+    const spoon = volumeAt(words, amounts[0].at + 1);
+    if (spoon && spoon.used > 1) {
+        // "c. à soupe", "cuillères à café": a unit of several words.
+        unit = words.slice(amounts[0].at + 1, amounts[0].at + 1 + spoon.used).join(' ');
+        for (let k = 0; k < spoon.used; k++)
+            used.add(amounts[0].at + 1 + k);
+        let k = amounts[0].at + 1 + spoon.used;
+        if (['de', 'd\'', 'of'].includes(words[k] ?? ''))
+            used.add(k++);
+        for (let n = 0; n < 4 && k < words.length && /^\p{L}+$/u.test(words[k]) && !COUNT_BEFORE.has(words[k]) && !PEOPLE.has(words[k]) && !RECIPE_WORDS.has(words[k]); n++)
+            used.add(k++);
+    } else if (next && !isNum(next) && !FILLER.has(next) && !RECIPE_WORDS.has(next)) {
         unit = next;
         used.add(amounts[0].at + 1);
         // "de farine", "of flour", "d'eau", "butter", "pommes de terre": an ingredient, up to four words.
@@ -131,13 +167,15 @@ export function evaluateRecipe(words, ctx) {
 
 const WATER = set('eau', 'water');
 const FLOUR = set('farine', 'flour');
-const MASS = Object.freeze({g: 1, gr: 1, grammes: 1, gramme: 1, grams: 1, gram: 1, kg: 1000, kilo: 1000, kilos: 1000, kilogramme: 1000, kilogrammes: 1000, kilograms: 1000, kilogram: 1000});
+const MASS = Object.freeze({ml: 1, cl: 10, l: 1000, litre: 1000, litres: 1000, g: 1, gr: 1, grammes: 1, gramme: 1, grams: 1, gram: 1, kg: 1000, kilo: 1000, kilos: 1000, kilogramme: 1000, kilogrammes: 1000, kilograms: 1000, kilogram: 1000});
 const HYDRATION_WORDS = set('hydratation', 'hydration', 'taux', 'rate', 'pate', 'dough', 'pain', 'bread', 'pate', 'a', 'de', 'd\'', 'of', 'avec', 'with', 'at', 'quelle',
     'quel', 'combien', 'how', 'much', 'many', 'need', 'needed', 'needs', 'for', 'pour', 'faut', 'il', 'et', 'and', 'la', 'le', 'l\'', 'en', 'in', 'is', 'what', 'my',
     'water', 'eau', 'flour', 'farine', 'g', 'kg', 'percent', 'pourcent', '%', 'grammes', 'gramme', 'grams', 'gram', 'kilo', 'kilos');
 
 function hydration(words, ctx) {
-    if (!hasAny(words, set('hydratation', 'hydration')))
+    const named = hasAny(words, set('hydratation', 'hydration', 'hydrat', 'pate', 'dough'));
+    // Without the word, a mass of flour or of water and a percentage say it as well.
+    if (!named && !(hasAny(words, FLOUR) || hasAny(words, WATER)) || !named && !words.some(word => word === '%' || word === 'percent' || word === 'pourcent'))
         return null;
     // The masses, each with what it is the mass of, and the rate when there is one.
     const entries = [];
@@ -173,7 +211,7 @@ function hydration(words, ctx) {
     if (kinds.some(kind => kind === null) || new Set(kinds).size !== kinds.length)
         return null;
     const rest = new Set(words.map((word, at) => (used.has(at) ? null : word)).filter(Boolean));
-    if (![...rest].every(word => HYDRATION_WORDS.has(word)))
+    if (![...rest].every(word => withCommon(HYDRATION_WORDS).has(word)))
         return null;
     const {locale, _} = ctx;
     const mass = kind => entries[kinds.indexOf(kind)].grams;
@@ -199,8 +237,8 @@ function hydration(words, ctx) {
 
 // --- The area of a room, the paint, the tiles, the concrete, a slope -----------------------------
 
-const TIMES_WORDS = set('x', 'par', 'by', 'sur');
-const AREA_UNITS = set('m2', 'm²', 'metres-carres');
+const TIMES_WORDS = set('x', '*', 'par', 'by', 'sur', 'et', 'and', 'times', 'fois');
+const AREA_UNITS = set('m2', 'm²', 'metres-carres', 'sqm');
 const METRES = set('m', 'metre', 'metres', 'meter', 'meters');
 const ROOM_WORDS = set('piece', 'chambre', 'salon', 'cuisine', 'salle', 'bureau', 'sejour', 'garage', 'terrasse', 'room', 'bedroom', 'kitchen', 'living', 'bathroom',
     'office', 'surface', 'area', 'perimetre', 'perimeter', 'de', 'd\'', 'd’', 'une', 'un', 'la', 'le', 'of', 'a', 'the', 'bain', 'bains', 'sdb', 'et', 'and', 'dune',
@@ -222,12 +260,18 @@ function sides(words) {
             end++;
         return {a: num(words[at]), b: num(words[k - 1]), from: at, to: end};
     }
+    // Two lengths each with its metre unit, named or not: "longueur 4 m largeur 3 m", "4 m long 3 m large".
+    const lengths = words.map((word, at) => ({word, at})).filter(({word}) => isNum(word));
+    if (lengths.length === 2 && lengths.every(({at}) => METRES.has(words[at + 1] ?? ''))) {
+        const [first, second] = lengths;
+        return {a: num(first.word), b: num(second.word), from: Math.min(first.at, second.at), to: Math.max(first.at, second.at) + 2};
+    }
     return null;
 }
 
 function room(words, ctx) {
     if (!hasAny(words, set('piece', 'chambre', 'salon', 'cuisine', 'salle', 'bureau', 'sejour', 'garage', 'terrasse', 'room', 'bedroom', 'kitchen', 'living', 'bathroom',
-        'office', 'surface', 'area', 'perimetre', 'perimeter')))
+        'office', 'surface', 'area', 'perimetre', 'perimeter', 'sol', 'floor', 'cave', 'hall', 'entree', 'patio', 'm2', 'sqm', 'sq')))
         return null;
     const found = sides(words);
     if (!found || words.filter(isNum).length !== 2 || hasAny(words, set('peinture', 'paint', 'carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'beton', 'concrete')))
@@ -235,7 +279,7 @@ function room(words, ctx) {
     const used = new Set();
     for (let at = found.from; at < found.to; at++)
         used.add(at);
-    if (!covers(words, used, ROOM_WORDS) || !(found.a > 0 && found.b > 0))
+    if (!covers(words, used, withCommon(ROOM_WORDS)) || !(found.a > 0 && found.b > 0))
         return null;
     const {locale, _} = ctx;
     const area = found.a * found.b;
@@ -251,6 +295,8 @@ function areaAt(words, at) {
     if (AREA_UNITS.has(words[at + 1] ?? ''))
         return {value: num(words[at]), used: 2};
     if (METRES.has(words[at + 1] ?? '') && ['carres', 'carre', 'squared', 'square'].includes(words[at + 2] ?? ''))
+        return {value: num(words[at]), used: 3};
+    if (words[at + 1] === 'sq' && METRES.has(words[at + 2] ?? ''))
         return {value: num(words[at]), used: 3};
     return null;
 }
@@ -268,7 +314,8 @@ function yieldAt(words, at) {
 }
 
 function paint(words, ctx) {
-    if (!hasAny(words, set('peinture', 'paint', 'peindre', 'painting')))
+    // The word paint, or coats / a yield with a wall: enough to say what is asked.
+    if (!hasAny(words, set('peinture', 'paint', 'peindre', 'painting', 'couche', 'couches', 'coat', 'coats', 'rendement', 'coverage')))
         return null;
     const used = new Set();
     let surface = null;
@@ -287,6 +334,10 @@ function paint(words, ctx) {
             surface = area.value;
             for (let k = 0; k < area.used; k++)
                 used.add(at + k);
+        } else if (['rendement', 'coverage', 'yield'].includes(words[at - 1] ?? '') && yieldPerLitre === null) {
+            // "rendement 12": a bare number after the word is a yield in m² per litre.
+            yieldPerLitre = num(words[at]);
+            used.add(at);
         } else if (['couche', 'couches', 'coat', 'coats'].includes(words[at + 1] ?? '') && coats === null) {
             coats = num(words[at]);
             used.add(at).add(at + 1);
@@ -301,7 +352,7 @@ function paint(words, ctx) {
             used.add(at).add(at - 1);
         }
     }
-    if (surface === null || !covers(words, used, PAINT_WORDS))
+    if (surface === null || !covers(words, used, withCommon(PAINT_WORDS)))
         return null;
     coats ??= 2;
     yieldPerLitre ??= 10;
@@ -318,7 +369,8 @@ const TILE_WORDS = set('carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'til
     'sur', 'on', 'size', 'taille', 'format', 'of', 'x', 'par', 'by');
 
 function tiles(words, ctx) {
-    if (!hasAny(words, set('carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling')))
+    // "dalles" with a size in cm and no thickness is a tiling as well.
+    if (!hasAny(words, set('carrelage', 'carreau', 'carreaux', 'tile', 'tiles', 'tiling', 'dalles', 'dalle')) || hasAny(words, set('epaisseur', 'thickness', 'thick', 'beton', 'concrete', 'ep', 'slab')))
         return null;
     const used = new Set();
     let surface = null;
@@ -332,7 +384,7 @@ function tiles(words, ctx) {
             surface = area.value;
             for (let k = 0; k < area.used; k++)
                 used.add(at + k);
-        } else if (words[at + 1] === 'x' && isNum(words[at + 2] ?? '') && size === null) {
+        } else if (TIMES_WORDS.has(words[at + 1] ?? '') && !['et', 'and', 'sur'].includes(words[at + 1]) && isNum(words[at + 2] ?? '') && size === null) {
             size = [num(words[at]), num(words[at + 2])];
             used.add(at).add(at + 1).add(at + 2);
             if (words[at + 3] === 'cm')
@@ -345,7 +397,7 @@ function tiles(words, ctx) {
         }
     }
     const noWaste = hasAny(words, set('sans', 'without', 'no')) && hasAny(words, set('chute', 'chutes', 'waste', 'marge', 'margin'));
-    if (surface === null || size === null || !covers(words, used, TILE_WORDS))
+    if (surface === null || size === null || !covers(words, used, withCommon(TILE_WORDS)))
         return null;
     waste ??= noWaste ? 0 : 0.1;
     if (!(surface > 0 && size[0] > 0 && size[1] > 0 && waste >= 0 && waste <= 1))
@@ -358,10 +410,11 @@ function tiles(words, ctx) {
 
 const CONCRETE_WORDS = set('beton', 'concrete', 'dalle', 'slab', 'volume', 'de', 'd\'', 'pour', 'for', 'une', 'un', 'a', 'the', 'of', 'epaisseur', 'thickness', 'thick', 'cm',
     'combien', 'how', 'much', 'need', 'faut', 'il', 'par', 'by', 'x', 'm', 'metres', 'metre', 'meters', 'meter', 'sur', 'poids', 'weight', 'masse', 'et', 'and', 'avec', 'with',
-    'a', 'au', 'dimensions', 'size', 'terrasse');
+    'a', 'au', 'dimensions', 'size', 'terrasse', 'e', 'm3', 'kg', 'ep');
 
 function concrete(words, ctx) {
-    if (!hasAny(words, set('beton', 'concrete')))
+    // Concrete, or a slab with a thickness: "dalle 4 x 3 m ep 10 cm".
+    if (!hasAny(words, set('beton', 'concrete', 'dalle', 'slab', 'epaisseur', 'ep', 'thick', 'thickness', 'deep')))
         return null;
     const found = sides(words);
     if (!found)
@@ -376,7 +429,7 @@ function concrete(words, ctx) {
             used.add(at).add(at + 1);
         }
     }
-    if (thickness === null || words.filter(isNum).length !== 3 || !covers(words, used, CONCRETE_WORDS) || !(found.a > 0 && found.b > 0 && thickness > 0))
+    if (thickness === null || words.filter(isNum).length !== 3 || !covers(words, used, withCommon(CONCRETE_WORDS)) || !(found.a > 0 && found.b > 0 && thickness > 0))
         return null;
     const m3 = found.a * found.b * thickness / 100;
     const kg = m3 * 2400;

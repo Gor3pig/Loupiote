@@ -9,7 +9,7 @@
 // The whole sentence must be understood: a word that is not one of these calculations' leaves it to
 // the search. Pure: the language is given.
 
-import {FILLER, covers, fill, hasAny, isNum, num, reply, set} from './phrasing.js';
+import {FILLER, covers, fill, hasAny, isNum, num, reply, set, withCommon} from './phrasing.js';
 import {formatMoney, plainNumber} from './quantity.js';
 
 const AGE_WORDS = set('ans', 'an', 'years', 'year', 'yo', 'y', 'old', 'age', 'ageing');
@@ -172,7 +172,7 @@ function calorieDeficit(words, ctx) {
             return null;
         }
     }
-    if (days === null || !covers(words, used, DEFICIT_WORDS) || !(days > 0))
+    if (days === null || !covers(words, used, withCommon(DEFICIT_WORDS)) || !(days > 0))
         return null;
     const {locale, _} = ctx;
     if (kilos !== null && kcal === null && kilos > 0 && hasAny(words, set('perdre', 'lose', 'losing', 'maigrir'))) {
@@ -370,7 +370,7 @@ function pay(words, ctx) {
     // An adjective ("mensuel", "yearly", "hourly", "salaire") or an hour says it is pay, not a price.
     if (!periods.includes('hourly') && !hasAny(words, set('salaire', 'salary', 'mensuel', 'mensuelle', 'annuel', 'annuelle', 'monthly', 'yearly', 'annual', 'annually', 'brut', 'net', 'wage', 'paye')))
         return null;
-    if (!covers(words, used, PAY_WORDS))
+    if (!covers(words, used, withCommon(PAY_WORDS)))
         return null;
     // The amount is that of the period right after it ("2500 par mois") or of the adjective right before it
     // ("annuel 30000"); the other is asked.

@@ -13,7 +13,7 @@
 import {formatSeconds} from './answers.js';
 import {momentAt} from './datetime.js';
 import {tokenize} from './phrase.js';
-import {FILLER, covers, fill, hasAny, isNum, num, readWords, reply, set} from './phrasing.js';
+import {FILLER, covers, fill, hasAny, isNum, num, readWords, reply, set, withCommon} from './phrasing.js';
 import {plainNumber} from './quantity.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -146,7 +146,7 @@ function unixTime(text, words, ctx) {
     const numbers = words.map((word, at) => ({word, at})).filter(({word}) => /^\d+$/.test(word));
     if (numbers.length === 1 && !/[/:]/.test(words.join(' ')) && numbers[0].word.length <= 13 && numbers[0].word.length !== 4) {
         const used = new Set([numbers[0].at]);
-        if (!covers(words, used, UNIX_WORDS))
+        if (!covers(words, used, withCommon(UNIX_WORDS)))
             return null;
         const value = Number(numbers[0].word);
         const ms = numbers[0].word.length >= 12 ? value : value * 1000;
@@ -206,7 +206,7 @@ function bases(words, ctx) {
         return null;
     const {word, at} = values[0];
     const used = new Set([at, ...named.flatMap(entry => (entry.extra === undefined ? [entry.at] : [entry.at, entry.extra]))]);
-    if (!covers(words, used, BASE_WORDS))
+    if (!covers(words, used, withCommon(BASE_WORDS)))
         return null;
     // "oct 2026" is a search: a short name of a base needs "en", "to"... (a prefix such as 0xff says enough).
     if (!/^0[xbo]/.test(word) && !hasAny(words, set('en', 'in', 'to', 'vers', 'as', 'into', 'base', 'convertir', 'convert', 'conversion')))
