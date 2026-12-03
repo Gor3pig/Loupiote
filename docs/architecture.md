@@ -1,6 +1,6 @@
 # Architecture
 
-Luciole is a GNOME Shell extension. The code is split in layers that only
+Loupiote is a GNOME Shell extension. The code is split in layers that only
 depend on the ones below them, so most of it can be tested without a shell.
 
 ```

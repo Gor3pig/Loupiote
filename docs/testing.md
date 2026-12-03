@@ -1,6 +1,6 @@
 # Testing
 
-Luciole is checked at several levels, from plain functions to a real GNOME Shell. Everything runs
+Loupiote is checked at several levels, from plain functions to a real GNOME Shell. Everything runs
 on the developer's machine; nothing is sent anywhere.
 
 | Command | What it runs | Time |
@@ -54,4 +54,4 @@ a corpus kept apart can be measured without being read.
 The development machine runs GNOME Shell 51. `make test-gnome50` (`tests/container/run.sh`)
 builds a Fedora 44 image with GNOME Shell 50 (`tests/container/Containerfile`), runs the unit,
 random-data and shell tests in it, and saves two screenshots in `dist/container/`. It needs
-`podman`; the image is kept between runs (`podman rmi localhost/luciole-gnome50-test` removes it).
+`podman`; the image is kept between runs (`podman rmi localhost/loupiote-gnome50-test` removes it).

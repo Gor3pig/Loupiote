@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="data/icons/luciole-256x256.png" alt="Luciole" width="160" height="160">
+<img src="data/icons/loupiote-256x256.png" alt="Loupiote" width="160" height="160">
 
-# Luciole
+# Loupiote
 
 *Éclaire ce que vous cherchez.*
 
@@ -12,23 +12,23 @@ fichiers, réglages et réponses sont là.
 [![Licence : GPL v2+](https://img.shields.io/badge/licence-GPL--2.0--or--later-3584e4?style=for-the-badge)](LICENSE)
 [![GNOME](https://img.shields.io/badge/GNOME-50%20%C2%B7%2051-4a86cf?style=for-the-badge&logo=gnome&logoColor=white)](https://www.gnome.org)
 [![GJS](https://img.shields.io/badge/GJS-extension%20GNOME%20Shell-e66100?style=for-the-badge&logo=javascript&logoColor=white)](https://gjs.guide/extensions/)
-[![Dernière version](https://img.shields.io/github/v/release/Gor3pig/Luciole?style=for-the-badge&label=version&color=9141ac)](https://github.com/Gor3pig/Luciole/releases/latest)
+[![Dernière version](https://img.shields.io/github/v/release/Gor3pig/Loupiote?style=for-the-badge&label=version&color=9141ac)](https://github.com/Gor3pig/Loupiote/releases/latest)
 
 [English](README.md) · **Français**
 
 [Fonctions](#fonctions) · [Guide](docs/help/fr/README.md) · [Principes](#principes) · [Installation](#installation) · [Clavier](#clavier) · [Vie privée](#vie-privée) · [Développement](#développement)
 
-<img src="docs/screenshots/search.fr.png" alt="Luciole affiche des applications et des fichiers pour quelques lettres" width="720">
+<img src="docs/screenshots/search.fr.png" alt="Loupiote affiche des applications et des fichiers pour quelques lettres" width="720">
 
 </div>
 
 ---
 
-## Qu'est-ce que Luciole ?
+## Qu'est-ce que Loupiote ?
 
 Appuyez sur <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> (ou cliquez sur la loupe de la barre du haut), tapez quelques lettres : une petite
 fenêtre au milieu de l'écran montre ce qui correspond, au fil de la frappe. <kbd>Entrée</kbd>
-l'ouvre, <kbd>Échap</kbd> range tout. Luciole est une extension de GNOME Shell : rien à lancer,
+l'ouvre, <kbd>Échap</kbd> range tout. Loupiote est une extension de GNOME Shell : rien à lancer,
 rien à garder ouvert, et elle ressemble au reste de votre bureau.
 
 ## Fonctions
@@ -76,7 +76,7 @@ propriétés (<kbd>Alt</kbd>+<kbd>Entrée</kbd>), l'ouvrir dans votre terminal, 
 <td width="33%" valign="top">
 
 **Se souvenir**<br><kbd>↑</kbd> rappelle vos recherches précédentes, et ce que vous ouvrez
-souvent passe en premier. En option, Luciole apprend aussi les résultats que vous choisissez
+souvent passe en premier. En option, Loupiote apprend aussi les résultats que vous choisissez
 deux fois.
 
 </td>
@@ -104,7 +104,7 @@ comme dans un terminal. `github.com` s'ouvre dans votre navigateur.
 </tr>
 </table>
 
-Tout est expliqué, avec des exemples, dans le **[guide d'utilisation](docs/help/fr/README.md)**, que Luciole ouvre aussi depuis ses préférences.
+Tout est expliqué, avec des exemples, dans le **[guide d'utilisation](docs/help/fr/README.md)**, que Loupiote ouvre aussi depuis ses préférences.
 
 <p align="center">
 <img src="docs/screenshots/sentence.fr.png" alt="Une question en mots simples, résolue dans le champ" width="400">
@@ -122,33 +122,33 @@ Tout est expliqué, avec des exemples, dans le **[guide d'utilisation](docs/help
 
 ## Installation
 
-Luciole demande **GNOME Shell 50 ou 51** sous Wayland. Les résultats de fichiers demandent
+Loupiote demande **GNOME Shell 50 ou 51** sous Wayland. Les résultats de fichiers demandent
 **LocalSearch**, l'indexeur fourni avec GNOME (les applications et le reste fonctionnent sans lui).
 
 ### Depuis une version publiée
 
-1. Téléchargez `luciole@gor3pig.github.io.shell-extension.zip` depuis la
-   [dernière version](https://github.com/Gor3pig/Luciole/releases/latest).
+1. Téléchargez `loupiote@gor3pig.github.io.shell-extension.zip` depuis la
+   [dernière version](https://github.com/Gor3pig/Loupiote/releases/latest).
 2. Installez-le :
 
    ```sh
-   gnome-extensions install --force luciole@gor3pig.github.io.shell-extension.zip
+   gnome-extensions install --force loupiote@gor3pig.github.io.shell-extension.zip
    ```
 
 3. Fermez votre session et rouvrez-la (sous Wayland, GNOME charge les nouvelles extensions à la
    connexion), puis activez-la :
 
    ```sh
-   gnome-extensions enable luciole@gor3pig.github.io
+   gnome-extensions enable loupiote@gor3pig.github.io
    ```
 
 ### Depuis les sources
 
 ```sh
-git clone https://github.com/Gor3pig/Luciole.git
-cd Luciole
+git clone https://github.com/Gor3pig/Loupiote.git
+cd Loupiote
 make pack
-gnome-extensions install --force dist/luciole@gor3pig.github.io.shell-extension.zip
+gnome-extensions install --force dist/loupiote@gor3pig.github.io.shell-extension.zip
 ```
 
 Puis fermez et rouvrez votre session, et activez-la comme ci-dessus.
@@ -157,7 +157,7 @@ Puis fermez et rouvrez votre session, et activez-la comme ci-dessus.
 
 | Touches | Effet |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> | ouvrir ou fermer Luciole (modifiable dans les préférences) |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> | ouvrir ou fermer Loupiote (modifiable dans les préférences) |
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | se déplacer dans les résultats · passer à la section suivante |
 | <kbd>Entrée</kbd> · <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> · <kbd>Alt</kbd>+<kbd>Entrée</kbd> | ouvrir · afficher le fichier dans son dossier · ses propriétés |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, ou clic droit | le menu du résultat choisi |
@@ -168,12 +168,12 @@ Toutes les touches sont dans le [guide](docs/help/fr/README.md#raccourcis-clavie
 
 ## Préférences
 
-`gnome-extensions prefs luciole@gor3pig.github.io`, ou Extensions › Luciole, en trois pages :
+`gnome-extensions prefs loupiote@gor3pig.github.io`, ou Extensions › Loupiote, en trois pages :
 **Général**, **Apparence** (douze thèmes, fenêtre transparente, flou) et **Recherche** (sources,
 exclusions, historique, apprentissage de vos choix). Le [guide](docs/help/fr/README.md#préférences) décrit chaque réglage.
 
 <p align="center">
-<img src="docs/screenshots/themes.fr.png" alt="Luciole avec le thème Gruvbox" width="400">
+<img src="docs/screenshots/themes.fr.png" alt="Loupiote avec le thème Gruvbox" width="400">
 </p>
 
 ## Vie privée
@@ -183,9 +183,9 @@ exclusions, historique, apprentissage de vos choix). Le [guide](docs/help/fr/REA
   jamais comme un morceau de requête.
 - Un réglage rapide n'est lu que si votre recherche porte sur lui, et changé seulement quand vous
   appuyez sur <kbd>Entrée</kbd> sur sa ligne.
-- Ce dont Luciole se souvient (les résultats que vous ouvrez, pour les classer, vos dernières
+- Ce dont Loupiote se souvient (les résultats que vous ouvrez, pour les classer, vos dernières
   recherches, ce qu'elle a appris de vos choix, vos minuteurs en cours) reste dans
-  `~/.local/share/luciole/`, lisible par vous seul, et s'efface depuis les préférences.
+  `~/.local/share/loupiote/`, lisible par vous seul, et s'efface depuis les préférences.
 
 Le traitement de chaque donnée reçue, et la façon dont il est testé, sont décrits (en anglais)
 dans [docs/security.md](docs/security.md).
@@ -204,4 +204,4 @@ le code, et [docs/performance.md](docs/performance.md) les budgets de temps (en 
 
 ## Licence
 
-Luciole est un logiciel libre publié sous la [GNU GPL v2 ou ultérieure](LICENSE).
+Loupiote est un logiciel libre publié sous la [GNU GPL v2 ou ultérieure](LICENSE).

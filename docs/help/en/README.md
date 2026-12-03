@@ -1,10 +1,10 @@
-# Luciole user guide
+# Loupiote user guide
 
 *[Version française](../fr/README.md)*
 
-Luciole is a launcher for GNOME: press one shortcut, type a few letters, and applications, files, answers to calculations, emoji and system actions appear in a small window while you type. This guide shows how to use it, from the first search to the settings.
+Loupiote is a launcher for GNOME: press one shortcut, type a few letters, and applications, files, answers to calculations, emoji and system actions appear in a small window while you type. This guide shows how to use it, from the first search to the settings.
 
-<img src="../../screenshots/search.png" alt="Luciole showing the best match, an application and Settings panels for a few letters" width="720">
+<img src="../../screenshots/search.png" alt="Loupiote showing the best match, an application and Settings panels for a few letters" width="720">
 
 ## Contents
 
@@ -34,24 +34,24 @@ Luciole is a launcher for GNOME: press one shortcut, type a few letters, and app
 ## Getting started
 
 > [!NOTE]
-> Luciole is an extension of GNOME Shell. There is nothing to start and nothing to keep open: once it is enabled, it is part of your desktop.
+> Loupiote is an extension of GNOME Shell. There is nothing to start and nothing to keep open: once it is enabled, it is part of your desktop.
 
 ### Install it
 
-1. Download `luciole@gor3pig.github.io.shell-extension.zip` from the [latest release](https://github.com/Gor3pig/Luciole/releases/latest).
+1. Download `loupiote@gor3pig.github.io.shell-extension.zip` from the [latest release](https://github.com/Gor3pig/Loupiote/releases/latest).
 2. Install it:
 
    ```sh
-   gnome-extensions install --force luciole@gor3pig.github.io.shell-extension.zip
+   gnome-extensions install --force loupiote@gor3pig.github.io.shell-extension.zip
    ```
 
 3. Log out and back in (GNOME on Wayland loads new extensions at login), then enable it:
 
    ```sh
-   gnome-extensions enable luciole@gor3pig.github.io
+   gnome-extensions enable loupiote@gor3pig.github.io
    ```
 
-Luciole runs on GNOME Shell 50 and 51.
+Loupiote runs on GNOME Shell 50 and 51.
 
 ### Open it, search, close it
 
@@ -67,11 +67,11 @@ Luciole runs on GNOME Shell 50 and 51.
 
 ### Applications and files side by side
 
-Luciole ignores capitals and accents, and understands initials and letters in order: `ff` finds *Firefox*, `ssh` finds *Secure Shell*. The best match comes first, under **Top Hit**.
+Loupiote ignores capitals and accents, and understands initials and letters in order: `ff` finds *Firefox*, `ssh` finds *Secure Shell*. The best match comes first, under **Top Hit**.
 
 ### Files and folders
 
-Files and folders come from the index GNOME already keeps (the file search service of the desktop, the one Files and the Activities search use). Luciole does not index anything by itself.
+Files and folders come from the index GNOME already keeps (the file search service of the desktop, the one Files and the Activities search use). Loupiote does not index anything by itself.
 
 Under each file you see its folder, then when it changed and how big it is: `~/Documents · yesterday · 184 kB`. Recent files are told in days (*yesterday*, *3 days ago*), then in weeks, then by date. A folder has only a date. Sizes are counted as Files counts them (1 kB = 1000 bytes). When the folder is too long for the line, its middle is shortened so that the date and the size always stay readable; keep the pointer still on the row for about a second to see the whole path next to it. The date, the size and this tip can each be turned off in the preferences.
 
@@ -112,7 +112,7 @@ In **Search** (see [Preferences](#preferences)) you can exclude folders (`node_m
 
 ### Preview a file
 
-<kbd>Space</kbd> (once you have moved with the arrows) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> previews the highlighted file in GNOME's previewer, if it is installed. Close the preview and Luciole is where you left it.
+<kbd>Space</kbd> (once you have moved with the arrows) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> previews the highlighted file in GNOME's previewer, if it is installed. Close the preview and Loupiote is where you left it.
 
 ### The menu of actions
 
@@ -155,7 +155,7 @@ Type a calculation, a conversion, a date or a question: the answer comes first, 
 
 ### Questions in plain words
 
-Luciole understands questions typed the way you would ask them, in English or in French. Capitals, accents, punctuation and a final `?` do not matter. A phrase that is not understood from its first word to its last gives **no answer** rather than a guess, and the other sections stay as they are.
+Loupiote understands questions typed the way you would ask them, in English or in French. Capitals, accents, punctuation and a final `?` do not matter. A phrase that is not understood from its first word to its last gives **no answer** rather than a guess, and the other sections stay as they are.
 
 **Hours and durations**
 
@@ -222,7 +222,7 @@ Luciole understands questions typed the way you would ask them, in English or in
 | `180 °C in thermostat`, `th 7` | oven thermostat, both ways |
 | `next full moon`, `moon on Dec 24` | the date and the phase |
 
-The calculations of everyday life below are asked in your own words, in French or in English. Luciole answers only when it understands the whole sentence: a word it does not know leaves the sentence to the normal search, so a file with such a name is still found, and no figure is ever guessed.
+The calculations of everyday life below are asked in your own words, in French or in English. Loupiote answers only when it understands the whole sentence: a word it does not know leaves the sentence to the normal search, so a file with such a name is still found, and no figure is ever guessed.
 
 **Kitchen and home**
 
@@ -282,7 +282,7 @@ The calculations of everyday life below are asked in your own words, in French o
 
 ## Timer
 
-Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), and press <kbd>Enter</kbd>: the timer starts and Luciole closes. When it ends, GNOME shows a notification with an alarm icon and plays the alarm sound of your sound theme (you can turn the sound off in the preferences; it also follows GNOME's setting for event sounds). A timer lasts from 1 second to 24 hours, and ten can run at once.
+Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), and press <kbd>Enter</kbd>: the timer starts and Loupiote closes. When it ends, GNOME shows a notification with an alarm icon and plays the alarm sound of your sound theme (you can turn the sound off in the preferences; it also follows GNOME's setting for event sounds). A timer lasts from 1 second to 24 hours, and ten can run at once.
 
 <img src="../../screenshots/timer.png" alt="A timer ready to start, with the time it will ring" width="400">
 
@@ -294,7 +294,7 @@ Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), an
 
 - **Quick settings**: `dark`, `do not disturb`, `night light`, `wifi`, `bluetooth`, `airplane`. The row shows the current state, and <kbd>Enter</kbd> turns it. The state is read only when your search is about it.
 - **Settings panels**: `display`, `sound`, `keyboard`… open the panel.
-- **System actions**: lock, screenshot, restart, log out, suspend, switch user, power off. Nothing that ends your session is ever chosen for you: Luciole offers the action, and the shell asks you to confirm the drastic ones itself.
+- **System actions**: lock, screenshot, restart, log out, suspend, switch user, power off. Nothing that ends your session is ever chosen for you: Loupiote offers the action, and the shell asks you to confirm the drastic ones itself.
 
 ## Emoji and symbols
 
@@ -305,21 +305,21 @@ Type <kbd>:</kbd> and a word: `:heart`, `:arrow`, `:euro`. A grid appears: <kbd>
 ## Paths and web addresses
 
 - A path (`~/Doc`, `/etc/ho`) lists the folder; <kbd>Tab</kbd> completes the name, as in a terminal. <kbd>Enter</kbd> opens the folder in Files.
-- A web address (`github.com`) offers to open it in your browser. Luciole itself never connects to anything.
+- A web address (`github.com`) offers to open it in your browser. Loupiote itself never connects to anything.
 
 ## Remembering what you did
 
 - <kbd>↑</kbd> in the empty field brings back your previous searches. **Remember Searches** in the preferences turns this on or off, and **Clear History** erases it.
 - What you open often comes first among results that match equally well.
-- **Learn From My Choices** (off by default, in **Search › History**): when you choose the same result twice for the same words, Luciole puts it first among the results that match equally well. It never adds or hides a result, never puts one ahead of a better match, and what it learned stays on your computer. **Clear History** erases it, and turning the option off erases it too.
+- **Learn From My Choices** (off by default, in **Search › History**): when you choose the same result twice for the same words, Loupiote puts it first among the results that match equally well. It never adds or hides a result, never puts one ahead of a better match, and what it learned stays on your computer. **Clear History** erases it, and turning the option off erases it too.
 
 ## Preferences
 
-Open them from Extensions › Luciole, with a right click on the magnifier in the top bar (its menu also opens this guide), or with `gnome-extensions prefs luciole@gor3pig.github.io`.
+Open them from Extensions › Loupiote, with a right click on the magnifier in the top bar (its menu also opens this guide), or with `gnome-extensions prefs loupiote@gor3pig.github.io`.
 
 ### General
 
-The shortcut that opens Luciole; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
+The shortcut that opens Loupiote; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
 ### Appearance
 
@@ -331,15 +331,15 @@ Which sources are searched (applications, files, folders, text in files, calcula
 
 ## Themes and look
 
-By default Luciole looks like the rest of your desktop and follows GNOME's light or dark style and its accent colour. Twelve themes are also offered (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, light and dark variants), and the window can be see-through, with a blur.
+By default Loupiote looks like the rest of your desktop and follows GNOME's light or dark style and its accent colour. Twelve themes are also offered (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, light and dark variants), and the window can be see-through, with a blur.
 
-<img src="../../screenshots/themes.png" alt="Luciole in the Gruvbox theme" width="400">
+<img src="../../screenshots/themes.png" alt="Loupiote in the Gruvbox theme" width="400">
 
 ## Keyboard shortcuts
 
 | Keys | What they do |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | open or close Luciole (can be changed in the preferences) |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> | open or close Loupiote (can be changed in the preferences) |
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | move in the results · jump to the next section |
 | <kbd>Enter</kbd> | open, copy the answer, turn the setting… |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | show the file in its folder |
@@ -358,31 +358,31 @@ By default Luciole looks like the rest of your desktop and follows GNOME's light
 
 - Nothing leaves your computer: no network access, no telemetry, no account.
 - What you type is reduced to plain words and given to the file index as a value, never as part of a query.
-- What Luciole remembers (the results you open, to rank them, your last searches, what it learned from your choices, your running timers) stays in `~/.local/share/luciole/`, readable by you only, and can be erased from the preferences.
-- Luciole writes to the clipboard only when you ask.
+- What Loupiote remembers (the results you open, to rank them, your last searches, what it learned from your choices, your running timers) stays in `~/.local/share/loupiote/`, readable by you only, and can be erased from the preferences.
+- Loupiote writes to the clipboard only when you ask.
 
 How each input is handled and tested is described in [the security notes](../../security.md).
 
 ## Questions and answers
 
-### Luciole does not appear after I installed it
+### Loupiote does not appear after I installed it
 
-GNOME on Wayland loads new extensions at login: log out and back in, then run `gnome-extensions enable luciole@gor3pig.github.io`.
+GNOME on Wayland loads new extensions at login: log out and back in, then run `gnome-extensions enable loupiote@gor3pig.github.io`.
 
 ### My files are not found
 
-Luciole uses the file index of the desktop (LocalSearch). If a file is missing, check that the file search service is on in Settings › Search › Search Locations, and wait a little after creating a file: the index must see it first. A file in an excluded folder or of an excluded type is hidden on purpose.
+Loupiote uses the file index of the desktop (LocalSearch). If a file is missing, check that the file search service is on in Settings › Search › Search Locations, and wait a little after creating a file: the index must see it first. A file in an excluded folder or of an excluded type is hidden on purpose.
 
 ### Why does a phrase give no answer?
 
-Luciole answers only when it understood the whole phrase, to avoid ever giving a wrong answer. Try a shorter form, such as `hours between 9am and 5pm`.
+Loupiote answers only when it understood the whole phrase, to avoid ever giving a wrong answer. Try a shorter form, such as `hours between 9am and 5pm`.
 
-### Does Luciole send anything over the Internet?
+### Does Loupiote send anything over the Internet?
 
 No. It has no network access of its own. A web address you choose is opened by your browser.
 
 ### How do I report a bug or suggest an idea?
 
-Open an issue on [GitHub](https://github.com/Gor3pig/Luciole/issues).
+Open an issue on [GitHub](https://github.com/Gor3pig/Loupiote/issues).
 
 [Back to the contents](#contents)

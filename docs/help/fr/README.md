@@ -1,10 +1,10 @@
-# Guide d’utilisation de Luciole
+# Guide d’utilisation de Loupiote
 
 *[English version](../en/README.md)*
 
-Luciole est un lanceur pour GNOME : un raccourci, quelques lettres, et les applications, les fichiers, les réponses à vos calculs, les émojis et les actions du système apparaissent dans une petite fenêtre, pendant que vous tapez. Ce guide vous montre comment l’utiliser, de la première recherche aux réglages.
+Loupiote est un lanceur pour GNOME : un raccourci, quelques lettres, et les applications, les fichiers, les réponses à vos calculs, les émojis et les actions du système apparaissent dans une petite fenêtre, pendant que vous tapez. Ce guide vous montre comment l’utiliser, de la première recherche aux réglages.
 
-<img src="../../screenshots/search.fr.png" alt="Luciole affichant le meilleur résultat, une application et des panneaux de Paramètres pour quelques lettres" width="720">
+<img src="../../screenshots/search.fr.png" alt="Loupiote affichant le meilleur résultat, une application et des panneaux de Paramètres pour quelques lettres" width="720">
 
 ## Sommaire
 
@@ -34,24 +34,24 @@ Luciole est un lanceur pour GNOME : un raccourci, quelques lettres, et les appli
 ## Premiers pas
 
 > [!NOTE]
-> Luciole est une extension de GNOME Shell. Il n’y a rien à lancer ni à garder ouvert : une fois activée, elle fait partie de votre bureau.
+> Loupiote est une extension de GNOME Shell. Il n’y a rien à lancer ni à garder ouvert : une fois activée, elle fait partie de votre bureau.
 
 ### L’installer
 
-1. Téléchargez `luciole@gor3pig.github.io.shell-extension.zip` depuis la [dernière version](https://github.com/Gor3pig/Luciole/releases/latest).
+1. Téléchargez `loupiote@gor3pig.github.io.shell-extension.zip` depuis la [dernière version](https://github.com/Gor3pig/Loupiote/releases/latest).
 2. Installez-la :
 
    ```sh
-   gnome-extensions install --force luciole@gor3pig.github.io.shell-extension.zip
+   gnome-extensions install --force loupiote@gor3pig.github.io.shell-extension.zip
    ```
 
 3. Fermez votre session puis rouvrez-la (GNOME sous Wayland ne charge les nouvelles extensions qu’à la connexion), puis activez-la :
 
    ```sh
-   gnome-extensions enable luciole@gor3pig.github.io
+   gnome-extensions enable loupiote@gor3pig.github.io
    ```
 
-Luciole fonctionne avec GNOME Shell 50 et 51.
+Loupiote fonctionne avec GNOME Shell 50 et 51.
 
 ### L’ouvrir, chercher, la fermer
 
@@ -67,11 +67,11 @@ Luciole fonctionne avec GNOME Shell 50 et 51.
 
 ### Applications et fichiers côte à côte
 
-Luciole ignore les majuscules et les accents, et comprend les initiales et les lettres dans l’ordre : `ff` trouve *Firefox*. Le meilleur résultat vient en premier, sous **Meilleur résultat**.
+Loupiote ignore les majuscules et les accents, et comprend les initiales et les lettres dans l’ordre : `ff` trouve *Firefox*. Le meilleur résultat vient en premier, sous **Meilleur résultat**.
 
 ### Fichiers et dossiers
 
-Les fichiers et les dossiers viennent de l’index que GNOME tient déjà (le service de recherche de fichiers du bureau, celui de Fichiers et de la recherche des Activités). Luciole n’indexe rien elle-même.
+Les fichiers et les dossiers viennent de l’index que GNOME tient déjà (le service de recherche de fichiers du bureau, celui de Fichiers et de la recherche des Activités). Loupiote n’indexe rien elle-même.
 
 Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; gardez le pointeur immobile environ une seconde sur la rangée pour voir le chemin complet à côté. La date, la taille et cette infobulle se désactivent dans les préférences.
 
@@ -112,7 +112,7 @@ Dans **Recherche** (voir [Préférences](#préférences)), vous pouvez exclure d
 
 ### Voir un aperçu
 
-<kbd>Espace</kbd> (une fois que vous vous êtes déplacé avec les flèches) ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> affiche l’aperçu du fichier dans la visionneuse de GNOME, si elle est installée. Fermez l’aperçu : Luciole est exactement où vous l’avez laissée.
+<kbd>Espace</kbd> (une fois que vous vous êtes déplacé avec les flèches) ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> affiche l’aperçu du fichier dans la visionneuse de GNOME, si elle est installée. Fermez l’aperçu : Loupiote est exactement où vous l’avez laissée.
 
 ### Le menu d’actions
 
@@ -155,7 +155,7 @@ Tapez un calcul, une conversion, une date ou une question : la réponse vient en
 
 ### Des questions en mots simples
 
-Luciole comprend les questions posées comme on les dirait, en français ou en anglais. Les majuscules, les accents, la ponctuation et un `?` final n’ont pas d’importance. Une phrase qui n’est pas comprise du premier au dernier mot ne donne **aucune réponse** plutôt qu’une supposition, et les autres sections restent telles quelles.
+Loupiote comprend les questions posées comme on les dirait, en français ou en anglais. Les majuscules, les accents, la ponctuation et un `?` final n’ont pas d’importance. Une phrase qui n’est pas comprise du premier au dernier mot ne donne **aucune réponse** plutôt qu’une supposition, et les autres sections restent telles quelles.
 
 **Heures et durées**
 
@@ -222,7 +222,7 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 | `180 °C en thermostat`, `th 7` | le thermostat du four, dans les deux sens |
 | `prochaine pleine lune`, `lune le 24/12` | la date et la phase |
 
-Les calculs du quotidien ci-dessous se posent avec vos propres mots, en français ou en anglais. Luciole ne répond que s’il comprend toute la phrase : un mot qu’il ne connaît pas laisse la phrase à la recherche normale, donc un fichier de ce nom reste trouvé, et aucun chiffre n’est jamais deviné.
+Les calculs du quotidien ci-dessous se posent avec vos propres mots, en français ou en anglais. Loupiote ne répond que s’il comprend toute la phrase : un mot qu’il ne connaît pas laisse la phrase à la recherche normale, donc un fichier de ce nom reste trouvé, et aucun chiffre n’est jamais deviné.
 
 **Cuisine et maison**
 
@@ -282,7 +282,7 @@ Les calculs du quotidien ci-dessous se posent avec vos propres mots, en françai
 
 ## Minuteur
 
-Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `timer`), puis appuyez sur <kbd>Entrée</kbd> : le minuteur démarre et Luciole se ferme. À la fin, GNOME affiche une notification avec une icône d’alarme et joue le son de réveil de votre thème de sons (vous pouvez couper le son dans les préférences ; il suit aussi le réglage de GNOME pour les sons d’événements). Un minuteur dure de 1 seconde à 24 heures, et dix peuvent tourner en même temps.
+Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `timer`), puis appuyez sur <kbd>Entrée</kbd> : le minuteur démarre et Loupiote se ferme. À la fin, GNOME affiche une notification avec une icône d’alarme et joue le son de réveil de votre thème de sons (vous pouvez couper le son dans les préférences ; il suit aussi le réglage de GNOME pour les sons d’événements). Un minuteur dure de 1 seconde à 24 heures, et dix peuvent tourner en même temps.
 
 <img src="../../screenshots/timer.fr.png" alt="Un minuteur prêt à démarrer, avec l’heure à laquelle il sonnera" width="400">
 
@@ -294,7 +294,7 @@ Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `ti
 
 - **Réglages rapides** : `sombre`, `ne pas déranger`, `éclairage nocturne`, `wifi`, `bluetooth`, `avion`. La ligne montre l’état actuel, et <kbd>Entrée</kbd> le bascule. L’état n’est lu que lorsque votre recherche le concerne.
 - **Panneaux de Paramètres** : `affichage`, `son`, `clavier`… ouvrent le panneau.
-- **Actions du système** : verrouiller, capture d’écran, redémarrer, fermer la session, suspendre, changer d’utilisateur, éteindre. Rien de ce qui termine votre session n’est jamais choisi à votre place : Luciole propose l’action, et le shell demande lui-même confirmation pour les plus lourdes.
+- **Actions du système** : verrouiller, capture d’écran, redémarrer, fermer la session, suspendre, changer d’utilisateur, éteindre. Rien de ce qui termine votre session n’est jamais choisi à votre place : Loupiote propose l’action, et le shell demande lui-même confirmation pour les plus lourdes.
 
 ## Émojis et symboles
 
@@ -305,21 +305,21 @@ Tapez <kbd>:</kbd> et un mot : `:coeur`, `:flèche`, `:euro`. Une grille appara�
 ## Chemins et adresses web
 
 - Un chemin (`~/Doc`, `/etc/ho`) liste le dossier ; <kbd>Tab</kbd> complète le nom, comme dans un terminal. <kbd>Entrée</kbd> ouvre le dossier dans Fichiers.
-- Une adresse web (`github.com`) propose de l’ouvrir dans votre navigateur. Luciole elle-même ne se connecte jamais à rien.
+- Une adresse web (`github.com`) propose de l’ouvrir dans votre navigateur. Loupiote elle-même ne se connecte jamais à rien.
 
 ## Se souvenir de ce que vous avez fait
 
 - <kbd>↑</kbd> dans le champ vide rappelle vos recherches précédentes. **Retenir les recherches** dans les préférences l’active ou le coupe, et **Effacer l’historique** l’efface.
 - Ce que vous ouvrez souvent passe en premier parmi les résultats qui correspondent aussi bien.
-- **Apprendre de mes choix** (désactivé par défaut, dans **Recherche › Historique**) : quand vous choisissez deux fois le même résultat pour la même recherche, Luciole le place en premier parmi les résultats qui correspondent aussi bien. Elle n’ajoute ni ne cache jamais un résultat, ne passe jamais devant une meilleure correspondance, et ce qu’elle a appris reste sur votre ordinateur. **Effacer l’historique** l’efface, et désactiver l’option aussi.
+- **Apprendre de mes choix** (désactivé par défaut, dans **Recherche › Historique**) : quand vous choisissez deux fois le même résultat pour la même recherche, Loupiote le place en premier parmi les résultats qui correspondent aussi bien. Elle n’ajoute ni ne cache jamais un résultat, ne passe jamais devant une meilleure correspondance, et ce qu’elle a appris reste sur votre ordinateur. **Effacer l’historique** l’efface, et désactiver l’option aussi.
 
 ## Préférences
 
-Ouvrez-les par Extensions › Luciole, par un clic droit sur la loupe de la barre du haut (son menu ouvre aussi ce guide), ou avec `gnome-extensions prefs luciole@gor3pig.github.io`. La première ligne de la page **Général** ouvre ce guide.
+Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la barre du haut (son menu ouvre aussi ce guide), ou avec `gnome-extensions prefs loupiote@gor3pig.github.io`. La première ligne de la page **Général** ouvre ce guide.
 
 ### Général
 
-Le raccourci qui ouvre Luciole ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
+Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
 ### Apparence
 
@@ -331,15 +331,15 @@ Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, 
 
 ## Thèmes et apparence
 
-Par défaut, Luciole ressemble au reste de votre bureau et suit le style clair ou sombre de GNOME et sa couleur d’accent. Douze thèmes sont aussi proposés (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, en variantes claire et sombre), et la fenêtre peut être transparente, avec un flou.
+Par défaut, Loupiote ressemble au reste de votre bureau et suit le style clair ou sombre de GNOME et sa couleur d’accent. Douze thèmes sont aussi proposés (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, en variantes claire et sombre), et la fenêtre peut être transparente, avec un flou.
 
-<img src="../../screenshots/themes.fr.png" alt="Luciole avec le thème Gruvbox" width="400">
+<img src="../../screenshots/themes.fr.png" alt="Loupiote avec le thème Gruvbox" width="400">
 
 ## Raccourcis clavier
 
 | Touches | Ce qu’elles font |
 |---|---|
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> | ouvrir ou fermer Luciole (modifiable dans les préférences) |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Espace</kbd> | ouvrir ou fermer Loupiote (modifiable dans les préférences) |
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | se déplacer dans les résultats · sauter à la section suivante |
 | <kbd>Entrée</kbd> | ouvrir, copier la réponse, basculer le réglage… |
 | <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> | afficher le fichier dans son dossier |
@@ -358,31 +358,31 @@ Par défaut, Luciole ressemble au reste de votre bureau et suit le style clair o
 
 - Rien ne quitte votre ordinateur : aucun accès réseau, aucune télémétrie, aucun compte.
 - Ce que vous tapez est réduit à des mots simples et donné à l’index des fichiers comme une valeur, jamais comme une partie de requête.
-- Ce que Luciole retient (les résultats que vous ouvrez, pour les classer, vos dernières recherches, ce qu’elle a appris de vos choix, vos minuteurs en cours) reste dans `~/.local/share/luciole/`, lisible par vous seul, et s’efface depuis les préférences.
-- Luciole n’écrit dans le presse-papiers que lorsque vous le demandez.
+- Ce que Loupiote retient (les résultats que vous ouvrez, pour les classer, vos dernières recherches, ce qu’elle a appris de vos choix, vos minuteurs en cours) reste dans `~/.local/share/loupiote/`, lisible par vous seul, et s’efface depuis les préférences.
+- Loupiote n’écrit dans le presse-papiers que lorsque vous le demandez.
 
 La manière dont chaque entrée est traitée et testée est décrite dans [les notes de sécurité](../../security.md) (en anglais).
 
 ## Questions et réponses
 
-### Luciole n’apparaît pas après l’installation
+### Loupiote n’apparaît pas après l’installation
 
-GNOME sous Wayland ne charge les nouvelles extensions qu’à la connexion : fermez votre session puis rouvrez-la, et lancez `gnome-extensions enable luciole@gor3pig.github.io`.
+GNOME sous Wayland ne charge les nouvelles extensions qu’à la connexion : fermez votre session puis rouvrez-la, et lancez `gnome-extensions enable loupiote@gor3pig.github.io`.
 
 ### Mes fichiers ne sont pas trouvés
 
-Luciole utilise l’index de fichiers du bureau (LocalSearch). Si un fichier manque, vérifiez que la recherche de fichiers est activée dans Paramètres › Recherche › Emplacements de recherche, et patientez un peu après la création d’un fichier : l’index doit d’abord le voir. Un fichier d’un dossier écarté ou d’un type écarté est caché volontairement.
+Loupiote utilise l’index de fichiers du bureau (LocalSearch). Si un fichier manque, vérifiez que la recherche de fichiers est activée dans Paramètres › Recherche › Emplacements de recherche, et patientez un peu après la création d’un fichier : l’index doit d’abord le voir. Un fichier d’un dossier écarté ou d’un type écarté est caché volontairement.
 
 ### Pourquoi une phrase ne donne-t-elle aucune réponse ?
 
-Luciole ne répond que lorsqu’elle a compris toute la phrase, pour ne jamais donner une réponse fausse. Essayez une forme plus courte, comme `combien d’heures entre 9h et 17h`.
+Loupiote ne répond que lorsqu’elle a compris toute la phrase, pour ne jamais donner une réponse fausse. Essayez une forme plus courte, comme `combien d’heures entre 9h et 17h`.
 
-### Luciole envoie-t-elle quelque chose sur Internet ?
+### Loupiote envoie-t-elle quelque chose sur Internet ?
 
 Non. Elle n’a aucun accès réseau. Une adresse web que vous choisissez est ouverte par votre navigateur.
 
 ### Comment signaler un bug ou proposer une idée ?
 
-Ouvrez un ticket (*issue*) sur [GitHub](https://github.com/Gor3pig/Luciole/issues).
+Ouvrez un ticket (*issue*) sur [GitHub](https://github.com/Gor3pig/Loupiote/issues).
 
 [Retour au sommaire](#sommaire)

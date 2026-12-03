@@ -1,31 +1,31 @@
 <!--
-SPDX-FileCopyrightText: 2026 Luciole contributors
+SPDX-FileCopyrightText: 2026 Loupiote contributors
 SPDX-License-Identifier: GPL-2.0-or-later
 -->
 
 # Security and reliability
 
-Luciole runs **inside GNOME Shell**, with the full privileges of the desktop
+Loupiote runs **inside GNOME Shell**, with the full privileges of the desktop
 session, and it reads text typed by the user and names written by other
 programs. A mistake here can freeze or crash the whole desktop, so this page
 states what the extension touches, where untrusted data comes from, and how each
 source is handled. It also lists what is *not* covered yet.
 
-## What Luciole does
+## What Loupiote does
 
 | Area | Behaviour |
 |---|---|
 | Network | None. Nothing is sent anywhere: no telemetry, no web search, no update check. |
-| Reads | The installed applications (through GIO), the file index of the desktop search service (read-only queries: the names of files, and, when "Text in Files" is on, the passages of documents where the words typed are, as the index already holds them; nothing is read from the files themselves), its own settings (GSettings), GNOME's accent colour and light or dark style (to follow them in the GNOME theme) and its own history files. The entries of a folder whose path the user types ("~/Doc"), only that folder, only to list it. The installed terminals (their desktop entries) and the list of preferred ones (`xdg-terminals.list`). The time zones of the system (through Intl), for dates and times. The table of emoji and symbols that comes with Luciole (`data/emoji.json`, from the Unicode CLDR annotations), read once, at the first search for emoji, and only if it is under 2 MB. The state of a quick setting (dark style, Do Not Disturb, night light, Wi-Fi, Bluetooth, airplane mode) only when a search is about it: the desktop settings, GNOME's settings daemon (`org.gnome.SettingsDaemon.Rfkill`) and NetworkManager, read-only, each call given up after 300 ms. |
-| Writes | Its settings, and history files in the user's data directory (`luciole/frecency.json`, `luciole/queries.json`, `luciole/timers.json` while timers run and, only when the user turns on learning from choices, `luciole/choices.json`), created readable by the user only. A quick setting, only when the user presses Enter on its row: the same switch GNOME's own quick settings turn (the desktop setting, `AirplaneMode` or `BluetoothAirplaneMode` of the settings daemon, `WirelessEnabled` of NetworkManager), turned the other way from what the row showed. |
-| Runs | Applications the user chooses, through GIO, and the actions such an application declares itself in its desktop file. Files and folders the user chooses, through the default handler for their address. "Open With" hands the file to GNOME's own application chooser (the desktop portal, `org.freedesktop.portal.OpenURI`, asked to let the user choose): the user picks the application there, and Luciole never lists or starts it itself. A terminal when the user chooses to open one in a folder: the one chosen in the preferences, or by default the one the system prefers, else GNOME's own; started from its desktop entry's command, with the folder as one argument (`X-TerminalArgDir`), never through a shell. A web address the user typed (http or https only, with a host), handed to the default browser with Enter: Luciole itself connects to nothing. Nothing else is ever executed. |
+| Reads | The installed applications (through GIO), the file index of the desktop search service (read-only queries: the names of files, and, when "Text in Files" is on, the passages of documents where the words typed are, as the index already holds them; nothing is read from the files themselves), its own settings (GSettings), GNOME's accent colour and light or dark style (to follow them in the GNOME theme) and its own history files. The entries of a folder whose path the user types ("~/Doc"), only that folder, only to list it. The installed terminals (their desktop entries) and the list of preferred ones (`xdg-terminals.list`). The time zones of the system (through Intl), for dates and times. The table of emoji and symbols that comes with Loupiote (`data/emoji.json`, from the Unicode CLDR annotations), read once, at the first search for emoji, and only if it is under 2 MB. The state of a quick setting (dark style, Do Not Disturb, night light, Wi-Fi, Bluetooth, airplane mode) only when a search is about it: the desktop settings, GNOME's settings daemon (`org.gnome.SettingsDaemon.Rfkill`) and NetworkManager, read-only, each call given up after 300 ms. |
+| Writes | Its settings, and history files in the user's data directory (`loupiote/frecency.json`, `loupiote/queries.json`, `loupiote/timers.json` while timers run and, only when the user turns on learning from choices, `loupiote/choices.json`), created readable by the user only. A quick setting, only when the user presses Enter on its row: the same switch GNOME's own quick settings turn (the desktop setting, `AirplaneMode` or `BluetoothAirplaneMode` of the settings daemon, `WirelessEnabled` of NetworkManager), turned the other way from what the row showed. |
+| Runs | Applications the user chooses, through GIO, and the actions such an application declares itself in its desktop file. Files and folders the user chooses, through the default handler for their address. "Open With" hands the file to GNOME's own application chooser (the desktop portal, `org.freedesktop.portal.OpenURI`, asked to let the user choose): the user picks the application there, and Loupiote never lists or starts it itself. A terminal when the user chooses to open one in a folder: the one chosen in the preferences, or by default the one the system prefers, else GNOME's own; started from its desktop entry's command, with the folder as one argument (`X-TerminalArgDir`), never through a shell. A web address the user typed (http or https only, with a host), handed to the default browser with Enter: Loupiote itself connects to nothing. Nothing else is ever executed. |
 | Clipboard | Written to only when the user asks: Enter on a calculation, a date or a time (the answer), Enter on an emoji or a symbol (the character), "Copy Path" or "Copy Name" (the path or name of a local file), Ctrl+C or "Copy File" / "Copy Folder" (the address of a local file or folder, in the form Files pastes). Never read. |
 | Other processes | None started by the extension on its own. GNOME's file previewer is started by the session bus when the user asks for a preview; a terminal when the user asks for one. |
 
 The history file records which applications and files were opened, with
 dates. It is capped in size (a few hundred entries, ten dates each), a file over
 1 MB is not read at all, it can be cleared from the preferences, and it is never read by
-anything but Luciole.
+anything but Loupiote.
 
 The searches file (`queries.json`) records the text of the last 20 searches that led to a result
 being opened, so the up arrow can bring one back. A search that led nowhere is never written. It
@@ -38,8 +38,8 @@ The timers file (`timers.json`) holds the timers that are running: a name of at 
 like a result name), a length from 1 second to 24 hours, and when it ends, ten at most. It is written when a
 timer starts, is cancelled or rings, so that none is lost when the session is locked or closed, and a timer is
 said once, then gone. It is created readable by the user only, capped at 1 MB like the others, and a file
-that does not hold exactly what Luciole writes (wrong types, a length that does not match its end, more than
-ten) gives no timers. Ringing is a notification of the shell: Luciole plays no sound and opens nothing.
+that does not hold exactly what Loupiote writes (wrong types, a length that does not match its end, more than
+ten) gives no timers. Ringing is a notification of the shell: Loupiote plays no sound and opens nothing.
 
 The choices file (`choices.json`) exists only while "Learn From My Choices" is on, which it is not by
 default. For a search of at most 32 characters, it records which result was chosen and how many times
@@ -113,7 +113,7 @@ others, and anything malformed in it gives an empty memory.
   nothing until an arrow key has chosen them. They run only once the launcher is gone, whether
   chosen with Enter or with Open in the menu of actions, so the shell's own dialog never has to
   share the keyboard with it. A panel is opened only if it is one of the installed
-  desktop files named `gnome-*-panel.desktop`. Luciole reads no setting.
+  desktop files named `gnome-*-panel.desktop`. Loupiote reads no setting.
 * **Show in Folder hands over only a local file that still exists**, to the desktop's standard
   file manager interface (`org.freedesktop.FileManager1`, which shows it selected); when none
   answers, the file's folder is opened instead, under the same checks.
@@ -131,7 +131,7 @@ others, and anything malformed in it gives an empty memory.
   folders, excluded folders) as files.
 * **The preview shows only a local file that still exists**, through GNOME's own previewer (the
   one the Files application uses), asked over the session bus with the file's address and nothing
-  else. While it is shown, Luciole is hidden, lets go of the keyboard and gives it to the preview window; it
+  else. While it is shown, Loupiote is hidden, lets go of the keyboard and gives it to the preview window; it
   comes back when the previewer says the preview was closed, or after five seconds if no preview
   window ever appeared. A preview already on screen is recognised as such (its state is read, not
   only waited for), so the launcher never comes back over it. Without the previewer installed, no preview is offered.

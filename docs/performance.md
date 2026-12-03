@@ -1,6 +1,6 @@
 # Performance
 
-Luciole must feel instantaneous and must never block GNOME Shell.
+Loupiote must feel instantaneous and must never block GNOME Shell.
 
 ## Rules
 
@@ -37,13 +37,13 @@ Up to 1.3.4, Files, Folders and the content each sent their own query at every
 key and waited for each other: about 150 ms with a real index. Since 1.3.5 Files
 and Folders share a single query and the content is asked once the names are
 found, which brings the files and folders of a typed word to about 80 ms. These
-figures come from the real Luciole in a headless test shell, served a copy of a
+figures come from the real Loupiote in a headless test shell, served a copy of a
 real index by TinySPARQL, a word typed one letter every 120 ms; a physical
 machine will differ.
 
 Memory: GNOME Shell itself grows by a few hundred kB per enable/disable cycle
 even with an empty extension, and its resident memory is noisy. The tests
-therefore compare Luciole with an empty control extension, over the second half
+therefore compare Loupiote with an empty control extension, over the second half
 of the run. The enable/disable test only detects leaks of about 1 MB per cycle
 or more; the open/close test is much more sensitive, because its curve is flat.
 
@@ -52,8 +52,8 @@ or more; the open/close test is much more sensitive, because its curve is flat.
 Enable `debug-timings` (preferences, Advanced) or:
 
 ```sh
-gsettings set org.gnome.shell.extensions.luciole debug-timings true
-journalctl --user -f -o cat | grep Luciole
+gsettings set org.gnome.shell.extensions.loupiote debug-timings true
+journalctl --user -f -o cat | grep Loupiote
 ```
 
 Messages such as `perf open: 5.02 ms`, `perf query to results: 7.7 ms` and
