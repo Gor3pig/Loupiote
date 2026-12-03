@@ -1656,8 +1656,8 @@ echo "ok: no tip when the folder is not cut"
 pointer 5 5
 
 # The tip can be turned off: the folder is still cut short, nothing shows.
-LUC=org.gnome.shell.extensions.loupiote
-gsettings set $LUC path-tip false || fail "could not turn the tip off"
+LOU=org.gnome.shell.extensions.loupiote
+gsettings set $LOU path-tip false || fail "could not turn the tip off"
 clear_entry 8
 typed sphinx
 wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "setting: the file was not found (last: $(last_results))"
@@ -1667,7 +1667,7 @@ set -- $GEOMETRY
 pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
 sleep 2.2
 [ "$(tip_text)" != "$FOLDER" ] || fail "setting: the tip showed with the setting off"
-gsettings set $LUC path-tip true
+gsettings set $LOU path-tip true
 move 3 0
 wait_tip "$FOLDER" 3 || fail "setting: the tip did not come back with the setting on ($(tip_text))"
 echo "ok: the setting turns the tip off"
@@ -1681,19 +1681,19 @@ search_sphinx() {
     wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "details: the file was not found (last: $(last_results))"
     sleep 0.5
 }
-gsettings set $LUC show-file-size false
+gsettings set $LOU show-file-size false
 search_sphinx
 TAIL=$(subtitle_info | cut -d'|' -f3)
 [ "$(seps "$TAIL")" = 1 ] || fail "details: the date alone should follow the folder ($TAIL)"
 echo "$TAIL" | grep -qE '[0-9] ?(k?[oB]|[kMG]B|[kMG]o)$' && fail "details: a size shows with the size off ($TAIL)"
-gsettings set $LUC show-file-size true
-gsettings set $LUC show-file-date false
+gsettings set $LOU show-file-size true
+gsettings set $LOU show-file-date false
 search_sphinx
 TAIL=$(subtitle_info | cut -d'|' -f3)
 [ "$(seps "$TAIL")" = 1 ] || fail "details: the size alone should follow the folder ($TAIL)"
 echo "$TAIL" | grep -qE '[0-9] ?(k?[oB]|[kMG]B|[kMG]o)$' || fail "details: the size is missing with the date off ($TAIL)"
 echo "ok: the date and the size can each be turned off"
-gsettings set $LUC show-file-size false
+gsettings set $LOU show-file-size false
 search_sphinx
 [ -z "$(subtitle_info)" ] || fail "details: a split line is shown with nothing to follow the folder ($(subtitle_info))"
 ALONE=''
@@ -1709,8 +1709,8 @@ pointer $(($1 + $3 / 2)) $(($2 + $4 / 2))
 wait_tip "$FOLDER" 3 || fail "details: the folder alone has no tip ($(tip_text))"
 echo "ok: with no date and no size, the folder is cut in the middle and has its tip"
 pointer 5 5
-gsettings reset $LUC show-file-size
-gsettings reset $LUC show-file-date
+gsettings reset $LOU show-file-size
+gsettings reset $LOU show-file-date
 fi
 
 # Opening a file is covered by the unit tests, with an injected opener: the files here do not exist.

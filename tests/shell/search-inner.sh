@@ -51,7 +51,7 @@ wait_log "[Loupiote] opened" || fail "the launcher did not open"
 
 # Matching: name, keyword, accents, initials.
 expect_first zzmark "Loupiote Test Marker"
-expect_first luc "Loupiote Test Marker"
+expect_first lou "Loupiote Test Marker"
 expect_first fantome "Éditeur Fantôme"
 expect_first editeur "Éditeur Fantôme"
 expect_first azr "Application Zèbre Rapide"
