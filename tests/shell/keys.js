@@ -16,6 +16,10 @@
 //                    key that types 3 on a US keyboard and an accented letter on a French one)
 //   type <text>      types the characters one by one
 //   pointer <x> <y>  puts the pointer at x, y (first in the top-left corner, then moves by x, y)
+//   pointer-right <x> <y>
+//                    puts the pointer x pixels left of the right edge and y pixels below the top (first
+//                    in the top-right corner, then moves). Unlike `pointer`, it never goes through the
+//                    top-left corner, which is GNOME's hot corner: the one to use in a real session
 //   click            presses and releases the left button where the pointer is
 //   rclick           the same with the right button
 //   move <dx> <dy>   moves the pointer by dx, dy from where it is
@@ -75,6 +79,16 @@ const commands = {
         moveBy(-5000, 0);
         moveBy(0, -5000);
         moveBy(x, 0);
+        moveBy(0, y);
+    },
+    'pointer-right'(spec) {
+        const [x, y] = spec.split(' ').map(Number);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0)
+            throw new Error(`bad position: ${spec}`);
+        // The top-right corner has no action in GNOME: to the right edge, up to the top, then inwards.
+        moveBy(5000, 0);
+        moveBy(0, -5000);
+        moveBy(-x, 0);
         moveBy(0, y);
     },
     click() {

@@ -104,6 +104,7 @@ combo() { send combo; }
 escape() { send escape; }
 typed() { send "type $1"; }
 pointer() { send "pointer $1 $2"; }
+pointer_right() { send "pointer-right $1 $2"; } # x from the right edge, y from the top: no hot corner on the way
 move() { send "move $1 $2"; }
 click() { send click; }
 press() { send "key $1"; }

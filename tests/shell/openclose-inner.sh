@@ -384,6 +384,19 @@ if [ "$ENABLE" = 1 ]; then
     [ "$(top_bar_button)" != none ] || fail "top bar: the magnifier did not come back with the setting on"
     gsettings reset org.gnome.shell.extensions.loupiote show-indicator
     echo "top bar: a click opens Loupiote, a right click its menu, which opens it too; the setting shows and hides it at once"
+    # The same click, reached from the top-right corner: the way to move the pointer in a real session,
+    # where the top-left corner is GNOME's hot corner.
+    set -- $(top_bar_button)
+    WIDTH=$(shell_eval "Math.round(global.stage.width)")
+    OPENED=$(count opened)
+    pointer_right $((WIDTH - $1)) "$2"
+    sleep 0.2
+    click
+    wait_count 'opened' $((OPENED + 1)) || fail "top bar: a click on the magnifier, the pointer put from the top-right corner, did not open Loupiote"
+    CLOSED=$(count closed)
+    escape
+    wait_count 'closed' $((CLOSED + 1)) || fail "top bar: Loupiote did not close (pointer from the top-right corner)"
+    echo "top bar: the pointer put from the top-right corner reaches the magnifier too"
     # Taken away and put back five times, the magnifier leaves nothing behind: the shell keeps a
     # link to the menu of each button in the top bar (its signal tracker), undone for ours.
     n=0
