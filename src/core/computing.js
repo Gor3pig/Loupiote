@@ -473,13 +473,31 @@ function cronFromWords(text, words, ctx) {
 // --- Characters and their codes -------------------------------------------------------------------
 
 const ASCII_WORDS = set('chr', 'ord', 'lettre', 'letter', 'symbole', 'symbol', 'correspond', 'corresponds', 'qui', 'which', 'whose', 'as', 'est', 'est-ce', 'ce', 'que', 'en', 'in', 'to', 'vers', 'ascii', 'unicode', 'code', 'codes', 'caractere', 'char', 'character', 'value', 'valeur', 'de', 'd\'', 'du', 'of', 'the', 'for', 'pour', 'le', 'la', 'what', 'is', 'quel',
-    'quelle', 'est', 'decimal', 'hex', 'hexa', 'numero', 'number', 'a', 'un', 'l\'', 'charcode', 'table', 'point');
+    'quelle', 'est', 'decimal', 'hex', 'hexa', 'numero', 'number', 'a', 'un', 'l\'', 'charcode', 'table', 'point', 'chiffre', 'digit', 'caractere', 'char', 'character', 'code', 'numerique', 'numeric', 'lowercase', 'uppercase', 'minuscule', 'majuscule', 'of', 'for', 'is', 'what', 'quel', 'quelle', 'whats', 'cest');
+
+const CHAR_NAMES = Object.freeze({espace: 32, space: 32, arobase: 64, dieze: 35, hashtag: 35, tilde: 126, virgule: 44, comma: 44});
+const CASE_WORDS = set('minuscule', 'majuscule', 'lowercase', 'uppercase');
 
 function asciiCode(text, ctx) {
-    const parts = text.trim().replace(/\s*\?+\s*$/, '').split(/\s+/).map((part, at, all) => (at === all.length - 1 ? part.replace(/^["'\u00ab\u201c\u2018`]+|["'\u00bb\u201d\u2019`]+$/g, '') : part));
+    // A question mark at the end is the character asked when nothing else is: "code ascii de ?" is kept whole.
+    const bare = text.trim();
+    const parts = (/^\S+(?:\s+\S+)*\s+\?$/.test(bare) ? bare : bare.replace(/\s*\?+\s*$/, '')).split(/\s+/).map((part, at, all) => (at === all.length - 1 ? part.replace(/^["'\u00ab\u201c\u2018`]+|["'\u00bb\u201d\u2019`]+$/g, '') : part));
     if (parts.length < 2 || parts.length > 6 || parts.at(-1) === '')
         return null;
-    const words = parts.map(part => part.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+    let words = parts.map(part => part.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+    // "character 65 ascii": the word that names the table comes last, the item before it.
+    if (['ascii', 'unicode'].includes(words.at(-1)) && parts.length >= 3) {
+        parts.unshift(parts.pop());
+        words.unshift(words.pop());
+    }
+    // "a majuscule": the case is said after the letter.
+    if (CASE_WORDS.has(words.at(-1)) && parts.length >= 3 && [...parts.at(-2)].length === 1) {
+        const upper = ['majuscule', 'uppercase'].includes(words.at(-1));
+        parts.pop();
+        words.pop();
+        parts[parts.length - 1] = upper ? parts.at(-1).toUpperCase() : parts.at(-1).toLowerCase();
+        words = parts.map(part => part.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+    }
     if (!words.some(word => ['ascii', 'unicode', 'charcode', 'char', 'caractere', 'character', 'chr', 'ord', 'lettre', 'letter', 'symbole', 'symbol'].includes(word)))
         return null;
     // The last word is what is asked about, one character or one number; the others are known words.
@@ -488,8 +506,13 @@ function asciiCode(text, ctx) {
         return null;
     const {locale, _} = ctx;
     // A number is the code of a character only for the words that say so ("lettre 2024" is a search).
-    const strong = words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord'].includes(word));
-    if (/^(0x[0-9a-f]{1,6}|\d{1,7})$/i.test(item)) {
+    const strong = words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord'].includes(word)) || (words.includes('code') && words.some(word => ['caractere', 'char', 'character'].includes(word)));
+    const named = Object.hasOwn(CHAR_NAMES, item.toLowerCase()) ? CHAR_NAMES[item.toLowerCase()] : null;
+    if (named !== null)
+        return reply('ascii', {code: named}, plainNumber(named, locale, 0), `U+${named.toString(16).toUpperCase().padStart(4, '0')} · 0x${named.toString(16)}`);
+    // A single digit is the character, never a control code (those are refused anyway).
+    const digit = /^\d$/.test(item) && words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord', 'caractere', 'char', 'character', 'chiffre', 'digit'].includes(word));
+    if (!digit && /^(0x[0-9a-f]{1,6}|\d{1,7})$/i.test(item)) {
         const code = /^0x/i.test(item) ? parseInt(item.slice(2), 16) : Number(item);
         if (!(strong || /^0x/i.test(item)) || !(code >= 32 && code <= 0x10ffff) || code === 127 || (code >= 0x80 && code <= 0xa0) || code === 0xad || (code >= 0xd800 && code <= 0xdfff) ||
             (code >= 0x200b && code <= 0x200f) || (code >= 0x2028 && code <= 0x202e) || (code >= 0xfe00 && code <= 0xfe0f) || code === 0xfeff || code >= 0xe000 && code <= 0xf8ff || code >= 0xfff0 && code <= 0xffff || code >= 0xf0000)
@@ -497,7 +520,7 @@ function asciiCode(text, ctx) {
         const char = String.fromCodePoint(code);
         return reply('ascii', {char}, char, `${plainNumber(code, locale, 0)} · U+${code.toString(16).toUpperCase().padStart(4, '0')} · ${_('character')}`);
     }
-    if ([...item].length === 1 && !/^\d$/.test(item)) {
+    if ([...item].length === 1) {
         const code = item.codePointAt(0);
         if (code < 32 || (code >= 0x7f && code <= 0xa0) || code === 0xad || (code >= 0x200b && code <= 0x200f))
             return null;
