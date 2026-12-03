@@ -22,7 +22,7 @@ const CALC_WORDS = set('calcul', 'calculer', 'combien', 'quel', 'quelle', 'what'
 const HEART_WORDS = set('fc', 'fcm', 'fcmax', 'hr', 'hrmax', 'frequence', 'cardiaque', 'heart', 'rate', 'max', 'maximum', 'maximale', 'maximal', 'maxi');
 
 function heartRate(words, ctx) {
-    const trigger = hasAny(words, set('fc', 'fcm', 'fcmax', 'hr', 'hrmax')) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
+    const trigger = hasAny(words, set('fcm', 'fcmax', 'hrmax')) || (hasAny(words, set('fc', 'hr')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi', 'ans', 'years', 'year', 'age'))) || (hasAny(words, set('cardiaque', 'heart')) && hasAny(words, set('max', 'maximum', 'maximale', 'maximal', 'maxi')));
     if (!trigger)
         return null;
     const at = words.findIndex(isNum);
@@ -316,7 +316,7 @@ function markOnScale(words, ctx, percentOnly = null) {
 // --- Pay and paid leave --------------------------------------------------------------------------
 
 const PERIODS = Object.freeze({
-    heure: 'hourly', heures: 'hourly', horaire: 'hourly', hour: 'hourly', hourly: 'hourly', hr: 'hourly',
+    heure: 'hourly', heures: 'hourly', horaire: 'hourly', hour: 'hourly', hourly: 'hourly',
     mois: 'monthly', mensuel: 'monthly', mensuelle: 'monthly', month: 'monthly', monthly: 'monthly',
     an: 'yearly', ans: 'yearly', annee: 'yearly', annuel: 'yearly', annuelle: 'yearly', year: 'yearly', yearly: 'yearly', annual: 'yearly', annually: 'yearly',
 });

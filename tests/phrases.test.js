@@ -54,6 +54,16 @@ test('the everyday calculations give the expected figures to the rounding of tho
     assertEquals(wrong, [], 'figures off by more than the rounding');
 });
 
+test('everyday calculations: the cases found by the audit', () => {
+    // A wall time in the zone here is the moment it names, the day the clocks change included.
+    assertEquals(ask('timestamp du 29/03/2026 01:30 local').answer.timestamp, 1774744200, 'clocks going forward');
+    assertEquals(ask('timestamp du 25/10/2026 01:30 local').answer.timestamp, 1792884600, 'clocks going back');
+    assert(said(ask('timestamp du 15/01/2026 12:00 local')).includes('2026-01-15 12:00'), 'the time shown is the time typed');
+    // Figures that cannot be shown as they are get no answer rather than a wrong one.
+    for (const phrase of ['2 puissance -30', '1,5 puissance 80', 'racine de 0,00000001', 'linux 2024', 'lettre 2024', 'oct 2026', 'premier 2024', '10 * 2 * 3', 'chmod 4755'])
+        assertEquals(ask(phrase), null, phrase);
+});
+
 test('the corpus of what is not a calculation gets no answer', async () => {
     const read = await corpusProvider();
     const answered = [];

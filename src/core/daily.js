@@ -67,6 +67,8 @@ const MATH_WORDS = set('de', 'du', 'd\'', 'la', 'le', 'l\'', 'of', 'the', 'a', '
 
 // The number to show: whole when it is, else six decimals at most.
 function shown(value, locale) {
+    if (!Number.isInteger(value) && (Math.abs(value) < 1e-6 || Math.abs(value) >= 1e9))
+        return null;
     return Number.isSafeInteger(value) ? plainNumber(value, locale, 0) : plainNumber(Number(value.toPrecision(10)), locale, 6);
 }
 
@@ -97,7 +99,10 @@ function root(words, ctx) {
         return null;
     const value = degree === 2 ? Math.sqrt(x) : Math.cbrt(x);
     const {locale, _} = ctx;
-    return reply('racine', {value}, shown(value, locale), degree === 2 ? fill(_('Square root of {x}'), {x: plainNumber(x, locale, 6)}) : fill(_('Cube root of {x}'), {x: plainNumber(x, locale, 6)}));
+    const text = shown(value, locale);
+    if (text === null || (x !== 0 && Math.abs(x) < 1e-6))
+        return null;
+    return reply('racine', {value}, text, degree === 2 ? fill(_('Square root of {x}'), {x: plainNumber(x, locale, 6)}) : fill(_('Cube root of {x}'), {x: plainNumber(x, locale, 6)}));
 }
 
 const SIGNED = /^-?\d+(?:[.,]\d+)?$/;
@@ -161,7 +166,10 @@ function power(spoken, ctx) {
     if (!Number.isFinite(value) || Math.abs(value) >= 1e15 || (base === 0 && exponent <= 0) || (base < 0 && !Number.isInteger(exponent)))
         return null;
     const {locale} = ctx;
-    return reply('puissance', {value}, shown(value, locale), `${plainNumber(base, locale, 6)}^${plainNumber(exponent, locale, 6)}`);
+    const text = shown(value, locale);
+    if (text === null)
+        return null;
+    return reply('puissance', {value}, text, `${plainNumber(base, locale, 6)}^${plainNumber(exponent, locale, 6)}`);
 }
 
 function factorial(words, ctx) {
@@ -226,6 +234,9 @@ function prime(words, ctx) {
         return null;
     const numbers = words.filter(isNum);
     if (numbers.length !== 1)
+        return null;
+    // "premier 2024" is a search: the bare word needs a word that asks ("est", "is", "nombre"...).
+    if (!words.some(word => /^(factorisation|factorise|factorize|factoriser|decomposition|decompose|decomposer|facteurs|factors|est|est-il|est-ce|is|il|nombre|number)$/.test(word)))
         return null;
     const wording = new Set(['premier', 'premiers', 'prime', 'primes', 'nombre', 'number', 'est', 'is', 'il', 't', 'est-il', 'ce', 'que', 'en', 'in', 'factors', 'facteurs', 'factor', 'facteur', 'decomposition',
         'decompose', 'decomposer', 'factorisation', 'factorise', 'factorize', 'factoriser', 'of', 'de', 'd\'', 'du', 'a', 'the', 'un', 'une', 'ca', 'cest', 'c\'', 'entier', 'integer', 'whole', 'natural', 'naturel', 'the', 'le',

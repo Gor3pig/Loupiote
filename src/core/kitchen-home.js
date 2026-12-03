@@ -177,6 +177,8 @@ function hydration(words, ctx) {
         return null;
     const {locale, _} = ctx;
     const mass = kind => entries[kinds.indexOf(kind)].grams;
+    if (entries.some(entry => !(entry.grams > 0)))
+        return null;
     if (entries.length === 2 && rate === null) {
         const percent = mass('water') / mass('flour') * 100;
         return reply('hydratation-pain', {percent}, `${plainNumber(percent, locale, 1)} %`,

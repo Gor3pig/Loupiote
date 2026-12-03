@@ -11,6 +11,7 @@
 // the search. Pure: the time now, the place and the language are given.
 
 import {formatSeconds} from './answers.js';
+import {momentAt} from './datetime.js';
 import {tokenize} from './phrase.js';
 import {FILLER, covers, fill, hasAny, isNum, num, readWords, reply, set} from './phrasing.js';
 import {plainNumber} from './quantity.js';
@@ -52,7 +53,7 @@ function availability(words, ctx) {
         } else if (Object.hasOwn(DURATION_UNITS, unit) && seconds === null) {
             seconds = num(words[at]) * DURATION_UNITS[unit];
             used.add(at).add(at + 1);
-        } else if (percent === null && num(words[at]) > 50 && num(words[at]) < 100) {
+        } else if (percent === null && num(words[at]) >= 90 && num(words[at]) < 100) {
             // "sla 99.999": a percentage written without its sign.
             percent = num(words[at]);
             used.add(at);
@@ -97,7 +98,7 @@ function availability(words, ctx) {
 const PERMISSION_WORDS = set('quels', 'quel', 'quelle', 'donne', 'donnent', 'gives', 'give', 'correspond', 'corresponds', 'traduire', 'translate', 'ecrit', 'written', 'equivalent', 'rights', 'mode', 'files', 'combien', 'les', 'which', 'as', 'des', 'chmod', 'permission', 'permissions', 'perms', 'perm', 'droits', 'droit', 'acces', 'access', 'what', 'does', 'mean', 'means', 'signifie', 'que', 'veut',
     'dire', 'quoi', 'est', 'cest', 'c\'', 'fichier', 'file', 'sur', 'on', 'un', 'une', 'a', 'the', 'of', 'de', 'des', 'unix', 'linux', 'les', 'le', 'la', 'octal', 'symbolique', 'symbolic',
     'en', 'in', 'to', 'vers', 'convertir', 'convert', 'equivalent', 'equivaut', 'is', 'how', 'combien');
-const OCTAL = /^[0-7]{3,4}$/;
+const OCTAL = /^(?:0[0-7]{3}|[0-7]{3})$/;
 const LETTERS = /^[-d]?([r-][w-][x-]){3}$/i;
 
 function modeOf(octal) {
@@ -113,7 +114,7 @@ function permissions(text, ctx) {
     if (given.length !== 1)
         return null;
     // A word that says it is about file rights; nine letters "rwxr-xr-x" say so themselves.
-    const named = parts.some(part => /^(chmod|permissions?|perms?|droits?|acces|access|rights|octal|symbolique|symbolic|mode|unix|linux)$/i.test(part.normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
+    const named = parts.some(part => /^(chmod|permissions?|perms?|droits?|rights)$/i.test(part.normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
     if (!named && !(LETTERS.test(given[0]) && given[0].replace(/^d/i, '').length === 9))
         return null;
     const rest = readWords(parts.filter(part => part !== given[0]).join(' '));
@@ -172,15 +173,11 @@ function unixTime(text, words, ctx) {
     const minute = times[0]?.m ?? 0;
     if (!(m >= 1 && m <= 12 && d >= 1 && d <= new Date(Date.UTC(y, m, 0)).getUTCDate()))
         return null;
-    let ms = Date.UTC(y, m - 1, d, hour, minute);
-    if (here) {
-        const offset = new Intl.DateTimeFormat('en-US', {timeZone: zone, timeZoneName: 'longOffset'}).formatToParts(ms).find(part => part.type === 'timeZoneName')?.value ?? 'GMT';
-        const match = /GMT([+-])(\d{2}):(\d{2})/.exec(offset);
-        ms -= match ? (match[1] === '-' ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3])) * 60000 : 0;
-    }
+    // The wall time in the zone here, or in UTC: the moment it names (clocks changes included).
+    const ms = here ? momentAt(zone, [y, m, d], hour, minute) : Date.UTC(y, m - 1, d, hour, minute);
     const seconds = ms / 1000;
-    return reply('unix-time', {timestamp: seconds}, new Intl.NumberFormat('en-US', {useGrouping: false}).format(seconds),
-        `${isoOf(ms).replace('T', ' ')} ${here ? zone : 'UTC'}`);
+    const wall = here ? new Intl.DateTimeFormat('sv-SE', {timeZone: zone, dateStyle: 'short', timeStyle: 'medium'}).format(ms) : isoOf(ms).replace('T', ' ');
+    return reply('unix-time', {timestamp: seconds}, new Intl.NumberFormat('en-US', {useGrouping: false}).format(seconds), `${wall} ${here ? zone : 'UTC'}`);
 }
 
 // --- Bases ----------------------------------------------------------------------------------------
@@ -210,6 +207,9 @@ function bases(words, ctx) {
     const {word, at} = values[0];
     const used = new Set([at, ...named.flatMap(entry => (entry.extra === undefined ? [entry.at] : [entry.at, entry.extra]))]);
     if (!covers(words, used, BASE_WORDS))
+        return null;
+    // "oct 2026" is a search: a short name of a base needs "en", "to"... (a prefix such as 0xff says enough).
+    if (!/^0[xbo]/.test(word) && !hasAny(words, set('en', 'in', 'to', 'vers', 'as', 'into', 'base', 'convertir', 'convert', 'conversion')))
         return null;
     const prefixed = /^0([xbo])/.exec(word);
     const prefixBase = prefixed ? {x: 16, b: 2, o: 8}[prefixed[1]] : null;
@@ -332,6 +332,9 @@ function cronExpression(text, ctx) {
     // Five fields, and either the word "cron" or a star or a step that nothing else would be.
     if (fields.length !== 5 || !(parts.some(part => /^crontab?$/i.test(part)) || fields.some(field => /[*/]/.test(field))))
         return null;
+    // "10 * 2 * 3" is a product, not a schedule, unless the word cron says so.
+    if (!parts.some(part => /^crontab?$/i.test(part)) && fields[1] === '*' && fields[3] === '*' && [fields[0], fields[2], fields[4]].every(field => /^\d+$/.test(field)))
+        return null;
     const texts = fields;
     const sets = [cronField(texts[0], 0, 59), cronField(texts[1], 0, 23), cronField(texts[2], 1, 31), cronField(texts[3], 1, 12, MONTH_NAMES), cronField(texts[4], 0, 7, DAY_NAMES)];
     if (sets.some(entry => entry === null || entry.size === 0))
@@ -351,7 +354,7 @@ const SCHEDULE_WORDS = set('cron', 'crontab', 'expression', 'a', 'a', 'at', 'tou
     'planifier', 'schedule', 'un', 'une', 'ecrire', 'write', 'donne', 'give', 'moi', 'me', 'quelle', 'what', 'is', 'comment', 'how', 'to', 'faire', 'run', 'lancer', 'job', 'tache', 'script',
     'toutes', 'premier', 'first', 'er', 'of', 'the', 'month');
 
-// A schedule said in words, as an expression: "tous les jours à 22h", "every 15 minutes", "every monday at 8".
+// A schedule said in words, as an expression: "cron tous les jours à 22h", "cron every 15 minutes", "cron every monday at 8am" (the word cron is required).
 const WEEKDAY_NAMES = Object.freeze(Object.keys(WEEKDAYS));
 const MONTHLY = set('mois', 'month', 'monthly', 'mensuel', 'mensuelle', 'mensuellement');
 const WEEKDAY_RANGE = set('semaine', 'weekdays', 'weekday', 'ouvres', 'ouvrables', 'workdays', 'workday', 'working');
@@ -446,16 +449,19 @@ function asciiCode(text, ctx) {
     if (!words.slice(0, -1).every(word => ASCII_WORDS.has(word)) || words.length < 2)
         return null;
     const {locale, _} = ctx;
+    // A number is the code of a character only for the words that say so ("lettre 2024" is a search).
+    const strong = words.some(word => ['ascii', 'unicode', 'charcode', 'chr', 'ord'].includes(word));
     if (/^(0x[0-9a-f]{1,6}|\d{1,7})$/i.test(item)) {
         const code = /^0x/i.test(item) ? parseInt(item.slice(2), 16) : Number(item);
-        if (!(code >= 32 && code <= 0x10ffff) || code === 127 || (code >= 0xd800 && code <= 0xdfff))
+        if (!(strong || /^0x/i.test(item)) || !(code >= 32 && code <= 0x10ffff) || code === 127 || (code >= 0x80 && code <= 0xa0) || code === 0xad || (code >= 0xd800 && code <= 0xdfff) ||
+            (code >= 0x200b && code <= 0x200f) || (code >= 0x2028 && code <= 0x202e) || (code >= 0xfe00 && code <= 0xfe0f) || code === 0xfeff || code >= 0xe000 && code <= 0xf8ff || code >= 0xfff0 && code <= 0xffff || code >= 0xf0000)
             return null;
         const char = String.fromCodePoint(code);
         return reply('ascii', {char}, char, `${plainNumber(code, locale, 0)} · U+${code.toString(16).toUpperCase().padStart(4, '0')} · ${_('character')}`);
     }
     if ([...item].length === 1 && !/^\d$/.test(item)) {
         const code = item.codePointAt(0);
-        if (code < 32 || code === 127)
+        if (code < 32 || (code >= 0x7f && code <= 0xa0) || code === 0xad || (code >= 0x200b && code <= 0x200f))
             return null;
         return reply('ascii', {code}, plainNumber(code, locale, 0), `${item} · U+${code.toString(16).toUpperCase().padStart(4, '0')} · 0x${code.toString(16)}`);
     }

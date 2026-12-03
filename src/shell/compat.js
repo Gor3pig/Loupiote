@@ -262,7 +262,7 @@ let notificationSource = null;
 
 /**
  * A notification of the shell, for something that happened while the user was elsewhere (a timer
- * ended). It stays in the list until it is dismissed. `iconName` is an icon of the theme; `soundName`
+ * ended). It stays in the list until it is dismissed or the extension is turned off (which GNOME does when the screen locks). `iconName` is an icon of the theme; `soundName`
  * is a sound of the sound theme, played by the tray itself (so GNOME's settings for sounds apply).
  *
  * @param {string} title

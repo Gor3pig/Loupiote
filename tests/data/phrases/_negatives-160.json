@@ -447,35 +447,125 @@
  {
   "id": "n160-90",
   "lang": "fr",
-  "phrase": "réveil"
+  "phrase": "linux 2024"
  },
  {
   "id": "n160-91",
   "lang": "fr",
-  "phrase": "8 %"
+  "phrase": "unix 2024"
  },
  {
   "id": "n160-92",
   "lang": "fr",
-  "phrase": "100 kg"
+  "phrase": "mode 2026"
  },
  {
   "id": "n160-93",
   "lang": "fr",
-  "phrase": "5 m²"
+  "phrase": "access 2025"
  },
  {
   "id": "n160-94",
   "lang": "fr",
-  "phrase": "tokyo"
+  "phrase": "droits 2024"
  },
  {
   "id": "n160-95",
+  "lang": "fr",
+  "phrase": "permissions 2025"
+ },
+ {
+  "id": "n160-96",
+  "lang": "fr",
+  "phrase": "lettre 2024"
+ },
+ {
+  "id": "n160-97",
+  "lang": "fr",
+  "phrase": "symbole 2025"
+ },
+ {
+  "id": "n160-98",
+  "lang": "en",
+  "phrase": "char 2026"
+ },
+ {
+  "id": "n160-99",
+  "lang": "en",
+  "phrase": "oct 2026"
+ },
+ {
+  "id": "n160-100",
+  "lang": "en",
+  "phrase": "bin 2024"
+ },
+ {
+  "id": "n160-101",
+  "lang": "en",
+  "phrase": "oct 15"
+ },
+ {
+  "id": "n160-102",
+  "lang": "fr",
+  "phrase": "premier 2024"
+ },
+ {
+  "id": "n160-103",
+  "lang": "en",
+  "phrase": "prime 2025"
+ },
+ {
+  "id": "n160-104",
+  "lang": "en",
+  "phrase": "10 * 2 * 3"
+ },
+ {
+  "id": "n160-105",
+  "lang": "en",
+  "phrase": "2 * 3 * 4"
+ },
+ {
+  "id": "n160-106",
+  "lang": "en",
+  "phrase": "5 * 5 * 5"
+ },
+ {
+  "id": "n160-107",
+  "lang": "fr",
+  "phrase": "chmod 4755x"
+ },
+ {
+  "id": "n160-108",
+  "lang": "fr",
+  "phrase": "réveil"
+ },
+ {
+  "id": "n160-109",
+  "lang": "fr",
+  "phrase": "8 %"
+ },
+ {
+  "id": "n160-110",
+  "lang": "fr",
+  "phrase": "100 kg"
+ },
+ {
+  "id": "n160-111",
+  "lang": "fr",
+  "phrase": "5 m²"
+ },
+ {
+  "id": "n160-112",
+  "lang": "fr",
+  "phrase": "tokyo"
+ },
+ {
+  "id": "n160-113",
   "lang": "en",
   "phrase": "tokyo photos"
  },
  {
-  "id": "n160-96",
+  "id": "n160-114",
   "lang": "en",
   "phrase": "new york"
  }
