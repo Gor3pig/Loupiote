@@ -222,6 +222,7 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 | `180 °C en thermostat`, `th 7` | le thermostat du four, dans les deux sens |
 | `prochaine pleine lune`, `lune le 24/12` | la date et la phase |
 
+Les calculs du quotidien ci-dessous se posent avec vos propres mots, en français ou en anglais. Luciole ne répond que s’il comprend toute la phrase : un mot qu’il ne connaît pas laisse la phrase à la recherche normale, donc un fichier de ce nom reste trouvé, et aucun chiffre n’est jamais deviné.
 
 **Cuisine et maison**
 
@@ -246,7 +247,7 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 | `moyenne 12 coef 2 et 15 coef 3` | la moyenne pondérée |
 | `14 sur 20 en pourcentage`, `14 sur 20 sur 10` | la note en %, ou sur une autre échelle |
 | `quelle note coef 2 pour 10 de moyenne avec 8 coef 2 et 11 coef 3` | la note qu’il reste à obtenir |
-| `15 € de l’heure en mensuel`, `3000 € mensuel en annuel` | le taux horaire, mensuel ou annuel (35 h par semaine, sauf indication) |
+| `15 € de l’heure en mensuel`, `15 €/h en mensuel`, `3000 € mensuel en annuel` | le taux horaire, mensuel ou annuel (35 h par semaine, sauf indication) |
 | `congés acquis après 7 mois` | les jours de congés (2,5 par mois) |
 
 **Informatique**
@@ -257,7 +258,7 @@ Luciole comprend les questions posées comme on les dirait, en français ou en a
 | `chmod 755`, `rwxr-xr-x en octal` | les droits, dans les deux sens, expliqués |
 | `timestamp 1700000000`, `timestamp 1er janvier 2030` | la date (UTC et ici), ou l’horodatage |
 | `255 en hexadécimal`, `0xff en décimal` | la conversion entre binaire, octal, décimal et hexadécimal |
-| `cron */5 * * * *`, `cron tous les jours à 22h` | la phrase en clair et la prochaine exécution, ou l’expression |
+| `cron */5 * * * *`, `cron tous les jours à 22h`, `cron toutes les 15 minutes` | la phrase en clair et la prochaine exécution, ou l’expression |
 | `code ascii de A`, `ascii 97` | le code d’un caractère, ou le caractère d’un code |
 
 **Vie quotidienne**

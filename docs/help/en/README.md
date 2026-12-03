@@ -222,6 +222,7 @@ Luciole understands questions typed the way you would ask them, in English or in
 | `180 °C in thermostat`, `th 7` | oven thermostat, both ways |
 | `next full moon`, `moon on Dec 24` | the date and the phase |
 
+The calculations of everyday life below are asked in your own words, in French or in English. Luciole answers only when it understands the whole sentence: a word it does not know leaves the sentence to the normal search, so a file with such a name is still found, and no figure is ever guessed.
 
 **Kitchen and home**
 
@@ -246,7 +247,7 @@ Luciole understands questions typed the way you would ask them, in English or in
 | `weighted average 12 weight 2 and 15 weight 3` | the weighted average |
 | `14 out of 20 in percent`, `14 out of 20 on 10` | the mark in %, or on another scale |
 | `needed grade for average 10 with 8 weight 2 and 11 weight 3, last weight 2` | the mark still to get |
-| `15 an hour monthly`, `3000 monthly yearly salary` | the hourly, monthly or yearly pay (35 h a week unless said) |
+| `15 an hour monthly`, `15 €/h in monthly`, `3000 monthly yearly salary` | the hourly, monthly or yearly pay (35 h a week unless said) |
 | `leave earned after 7 months` | the days of paid leave (2.5 a month) |
 
 **Computing**
@@ -257,7 +258,7 @@ Luciole understands questions typed the way you would ask them, in English or in
 | `chmod 755`, `rwxr-xr-x to octal` | the permissions, both ways, explained |
 | `timestamp 1700000000`, `timestamp 1 january 2030` | the date (UTC and here), or the timestamp |
 | `255 to hex`, `0xff to decimal` | the conversion between binary, octal, decimal and hexadecimal |
-| `cron */5 * * * *`, `cron every day at 10pm` | the sentence and the next run, or the expression |
+| `cron */5 * * * *`, `cron every day at 10pm`, `cron every 15 minutes` | the sentence and the next run, or the expression |
 | `ascii code of A`, `ascii 97` | the code of a character, or the character of a code |
 
 **Daily life**
