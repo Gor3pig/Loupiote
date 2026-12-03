@@ -132,6 +132,38 @@ grep -F '[Loupiote] timer ended: mute' "$LOG" | grep -q '(silent)' || fail "mute
 gsettings set "$SCHEMA" timer-sound true
 echo "ok: the setting turns the sound of a timer off"
 
+# 3c. The screen locks. GNOME turns the extension off for the lock screen and back on at the unlock
+# (what the shell does is switch the session to "unlock-dialog" and back): a timer that rang just
+# before must still be in the notifications, and the one that rings after joins it in the same list.
+waiting() { # waiting: how many sources named Loupiote, and the titles of what they hold
+    shell_eval "(function () { const sources = globalThis.testMain.messageTray.getSources().filter(s => s.title === 'Loupiote'); return sources.length + ':' + sources.flatMap(s => s.notifications.map(n => n.title)).join(';'); })()"
+}
+[ "$(waiting)" = '1:Minuteur terminé' ] || fail "lock: before the lock the notification of the timer is not waiting ($(waiting))"
+DISABLINGS=$(count disabling)
+shell_eval "globalThis.testMain.sessionMode.pushMode('unlock-dialog'); 'ok'" >/dev/null
+wait_count 'disabling' $((DISABLINGS + 1)) 100 || fail "lock: the extension was not turned off for the lock screen"
+[ "$(shell_eval "globalThis.testMain.sessionMode.isLocked")" = true ] || fail "lock: the session is not locked"
+[ "$(waiting)" = '1:Minuteur terminé' ] || fail "lock: the notification of the timer did not stay while the screen is locked ($(waiting))"
+ENABLED=$(count enabled)
+shell_eval "globalThis.testMain.sessionMode.popMode('unlock-dialog'); 'ok'" >/dev/null
+wait_count 'enabled' $((ENABLED + 1)) 100 || fail "lock: the extension was not turned on again at the unlock"
+wait_ext_state "$STATE_ENABLED" || fail "lock: not ENABLED after the unlock (state=$(ext_state))"
+[ "$(waiting)" = '1:Minuteur terminé' ] || fail "lock: the notification of the timer is gone after the unlock ($(waiting))"
+sleep 0.5
+open_launcher
+ask "timer 2 s after"
+CLOSED=$(count closed)
+press Return
+wait_count 'closed' $((CLOSED + 1)) || fail "lock: the launcher did not close"
+wait_count 'timer ended: after' 1 200 || fail "lock: a timer started after the unlock did not ring"
+sleep 0.5
+[ "$(waiting)" = '1:Minuteur terminé;Minuteur terminé' ] || fail "lock: the new notification did not join the waiting one in the same list ($(waiting))"
+# Turned off the usual way, everything goes, the notification kept through the lock included.
+turn_off_and_on
+[ "$(waiting)" = '0:' ] || fail "lock: Loupiote's notifications are still in the shell after the extension was turned off ($(waiting))"
+turn_on
+echo "ok: a lock of the screen keeps the notification of a timer that rang, the next one joins it, and turning the extension off still takes them all"
+
 # 4. The menu of a running timer cancels it.
 open_launcher
 ask "timer 1 h pizza"

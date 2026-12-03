@@ -78,6 +78,18 @@
    "label": "the source of the notifications is not destroyed",
    "old": "    source?.destroy();\n",
    "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "a lock of the screen destroys the notifications that wait",
+   "old": "    if (Main.sessionMode.isLocked)\n        return;\n    const source = notificationSource;",
+   "new": "    const source = notificationSource;"
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the notifications are kept even when the extension is turned off",
+   "old": "    if (Main.sessionMode.isLocked)\n        return;",
+   "new": "    if (true)\n        return;"
   }
  ]
 }
