@@ -73,7 +73,7 @@ Loupiote ignore les majuscules et les accents, et comprend les initiales et les 
 
 Les fichiers et les dossiers viennent de l’index que GNOME tient déjà (le service de recherche de fichiers du bureau, celui de Fichiers et de la recherche des Activités). Loupiote n’indexe rien elle-même.
 
-Sous chaque fichier, vous voyez son dossier, puis quand il a changé et sa taille : `~/Documents · hier · 184 ko`. Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; gardez le pointeur immobile environ une seconde sur la rangée pour voir le chemin complet à côté. La date, la taille et cette infobulle se désactivent dans les préférences.
+Sous chaque fichier, vous voyez son dossier ; à droite de la rangée, en gras, quand il a changé puis, dessous, sa taille (*hier*, *184 ko*). Les fichiers récents sont datés en jours (*hier*, *il y a 3 jours*), puis en semaines, puis par une date. Un dossier n’a qu’une date. Les tailles sont comptées comme le fait Fichiers (1 ko = 1000 octets). Quand le dossier est trop long pour la ligne, son milieu est raccourci pour que la date et la taille restent toujours lisibles ; gardez le pointeur immobile environ une seconde sur la rangée pour voir le chemin complet à côté. La date, la taille et cette infobulle se désactivent dans les préférences.
 
 Si l’index ne connaît pas encore un fichier, il ne peut pas être trouvé. Voir [Questions et réponses](#questions-et-réponses).
 
