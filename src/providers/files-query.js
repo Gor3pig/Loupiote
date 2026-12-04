@@ -5,7 +5,7 @@
 // full-text query, and what the index returns becomes results. Nothing here
 // touches the index, so it is all tested without it.
 
-import {fileInfo} from '../core/file-info.js';
+import {fileInfoParts} from '../core/file-info.js';
 
 const MAX_WORDS = 5;
 const MIN_WORD_LENGTH = 2;
@@ -193,13 +193,14 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
         // Found in its content: the passage is shown under the name, the words found marked.
         const passage = row.snippet === undefined ? null : parseSnippet(row.snippet);
         // A file: its folder, when it changed, its size. Its passage, when found by its content, speaks for itself.
-        const extra = !passage && info ? fileInfo({modified: row.modified, size: row.size, folder}, info) : null;
+        const column = !passage && info ? fileInfoParts({modified: row.modified, size: row.size, folder}, info) : [];
+        const extra = column.length ? column.join(' · ') : null;
         results.push({
             id: row.url,
             title: row.name,
             subtitle: passage ? passage.text : extra ? `${displayFolder(row.url, home)} · ${extra}` : displayFolder(row.url, home),
             // The menu of the file says where it is, without the date and the size of the line.
-            ...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra} : {},
+            ...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra, subtitleColumn: column} : {},
             // A folder alone on the line (no date, no size): it may be shortened too, and told whole in the tip.
             ...!passage && !extra && info ? {subtitlePath: displayFolder(row.url, home)} : {},
             ...passage ? {subtitleRanges: passage.ranges} : {},

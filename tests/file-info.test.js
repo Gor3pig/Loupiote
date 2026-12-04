@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {fileInfo, formatWhen, splitSubtitle} from '../src/core/file-info.js';
+import {fileInfo, fileInfoParts, formatWhen, splitSubtitle} from '../src/core/file-info.js';
 import {rowsToResults} from '../src/providers/files-query.js';
 import {assert, assertEquals, test} from './harness.js';
 import {translator} from './po.js';
@@ -117,4 +117,15 @@ test('a result with no date and no size keeps its folder alone, told whole for t
     assertEquals(full.subtitlePath, undefined, 'the cut line has its own tail');
     const [found] = rowsToResults([{...file, snippet: 'the \u0002roof\u0003 quote'}], {home: '/home/me', info: EN});
     assertEquals(found.subtitlePath, undefined, 'a passage is not a path');
+});
+
+test('the date and the size are also given apart, for the column on the right of the row', () => {
+    const file = {url: 'file:///home/me/Documents/a.odt', name: 'a.odt', rank: 1, modified: new Date(NOW - DAY).toISOString(), size: 184000};
+    const [result] = rowsToResults([file], {home: '/home/me', info: FR});
+    assertEquals(result.subtitleColumn.map(plain), ['hier', '184 ko']);
+    const [folder] = rowsToResults([{...file, folder: true}], {home: '/home/me', info: FR});
+    assertEquals(folder.subtitleColumn.map(plain), ['hier'], 'a folder has a date only');
+    const [bare] = rowsToResults([{...file, modified: undefined, size: undefined}], {home: '/home/me', info: FR});
+    assertEquals(bare.subtitleColumn, undefined);
+    assertEquals(fileInfoParts({}, FR), []);
 });

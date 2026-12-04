@@ -21,6 +21,8 @@
 .loupiote-panel .loupiote-row-match { color: #8f4de3; }
 .loupiote-panel .loupiote-row-subtitle-match { color: #8f4de3; }
 .loupiote-panel .loupiote-row-subtitle { color: #4a5b8b; }
+.loupiote-panel .loupiote-row-date { color: #3253a5; }
+.loupiote-panel .loupiote-row-size { color: #4a5b8b; }
 .loupiote-panel .loupiote-tile-name { color: #4a5b8b; }
 .loupiote-panel .loupiote-row-badge { background-color: rgba(50, 83, 165, 0.12); }
 .loupiote-panel .loupiote-row-badge-on { background-color: rgba(46, 117, 217, 0.3); }

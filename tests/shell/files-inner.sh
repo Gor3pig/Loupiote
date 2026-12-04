@@ -1567,9 +1567,9 @@ if part longpath; then
 fresh_start
 # A folder too long for its row: the middle of the path gives way, the date and the size stay whole,
 # and the whole path comes in a tip when the pointer rests on the row, and goes with the pointer.
-# subtitle_info: "<folder>|<cut or whole>|<date and size>|<cut or whole>" of the first row with such a line.
+# subtitle_info: "<folder>|<cut or whole>| · <date> · <size>|<cut or whole>" of the first row with such a line (the date and size are in the column on its right).
 subtitle_info() {
-    shell_eval "(function() { let out = ''; (function w(a) { if (out) return; if ((a.style_class || '') === 'loupiote-row-subtitle-line' && a.mapped) { const [h, t] = a.get_children(); out = [h.text, h.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', t.text, t.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', h.clutter_text.ellipsize, t.clutter_text.ellipsize].join('|'); return; } a.get_children().forEach(w); })(global.stage); return out; })()"
+    shell_eval "(function() { let line = null, column = null; (function w(a) { if (!a.mapped) return; const c = a.style_class || ''; if (!line && c === 'loupiote-row-subtitle-line') line = a; if (!column && c.includes('loupiote-row-column')) column = a; a.get_children().forEach(w); })(global.stage); if (!line || !column) return ''; const h = line.get_children()[0]; const labels = column.get_children(); const cut = labels.some(l => l.clutter_text.get_layout().is_ellipsized()); return [h.text, h.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', ' · ' + labels.map(l => l.text).join(' · '), cut ? 'cut' : 'whole', h.clutter_text.ellipsize, labels[0].clutter_text.ellipsize].join('|'); })()"
 }
 # tip_text: what the tip says, 'hidden' when it is not shown, 'none' when it was never made.
 tip_text() {

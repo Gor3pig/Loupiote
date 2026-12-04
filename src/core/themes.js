@@ -242,6 +242,8 @@ export function themeStylesheet(colors) {
         inPanel('.loupiote-row-match', `color: ${colors.match};`),
         inPanel('.loupiote-row-subtitle-match', `color: ${colors.match};`),
         inPanel('.loupiote-row-subtitle', `color: ${colors.muted};`),
+        inPanel('.loupiote-row-date', `color: ${colors.text};`),
+        inPanel('.loupiote-row-size', `color: ${colors.muted};`),
         inPanel('.loupiote-tile-name', `color: ${colors.muted};`),
         // The state of a quick setting: the accent when on, a faint tint of the text when off.
         inPanel('.loupiote-row-badge', `background-color: ${rgba(colors.text, 0.12)};`),

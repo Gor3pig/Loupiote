@@ -172,6 +172,28 @@
     color: #5e5c64;
 }
 
+/* The date (bold) and the size under it, on the right of a file's row. */
+.loupiote-row-column {
+    min-width: 84px;
+    spacing: 0;
+    margin-left: 10px;
+}
+
+.loupiote-row-date {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1f1f23;
+    text-align: right;
+    font-feature-settings: "tnum";
+}
+
+.loupiote-row-size {
+    font-size: 11.5px;
+    color: #5e5c64;
+    text-align: right;
+    font-feature-settings: "tnum";
+}
+
 /* The whole path of a row, shown when the pointer rests on its shortened folder: a small dark
    label as GNOME's own tips, the same on a light and on a dark window. */
 .loupiote-tip {

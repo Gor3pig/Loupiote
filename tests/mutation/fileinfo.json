@@ -123,8 +123,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "the date is said though not asked",
-   "old": "const extra = !passage && info ? fileInfo(",
-   "new": "const extra = !passage ? fileInfo("
+   "old": "const column = !passage && info ? fileInfoParts(",
+   "new": "const column = !passage ? fileInfoParts("
   },
   {
    "file": "src/providers/files-query.js",
@@ -135,13 +135,19 @@
   {
    "file": "src/providers/files-query.js",
    "label": "the menu says the date under the file",
-   "old": "...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra} : {},",
+   "old": "...extra ? {menuSubtitle: displayFolder(row.url, home), subtitleTail: extra, subtitleColumn: column} : {},",
    "new": ""
   },
   {
    "file": "src/providers/files-query.js",
    "label": "the line tells its tail",
-   "old": ", subtitleTail: extra",
+   "old": ", subtitleTail: extra, subtitleColumn: column",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "the column on the right is not given",
+   "old": ", subtitleColumn: column",
    "new": ""
   },
   {

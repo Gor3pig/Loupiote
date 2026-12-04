@@ -294,6 +294,7 @@ export class ResultsView {
         }
 
         let tipFor = null;
+        let sideColumn = null;
         const text = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
@@ -318,11 +319,23 @@ export class ResultsView {
                 const line = new St.BoxLayout({style_class: 'loupiote-row-subtitle-line'});
                 const head = new St.Label({text: parts.head, style_class: 'loupiote-row-subtitle'});
                 head.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
-                const tail = new St.Label({text: parts.tail, style_class: 'loupiote-row-subtitle'});
-                tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
                 line.add_child(head);
-                line.add_child(tail);
                 text.add_child(line);
+                if (Array.isArray(result.subtitleColumn) && result.subtitleColumn.length > 0) {
+                    // The date (bold) and the size under it, on the right: never shortened.
+                    sideColumn = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'loupiote-row-column', y_align: Clutter.ActorAlign.CENTER});
+                    ['loupiote-row-date', 'loupiote-row-size'].forEach((styleClass, index) => {
+                        if (typeof result.subtitleColumn[index] !== 'string')
+                            return;
+                        const label = new St.Label({text: result.subtitleColumn[index], style_class: styleClass, x_align: Clutter.ActorAlign.END});
+                        label.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                        sideColumn.add_child(label);
+                    });
+                } else {
+                    const tail = new St.Label({text: parts.tail, style_class: 'loupiote-row-subtitle'});
+                    tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+                    line.add_child(tail);
+                }
                 tipFor = {head, path: parts.head};
             } else {
                 const line = new St.Label({
@@ -345,6 +358,8 @@ export class ResultsView {
                 : {icon_name: typeof result.icon === 'string' ? result.icon : FALLBACK_ICON}),
         }));
         content.add_child(text);
+        if (sideColumn)
+            content.add_child(sideColumn);
         // A state shown on the right (a quick setting: on or off).
         if (typeof result.badge?.text === 'string' && result.badge.text !== '') {
             content.add_child(new St.Label({

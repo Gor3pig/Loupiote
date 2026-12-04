@@ -41,7 +41,7 @@ export function formatWhen(modified, {now, zone, locale}) {
  * @param {{modified?: string, size?: number | null, folder?: boolean}} row
  * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string, date?: boolean, size?: boolean}} context - date and size: false leaves that one out
  */
-export function fileInfo(row, {now, zone, locale, gettext, date = true, size = true}) {
+export function fileInfoParts(row, {now, zone, locale, gettext, date = true, size = true}) {
     const parts = [];
     const when = date && row.modified ? formatWhen(row.modified, {now, zone, locale}) : null;
     if (when)
@@ -50,6 +50,12 @@ export function fileInfo(row, {now, zone, locale, gettext, date = true, size = t
         const symbols = {B: gettext('B'), kB: gettext('kB'), MB: gettext('MB'), GB: gettext('GB'), TB: gettext('TB')};
         parts.push(formatBytes(row.size, locale, symbols));
     }
+    return parts;
+}
+
+/** The same, as one text: "yesterday · 184 kB" (null when there is nothing to say). */
+export function fileInfo(row, context) {
+    const parts = fileInfoParts(row, context);
     return parts.length ? parts.join(' · ') : null;
 }
 
