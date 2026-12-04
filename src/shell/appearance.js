@@ -48,6 +48,21 @@ const RoundedBlur = GObject.registerClass(class LoupioteRoundedBlur extends Shel
     _shown = -1;
     _failed = false;
 
+    // The shell's blur copies the whole rectangle of its actor from the screen as it is. When the shell
+    // draws only part of the screen (a clipped redraw), the rest of that rectangle still holds the
+    // previous image, window tint and text included, and the blur of it is drawn into the part that
+    // changed: a square frame around a menu, ghosts on rows. Having the actor drawn entire before every
+    // update gives the blur a fresh screen to copy.
+    vfunc_set_actor(actor) {
+        if (this._update !== undefined) {
+            global.stage.disconnect(this._update);
+            this._update = undefined;
+        }
+        super.vfunc_set_actor(actor);
+        if (actor)
+            this._update = global.stage.connect('before-update', () => actor.queue_redraw());
+    }
+
     /** The picture the blur is drawn into before the screen; null before the first one. */
     get picture() {
         return this._picture;

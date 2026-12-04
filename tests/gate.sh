@@ -103,6 +103,7 @@ timers|sh tests/shell/timer.sh
 fade|sh tests/shell/fade.sh
 blur-scale|sh tests/shell/blurscale.sh
 shadow|sh tests/shell/shadow.sh
+clipped|sh tests/shell/clipped.sh
 LIST
     # xargs runs three at a time and reports a failure of any of them.
     status=0
@@ -148,8 +149,9 @@ if [ -n "${GATE_PUSH:-}${GATE_FULL:-}" ]; then
     step "shell: blur fade" sh tests/shell/fade.sh
     step "shell: blur scale" sh tests/shell/blurscale.sh
     step "shell: shadow" sh tests/shell/shadow.sh
+    step "shell: clipped redraws" sh tests/shell/clipped.sh
 else
-    step "shell: the 12 tests, 3 at a time" shell_tests_together
+    step "shell: the 13 tests, 3 at a time" shell_tests_together
 fi
 if [ -n "${GATE_SOAK:-}" ]; then
     step "shell: endurance" sh tests/shell/soak.sh 6000 1

@@ -42,7 +42,8 @@ really draws (`tests/shell/grab-frames.js`, from its `after-paint` signal), not 
 - `fade.sh`: the pattern behind the window keeps showing through while it is faint (the blur fades
   in with it). `blurscale.sh`: the blur is as wide, in layout pixels, at scales 1, 1.25 and 2.
   `shadow.sh`: over white, a see-through window shows its colour at its opacity, so its shadow stays
-  outside it.
+  outside it. `clipped.sh`: the blur is the same whether the shell draws only what changed or the whole
+  screen (around a context menu, under the highlighted row).
 
 ## Mutation checks
 

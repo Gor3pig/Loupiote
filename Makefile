@@ -21,7 +21,7 @@ PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 POT     := $(SRC)/po/loupiote.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
-.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer shell-test-fade shell-test-scale shell-test-shadow capture clean
+.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer shell-test-fade shell-test-scale shell-test-shadow shell-test-clipped capture clean
 
 help:
 	@echo "make check       lint + unit tests"
@@ -51,6 +51,7 @@ help:
 	@echo "make shell-test-fade  the blur fades in and out with the window (frames of a slowed-down opening)"
 	@echo "make shell-test-scale  the blur is as wide at scales 1, 1.25 and 2"
 	@echo "make shell-test-shadow  the shadow of a see-through window stays outside it"
+	@echo "make shell-test-clipped  the blur does not depend on how much of the screen is drawn"
 	@echo "make capture     PNG screenshots of the launcher, light and dark, in _local/captures"
 
 check: lint test
@@ -145,6 +146,9 @@ shell-test-scale: schemas
 
 shell-test-shadow: schemas
 	sh tests/shell/shadow.sh
+
+shell-test-clipped: schemas
+	sh tests/shell/clipped.sh
 
 capture: schemas
 	sh tests/shell/capture.sh _local/captures/launcher-light.png light open

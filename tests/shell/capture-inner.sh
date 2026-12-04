@@ -132,6 +132,8 @@ if [ -n "${CAPTURE_FRAMES:-}" ]; then
     shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}" >/dev/null
     shell_eval "globalThis.grab = {directory: '$CAPTURE_FRAMES', rect: [$(echo "249 100 782 ${CAPTURE_FRAMES_HEIGHT:-300}" | awk -v s="${CAPTURE_SCALE:-1}" '{ printf "%d, %d, %d, %d", $1 * s, $2 * s, $3 * s, $4 * s }')], every: ${CAPTURE_FRAMES_EVERY:-12}}" >/dev/null
     shell_eval "(function() { const [, bytes] = imports.gi.GLib.file_get_contents('$(dirname "$0")/grab-frames.js'); return (0, eval)(new TextDecoder().decode(bytes)); })()" | grep -q grabbing || fail "the frame grabber did not start"
+    # CAPTURE_PRE_EVAL=<javascript>: run in the shell before the window is opened (to set a debug flag, for instance).
+    [ -z "${CAPTURE_PRE_EVAL:-}" ] || shell_eval "$CAPTURE_PRE_EVAL" >/dev/null
     if [ "${CAPTURE_FRAMES_MENU:-0}" = 1 ]; then
         # CAPTURE_FRAMES_MENU=1: the frames of the menu of actions opening instead (Ctrl+K on the first result
         # of the query), the window being opened and the results shown at the normal speed before.
@@ -143,6 +145,26 @@ if [ -n "${CAPTURE_FRAMES:-}" ]; then
         shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}; globalThis.grab.every = ${CAPTURE_FRAMES_EVERY:-12}; 'ok'" >/dev/null
         chord Control_L+k
         sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    elif [ "${CAPTURE_FRAMES_NAV:-0}" = 1 ]; then
+        # CAPTURE_FRAMES_NAV=1: the query is typed, then the Down arrow pressed CAPTURE_FRAMES_NAV_STEPS times (6): each
+        # step moves the highlighted row, which the shell redraws on its own. After each step one more frame is forced
+        # (the whole screen drawn again); nav.txt gives the number of the last natural frame of each step, the forced
+        # one follows it. Every frame is kept (CAPTURE_FRAMES_EVERY=1).
+        shell_eval "globalThis.grab.every = 1; 'ok'" >/dev/null
+        combo
+        i=0; until grep -q '\[Loupiote\] opened' "$LOG"; do i=$((i + 1)); [ "$i" -gt 100 ] && fail "the launcher did not open"; sleep 0.05; done
+        typed "${QUERY:-a}"
+        sleep 2
+        : >"$CAPTURE_FRAMES/nav.txt"
+        n=0
+        while [ "$n" -lt "${CAPTURE_FRAMES_NAV_STEPS:-6}" ]; do
+            press Down
+            sleep 0.6
+            shell_eval "globalThis.grab.frame" >>"$CAPTURE_FRAMES/nav.txt"
+            shell_eval "globalThis.grab.next = true; global.stage.queue_redraw(); 'ok'" >/dev/null
+            sleep 0.5
+            n=$((n + 1))
+        done
     elif [ "${CAPTURE_FRAMES_TYPE:-0}" = 1 ]; then
         # CAPTURE_FRAMES_TYPE=1: the frames of the window growing as the first results come in (the query is typed
         # once the window is open, at the slowed-down speed).
