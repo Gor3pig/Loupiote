@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:55+0100\n"
+"POT-Creation-Date: 2026-12-04 16:30+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -446,7 +446,7 @@ msgstr "Choose"
 msgid "Enter"
 msgstr "Enter"
 
-#: src/core/help-bar.js
+#: src/core/help-bar.js src/core/session.js
 msgid "Copy"
 msgstr "Copy"
 
