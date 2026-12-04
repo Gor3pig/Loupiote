@@ -8,6 +8,6 @@
   ],
   "gettext-domain": "loupiote",
   "settings-schema": "org.gnome.shell.extensions.loupiote",
-  "version-name": "1.7.2",
+  "version-name": "1.7.3",
   "url": "https://github.com/Gor3pig/Loupiote"
 }
