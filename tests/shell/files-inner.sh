@@ -1713,6 +1713,42 @@ gsettings reset $LOU show-file-size
 gsettings reset $LOU show-file-date
 fi
 
+if part menuheading; then
+fresh_start
+# The heading of the menu of a file: a long folder gives way at its START (the folder that holds the
+# file stays in sight) and the menu stays no wider than its heading may be; a short folder is whole.
+# heading_info: "<folder>|<is cut: cut or whole>|<ellipsize mode>|<menu width>"
+heading_info() {
+    shell_eval "(function() { let out = ''; (function f(a) { if (out) return; if ((a.style_class || '').includes('loupiote-context-heading') && a.mapped) { const labels = []; (function g(b) { if (b.clutter_text) labels.push(b); b.get_children().forEach(g); })(a); const where = labels[1]; let menu = a; while (menu && !(menu.style_class || '').includes('loupiote-context-menu')) menu = menu.get_parent(); out = [where.text, where.clutter_text.get_layout().is_ellipsized() ? 'cut' : 'whole', where.clutter_text.ellipsize, Math.round((menu ?? a).get_transformed_size()[0])].join('|'); return; } a.get_children().forEach(f); })(global.stage); return out; })()"
+}
+clear_entry 8
+typed sphinx
+wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "menu heading: the file was not found (last: $(last_results))"
+sleep 0.5
+chord Control_L+k
+wait_menu || fail "menu heading: Ctrl+K did not open the menu"
+sleep 0.3
+INFO=$(heading_info)
+[ "$(echo "$INFO" | cut -d'|' -f2)" = cut ] || fail "menu heading: the long folder is not cut ($INFO)"
+[ "$(echo "$INFO" | cut -d'|' -f3)" = 1 ] || fail "menu heading: the folder is not cut at its start ($INFO)"
+[ "$(echo "$INFO" | cut -d'|' -f4)" -le 420 ] || fail "menu heading: the menu is too wide ($INFO)"
+echo "ok: the long folder of the menu is cut at its start, the menu stays narrow ($INFO)"
+press Escape
+sleep 0.4
+clear_entry 8
+typed "quokka annuel"
+wait_last 'results: ' || fail "menu heading: the short folder file was not found"
+sleep 0.5
+chord Control_L+k
+wait_menu || fail "menu heading: Ctrl+K did not open the menu of the short folder"
+sleep 0.3
+INFO=$(heading_info)
+[ "$(echo "$INFO" | cut -d'|' -f2)" = whole ] || fail "menu heading: a short folder is cut ($INFO)"
+echo "ok: a short folder of the menu is shown whole ($INFO)"
+press Escape
+sleep 0.3
+fi
+
 # Opening a file is covered by the unit tests, with an injected opener: the files here do not exist.
 fresh_start
 typed quok

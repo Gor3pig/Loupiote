@@ -3,6 +3,7 @@
 
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -11,6 +12,9 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {menuAnchor} from '../core/layout.js';
 import {MENU_HINT_CLASS, THEMED_MENU_CLASS} from '../core/themes.js';
 import {setBackgroundBlur, setBackgroundOpacity} from './appearance.js';
+
+// The widest the heading of the menu (a name, a folder) may be, in pixels.
+const HEADING_MAX_WIDTH = 380;
 
 // Closed menus waiting for the stage to be updated before they are destroyed, with the handler that
 // will do it.
@@ -139,10 +143,17 @@ export class ContextMenu {
         const heading = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
         heading.add_style_class_name('loupiote-context-heading');
         heading.remove_style_pseudo_class('insensitive');
-        const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
-        text.add_child(new St.Label({text: title, style: 'font-weight: bold;'}));
-        if (subtitle)
-            text.add_child(this.#muted(new St.Label({text: subtitle, style: 'font-size: smaller;'})));
+        // A long name or folder gives way (the name at its end, the folder at its start, so the folder
+        // that holds the file stays in sight) instead of making the menu as wide as itself.
+        const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style: `max-width: ${HEADING_MAX_WIDTH}px;`});
+        const name = new St.Label({text: title, style: 'font-weight: bold;'});
+        name.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        text.add_child(name);
+        if (subtitle) {
+            const where = this.#muted(new St.Label({text: subtitle, style: 'font-size: smaller;'}));
+            where.clutter_text.ellipsize = Pango.EllipsizeMode.START;
+            text.add_child(where);
+        }
         heading.add_child(text);
         return heading;
     }

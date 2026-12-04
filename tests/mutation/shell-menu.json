@@ -784,8 +784,8 @@
   {
    "file": "src/shell/context-menu.js",
    "label": "the heading does not say where the result is",
-   "old": "        if (subtitle)\n            text.add_child(",
-   "new": "        if (false)\n            text.add_child(",
+   "old": "        if (subtitle) {\n            const where",
+   "new": "        if (false) {\n            const where",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -1603,6 +1603,30 @@
    "command": [
     "env",
     "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the folder in the menu heading is not cut at its start",
+   "old": "where.clutter_text.ellipsize = Pango.EllipsizeMode.START;",
+   "new": "where.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;",
+   "command": [
+    "env",
+    "FILES_PARTS=menuheading",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/context-menu.js",
+   "label": "the menu heading has no width limit",
+   "old": "style: `max-width: ${HEADING_MAX_WIDTH}px;`",
+   "new": "style: ''",
+   "command": [
+    "env",
+    "FILES_PARTS=menuheading",
     "sh",
     "tests/shell/files.sh"
    ]
