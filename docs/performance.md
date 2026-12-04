@@ -93,6 +93,25 @@ rounded outline goes to the screen. On the development computer, with both the
 window and its menu blurred, a frame took 13.1 to 13.6 ms against 13.4 ms before:
 no difference that can be measured.
 
+The blur's radius is counted in the pixels of the screen (the shell blurs in those), so it is as
+wide on a scaled screen as on an unscaled one. That makes the blur cost more on a scaled screen,
+as it should: the same blur spreads over four times the pixels at 200 %. Measured the same way as
+above, on a 2560 x 1440 screen, the time of a frame at 70 % opacity:
+
+| Scale | No blur | Light | Medium | Strong |
+|---|---|---|---|---|
+| 100 % | 16 ms (the frame rate's limit) | | | 15.6 ms |
+| 200 % | 16 ms | 27 ms | 37 ms | 45 ms |
+
+(before the radius followed the scale, at 200 %: 18 ms light, 28 ms strong). Only a computer
+without a graphics card and with a scaled screen reaches those figures; the lock screen's blur
+is scaled the same way. At 100 % nothing changed (1920 x 1080, strong: 29 ms for the first frame,
+then 14 to 15 ms, as before).
+
+The blur fades in and out with the window instead of showing at full strength on the first frame,
+and the shadow of a see-through window is drawn by a small shader outside its outline (a Gaussian
+in closed form: no picture to blur, no measurable cost).
+
 ## Text in files
 
 Since 1.3.0 a search of three letters or more also asks the index for the documents whose

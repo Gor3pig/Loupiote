@@ -24,6 +24,26 @@ what the machine has installed, and the labels are read in French on any machine
 launcher in such a shell, with made-up files (`CAPTURE_INDEX=1`); `CAPTURE_CROP=1` keeps only the
 window and a margin around it.
 
+### Looking at the rendering
+
+A screenshot is not always what the screen shows: the shell's background blur takes the screen's
+scale to be 1 when it is painted for a screenshot or a screen cast, so on a scaled screen the
+blur of such a capture samples the wrong place. The tests therefore read the frames the shell
+really draws (`tests/shell/grab-frames.js`, from its `after-paint` signal), not screenshots:
+
+- `CAPTURE_FRAMES=<folder>` saves the frames of the window opening and closing, animations slowed
+  down (`CAPTURE_SLOW`, 40 by default), with the opacity of the window at each one in `frames.txt`;
+  `CAPTURE_FRAMES_MENU=1` records the menu of actions opening instead, `CAPTURE_FRAMES_TYPE=1` the
+  window growing as results come in.
+- `CAPTURE_SCALE=<scale>` gives the test monitor a scale (2, 1.25...) with a larger
+  `TEST_MONITOR`; `CAPTURE_BARS=1|edge` puts a test card (thin bars, or one sharp black and white
+  edge) behind the window; `CAPTURE_TIMES=<file>` records when each frame of repeated openings was
+  drawn.
+- `fade.sh`: the pattern behind the window keeps showing through while it is faint (the blur fades
+  in with it). `blurscale.sh`: the blur is as wide, in layout pixels, at scales 1, 1.25 and 2.
+  `shadow.sh`: over white, a see-through window shows its colour at its opacity, so its shadow stays
+  outside it.
+
 ## Mutation checks
 
 `tests/mutation/*.json` list small, deliberate breakages of the code. Each one must make a test
