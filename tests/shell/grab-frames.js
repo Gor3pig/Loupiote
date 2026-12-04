@@ -11,7 +11,8 @@
 // not drawn yet leaves it (see fade.sh). The strip is found once the panel is shown; 'na'
 // before. Then the width, in screen pixels, of the transition from 10 % to 90 % of the step that a
 // black and white test card (CAPTURE_BARS=edge) has behind the panel, measured along a row of its
-// bottom padding: how far the blur spreads. Last, the scale of the monitor.
+// bottom padding: how far the blur spreads. Then the scale of the monitor, and the opacity of the
+// menu of actions (-1 when there is none).
 // Setting globalThis.grab.next = true keeps the next frame whatever its number. globalThis.grab.stop() ends it.
 (function () {
     const {Cogl, Gio, GLib, GdkPixbuf, Shell} = imports.gi;
@@ -37,6 +38,7 @@
             return;
         state.next = false;
         const overlay = find(global.stage, 'loupiote-overlay');
+        const menuActor = find(global.stage, 'loupiote-context-menu');
         const panel = overlay ? find(overlay, 'loupiote-panel') : null;
         if (!state.strip && panel && overlay.mapped) {
             const [panelX, panelY] = panel.get_transformed_position();
@@ -44,7 +46,7 @@
             state.strip = [Math.round((panelX + 3) * scale), Math.round((panelY + 20) * scale), Math.round(8 * scale), Math.round(40 * scale)];
             state.row = [Math.round((panelX + 8) * scale), Math.round((panelY + panel.height - 8) * scale), Math.round((panel.width - 16) * scale)];
         }
-        const entry = {line: `${state.frame} ${overlay && overlay.mapped ? overlay.opacity : -1} ${panel ? panel.translation_y.toFixed(2) : 'none'}`, deviation: 'na', edge: 'na', scale: view.get_scale()};
+        const entry = {line: `${state.frame} ${overlay && overlay.mapped ? overlay.opacity : -1} ${panel ? panel.translation_y.toFixed(2) : 'none'}`, deviation: 'na', edge: 'na', scale: view.get_scale(), menu: menuActor ? menuActor.get_paint_opacity() : -1};
         const strip = state.strip;
         const row = state.row;
         const number = String(state.saved++).padStart(4, '0');
@@ -94,7 +96,7 @@
     });
     state.stop = () => {
         global.stage.disconnect(id);
-        GLib.file_set_contents(`${state.directory}/frames.txt`, `${state.notes.map((n, i) => `${String(i).padStart(4, '0')} ${n.line} ${n.deviation} ${n.edge} ${n.scale}`).join('\n')}\n`);
+        GLib.file_set_contents(`${state.directory}/frames.txt`, `${state.notes.map((n, i) => `${String(i).padStart(4, '0')} ${n.line} ${n.deviation} ${n.edge} ${n.scale} ${n.menu}`).join('\n')}\n`);
         return `${state.saved} of ${state.frame} paints`;
     };
     return 'grabbing';

@@ -9,6 +9,12 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
+// It changes the display configuration of whichever session it reaches: only the test shell's.
+if (GLib.getenv('LOUPIOTE_TEST_SHELL') !== '1') {
+    printerr('set-scale: refused outside the test shell (capture-inner.sh sets LOUPIOTE_TEST_SHELL=1)');
+    imports.system.exit(2);
+}
+
 const scale = Number(ARGV[0]);
 if (!(scale > 0)) {
     printerr('usage: set-scale.js <scale>');

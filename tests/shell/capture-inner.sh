@@ -16,7 +16,13 @@ UUID=loupiote@gor3pig.github.io
 start_shell "$LOG_FILE"
 wait_for_extension
 if [ -n "${CAPTURE_SCALE:-}" ]; then
-    gjs -m "$(dirname "$0")/set-scale.js" "$CAPTURE_SCALE" >"$LOG_FILE.scale" 2>&1 || fail "could not set the scale: $(cat "$LOG_FILE.scale")"
+    # The monitor may not be configured yet when the extension is: tried again for a few seconds.
+    n=0
+    until LOUPIOTE_TEST_SHELL=1 gjs -m "$(dirname "$0")/set-scale.js" "$CAPTURE_SCALE" >"$LOG_FILE.scale" 2>&1; do
+        n=$((n + 1))
+        [ "$n" -gt 20 ] && fail "could not set the scale: $(grep -v DEBUG "$LOG_FILE.scale" | tail -n 3)"
+        sleep 0.5
+    done
     sleep 1
 fi
 
@@ -86,6 +92,13 @@ if [ -n "$PAGE" ]; then
     fi
 fi
 
+# CAPTURE_BARS=1: thin black and white bars behind the window, a test card that nothing in the desktop gets in the way of.
+if [ "${CAPTURE_BARS:-0}" = 1 ]; then
+    shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720}); for (let i = 0; i < 256; i++) { const c = i % 2 ? 60 : 200; card.add_child(new Clutter.Actor({x: i * 5, y: 0, width: 5, height: 720, background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255})})); } global.window_group.add_child(card); return 'ok'; })()" >/dev/null
+elif [ "${CAPTURE_BARS:-0}" = edge ]; then
+    # CAPTURE_BARS=edge: one sharp edge instead, black on the left and white on the right, in the middle of the window.
+    shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720, background_color: new Cogl.Color({red: 0, green: 0, blue: 0, alpha: 255})}); card.add_child(new Clutter.Actor({x: 640, y: 0, width: 640, height: 720, background_color: new Cogl.Color({red: 255, green: 255, blue: 255, alpha: 255})})); global.window_group.add_child(card); return 'ok'; })()" >/dev/null
+fi
 # CAPTURE_FRAMES=<directory>: instead of one capture, saves the pictures the shell draws while the window
 # opens and then closes (see grab-frames.js; frames.txt says the opacity at each). CAPTURE_SLOW=<factor> slows every
 # animation down by that factor, so that a few pictures show each phase (40 by default);
@@ -96,17 +109,26 @@ if [ -n "${CAPTURE_FRAMES:-}" ]; then
     # The headless shell has animations off (nothing tells it otherwise): turned on here, as in race-inner.sh.
     shell_eval "(function() { globalThis.testSettings = imports.gi.St.Settings.get(); Object.defineProperty(globalThis.testSettings, 'enable_animations', {get: () => true, configurable: true}); return 'ok'; })()" >/dev/null
     shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}" >/dev/null
-    shell_eval "globalThis.grab = {directory: '$CAPTURE_FRAMES', rect: [$(echo '249 100 782 300' | awk -v s="${CAPTURE_SCALE:-1}" '{ printf "%d, %d, %d, %d", $1 * s, $2 * s, $3 * s, $4 * s }')], every: ${CAPTURE_FRAMES_EVERY:-12}}" >/dev/null
-    # CAPTURE_BARS=1: thin black and white bars behind the window, a test card that nothing in the desktop gets in the way of.
-    if [ "${CAPTURE_BARS:-0}" = 1 ]; then
-        shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720}); for (let i = 0; i < 256; i++) { const c = i % 2 ? 60 : 200; card.add_child(new Clutter.Actor({x: i * 5, y: 0, width: 5, height: 720, background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255})})); } global.window_group.add_child(card); return 'ok'; })()" >/dev/null
-    elif [ "${CAPTURE_BARS:-0}" = edge ]; then
-        # CAPTURE_BARS=edge: one sharp edge instead, black on the left and white on the right, in the middle of the window.
-        shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720, background_color: new Cogl.Color({red: 0, green: 0, blue: 0, alpha: 255})}); card.add_child(new Clutter.Actor({x: 640, y: 0, width: 640, height: 720, background_color: new Cogl.Color({red: 255, green: 255, blue: 255, alpha: 255})})); global.window_group.add_child(card); return 'ok'; })()" >/dev/null
-    fi
+    shell_eval "globalThis.grab = {directory: '$CAPTURE_FRAMES', rect: [$(echo "249 100 782 ${CAPTURE_FRAMES_HEIGHT:-300}" | awk -v s="${CAPTURE_SCALE:-1}" '{ printf "%d, %d, %d, %d", $1 * s, $2 * s, $3 * s, $4 * s }')], every: ${CAPTURE_FRAMES_EVERY:-12}}" >/dev/null
     shell_eval "(function() { const [, bytes] = imports.gi.GLib.file_get_contents('$(dirname "$0")/grab-frames.js'); return (0, eval)(new TextDecoder().decode(bytes)); })()" | grep -q grabbing || fail "the frame grabber did not start"
-    combo
-    sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    if [ "${CAPTURE_FRAMES_MENU:-0}" = 1 ]; then
+        # CAPTURE_FRAMES_MENU=1: the frames of the menu of actions opening instead (Ctrl+K on the first result
+        # of the query), the window being opened and the results shown at the normal speed before.
+        shell_eval "globalThis.grab.every = 1000000; globalThis.grab.slow = ${CAPTURE_SLOW:-40}; imports.gi.St.Settings.get().slow_down_factor = 1; 'ok'" >/dev/null
+        combo
+        i=0; until grep -q '\[Loupiote\] opened' "$LOG"; do i=$((i + 1)); [ "$i" -gt 100 ] && fail "the launcher did not open"; sleep 0.05; done
+        typed "${QUERY:-a}"
+        sleep 2
+        shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}; globalThis.grab.every = ${CAPTURE_FRAMES_EVERY:-12}; 'ok'" >/dev/null
+        chord Control_L+k
+        sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    else
+        combo
+        sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    fi
+    # One more frame, the window fully shown.
+    shell_eval "globalThis.grab.next = true; global.stage.queue_redraw(); 'ok'" >/dev/null
+    sleep 1
     escape
     sleep "${CAPTURE_FRAMES_CLOSE:-6}"
     # One more frame, the window gone: the desktop alone.
