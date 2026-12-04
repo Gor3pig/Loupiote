@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:30+0100\n"
+"POT-Creation-Date: 2026-12-04 18:48+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1010,8 +1010,8 @@ msgid "After “:”, for example “:heart”"
 msgstr "Après « : », par exemple « :coeur »"
 
 #: src/prefs.js
-msgid "Loupiote icon: a firefly glowing in a jar"
-msgstr "Icône de Loupiote : un insecte lumineux dans un bocal"
+msgid "Loupiote icon: a magnifying glass with a spark"
+msgstr "Icône de Loupiote : une loupe avec une étincelle"
 
 #: src/prefs.js
 msgid "A search launcher for GNOME"

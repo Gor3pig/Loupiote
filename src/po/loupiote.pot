@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:30+0100\n"
+"POT-Creation-Date: 2026-12-04 18:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1003,7 +1003,7 @@ msgid "After “:”, for example “:heart”"
 msgstr ""
 
 #: src/prefs.js
-msgid "Loupiote icon: a firefly glowing in a jar"
+msgid "Loupiote icon: a magnifying glass with a spark"
 msgstr ""
 
 #: src/prefs.js

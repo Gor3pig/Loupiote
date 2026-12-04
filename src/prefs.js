@@ -206,7 +206,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             picture.set_size_request(96, 96);
             picture.set_halign(Gtk.Align.CENTER);
             picture.set_accessible_role?.(Gtk.AccessibleRole.IMG);
-            picture.set_alternative_text(_('Loupiote icon: a firefly glowing in a jar'));
+            picture.set_alternative_text(_('Loupiote icon: a magnifying glass with a spark'));
             box.append(picture);
         }
         box.append(new Gtk.Label({label: 'Loupiote', css_classes: ['title-1']}));

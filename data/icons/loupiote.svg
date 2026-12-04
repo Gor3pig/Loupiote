@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Loupiote</title>
+  <defs>
+    <!-- Socle : bleu nuit -->
+    <linearGradient id="slabTop" x1="0" y1="8" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d4bb0"/>
+      <stop offset="1" stop-color="#1e2466"/>
+    </linearGradient>
+    <linearGradient id="slabSide" x1="0" y1="100" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#171b4d"/>
+      <stop offset="1" stop-color="#10133a"/>
+    </linearGradient>
+    <!-- Halo lumineux autour de la loupe -->
+    <radialGradient id="halo" cx="56" cy="54" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0.6" stop-color="#ffcf3f" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffd84a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Lentille : lumière chaude -->
+    <radialGradient id="lens" cx="56" cy="54" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="0.3" stop-color="#fde68a"/>
+      <stop offset="0.65" stop-color="#f6b51e"/>
+      <stop offset="1" stop-color="#c46a0c"/>
+    </radialGradient>
+    <!-- Monture métal -->
+    <linearGradient id="ring" x1="30" y1="26" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#deddda"/>
+      <stop offset="1" stop-color="#9a9996"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="-8" y1="0" x2="8" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c0bfbc"/>
+      <stop offset="0.45" stop-color="#f6f5f4"/>
+      <stop offset="1" stop-color="#77767b"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="-7" y1="0" x2="7" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d3846"/>
+      <stop offset="0.4" stop-color="#5e5c64"/>
+      <stop offset="1" stop-color="#241f31"/>
+    </linearGradient>
+    <clipPath id="slabClip">
+      <rect x="8" y="8" width="112" height="104" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Socle (épaisseur + face) -->
+  <rect x="8" y="16" width="112" height="104" rx="24" fill="url(#slabSide)"/>
+  <rect x="8" y="8" width="112" height="104" rx="24" fill="url(#slabTop)"/>
+  <rect x="8.5" y="8.5" width="111" height="103" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+
+  <g clip-path="url(#slabClip)">
+    <!-- Étoiles discrètes -->
+    <g fill="#ffffff">
+      <circle cx="100" cy="24" r="1.4" opacity="0.75"/>
+      <circle cx="108" cy="40" r="0.9" opacity="0.5"/>
+      <circle cx="22" cy="96" r="1.1" opacity="0.5"/>
+      <circle cx="90" cy="16" r="0.8" opacity="0.45"/>
+      <circle cx="18" cy="22" r="0.9" opacity="0.4"/>
+    </g>
+    <!-- Halo -->
+    <circle cx="56" cy="54" r="50" fill="url(#halo)"/>
+  </g>
+
+  <!-- Manche (ombre portée puis manche) -->
+  <g transform="translate(79 77) rotate(-45)">
+    <rect x="-7.5" y="4" width="15" height="34" rx="7.5" fill="#0b0d2a" opacity="0.35" transform="translate(1.5 1.5)"/>
+    <rect x="-7" y="10" width="14" height="30" rx="7" fill="url(#grip)"/>
+    <rect x="-5" y="14" width="3" height="22" rx="1.5" fill="#ffffff" opacity="0.18"/>
+    <rect x="-8" y="0" width="16" height="12" rx="3" fill="url(#collar)"/>
+  </g>
+
+  <!-- Lentille lumineuse -->
+  <circle cx="56" cy="54" r="27" fill="url(#lens)"/>
+  <!-- Étincelle centrale -->
+  <path d="M56 41 Q57.6 52.4 69 54 Q57.6 55.6 56 67 Q54.4 55.6 43 54 Q54.4 52.4 56 41 Z" fill="#ffffff" opacity="0.95"/>
+  <!-- Reflet -->
+  <path d="M38 50 A19 19 0 0 1 52 36" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Monture -->
+  <circle cx="56" cy="54" r="30" fill="none" stroke="url(#ring)" stroke-width="7"/>
+  <circle cx="56" cy="54" r="26.5" fill="none" stroke="#000000" stroke-opacity="0.15" stroke-width="1"/>
+  <circle cx="56" cy="54" r="33.5" fill="none" stroke="#000000" stroke-opacity="0.18" stroke-width="1"/>
+</svg>
