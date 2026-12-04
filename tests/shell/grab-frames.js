@@ -12,7 +12,7 @@
 // before. Then the width, in screen pixels, of the transition from 10 % to 90 % of the step that a
 // black and white test card (CAPTURE_BARS=edge) has behind the panel, measured along a row of its
 // bottom padding: how far the blur spreads. Then the scale of the monitor, and the opacity of the
-// menu of actions (-1 when there is none).
+// menu of actions (-1 when there is none), and the mean of the red along the strip (0-255).
 // Setting globalThis.grab.next = true keeps the next frame whatever its number. globalThis.grab.stop() ends it.
 (function () {
     const {Cogl, Gio, GLib, GdkPixbuf, Shell} = imports.gi;
@@ -46,7 +46,7 @@
             state.strip = [Math.round((panelX + 3) * scale), Math.round((panelY + 20) * scale), Math.round(8 * scale), Math.round(40 * scale)];
             state.row = [Math.round((panelX + 8) * scale), Math.round((panelY + panel.height - 8) * scale), Math.round((panel.width - 16) * scale)];
         }
-        const entry = {line: `${state.frame} ${overlay && overlay.mapped ? overlay.opacity : -1} ${panel ? panel.translation_y.toFixed(2) : 'none'}`, deviation: 'na', edge: 'na', scale: view.get_scale(), menu: menuActor ? menuActor.get_paint_opacity() : -1};
+        const entry = {line: `${state.frame} ${overlay && overlay.mapped ? overlay.opacity : -1} ${panel ? panel.translation_y.toFixed(2) : 'none'}`, deviation: 'na', edge: 'na', scale: view.get_scale(), menu: menuActor ? menuActor.get_paint_opacity() : -1, mean: 'na'};
         const strip = state.strip;
         const row = state.row;
         const number = String(state.saved++).padStart(4, '0');
@@ -68,6 +68,7 @@
                             values.push(pixels[line * picture.get_rowstride() + column * picture.get_n_channels()]);
                     }
                     const mean = values.reduce((sum, v) => sum + v, 0) / values.length;
+                    entry.mean = mean.toFixed(1);
                     entry.deviation = Math.sqrt(values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / values.length).toFixed(1);
                     const line = [];
                     for (let column = row[0] - x; column < row[0] - x + row[2]; column++)
@@ -96,7 +97,7 @@
     });
     state.stop = () => {
         global.stage.disconnect(id);
-        GLib.file_set_contents(`${state.directory}/frames.txt`, `${state.notes.map((n, i) => `${String(i).padStart(4, '0')} ${n.line} ${n.deviation} ${n.edge} ${n.scale} ${n.menu}`).join('\n')}\n`);
+        GLib.file_set_contents(`${state.directory}/frames.txt`, `${state.notes.map((n, i) => `${String(i).padStart(4, '0')} ${n.line} ${n.deviation} ${n.edge} ${n.scale} ${n.menu} ${n.mean}`).join('\n')}\n`);
         return `${state.saved} of ${state.frame} paints`;
     };
     return 'grabbing';

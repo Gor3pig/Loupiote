@@ -99,6 +99,27 @@ elif [ "${CAPTURE_BARS:-0}" = edge ]; then
     # CAPTURE_BARS=edge: one sharp edge instead, black on the left and white on the right, in the middle of the window.
     shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720, background_color: new Cogl.Color({red: 0, green: 0, blue: 0, alpha: 255})}); card.add_child(new Clutter.Actor({x: 640, y: 0, width: 640, height: 720, background_color: new Cogl.Color({red: 255, green: 255, blue: 255, alpha: 255})})); global.window_group.add_child(card); return 'ok'; })()" >/dev/null
 fi
+# CAPTURE_TIMES=<file>: instead of a capture, opens and closes the window CAPTURE_CYCLES times (10) at the normal
+# speed, and writes the time of every frame drawn ("<milliseconds> <1 when the window is shown>" per line).
+if [ -n "${CAPTURE_TIMES:-}" ]; then
+    shell_eval "(function() { const {GLib} = imports.gi; const t = globalThis.paintTimes = []; global.stage.connect('after-paint', () => { let shown = 0; (function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-overlay')) shown = a.mapped ? 1 : 0; else a.get_children().forEach(f); })(global.window_group.get_parent()); t.push((GLib.get_monotonic_time() / 1000).toFixed(2) + ' ' + shown); }); return 'ok'; })()" >/dev/null
+    shell_eval "(function() { globalThis.testSettings = imports.gi.St.Settings.get(); Object.defineProperty(globalThis.testSettings, 'enable_animations', {get: () => true, configurable: true}); return 'ok'; })()" >/dev/null
+    n=0
+    while [ "$n" -lt "${CAPTURE_CYCLES:-10}" ]; do
+        OPENED_N=$(grep -c '\[Loupiote\] opened' "$LOG")
+        combo
+        i=0; until [ "$(grep -c '\[Loupiote\] opened' "$LOG")" -gt "$OPENED_N" ]; do i=$((i + 1)); [ "$i" -gt 100 ] && fail "the launcher did not open"; sleep 0.05; done
+        sleep 0.8
+        escape
+        sleep 0.8
+        n=$((n + 1))
+    done
+    shell_eval "globalThis.paintTimes.join('|')" | tr '|' '\n' >"$CAPTURE_TIMES"
+    echo "captured $CAPTURE_TIMES"
+    echo "PASS"
+    exit 0
+fi
+
 # CAPTURE_FRAMES=<directory>: instead of one capture, saves the pictures the shell draws while the window
 # opens and then closes (see grab-frames.js; frames.txt says the opacity at each). CAPTURE_SLOW=<factor> slows every
 # animation down by that factor, so that a few pictures show each phase (40 by default);
@@ -136,6 +157,8 @@ if [ -n "${CAPTURE_FRAMES:-}" ]; then
         combo
         sleep "${CAPTURE_FRAMES_HOLD:-7}"
     fi
+    # CAPTURE_EVAL=<javascript>: run in the shell once the window is shown, before the last frame (to try a change).
+    [ -z "${CAPTURE_EVAL:-}" ] || { shell_eval "$CAPTURE_EVAL" >/dev/null; sleep 0.5; }
     # One more frame, the window fully shown.
     shell_eval "globalThis.grab.next = true; global.stage.queue_redraw(); 'ok'" >/dev/null
     sleep 1

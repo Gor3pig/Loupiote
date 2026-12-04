@@ -299,9 +299,12 @@ if [ "$ENABLE" = 1 ]; then
     # Transparency: only the background is let through; the blur is there while the window is open,
     # and only when something shows through (the blur and what ends it: two effects, none after).
     panel_blur() {
-        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-panel')) { const e = a.get_effect('loupiote-blur'); const n = a.get_effects().length; return e ? 'blur' + Math.round(e.radius) + (n === 2 ? '' : '+' + n + 'effects') : n === 0 ? 'none' : n + 'effects'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-panel')) { const e = a.get_effect('loupiote-blur'); const n = a.get_effects().filter(f => f.get_name() !== 'loupiote-shadow').length; return e ? 'blur' + Math.round(e.radius) + (n === 2 ? '' : '+' + n + 'effects') : n === 0 ? 'none' : n + 'effects'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
     }
-    look_now() { # look_now <opacity> <blur>: "<background> <blur>" while open, then the blur once closed
+    panel_shadow() { # "shadow" when the window draws its own drop shadow outside its outline (see shadow.js), else "none"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-panel')) return a.get_effect('loupiote-shadow') ? 'shadow' : 'none'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+    }
+    look_now() { # look_now <opacity> <blur>: "<background> <blur>" while open, then the blur once closed (and the shadow, in $LOG.shadow)
         gsettings set org.gnome.shell.extensions.loupiote panel-opacity "$1" >/dev/null 2>&1
         gsettings set org.gnome.shell.extensions.loupiote background-blur "$2" >/dev/null 2>&1
         sleep 0.3
@@ -310,6 +313,7 @@ if [ "$ENABLE" = 1 ]; then
         wait_count 'opened' $((OPENED + 1)) || fail "transparency: the launcher did not open"
         sleep 0.3
         LOOK="$(panel_bg) $(panel_blur)"
+        panel_shadow >"$LOG.shadow"
         # (look_now runs in a subshell: what the screen shows at the corner goes through a file.)
         corner_look loupiote-panel >"$LOG.corner"
         CLOSED=$(count closed)
@@ -320,6 +324,7 @@ if [ "$ENABLE" = 1 ]; then
     }
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark >/dev/null 2>&1
     L1=$(look_now 75 false); case "$L1" in "dark 42,42,45,19"[12]" none none") ;; *) false ;; esac || fail "transparency: at 75 % without blur got '$L1'"
+    [ "$(cat "$LOG.shadow")" = shadow ] || fail "transparency: a see-through window must draw its shadow outside its outline only (got '$(cat "$LOG.shadow")')"
     # What the screen shows at the window's corner without blur: the test card as it is.
     SHARP=$(cat "$LOG.corner")
     corner_sharp "$SHARP" || fail "transparency: without blur the test card behind the window's corner should show sharp (dot, bar, beside, plain: '$SHARP')"
@@ -332,6 +337,7 @@ if [ "$ENABLE" = 1 ]; then
     L5=$(look_now 75 true); case "$L5" in *" blur15 none") ;; *) false ;; esac || fail "transparency: the light blur gave '$L5', expected a radius of 15"
     gsettings reset org.gnome.shell.extensions.loupiote blur-strength
     L3=$(look_now 100 true); [ "$L3" = "dark 42,42,45,255 none none" ] || fail "transparency: fully opaque, the blur must not be used (got '$L3')"
+    [ "$(cat "$LOG.shadow")" = none ] || fail "transparency: fully opaque, the shadow is the stylesheet's own (got '$(cat "$LOG.shadow")')"
     # High contrast: nothing is let through, whatever the settings say.
     gsettings set org.gnome.desktop.a11y.interface high-contrast true >/dev/null 2>&1
     L6=$(look_now 75 true); case "$L6" in *",255 none none") ;; *) false ;; esac || fail "transparency: with high contrast the window must be opaque and not blurred (got '$L6')"

@@ -9,6 +9,7 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import {backgroundWithAlpha} from '../core/appearance.js';
+import {boxShadowOf, setOutsideShadow} from './shadow.js';
 
 const BLUR_NAME = 'loupiote-blur';
 const BLUR_END_NAME = 'loupiote-blur-end';
@@ -153,15 +154,21 @@ const BlurEnd = GObject.registerClass(class LoupioteBlurEnd extends Clutter.Effe
 
 /**
  * Draws an actor's background (the one its stylesheet gives it) at an opacity, in percent. At 100
- * the actor is left to its stylesheet.
+ * the actor is left to its stylesheet. Below, its drop shadow is drawn outside its outline only:
+ * the stylesheet's own shows through a background that lets things through.
  */
 export function setBackgroundOpacity(actor, opacity) {
-    // The stylesheet's colour is read without any opacity set before.
+    // The stylesheet's colour and shadow are read without any opacity or style set before.
     actor.set_style(null);
     actor.ensure_style();
     const css = backgroundWithAlpha(actor.get_theme_node().get_background_color(), opacity);
-    if (css !== null)
-        actor.set_style(`background-color: ${css};`);
+    if (css === null) {
+        setOutsideShadow(actor, null);
+        return;
+    }
+    const shadow = boxShadowOf(actor);
+    actor.set_style(`background-color: ${css};${shadow ? ' box-shadow: none;' : ''}`);
+    setOutsideShadow(actor, shadow);
 }
 
 /**
