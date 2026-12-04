@@ -81,6 +81,37 @@ if [ -n "$PAGE" ]; then
     fi
 fi
 
+# CAPTURE_FRAMES=<directory>: instead of one capture, saves the pictures the shell draws while the window
+# opens and then closes (see grab-frames.js; frames.txt says the opacity at each). CAPTURE_SLOW=<factor> slows every
+# animation down by that factor, so that a few pictures show each phase (40 by default);
+# CAPTURE_FRAMES_EVERY=<n> keeps one frame in n; CAPTURE_FRAMES_HOLD=<seconds> keeps the window open between the two.
+if [ -n "${CAPTURE_FRAMES:-}" ]; then
+    rm -rf "$CAPTURE_FRAMES"
+    mkdir -p "$CAPTURE_FRAMES"
+    # The headless shell has animations off (nothing tells it otherwise): turned on here, as in race-inner.sh.
+    shell_eval "(function() { globalThis.testSettings = imports.gi.St.Settings.get(); Object.defineProperty(globalThis.testSettings, 'enable_animations', {get: () => true, configurable: true}); return 'ok'; })()" >/dev/null
+    shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}" >/dev/null
+    shell_eval "globalThis.grab = {directory: '$CAPTURE_FRAMES', rect: [249, 100, 782, 300], every: ${CAPTURE_FRAMES_EVERY:-12}}" >/dev/null
+    # CAPTURE_BARS=1: thin black and white bars behind the window, a test card that nothing in the desktop gets in the way of.
+    if [ "${CAPTURE_BARS:-0}" = 1 ]; then
+        shell_eval "(function() { const {Clutter, Cogl} = imports.gi; const card = new Clutter.Actor({x: 0, y: 0, width: 1280, height: 720}); for (let i = 0; i < 256; i++) { const c = i % 2 ? 60 : 200; card.add_child(new Clutter.Actor({x: i * 5, y: 0, width: 5, height: 720, background_color: new Cogl.Color({red: c, green: c, blue: c, alpha: 255})})); } global.window_group.add_child(card); return 'ok'; })()" >/dev/null
+    fi
+    shell_eval "(function() { const [, bytes] = imports.gi.GLib.file_get_contents('$(dirname "$0")/grab-frames.js'); return (0, eval)(new TextDecoder().decode(bytes)); })()" | grep -q grabbing || fail "the frame grabber did not start"
+    combo
+    sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    escape
+    sleep "${CAPTURE_FRAMES_CLOSE:-6}"
+    # One more frame, the window gone: the desktop alone.
+    shell_eval "globalThis.grab.next = true; global.stage.queue_redraw(); 'ok'" >/dev/null
+    sleep 1
+    COUNT=$(shell_eval "globalThis.grab.stop()")
+    sleep 1
+    cp "$LOG" "$CAPTURE_FRAMES/shell.log"
+    echo "captured $CAPTURE_FRAMES ($COUNT frames)"
+    echo "PASS"
+    exit 0
+fi
+
 if [ "$STATE" = open ]; then
     combo
     i=0

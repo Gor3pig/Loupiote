@@ -21,7 +21,7 @@ PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 POT     := $(SRC)/po/loupiote.pot
 LANGS   := $(patsubst $(SRC)/po/%.po,%,$(wildcard $(SRC)/po/*.po))
 
-.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer capture clean
+.PHONY: help check lint test fuzz mutation soak zipcheck gate gate-push gate-full test-gnome50 schemas pot po locale icon themes emoji assets pack shell-test shell-test-ui shell-test-search shell-test-degrade shell-test-files shell-test-timer shell-test-fade capture clean
 
 help:
 	@echo "make check       lint + unit tests"
@@ -48,6 +48,7 @@ help:
 	@echo "make shell-test-search  search, activation, history and installs with test apps"
 	@echo "make shell-test-degrade  files enabled but the index service missing"
 	@echo "make shell-test-files  file results through a stand-in index on the test bus"
+	@echo "make shell-test-fade  the blur fades in and out with the window (frames of a slowed-down opening)"
 	@echo "make capture     PNG screenshots of the launcher, light and dark, in _local/captures"
 
 check: lint test
@@ -133,6 +134,9 @@ shell-test-files: schemas
 
 shell-test-timer: schemas
 	sh tests/shell/timer.sh
+
+shell-test-fade: schemas
+	sh tests/shell/fade.sh
 
 capture: schemas
 	sh tests/shell/capture.sh _local/captures/launcher-light.png light open

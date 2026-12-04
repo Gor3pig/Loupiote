@@ -44,6 +44,7 @@ const RoundedBlur = GObject.registerClass(class LoupioteRoundedBlur extends Shel
     _picture = null;
     _pipeline = null;
     _made = '';
+    _shown = -1;
     _failed = false;
 
     /** The picture the blur is drawn into before the screen; null before the first one. */
@@ -74,12 +75,26 @@ const RoundedBlur = GObject.registerClass(class LoupioteRoundedBlur extends Shel
         if (this._failed)
             return false;
         try {
-            return this._prepare(actor, width, height, paintContext);
+            if (!this._prepare(actor, width, height, paintContext))
+                return false;
+            this._follow(actor);
+            return true;
         } catch (error) {
             this._failed = true;
             console.error(`[Loupiote] outlining the blur failed: ${error.message}`);
             return false;
         }
+    }
+
+    // The shell's blur of what is behind ignores the opacity of its actor (it draws at full
+    // strength). Drawn on the screen from the picture, it follows it instead, so that the blur and
+    // the window fade in and out together (premultiplied: the same value on every channel).
+    _follow(actor) {
+        const shown = actor.get_paint_opacity();
+        if (shown === this._shown)
+            return;
+        this._pipeline.set_color(new Cogl.Color({red: shown, green: shown, blue: shown, alpha: shown}));
+        this._shown = shown;
     }
 
     // Makes the picture and the pipeline for the actor as it is now; false when it cannot be done.
