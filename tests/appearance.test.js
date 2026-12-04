@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {BLUR_RADII, DEFAULT_BLUR_STRENGTH, OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, blurRadius, menuLook, normalizeOpacity} from '../src/core/appearance.js';
+import {BLUR_RADII, DEFAULT_BLUR_STRENGTH, OPACITY_MAX, OPACITY_MIN, backgroundWithAlpha, blurApplies, blurRadius, menuLook, normalizeOpacity, screenBlurRadius} from '../src/core/appearance.js';
 import {assertEquals, test} from './harness.js';
 
 const DARK = {red: 42, green: 42, blue: 45, alpha: 255};
@@ -66,4 +66,19 @@ test('the menu of actions is as see-through as the window only when the window i
     assertEquals(menuLook('yes', blurred), opaque, 'only a true setting');
     assertEquals(menuLook(true, null), opaque);
     assertEquals(menuLook(true, undefined), opaque);
+});
+
+test('the blur is as wide on a scaled screen: its radius is counted in screen pixels', () => {
+    assertEquals(screenBlurRadius(30, 1), 30);
+    assertEquals(screenBlurRadius(30, 2), 60);
+    assertEquals(screenBlurRadius(15, 1.25), 19, 'rounded to a whole pixel');
+    assertEquals(screenBlurRadius(40, 1.5), 60);
+});
+
+test('no blur stays none, and a scale that makes no sense counts as 1', () => {
+    assertEquals(screenBlurRadius(0, 2), 0);
+    assertEquals(screenBlurRadius(-5, 2), 0);
+    for (const odd of [0, -1, NaN, Infinity, undefined, null, '2'])
+        assertEquals(screenBlurRadius(30, odd), 30, String(odd));
+    assertEquals(screenBlurRadius(1, 0.1), 1, 'never rounded down to nothing');
 });

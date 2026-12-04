@@ -36,6 +36,22 @@ export function blurRadius(strength) {
     return Object.hasOwn(BLUR_RADII, strength) ? BLUR_RADII[strength] : BLUR_RADII[DEFAULT_BLUR_STRENGTH];
 }
 
+/**
+ * The radius of the blur in the pixels of the screen. The shell blurs in those, not in the logical
+ * pixels the window is laid out in: without this, the blur of a window on a screen scaled by 2 is
+ * half as wide as on one that is not scaled (the lock screen multiplies its own radius too).
+ *
+ * @param {number} radius - the radius in logical pixels
+ * @param {number} scale - the scale of the monitor the window is on (1, 1.25, 2...)
+ * @returns {number} a whole number of pixels, 0 when there is no blur
+ */
+export function screenBlurRadius(radius, scale) {
+    if (!(radius > 0))
+        return 0;
+    const factor = Number.isFinite(scale) && scale > 0 ? scale : 1;
+    return Math.max(1, Math.round(radius * factor));
+}
+
 /** Whether the background behind is blurred: asked for, and something of it shows through. */
 export function blurApplies(blur, opacity) {
     return blur === true && normalizeOpacity(opacity) < OPACITY_MAX;

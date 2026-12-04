@@ -6,7 +6,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 
 import {ActionMenu, menuEntries} from '../core/action-menu.js';
-import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, menuLook, normalizeOpacity} from '../core/appearance.js';
+import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, menuLook, normalizeOpacity, screenBlurRadius} from '../core/appearance.js';
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
@@ -72,7 +72,7 @@ export class Launcher {
     #getMenuTransparent;
     #getPathTip;
     // The opacity and blur of this opening, for the menu of actions too.
-    // blur: the radius of the blur behind, 0 for none.
+    // blur: the radius of the blur behind, in pixels of the screen, 0 for none.
     #look = {opacity: OPACITY_MAX, blur: 0};
     // The last left click on a row, {key, time}: with the double click, what the next click pairs with.
     #lastClick = null;
@@ -264,9 +264,13 @@ export class Launcher {
     // The background's opacity and blur, read at each opening (the preferences may have changed).
     #applyLook() {
         const opacity = normalizeOpacity(this.#log.guard('reading the opacity', () => this.#getOpacity(), OPACITY_MAX));
-        const blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity)
+        let blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity)
             ? blurRadius(this.#log.guard('reading the strength of the blur', () => this.#getBlurStrength(), DEFAULT_BLUR_STRENGTH))
             : 0;
+        // The radius is laid out in logical pixels, the shell blurs in those of the screen.
+        const monitor = compat.activeMonitor();
+        const scale = monitor ? this.#log.guard('reading the scale of the monitor', () => compat.monitorScale(monitor), 1) : 1;
+        blur = screenBlurRadius(blur, scale);
         this.#look = {opacity, blur};
         this.#log.guard('drawing the background', () => {
             setBackgroundOpacity(this.#panel, opacity);
