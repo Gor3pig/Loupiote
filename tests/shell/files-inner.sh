@@ -876,7 +876,7 @@ menu_reopened() {
     sleep 0.2
 }
 gsettings set org.gnome.shell.extensions.loupiote panel-opacity 75
-# With the blur, the menu is drawn on the screen (GNOME draws its menus through a buffer, where a
+# With the blur, the menu is drawn straight on the screen, with no buffer (GNOME draws its menus through one, where a
 # background blur would see nothing); without it, as GNOME draws it.
 menu_redirect() {
     shell_eval "(function() { let bp = null; (function f(a) { if (bp) return; if ((a.style_class || '').includes('loupiote-context-menu')) { bp = a; return; } a.get_children().forEach(f); })(global.stage); return bp ? String(bp.get_offscreen_redirect()) : 'none'; })()"
@@ -893,7 +893,7 @@ DOT_SHARP=$1
 gsettings set org.gnome.shell.extensions.loupiote background-blur true
 menu_reopened
 case "$(menu_alpha)" in 19[12]) ;; *) fail "menu: at 75 % with the blur the menu's background has alpha $(menu_alpha), expected 191 or 192 like the window" ;; esac
-[ "$(menu_redirect)" = "$(shell_eval 'String(imports.gi.Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY)')" ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
+[ "$(menu_redirect)" = 0 ] || fail "menu: with the blur the menu must be drawn on the screen for the blur to see behind it ($(menu_redirect))"
 MENU_CORNER=$(corner_look popup-menu-content)
 set -- $MENU_CORNER
 corner_blurred "$MENU_CORNER" "$DOT_SHARP $2 $3 $4" || fail "menu: with the blur, the screen at the menu's corner shows '$MENU_CORNER' (dot, bar, beside, plain; the dot was $DOT_SHARP without blur): the bar should be smoothed away inside the menu, the dot outside its rounded corner left sharp"

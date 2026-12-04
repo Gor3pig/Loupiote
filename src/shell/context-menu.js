@@ -116,7 +116,8 @@ export class ContextMenu {
         // empty buffer: with the blur, the menu is drawn on the screen itself, fading included (the
         // blur follows the opacity of the menu, see RoundedBlur).
         if (look.blur > 0)
-            menu.actor.set_offscreen_redirect(Clutter.OffscreenRedirect.NEVER);
+            // No flag set: never redirected (the enum has no name for it).
+            menu.actor.set_offscreen_redirect(0);
         this.#manager = new PopupMenu.PopupMenuManager(owner);
         this.#manager.addMenu(menu);
         menu.connect('open-state-changed', (_menu, open) => {
