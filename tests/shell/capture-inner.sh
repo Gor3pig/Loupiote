@@ -122,6 +122,16 @@ if [ -n "${CAPTURE_FRAMES:-}" ]; then
         shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}; globalThis.grab.every = ${CAPTURE_FRAMES_EVERY:-12}; 'ok'" >/dev/null
         chord Control_L+k
         sleep "${CAPTURE_FRAMES_HOLD:-7}"
+    elif [ "${CAPTURE_FRAMES_TYPE:-0}" = 1 ]; then
+        # CAPTURE_FRAMES_TYPE=1: the frames of the window growing as the first results come in (the query is typed
+        # once the window is open, at the slowed-down speed).
+        shell_eval "globalThis.grab.every = 1000000; imports.gi.St.Settings.get().slow_down_factor = 1; 'ok'" >/dev/null
+        combo
+        i=0; until grep -q '\[Loupiote\] opened' "$LOG"; do i=$((i + 1)); [ "$i" -gt 100 ] && fail "the launcher did not open"; sleep 0.05; done
+        sleep 1
+        shell_eval "imports.gi.St.Settings.get().slow_down_factor = ${CAPTURE_SLOW:-40}; globalThis.grab.every = ${CAPTURE_FRAMES_EVERY:-12}; 'ok'" >/dev/null
+        typed "${QUERY:-a}"
+        sleep "${CAPTURE_FRAMES_HOLD:-7}"
     else
         combo
         sleep "${CAPTURE_FRAMES_HOLD:-7}"

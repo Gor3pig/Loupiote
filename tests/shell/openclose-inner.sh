@@ -332,10 +332,15 @@ if [ "$ENABLE" = 1 ]; then
     L5=$(look_now 75 true); case "$L5" in *" blur15 none") ;; *) false ;; esac || fail "transparency: the light blur gave '$L5', expected a radius of 15"
     gsettings reset org.gnome.shell.extensions.loupiote blur-strength
     L3=$(look_now 100 true); [ "$L3" = "dark 42,42,45,255 none none" ] || fail "transparency: fully opaque, the blur must not be used (got '$L3')"
+    # High contrast: nothing is let through, whatever the settings say.
+    gsettings set org.gnome.desktop.a11y.interface high-contrast true >/dev/null 2>&1
+    L6=$(look_now 75 true); case "$L6" in *",255 none none") ;; *) false ;; esac || fail "transparency: with high contrast the window must be opaque and not blurred (got '$L6')"
+    gsettings reset org.gnome.desktop.a11y.interface high-contrast >/dev/null 2>&1
+    L7=$(look_now 75 true); case "$L7" in "dark 42,42,45,19"[12]" blur30 none") ;; *) false ;; esac || fail "transparency: without high contrast again the blur must come back (got '$L7')"
     gsettings reset org.gnome.shell.extensions.loupiote panel-opacity
     gsettings reset org.gnome.shell.extensions.loupiote background-blur
     gsettings reset org.gnome.desktop.interface color-scheme >/dev/null 2>&1
-    echo "transparency: the background is let through, the blur at the strength chosen, inside the rounded outline, only while open and only when something shows"
+    echo "transparency: the background is let through, the blur at the strength chosen, inside the rounded outline, only while open and only when something shows, never with high contrast"
 
     # The magnifier in the top bar: a click opens Loupiote, a right click its menu, whose first entry
     # opens Loupiote too; the setting shows or hides it at once.

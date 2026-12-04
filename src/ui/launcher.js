@@ -262,8 +262,13 @@ export class Launcher {
     }
 
     // The background's opacity and blur, read at each opening (the preferences may have changed).
+    // With high contrast on, nothing is let through: the window is opaque and not blurred, as the
+    // shell's own high contrast theme is.
     #applyLook() {
-        const opacity = normalizeOpacity(this.#log.guard('reading the opacity', () => this.#getOpacity(), OPACITY_MAX));
+        const contrast = this.#log.guard('reading the high contrast setting', () => compat.highContrast(), false);
+        const opacity = contrast
+            ? OPACITY_MAX
+            : normalizeOpacity(this.#log.guard('reading the opacity', () => this.#getOpacity(), OPACITY_MAX));
         let blur = blurApplies(this.#log.guard('reading the blur', () => this.#getBlur(), false), opacity)
             ? blurRadius(this.#log.guard('reading the strength of the blur', () => this.#getBlurStrength(), DEFAULT_BLUR_STRENGTH))
             : 0;

@@ -89,6 +89,11 @@ export function activeMonitor() {
     return index < 0 ? null : manager.monitors[index];
 }
 
+/** Whether the high contrast setting of GNOME's accessibility is on. */
+export function highContrast() {
+    return St.Settings.get().high_contrast === true;
+}
+
 /** The scale of a monitor (1, 1.25, 2...): how many screen pixels make a pixel of the layout. */
 export function monitorScale(monitor) {
     const scale = global.display.get_monitor_scale(monitor.index);
