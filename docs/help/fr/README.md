@@ -11,7 +11,7 @@ Loupiote est un lanceur pour GNOME : un raccourci, quelques lettres, et les appl
 **Découvrir**
 
 - [Premiers pas](#premiers-pas) : installer, ouvrir, chercher, fermer
-- [Chercher](#chercher) : applications, fichiers, dossiers, contenu, types de fichiers
+- [Chercher](#chercher) : applications, fichiers, dossiers, contenu, types de fichiers, phrases et périodes, alias, miniatures
 - [Agir sur un résultat](#agir-sur-un-résultat) : ouvrir, aperçu, menu d’actions, copier
 
 **Utiliser**
@@ -101,6 +101,28 @@ Tapez <kbd>/</kbd> et un type, puis vos mots : `/pdf facture`, `/images vacances
 Les noms anglais fonctionnent aussi (`/folders`, `/music`…).
 
 <img src="../../screenshots/types.fr.png" alt="La recherche limitée aux fichiers PDF avec /pdf" width="400">
+
+### Phrases exactes, exclusions et dates
+
+Trois choses à ajouter à une recherche de fichiers :
+
+- **Une phrase entre guillemets** trouve les mots ensemble, dans cet ordre : `"rapport annuel"`.
+- **Un tiret devant un mot** écarte les fichiers dont le nom le contient : `rapport -brouillon`, ou `rapport -"premier jet"`.
+- **Une période** trouve les fichiers modifiés pendant celle-ci : `rapport semaine dernière`, `facture hier`, `photos en mars`, `notes les 7 derniers jours`, `impôts en 2025`. Aujourd’hui, hier, cette semaine ou la dernière, le mois, l’année, un mois avec ou sans son année, une année, et « les N derniers jours, semaines, mois ou années » sont compris, en français comme en anglais. La période comprise s’affiche en petite étiquette à droite du champ ; un clic dessus l’enlève de la recherche et garde les mots.
+
+Une période ne compte que dite avec son mot (*semaine dernière*, *en mars*) : un fichier nommé `mars.txt` ou `aujourdhui.txt` reste trouvable, et des mots entre guillemets sont toujours cherchés tels quels.
+
+### Vos propres alias
+
+Un alias est un mot court de votre choix pour une application, un fichier ou un dossier : tapé seul, il amène sa cible en premier, quel que soit son vrai nom (`ff` pour Firefox, `docs` pour un dossier). On les crée dans **Préférences › Recherche › Alias**. Un alias dont la cible a disparu est signalé comme manquant et ne fait rien.
+
+### Miniatures
+
+Les images et les fichiers PDF montrent leur miniature à la place de l’icône, une fois celle-ci créée par GNOME (Loupiote n’en crée jamais). Un fichier qui n’en a pas garde son icône. On peut les désactiver dans **Préférences › Recherche**.
+
+### Quand la recherche de fichiers est occupée ou coupée
+
+Si l’index travaille encore, une ligne sous les résultats le dit (*Indexation en cours (63 %) : des fichiers récents peuvent manquer*). Si le service de recherche de fichiers est coupé ou ne répond pas, une ligne invite à l’activer dans Paramètres › Recherche. Rien ne s’affiche quand tout va bien, et les autres sources continuent de fonctionner.
 
 ### Écarter certains endroits
 
@@ -317,6 +339,7 @@ Tapez <kbd>:</kbd> et un mot : `:coeur`, `:flèche`, `:euro`. Une grille appara�
 
 - <kbd>↑</kbd> dans le champ vide rappelle vos recherches précédentes. **Retenir les recherches** dans les préférences l’active ou le coupe, et **Effacer l’historique** l’efface.
 - Ce que vous ouvrez souvent passe en premier parmi les résultats qui correspondent aussi bien.
+- **Reprendre la dernière recherche** (désactivé par défaut, dans **Recherche › Historique**) : si vous fermez la fenêtre sans rien choisir et la rouvrez dans les deux minutes, la recherche revient, sélectionnée : taper la remplace. Elle n’est gardée qu’en mémoire, jamais écrite, oubliée au verrouillage de la session, et une recherche sur la santé n’est jamais gardée.
 - **Apprendre de mes choix** (désactivé par défaut, dans **Recherche › Historique**) : quand vous choisissez deux fois le même résultat pour la même recherche, Loupiote le place en premier parmi les résultats qui correspondent aussi bien. Elle n’ajoute ni ne cache jamais un résultat, ne passe jamais devant une meilleure correspondance, et ce qu’elle a appris reste sur votre ordinateur. **Effacer l’historique** l’efface, et désactiver l’option aussi.
 
 ## Préférences
@@ -326,6 +349,8 @@ Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la bar
 ### Général
 
 Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
+
+**Sauvegarde** : *Exporter les réglages…* enregistre vos réglages dans un petit fichier, et *Importer des réglages…* les restaure depuis un fichier, par exemple sur un autre ordinateur. Votre historique et ce que Loupiote a appris ne sont jamais dans le fichier. Un import se fait en bloc ou pas du tout : un fichier qui n’est pas de Loupiote, qui vient d’une autre version ou qui contient une valeur invalide ne change rien, et une confirmation est demandée avant tout remplacement.
 
 <img src="../../screenshots/prefs-general.fr.png" alt="La page Général des préférences" width="400">
 
@@ -338,7 +363,7 @@ Le [thème](#thèmes-et-apparence) ; l’opacité de la fenêtre, et un flou fac
 
 ### Recherche
 
-Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si la date et la taille s’affichent à droite de la ligne d’un fichier (chacune peut être désactivée) ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
+Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si la date et la taille s’affichent à droite de la ligne d’un fichier (chacune peut être désactivée) ; les miniatures ; vos alias ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
 
 <img src="../../screenshots/prefs-search.fr.png" alt="La page Recherche : détails des fichiers et historique" width="400">
 
@@ -374,6 +399,7 @@ Par défaut, Loupiote ressemble au reste de votre bureau et suit le style clair 
 - Ce que vous tapez est réduit à des mots simples et donné à l’index des fichiers comme une valeur, jamais comme une partie de requête.
 - Ce que Loupiote retient (les résultats que vous ouvrez, pour les classer, vos dernières recherches, ce qu’elle a appris de vos choix, vos minuteurs en cours) reste dans `~/.local/share/loupiote/`, lisible par vous seul, et s’efface depuis les préférences.
 - Loupiote n’écrit dans le presse-papiers que lorsque vous le demandez.
+- Un fichier de réglages que vous exportez n’est écrit qu’à l’endroit choisi, et ne contient rien de votre historique.
 
 La manière dont chaque entrée est traitée et testée est décrite dans [les notes de sécurité](../../security.md) (en anglais).
 

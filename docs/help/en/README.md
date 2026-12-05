@@ -11,7 +11,7 @@ Loupiote is a launcher for GNOME: press one shortcut, type a few letters, and ap
 **Discover**
 
 - [Getting started](#getting-started): install, open, search, close
-- [Searching](#searching): applications, files, folders, content, types of files
+- [Searching](#searching): applications, files, folders, content, types of files, phrases and dates, aliases, thumbnails
 - [Working with a result](#working-with-a-result): open, preview, menu of actions, copy
 
 **Use**
@@ -101,6 +101,28 @@ Type <kbd>/</kbd> and a type, then your words: `/pdf invoice`, `/images holiday`
 The names also work in French (`/dossiers`, `/musique`…).
 
 <img src="../../screenshots/types.png" alt="The search narrowed to PDF files with /pdf" width="400">
+
+### Exact phrases, exclusions and dates
+
+Three things you can add to a search of files:
+
+- **A phrase in quotes** finds the words together, in this order: `"annual report"`.
+- **A dash before a word** leaves out the files whose name has it: `report -draft`, or `report -"first draft"`.
+- **A time** finds the files changed in it: `report last week`, `invoice yesterday`, `photos in March`, `notes last 7 days`, `taxes in 2025`. Today, yesterday, this or last week, month and year, a month with or without its year, a year, and "last N days, weeks, months or years" are understood, in English and in French. The time understood shows as a small label at the right of the field; a click on it takes the time out of the search and keeps the words.
+
+A time counts only when said with its word (*last week*, *in March*): a file called `mars.txt` or `today.txt` is still found, and putting the words in quotes always searches them as they are.
+
+### Your own aliases
+
+An alias is a short word of your own for an application, a file or a folder: type it alone and its target comes first, whatever its real name (`ff` for Firefox, `docs` for a folder). They are made in **Preferences › Search › Aliases**. An alias whose target has gone is shown as missing and does nothing.
+
+### Thumbnails
+
+Images and PDF files show their thumbnail in place of the icon, once GNOME has made it (Loupiote never makes any itself). A file without one keeps its icon. It can be turned off in **Preferences › Search**.
+
+### When the file search is busy or off
+
+If the index is still working, a line under the results says so (*Indexing in progress (63 %): recent files may be missing*). If the file search service is off or does not answer, a line tells you to turn it on in Settings › Search. Nothing is shown when all is well, and the other sources keep working.
 
 ### Leaving some places out
 
@@ -317,6 +339,7 @@ Type <kbd>:</kbd> and a word: `:heart`, `:arrow`, `:euro`. A grid appears: <kbd>
 
 - <kbd>↑</kbd> in the empty field brings back your previous searches. **Remember Searches** in the preferences turns this on or off, and **Clear History** erases it.
 - What you open often comes first among results that match equally well.
+- **Resume the Last Search** (off by default, in **Search › History**): if you close the window without choosing anything and open it again within two minutes, the search comes back, selected, so that typing replaces it. It is kept in memory only, never written down, forgotten when the session is locked, and a search about health is never kept.
 - **Learn From My Choices** (off by default, in **Search › History**): when you choose the same result twice for the same words, Loupiote puts it first among the results that match equally well. It never adds or hides a result, never puts one ahead of a better match, and what it learned stays on your computer. **Clear History** erases it, and turning the option off erases it too.
 
 ## Preferences
@@ -326,6 +349,8 @@ Open them from Extensions › Loupiote, with a right click on the magnifier in t
 ### General
 
 The shortcut that opens Loupiote; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
+
+**Backup**: *Export Settings…* saves your settings to a small file, and *Import Settings…* restores them from one, for example on another computer. Your history and what Loupiote learned are never in the file. An import is all or nothing: a file that is not a Loupiote one, comes from another version or holds an invalid value changes nothing, and you are asked before anything is replaced.
 
 <img src="../../screenshots/prefs-general.png" alt="The General page of the preferences" width="400">
 
@@ -338,7 +363,7 @@ The [theme](#themes-and-look); the opacity of the window, and an optional blur o
 
 ### Search
 
-Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether the date and the size are shown on the right of a file's row (each can be turned off); whether searches are remembered, with the button to forget them; learning from your choices.
+Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether the date and the size are shown on the right of a file's row (each can be turned off); the thumbnails; your aliases; whether searches are remembered, with the button to forget them; learning from your choices.
 
 <img src="../../screenshots/prefs-search.png" alt="The Search page: file details and history" width="400">
 
@@ -374,6 +399,7 @@ By default Loupiote looks like the rest of your desktop and follows GNOME's ligh
 - What you type is reduced to plain words and given to the file index as a value, never as part of a query.
 - What Loupiote remembers (the results you open, to rank them, your last searches, what it learned from your choices, your running timers) stays in `~/.local/share/loupiote/`, readable by you only, and can be erased from the preferences.
 - Loupiote writes to the clipboard only when you ask.
+- A file of settings you export is written only where you choose, and holds none of your history.
 
 How each input is handled and tested is described in [the security notes](../../security.md).
 

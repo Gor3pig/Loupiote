@@ -45,7 +45,8 @@ letters in order understood. Each file shows its folder, when it changed and how
 
 **Files and folders**<br>From the index GNOME already keeps, folders in a section of their own,
 and a document found by a word of its content; <kbd>/pdf</kbd>, <kbd>/images</kbd>… restrict a
-search to one type of file.
+search to one type of file, `"exact phrase"`, `-excluded` and `last week` narrow it further,
+and your own aliases, thumbnails and an indexing notice come with it.
 
 </td>
 <td width="33%" valign="top">

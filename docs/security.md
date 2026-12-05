@@ -61,6 +61,11 @@ others, and anything malformed in it gives an empty memory.
    and it can be corrupted by a crash or a full disk.
 4. **Application entries** (`.desktop` files). Names and keywords are written by
    package authors and may be odd or malformed.
+5. **A settings file to import.** It can come from anywhere. It is read only up to
+   64 kB, and accepted only whole: the format and version must be ours, every key must
+   be one that travels, and every value must be within the bounds of the schema
+   (a test compares them with the schema file). One bad value refuses the whole file.
+   The history and what was learned are never exported.
 
 ## How each source is handled
 
@@ -149,6 +154,14 @@ others, and anything malformed in it gives an empty memory.
   of the index connection are always closed before the connection is, and
   shutting the provider down waits for the searches still running (closing a
   connection under an open cursor aborts the whole process).
+* **Times and phrases reach the index as checked values.** A time typed is turned into two
+  dates built only from whole numbers the program computed; the words of a phrase are bound
+  values like any other word. Exclusions are applied by Loupiote on the names it received.
+* **The state of the index is read, never changed.** The indexer is asked how far it is
+  (read only, with a time limit, and kept for three seconds); it is never started, stopped
+  or configured.
+* **The last search is kept in memory only**, for two minutes, and dropped when the session
+  locks or the option is turned off.
 * **Clean-up is ordered and complete.** Everything the extension creates (signals,
   timers, keybinding, actors, the keyboard grab) is registered and released when
   it is disabled, including while the launcher is open. Nothing is created when
