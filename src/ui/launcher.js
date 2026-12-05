@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
 
@@ -10,7 +11,7 @@ import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, menuLook, n
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
-import {backdropClass, motionEnabled, verticalLayout} from '../core/layout.js';
+import {backdropClass, motionEnabled, panelWidth, verticalLayout} from '../core/layout.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
@@ -124,6 +125,7 @@ export class Launcher {
     #recalling = false;
     #overlay = null;
     #panel = null;
+    #desktopInterface = null;
     #field = null;
     #entry = null;
     #view = null;
@@ -406,6 +408,7 @@ export class Launcher {
         }
         this.#overlay = null;
         this.#panel = null;
+        this.#desktopInterface = null;
         this.#field = null;
         this.#noteToken++;
         this.#indexNote = null;
@@ -1093,6 +1096,14 @@ export class Launcher {
         this.#overlay.set_size(monitor.width, monitor.height);
         this.#overlay.set_style(`padding-top: ${top}px;`);
         this.#view.setMaxHeight(resultsMax);
+        // Larger text needs a wider window, or the category chips are cut short.
+        const textScale = this.#log.guard('reading the text size', () => this.#interfaceSettings().get_double('text-scaling-factor'), 1);
+        this.#panel?.set_width(panelWidth(monitor.width, textScale));
+    }
+
+    #interfaceSettings() {
+        this.#desktopInterface ??= new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
+        return this.#desktopInterface;
     }
 
     // Read at every opening, so a change in the preferences applies at once.

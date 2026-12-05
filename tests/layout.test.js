@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {backdropClass, chooseMonitorIndex, motionEnabled, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip, tipAnchor} from '../src/core/layout.js';
+import {backdropClass, chooseMonitorIndex, motionEnabled, panelWidth, systemMotion, needsHeightEase, TOP_FRACTION, verticalLayout, menuAnchor, placeTip, tipAnchor} from '../src/core/layout.js';
 import {assert, assertEquals, test} from './harness.js';
 
 test('the monitor of the focused window wins over the pointer and the primary one', () => {
@@ -144,4 +144,16 @@ test('a tip stays inside the screen, whatever the room', () => {
 test('the tip hangs a little to the right of the pointer, and under it', () => {
     assertEquals(tipAnchor({x: 300, y: 200}), {x: 312, y: 200, height: 18});
     assertEquals(placeTip(tipAnchor({x: 300, y: 200}), {width: 200, height: 40}, {x: 0, y: 0, width: 1000, height: 1000}), {x: 312, y: 224});
+});
+
+test('the window grows with the text size, within the monitor', () => {
+    assertEquals(panelWidth(1920, 1), 620);
+    assertEquals(panelWidth(1920, 0.8), 620);
+    assertEquals(panelWidth(1920, 1.5), 930);
+    assertEquals(panelWidth(1920, 2), 1240);
+    assertEquals(panelWidth(1920, 9), 1860, 'the factor is capped at 3');
+    assertEquals(panelWidth(1000, 2), 976, 'never wider than the monitor less a margin');
+    assertEquals(panelWidth(500, 2), 500, 'a small monitor keeps the window inside it');
+    assertEquals(panelWidth(1920, NaN), 620);
+    assertEquals(panelWidth(NaN, 1.5), 930);
 });

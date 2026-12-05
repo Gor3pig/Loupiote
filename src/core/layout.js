@@ -57,6 +57,25 @@ export function verticalLayout(monitorHeight) {
     return {top, resultsMax};
 }
 
+const PANEL_WIDTH = 620;
+const PANEL_MARGIN = 24;
+
+/**
+ * The width of the window: 620 px at the normal text size, wider as the text grows (so the
+ * category chips stay readable), never wider than the monitor less a margin.
+ *
+ * @param {number} monitorWidth
+ * @param {number} textScale - the text scaling factor of GNOME (1 when unknown)
+ * @returns {number}
+ */
+export function panelWidth(monitorWidth, textScale) {
+    const factor = Number.isFinite(textScale) && textScale > 1 ? Math.min(textScale, 3) : 1;
+    const wanted = Math.round(PANEL_WIDTH * factor);
+    if (!Number.isFinite(monitorWidth) || monitorWidth <= 0)
+        return wanted;
+    return Math.max(Math.min(PANEL_WIDTH, monitorWidth), Math.min(wanted, monitorWidth - PANEL_MARGIN));
+}
+
 const BACKDROPS = ['light', 'standard'];
 
 /**

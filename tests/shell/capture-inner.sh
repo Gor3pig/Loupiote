@@ -34,6 +34,8 @@ gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could 
 [ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.loupiote theme "$CAPTURE_THEME" || fail "could not set the theme"
 [ -z "${CAPTURE_DETAILS:-}" ] || { gsettings set org.gnome.shell.extensions.loupiote show-file-date "$CAPTURE_DETAILS" && gsettings set org.gnome.shell.extensions.loupiote show-file-size "$CAPTURE_DETAILS"; } || fail "could not set the details"
 [ -z "${CAPTURE_ALIASES:-}" ] || gsettings set org.gnome.shell.extensions.loupiote aliases "$CAPTURE_ALIASES" || fail "could not set the aliases"
+[ -z "${CAPTURE_TEXT_SCALE:-}" ] || gsettings set org.gnome.desktop.interface text-scaling-factor "$CAPTURE_TEXT_SCALE" || fail "could not set the text size"
+[ "${CAPTURE_HIGH_CONTRAST:-0}" != 1 ] || gsettings set org.gnome.desktop.a11y.interface high-contrast true || fail "could not set the high contrast"
 [ -z "${CAPTURE_ACCENT:-}" ] || gsettings set org.gnome.desktop.interface accent-color "$CAPTURE_ACCENT" || fail "could not set the accent colour"
 [ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.loupiote max-results "$CAPTURE_MAX" || fail "could not set the number of results"
 if [ "${CAPTURE_PLAIN:-0}" = 1 ]; then

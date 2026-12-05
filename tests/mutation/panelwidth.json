@@ -1,0 +1,40 @@
+{
+ "description": "Mutants for the width of the window at larger text sizes.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/layout.js",
+   "label": "no growth",
+   "old": "const wanted = Math.round(PANEL_WIDTH * factor);",
+   "new": "const wanted = PANEL_WIDTH;"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "no cap",
+   "old": "Math.min(textScale, 3)",
+   "new": "textScale"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "no margin",
+   "old": "monitorWidth - PANEL_MARGIN",
+   "new": "monitorWidth"
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "exceeds small monitor",
+   "old": "Math.max(Math.min(PANEL_WIDTH, monitorWidth), ",
+   "new": "Math.max(PANEL_WIDTH, "
+  },
+  {
+   "file": "src/core/layout.js",
+   "label": "unknown monitor",
+   "old": "if (!Number.isFinite(monitorWidth) || monitorWidth <= 0)\n        return wanted;",
+   "new": ""
+  }
+ ]
+}

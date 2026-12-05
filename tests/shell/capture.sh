@@ -32,6 +32,7 @@
 # CAPTURE_DETAILS=true|false shows or hides the date and the size of the files (both settings at once).
 # CAPTURE_ALIASES="[('ff', 'app', 'org.gnome.Nautilus.desktop')]" sets the aliases (a GSettings value).
 # CAPTURE_THUMBNAIL=1 adds an image with its thumbnail to the stand-in index (type "zimage").
+# CAPTURE_TEXT_SCALE=1.5 sets the text size of GNOME (1.0 by default); CAPTURE_HIGH_CONTRAST=1 turns on high contrast.
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
 # CAPTURE_HOVER=1 rests the pointer on the first row (its tip, when its folder is cut short, shows).
 # CAPTURE_GNOME_APPS=1 lists only GNOME's own applications (see below).
