@@ -105,8 +105,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "digits dropped",
-   "old": "/[\\p{L}\\p{N}]+/gu",
-   "new": "/[\\p{L}]+/gu"
+   "old": "(raw.match(/[\\p{L}\\p{N}]+/gu) ?? [])",
+   "new": "(raw.match(/[\\p{L}]+/gu) ?? [])"
   },
   {
    "file": "src/providers/files-query.js",
@@ -183,8 +183,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "excluded types ignored",
-   "old": "        !isExcludedType(row.name, excludedTypes));",
-   "new": "        true);"
+   "old": "        !isExcludedType(row.name, excludedTypes) &&",
+   "new": "        true &&"
   },
   {
    "file": "src/providers/files.js",
@@ -207,14 +207,14 @@
   {
    "file": "src/providers/files.js",
    "label": "excluded folders not read",
-   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,",
-   "new": "            excludedFolders: [],\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,"
+   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            exclude,\n            iconFor: iconForName,\n            source: this.#kind,",
+   "new": "            excludedFolders: [],\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            exclude,\n            iconFor: iconForName,\n            source: this.#kind,"
   },
   {
    "file": "src/providers/files.js",
    "label": "excluded types not read",
-   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            iconFor: iconForName,\n            source: this.#kind,",
-   "new": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: [],\n            iconFor: iconForName,\n            source: this.#kind,"
+   "old": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: this.#settings.get_strv('excluded-types'),\n            exclude,\n            iconFor: iconForName,\n            source: this.#kind,",
+   "new": "            excludedFolders: this.#settings.get_strv('excluded-folders'),\n            excludedTypes: [],\n            exclude,\n            iconFor: iconForName,\n            source: this.#kind,"
   },
   {
    "file": "src/providers/files.js",
@@ -351,14 +351,14 @@
   {
    "file": "src/providers/files.js",
    "label": "Files lists folders too",
-   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
-   "new": "rows = names.filter(row => folders ? row.folder : true).slice(0, LIST_ROWS);"
+   "old": "rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => (folders ? row.folder : true) && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);"
   },
   {
    "file": "src/providers/files.js",
    "label": "Folders lists files too",
-   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
-   "new": "rows = names.filter(row => folders ? true : !row.folder).slice(0, LIST_ROWS);"
+   "old": "rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => (folders ? true : !row.folder) && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);"
   },
   {
    "file": "src/providers/files.js",
@@ -651,8 +651,8 @@
   {
    "file": "src/providers/files.js",
    "label": "each list keeps all the rows",
-   "old": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);",
-   "new": "rows = names.filter(row => row.folder === folders);"
+   "old": "rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude));"
   },
   {
    "file": "src/providers/files.js",
@@ -713,6 +713,90 @@
    "label": "Alt+Enter has no properties to ask for",
    "old": "[{id: 'open-folder', label: _('Show in Folder')}, {id: 'properties', label: _('Properties')}]",
    "new": "[{id: 'open-folder', label: _('Show in Folder')}]"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "phrase limit lowered",
+   "old": "const MAX_PHRASES = 2;",
+   "new": "const MAX_PHRASES = 1;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion limit raised",
+   "old": "const MAX_EXCLUDED = 4;",
+   "new": "const MAX_EXCLUDED = 5;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "phrases before the words",
+   "old": "const parts = [...(plain ? [plain] : []), ...phrases];",
+   "new": "const parts = [...phrases, ...(plain ? [plain] : [])];"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "closed phrase treated as open",
+   "old": "index === last && closed === ''",
+   "new": "index === last && closed !== ''"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion not folded",
+   "old": "const kept = fold(word);",
+   "new": "const kept = word;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "one-letter phrase accepted",
+   "old": "words.join('').length >= MIN_WORD_LENGTH",
+   "new": "words.join('').length >= 0"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion also inside a word",
+   "old": "(^|\\s)-([\\p{L}\\p{N}]+)/gu",
+   "new": "-([\\p{L}\\p{N}]+)/gu"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion repeated",
+   "old": "if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))\n                exclude.push(kept);\n            return lead2;",
+   "new": "if (exclude.length < MAX_EXCLUDED)\n                exclude.push(kept);\n            return lead2;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "excluded text not folded",
+   "old": "const flat = ` ${wordsOf(fold(text)).join(' ')} `;",
+   "new": "const flat = ` ${wordsOf(text).join(' ')} `;"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "phrase exclusion inside words",
+   "old": "exclude.some(item => flat.includes(item.includes(' ') ? ` ${item} ` : item))",
+   "new": "exclude.some(item => flat.includes(item))"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "names kept before the exclusion",
+   "old": "rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);",
+   "new": "rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "content ignores the exclusion",
+   "old": "excludedTypes: this.#settings.get_strv('excluded-types'),\n                exclude,\n",
+   "new": "excludedTypes: this.#settings.get_strv('excluded-types'),\n"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion ignores the name",
+   "old": "        !hasExcluded(row.name, exclude) &&\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "exclusion ignores the passage",
+   "old": "        !hasExcluded(row.name, exclude) &&\n        !hasExcluded(parseSnippet(row.snippet)?.text, exclude));",
+   "new": "        !hasExcluded(row.name, exclude));"
   }
  ]
 }

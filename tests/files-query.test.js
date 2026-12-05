@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {
-    SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseSnippet, pathOfUrl, rowsToResults,
+    SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, hasExcluded, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseFileSearch, parseSnippet, pathOfUrl, rowsToResults,
 } from '../src/providers/files-query.js';
 import {sanitizeLabel} from '../src/core/text.js';
 import {assert, assertEquals, test} from './harness.js';
@@ -39,6 +39,63 @@ test('nothing worth searching gives null', () => {
 test('a short word is fine next to a longer one, and the number of words is capped', () => {
     assertEquals(buildFtsTerms('a report'), 'a* report*');
     assertEquals(buildFtsTerms('one two three four five six seven'), 'one* two* three* four* five*');
+});
+
+test('a phrase between quotes is searched as a phrase, after the words', () => {
+    assertEquals(parseFileSearch('"annual report"'), {terms: '"annual report"', exclude: []});
+    assertEquals(parseFileSearch('budget "annual report"'), {terms: 'budget* "annual report"', exclude: []});
+    assertEquals(parseFileSearch('"annual report" budget'), {terms: 'budget* "annual report"', exclude: []},
+        'the index refuses a phrase followed by a prefix: the phrase goes last');
+    assertEquals(parseFileSearch('"annual report" "tax 2026"'), {terms: '"annual report" "tax 2026"', exclude: []});
+});
+
+test('a phrase still being typed matches its last word as a prefix', () => {
+    assertEquals(parseFileSearch('"annual rep'), {terms: '"annual rep*"', exclude: []});
+    assertEquals(parseFileSearch('"annual rep"'), {terms: '"annual rep"', exclude: []});
+    assertEquals(parseFileSearch('"annual'), {terms: '"annual*"', exclude: []});
+});
+
+test('-word and -"a phrase" are exclusions, folded, and only at the start of a word', () => {
+    assertEquals(parseFileSearch('budget -Brouillon'), {terms: 'budget*', exclude: ['brouillon']});
+    assertEquals(parseFileSearch('budget -"premier jet"'), {terms: 'budget*', exclude: ['premier jet']});
+    assertEquals(parseFileSearch('-brouillon budget'), {terms: 'budget*', exclude: ['brouillon']});
+    assertEquals(parseFileSearch('wi-fi rapport-final'), {terms: 'wi* fi* rapport* final*', exclude: []},
+        'a hyphen inside a word is not an exclusion');
+    assertEquals(parseFileSearch('budget -été'), {terms: 'budget*', exclude: ['ete']});
+    assertEquals(parseFileSearch('budget -x -x -y -z -w -v').exclude, ['x', 'y', 'z', 'w'], 'repeated ones once, at most four');
+});
+
+test('an exclusion alone, an empty or a lone short phrase search for nothing', () => {
+    assertEquals(parseFileSearch('-brouillon').terms, null);
+    assertEquals(parseFileSearch('""').terms, null);
+    assertEquals(parseFileSearch('"a"').terms, null);
+    assertEquals(parseFileSearch('"').terms, null);
+    assertEquals(parseFileSearch('- - -').terms, null);
+});
+
+test('without quotes or exclusions the search is the one of buildFtsTerms', () => {
+    for (const plain of ['annual rep', '  Facture   2026 ', 'éditeur', 'a report', 'one two three four five six seven', 'a b c', 'wi-fi'])
+        assertEquals(parseFileSearch(plain), {terms: buildFtsTerms(plain), exclude: []}, plain);
+});
+
+test('only letters and digits reach the index, in a phrase too', () => {
+    for (const hostile of ['"a* OR b" test', '"x" ) ; DROP', '"NEAR(a b)" word', '"a\\" "b', '"\'" word', '"a:b^c" test', '-"a*" word*']) {
+        const {terms, exclude} = parseFileSearch(hostile);
+        assert(terms === null || /^[\p{L}\p{N}* "]+$/u.test(terms), `unsafe characters survived: ${terms}`);
+        assert(exclude.every(item => /^[\p{L}\p{N} ]+$/u.test(item)), `unsafe exclusion: ${exclude}`);
+        assert(terms === null || (terms.match(/"/g) ?? []).length % 2 === 0, `unbalanced quotes: ${terms}`);
+    }
+});
+
+test('hasExcluded looks for the words however the text is written', () => {
+    assert(hasExcluded('Rapport-Brouillon.txt', ['brouillon']));
+    assert(hasExcluded('Été 2026.pdf', ['ete']));
+    assert(hasExcluded('mon premier jet.odt', ['premier jet']));
+    assert(!hasExcluded('premier essai, jet.odt', ['premier jet']), 'a phrase is the words together');
+    assert(!hasExcluded('premier jets.odt', ['premier jet']), 'a phrase is whole words');
+    assert(!hasExcluded('Rapport final.txt', ['brouillon']));
+    assert(!hasExcluded('Rapport final.txt', []));
+    assert(!hasExcluded(null, ['x']));
 });
 
 test('pathOfUrl decodes the url and tolerates a bad escape', () => {

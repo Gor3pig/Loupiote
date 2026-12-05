@@ -7,7 +7,7 @@ import Tracker from 'gi://Tracker';
 
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
-import {buildFtsTerms, fileActionList, isLocalFileUri, pathOfUrl, rowsToResults} from './files-query.js';
+import {fileActionList, hasExcluded, isLocalFileUri, parseFileSearch, pathOfUrl, rowsToResults} from './files-query.js';
 import {InstalledTerminals, currentTerminal} from './terminals.js';
 
 const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
@@ -539,7 +539,7 @@ export class FilesProvider extends Provider {
     }
 
     async #search(query, {cancellable, typeFilter = null}) {
-        const terms = buildFtsTerms(query);
+        const {terms, exclude} = parseFileSearch(query);
         if (!terms)
             return [];
         const connection = await this.#connect();
@@ -559,6 +559,7 @@ export class FilesProvider extends Provider {
                 home: GLib.get_home_dir(),
                 excludedFolders: this.#settings.get_strv('excluded-folders'),
                 excludedTypes: this.#settings.get_strv('excluded-types'),
+                exclude,
                 iconFor: iconForName,
                 source: 'content',
                 answers: query,
@@ -575,12 +576,13 @@ export class FilesProvider extends Provider {
             rows = keepType(await runQuery(connection, terms, cancellable, {typed: true}), typeFilter);
         } else {
             const names = await this.#namesFor(terms, connection, cancellable);
-            rows = names.filter(row => row.folder === folders).slice(0, LIST_ROWS);
+            rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);
         }
         return rowsToResults(rows, {
             home: GLib.get_home_dir(),
             excludedFolders: this.#settings.get_strv('excluded-folders'),
             excludedTypes: this.#settings.get_strv('excluded-types'),
+            exclude,
             iconFor: iconForName,
             source: this.#kind,
             info: this.#info(),

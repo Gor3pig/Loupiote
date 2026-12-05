@@ -178,6 +178,34 @@ test('several words must all match', async () => {
     t.provider.destroy();
 });
 
+test('a phrase between quotes finds the words together, in that order', async () => {
+    const t = setupProvider();
+    await t.ready;
+    assertEquals(titles(await t.search('"rapport annuel"')), ['Rapport annuel.odt']);
+    assertEquals(titles(await t.search('"annuel rapport"')), [], 'the order matters');
+    assertEquals(titles(await t.search('"rapport ann')), ['Rapport annuel.odt'], 'a phrase being typed is a prefix');
+    assertEquals(titles(await t.search('"rapport annuel" odt')), ['Rapport annuel.odt'], 'a phrase and a word');
+    t.provider.destroy();
+});
+
+test('-word leaves out the files whose name has it, and a search of exclusions alone finds nothing', async () => {
+    const t = setupProvider();
+    await t.ready;
+    assertEquals(titles(await t.search('rapport -brouillon')).sort(), ['Rapport annuel.odt', 'rapport.js']);
+    assertEquals(titles(await t.search('rapport -"rapport annuel"')).sort(), ['rapport-brouillon.txt', 'rapport.js']);
+    assertEquals(titles(await t.search('rapport -ANNUEL -brouillon')), ['rapport.js'], 'any case, several at once');
+    assertEquals(await t.search('-brouillon'), []);
+    t.provider.destroy();
+});
+
+test('an exclusion looks past the first rows of the index', async () => {
+    const many = Array.from({length: 45}, (_, i) => ['/home/me/Documents', `notes brouillon ${String(i).padStart(2, '0')}.txt`]);
+    const t = setupProvider({files: [...many, ['/home/me/Documents', 'notes finales version definitive relue et approuvee par toute equipe.txt']]});
+    await t.ready;
+    assertEquals(titles(await t.search('notes -brouillon')), ['notes finales version definitive relue et approuvee par toute equipe.txt'], 'the 40 kept are chosen after the exclusion');
+    t.provider.destroy();
+});
+
 test('hidden folders are never searched, and excluded folders and types are dropped', async () => {
     const t = setupProvider({excludedFolders: ['node_modules'], excludedTypes: ['.tmp']});
     await t.ready;
@@ -674,6 +702,15 @@ test('the content of documents: the passage where the words are, marked, under t
     assertEquals(travaux.subtitleRanges, [[22, 27], [34, 41]]);
     assertEquals(travaux.matchFields, ['devis toiture'], 'it answers the text typed, which is not in its name');
     assertEquals([travaux.dedupeKey, travaux.frecencyKey], ['file:///home/me/Documents/Travaux%20printemps.odt', 'files:file:///home/me/Documents/Travaux%20printemps.odt']);
+    t.provider.destroy();
+});
+
+test('the content leaves out a passage that has an excluded word, and a phrase is looked for whole', async () => {
+    const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
+    await t.ready;
+    assertEquals((await t.search('devis toiture -printemps')).map(r => r.title), ['Budget maison.ods'], 'by the name');
+    assertEquals((await t.search('devis toiture -relancer')).map(r => r.title), ['Budget maison.ods'], 'by the passage');
+    assertEquals((await t.search('"devis de la toiture"')).map(r => r.title), ['Travaux printemps.odt']);
     t.provider.destroy();
 });
 

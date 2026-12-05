@@ -6,6 +6,7 @@
 // touches the index, so it is all tested without it.
 
 import {fileInfoParts} from '../core/file-info.js';
+import {fold} from '../core/text.js';
 
 const MAX_WORDS = 5;
 const MIN_WORD_LENGTH = 2;
@@ -25,6 +26,69 @@ export function buildFtsTerms(raw) {
     if (words.length === 0 || Math.max(...words.map(word => word.length)) < MIN_WORD_LENGTH)
         return null;
     return words.map(word => `${word}*`).join(' ');
+}
+
+const MAX_PHRASES = 2;
+const MAX_EXCLUDED = 4;
+
+// "a phrase" (closed or not, as typed so far), -"a phrase", or -word at the start of a word.
+const SYNTAX = /(^|\s)-"([^"]*)("?)|"([^"]*)("?)|(^|\s)-([\p{L}\p{N}]+)/gu;
+
+const wordsOf = text => text.match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/**
+ * What the user typed, read for the two forms that go further than words: a phrase between quotes
+ * ("annual report": the words together, in this order) and an exclusion (-draft or -"first draft":
+ * not the files whose name has this). What is left is read as before, by buildFtsTerms.
+ *
+ * Only letters and digits ever reach the index, as with buildFtsTerms. The index takes a phrase
+ * after the words but not before them ("a b" word* is a syntax error there), so the phrases come
+ * last; and it knows no exclusion, so `exclude` is applied by the caller to the rows it gets.
+ * A phrase still being typed (no closing quote yet) matches its last word as a prefix.
+ *
+ * @param {string} raw
+ * @returns {{terms: string | null, exclude: string[]}} terms: null when there is nothing worth searching
+ *   for (a search of exclusions alone is none); exclude: folded words or phrases, one space between words
+ */
+export function parseFileSearch(raw) {
+    const phrases = [];
+    const exclude = [];
+    const rest = raw.replace(SYNTAX, (_match, lead1, excluded, _closed1, phrase, closed, lead2, word) => {
+        if (word !== undefined) {
+            const kept = fold(word);
+            if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))
+                exclude.push(kept);
+            return lead2;
+        }
+        const quoted = excluded ?? phrase;
+        const words = wordsOf(quoted).slice(0, MAX_WORDS);
+        if (words.length === 0)
+            return lead1 ?? ' ';
+        if (excluded !== undefined) {
+            const kept = fold(words.join(' '));
+            if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))
+                exclude.push(kept);
+        } else if (phrases.length < MAX_PHRASES && words.join('').length >= MIN_WORD_LENGTH) {
+            const last = words.length - 1;
+            const text = words.map((piece, index) => index === last && closed === '' ? `${piece}*` : piece).join(' ');
+            phrases.push(`"${text}"`);
+        }
+        return lead1 ?? ' ';
+    });
+    const plain = buildFtsTerms(rest);
+    const parts = [...(plain ? [plain] : []), ...phrases];
+    return {terms: parts.length ? parts.join(' ') : null, exclude};
+}
+
+/**
+ * Whether a name, or a passage, has one of the excluded words or phrases (see parseFileSearch):
+ * the words are looked for in it however it is written (case, accents, punctuation).
+ */
+export function hasExcluded(text, exclude) {
+    if (!exclude || exclude.length === 0 || typeof text !== 'string')
+        return false;
+    const flat = ` ${wordsOf(fold(text)).join(' ')} `;
+    return exclude.some(item => flat.includes(item.includes(' ') ? ` ${item} ` : item));
 }
 
 // What the index puts around the words found in a passage of a document (see CONTENT_QUERY in
@@ -171,17 +235,20 @@ export function isExcludedType(name, types) {
  * @param {string} options.home
  * @param {string[]} [options.excludedFolders]
  * @param {string[]} [options.excludedTypes]
+ * @param {string[]} [options.exclude] - words or phrases the user left out (-word), see parseFileSearch
  * @param {(name: string) => unknown} [options.iconFor]
  * @param {string} [options.source] - the source's id, for what it remembers of a result
  * @param {{now: number, zone: string, locale: string, gettext: (text: string) => string} | null} [options.info] - when set, the date and
  *   size are said after the folder
  * @returns {import('../core/provider.js').Result[]}
  */
-export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], iconFor = () => undefined, source = 'files', answers = null, info = null}) {
+export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes = [], exclude = [], iconFor = () => undefined, source = 'files', answers = null, info = null}) {
     const kept = rows.filter(row =>
         row.url && row.name &&
         !isExcluded(row.url, excludedFolders, home) &&
-        !isExcludedType(row.name, excludedTypes));
+        !isExcludedType(row.name, excludedTypes) &&
+        !hasExcluded(row.name, exclude) &&
+        !hasExcluded(parseSnippet(row.snippet)?.text, exclude));
     const best = Math.max(0, ...kept.map(row => row.rank));
     const seen = new Set();
     const results = [];
