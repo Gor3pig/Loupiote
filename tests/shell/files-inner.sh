@@ -1520,6 +1520,60 @@ reopen_launcher
 echo "ok: ':' shows a grid of emoji, the arrows go through it by rows, Enter copies the character"
 fi
 
+# What a search of files can say beyond words: a phrase, an exclusion, a time. Four made-up files
+# share a word and have ages of their own (see index-service.js).
+if part syntax; then
+fresh_start
+rows_shown() { # the titles of the rows shown, as the window says them, separated by ";"
+    shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'loupiote-row' && a.visible) out.push((a.get_accessible_name?.() ?? '').split(',')[0]); a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
+}
+wait_rows() { # wait_rows <expected titles, sorted, separated by ";">: until the rows shown are those
+    i=0
+    while [ "$i" -lt 60 ]; do
+        [ "$(rows_shown | tr ';' '\n' | sort | tr '\n' ';')" = "$1;" ] && return 0
+        sleep 0.1
+        i=$((i + 1))
+    done
+    return 1
+}
+typed zebrure
+wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "syntax: the four files were not all found ($(rows_shown))"
+clear_entry 7
+typed 'zebrure -brouillon'
+wait_rows 'Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "syntax: -brouillon did not leave out the file ($(rows_shown))"
+echo "ok: -word leaves out the files whose name has it"
+clear_entry 18
+typed '"zebrure compte"'
+wait_rows 'Zebrure compte.odt' || fail "syntax: a phrase between quotes did not find the one file ($(rows_shown))"
+echo "ok: a phrase between quotes finds the words together"
+clear_entry 17
+typed 'zebrure last 7 days'
+wait_rows 'Zebrure recent.odt' || fail "syntax: 'last 7 days' did not keep the recent file ($(rows_shown))"
+echo "ok: a time ('last 7 days') keeps the files that changed in it"
+clear_entry 19
+typed 'zebrure in '"$(date -d '800 days ago' +%Y)"
+wait_rows 'Zebrure vieux.odt' || fail "syntax: 'in <year>' did not keep the old file ($(rows_shown))"
+clear_entry 17
+typed 'zebrure la semaine derni'
+sleep 0.5
+typed 'ere'
+sleep 0.8
+[ "$(rows_shown)" = '' ] || fail "syntax: no file changed last week, but rows are shown ($(rows_shown))"
+clear_entry 28
+typed '"zebrure co'
+wait_rows 'Zebrure compte.odt' || fail "syntax: a phrase still being typed was not read as a prefix ($(rows_shown))"
+clear_entry 11
+echo "ok: a year, a time said in French, a phrase still being typed"
+typed '-brouillon'
+sleep 1
+[ "$(rows_shown)" = '' ] || fail "syntax: an exclusion alone showed rows ($(rows_shown))"
+clear_entry 10
+typed '12 -3'
+wait_last 'results: [0-9]+ first=9 ' || fail "syntax: a subtraction is no longer a calculation (last: $(last_results))"
+clear_entry 5
+echo "ok: an exclusion alone finds nothing; 12 -3 is still a calculation"
+fi
+
 # The content of documents: a section "Dans le contenu" with the passage, after the files; a file
 # found by its name too is shown once, in the files.
 if part content; then

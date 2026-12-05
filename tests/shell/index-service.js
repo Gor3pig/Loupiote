@@ -34,6 +34,11 @@ const FILES = [
     ['/home/tester/Documents/Archives', 'Pinsonnet 2025/'],
     ['/home/tester/Documents/Pinsonnet', 'pinsonnet-mars.ods'],
     ['/home/tester/.cache', 'pinsonnet-cache/'],
+    // The syntax of a search: a word nothing else has, files of known ages (a fourth element: hours ago).
+    ['/home/tester/Documents', 'Zebrure compte.odt', null, 100 * 24],
+    ['/home/tester/Documents', 'Zebrure brouillon.odt', null, 100 * 24],
+    ['/home/tester/Documents', 'Zebrure recent.odt', null, 3 * 24],
+    ['/home/tester/Documents', 'Zebrure vieux.odt', null, 800 * 24],
 ];
 
 // INDEX_DEMO=en or fr: made-up everyday files instead, for the screenshots of the README.
@@ -72,11 +77,11 @@ const database = Tracker.SparqlConnection.new(
     Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);
 // Each made-up file has an age and a size of its own, from its name, so that screenshots show a variety.
 const spread = (name, modulo) => [...name].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)) % 1000003, 7) % modulo;
-for (const [folder, listed, text] of FILES) {
+for (const [folder, listed, text, hoursAgo] of FILES) {
     const isFolder = listed.endsWith('/');
     const name = isFolder ? listed.slice(0, -1) : listed;
     const url = `file://${folder.split("/").map(encodeURIComponent).join("/")}/${encodeURIComponent(name)}`;
-    const modified = new Date(Date.now() - (spread(name, 45) * 24 + 5) * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
+    const modified = new Date(Date.now() - (hoursAgo ?? spread(name, 45) * 24 + 5) * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
     database.update(
         `INSERT DATA { <${url}> a nfo:FileDataObject ; nie:url "${url}" ; nfo:fileName "${name}" ; ` +
         `nfo:fileLastModified "${modified}" ; nfo:fileSize ${(spread(name, 900) + 30) * 1000} . }`, null);
