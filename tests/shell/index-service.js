@@ -97,6 +97,28 @@ for (const [folder, listed, text, hoursAgo] of FILES) {
 const bus = Gio.bus_get_sync(Gio.BusType.SESSION, null);
 const endpoint = Tracker.EndpointDBus.new(database, bus, null, null);
 Gio.bus_own_name_on_connection(bus, 'org.freedesktop.LocalSearch3', Gio.BusNameOwnerFlags.NONE, null, null);
+
+// INDEX_MINER_FILE=<file>: also publishes a stand-in for the indexer's own interface (what it is doing
+// and how far it is), which reads "<status>|<progress>" from that file each time it is asked.
+const minerFile = GLib.getenv('INDEX_MINER_FILE');
+if (minerFile) {
+    const facts = () => {
+        try {
+            const [, bytes] = GLib.file_get_contents(minerFile);
+            const [status, progress] = new TextDecoder().decode(bytes).trim().split('|');
+            return [status, Number(progress)];
+        } catch {
+            return ['Idle', 1];
+        }
+    };
+    const miner = Gio.DBusExportedObject.wrapJSObject(`<node><interface name="org.freedesktop.Tracker3.Miner">
+        <method name="GetStatus"><arg type="s" direction="out"/></method>
+        <method name="GetProgress"><arg type="d" direction="out"/></method>
+    </interface></node>`, {GetStatus: () => facts()[0], GetProgress: () => facts()[1]});
+    miner.export(bus, '/org/freedesktop/Tracker3/Miner/Files');
+    Gio.bus_own_name_on_connection(bus, 'org.freedesktop.Tracker3.Miner.Files', Gio.BusNameOwnerFlags.NONE, null, null);
+    globalThis.miner = miner;
+}
 print('index ready');
 
 // Keep the endpoint alive for as long as the test runs.

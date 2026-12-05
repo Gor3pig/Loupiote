@@ -10,6 +10,7 @@ import {fileIsOfType} from '../core/type-filter.js';
 import {dateRange, matchTextOf, readFileSyntax} from '../core/file-syntax.js';
 import {fileActionList, hasExcluded, isLocalFileUri, parseFileSearch, pathOfUrl, rowsToResults} from './files-query.js';
 import {InstalledTerminals, currentTerminal} from './terminals.js';
+import {nobodyAnswers} from './index-status.js';
 
 const LOCALSEARCH_BUS_NAME = 'org.freedesktop.LocalSearch3';
 
@@ -394,6 +395,7 @@ function iconForName(name) {
  */
 export class FilesProvider extends Provider {
     #openConnection;
+    #onIndexDown;
     #open;
     #exists;
     #openWith;
@@ -439,13 +441,15 @@ export class FilesProvider extends Provider {
      * @param {SharedNameSearch} [options.nameSearch] - the search of the names, shared by Files, Folders and the content
      * @param {() => number} [options.now] - the time now, in milliseconds, for tests
      * @param {string} [options.zone] - the time zone, for tests (the session's by default)
+     * @param {(error: Error) => void} [options.onIndexDown] - told when the index cannot be reached
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder, showProperties = showItemProperties, fileManager = fileManagerAvailable,
         copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals(),
-        nameSearch = new SharedNameSearch(), now = () => Date.now(), zone = null} = {}) {
+        nameSearch = new SharedNameSearch(), now = () => Date.now(), zone = null, onIndexDown = () => {}} = {}) {
         super();
         this.#now = now;
         this.#zone = zone;
+        this.#onIndexDown = onIndexDown;
         this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
         this.#open = open;
@@ -579,8 +583,21 @@ export class FilesProvider extends Provider {
         this.#running.add(search);
         try {
             return await search;
+        } catch (error) {
+            // The index went away since the connection was made (turned off, stopped): said, as when it was never there.
+            if (nobodyAnswers(error))
+                this.#reportIndexDown(error);
+            throw error;
         } finally {
             this.#running.delete(search);
+        }
+    }
+
+    #reportIndexDown(error) {
+        try {
+            this.#onIndexDown(error);
+        } catch (reportError) {
+            this.#log?.warn(`the state of the index could not be reported: ${reportError.message}`);
         }
     }
 
@@ -777,6 +794,7 @@ export class FilesProvider extends Provider {
                 this.#connection = connection;
                 return connection;
             }, error => {
+                this.#reportIndexDown(error);
                 // Files and Folders read the same index: its absence is said once, by Files.
                 if (this.#kind === 'files')
                     this.#log.warn(`file search is unavailable: ${error.message}`);

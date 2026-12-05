@@ -15,6 +15,7 @@ import {TimerService} from './core/timer-service.js';
 import {formatLength} from './core/timers.js';
 import {AliasesProvider} from './providers/aliases.js';
 import {AppsProvider} from './providers/apps.js';
+import {IndexStatus} from './providers/index-status.js';
 import {CalcProvider} from './providers/calc.js';
 import {FilesProvider, SharedNameSearch} from './providers/files.js';
 import {EmojiProvider} from './providers/emoji.js';
@@ -61,7 +62,7 @@ export default class LoupioteExtension extends Extension {
             disposables.add(() => compat.removeNotifications());
 
             // Set once the history is loaded and the providers have started.
-            const backend = {controller: null, queryHistory: null};
+            const backend = {controller: null, queryHistory: null, indexStatus: null};
 
             // The theme's colours, over the launcher's own stylesheet.
             const themeStylesheet = new ThemeStylesheet({dir: this.dir, settings, log, disposables});
@@ -75,6 +76,9 @@ export default class LoupioteExtension extends Extension {
             log.guardAsync('looking for the file previewer', () => previewer.init());
 
             // Registered early, so it is destroyed late (reverse order).
+            const indexStatus = new IndexStatus();
+            disposables.add(() => indexStatus.destroy());
+            backend.indexStatus = indexStatus;
             const launcher = new Launcher({
                 log,
                 gettext: this.gettext.bind(this),
@@ -90,7 +94,8 @@ export default class LoupioteExtension extends Extension {
                 getBlurStrength: () => settings.get_string('blur-strength'),
                 getMenuTransparent: () => settings.get_boolean('menu-transparency'),
                 getPathTip: () => settings.get_boolean('path-tip'),
-                getFilesOn: () => settings.get_strv('providers-enabled').includes('files'),
+                getFilesOn: () => settings.get_strv('providers-enabled').some(id => ['files', 'folders', 'content'].includes(id)),
+                getIndexStatus: () => indexStatus.read(),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,
@@ -215,7 +220,7 @@ export default class LoupioteExtension extends Extension {
         const registry = new ProviderRegistry({log});
         registry.register('apps', () => new AppsProvider());
         // Files, Folders and the content ask the index through one search of the names.
-        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv), nameSearch: new SharedNameSearch()};
+        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv), nameSearch: new SharedNameSearch(), onIndexDown: () => backend.indexStatus?.markDown()};
         registry.register('files', () => new FilesProvider(fileOptions));
         registry.register('folders', () => new FilesProvider({kind: 'folders', ...fileOptions}));
         registry.register('content', () => new FilesProvider({kind: 'content', ...fileOptions}));
@@ -277,6 +282,7 @@ export default class LoupioteExtension extends Extension {
                     return;
                 controller.dispose();
                 registry.stop();
+                backend.indexStatus?.markUp();
                 await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));
                 if (disposables.disposed) {
                     registry.stop();

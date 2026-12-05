@@ -14,6 +14,10 @@ FILES_BUDGET_MS=400
 # The test shell starts in the overview and this test leaves it there: Loupiote is used over the
 # overview, which is also what a preview must cope with (the keyboard must go to its window).
 start_shell "$LOG_FILE"
+# The stand-in index also speaks for the indexer, from a file this test writes.
+INDEX_MINER_FILE="$WORK/miner-state"
+export INDEX_MINER_FILE
+echo 'Idle|1' >"$INDEX_MINER_FILE"
 start_index_service
 wait_for_extension
 gsettings set org.gnome.shell.extensions.loupiote debug-timings true || fail "could not set debug-timings"
@@ -1520,10 +1524,6 @@ reopen_launcher
 echo "ok: ':' shows a grid of emoji, the arrows go through it by rows, Enter copies the character"
 fi
 
-# What a search of files can say beyond words: a phrase, an exclusion, a time. Four made-up files
-# share a word and have ages of their own (see index-service.js).
-if part syntax; then
-fresh_start
 rows_shown() { # the titles of the rows shown, as the window says them, separated by ";"
     shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'loupiote-row' && a.visible) out.push((a.get_accessible_name?.() ?? '').split(',')[0]); a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
 }
@@ -1536,6 +1536,11 @@ wait_rows() { # wait_rows <expected titles, sorted, separated by ";">: until the
     done
     return 1
 }
+
+# What a search of files can say beyond words: a phrase, an exclusion, a time. Four made-up files
+# share a word and have ages of their own (see index-service.js).
+if part syntax; then
+fresh_start
 typed zebrure
 wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "syntax: the four files were not all found ($(rows_shown))"
 clear_entry 7
@@ -1841,14 +1846,54 @@ WORST=$(sort -n "$LOG.q" | tail -n 1)
 echo "keystroke to complete results, files included, 50 ms debounce included (this VM): worst ${WORST} ms, budget ${FILES_BUDGET_MS} ms"
 awk -v w="$WORST" -v b="$FILES_BUDGET_MS" 'BEGIN { exit !(w + 0 <= b + 0) }' || fail "results took longer than ${FILES_BUDGET_MS} ms"
 
+# ---- The state of the file index, under the results ----
+if part indexstate; then
+    fresh_start
+    index_note() { # the line under the results: its text, "hidden" or "none"
+        shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-index-note')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'" | sed 's/\xe2\x80\xaf/ /g; s/\xc2\xa0/ /g' # (French sets a no-break space before the %)
+    }
+    wait_note() { # wait_note <text, or hidden>: polls for a few seconds
+        i=0
+        while [ "$(index_note)" != "$1" ] && [ "$i" -lt 40 ]; do sleep 0.1; i=$((i + 1)); done
+        [ "$(index_note)" = "$1" ]
+    }
+    typed zebrure
+    wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: the files were not found ($(rows_shown))"
+    wait_note hidden || fail "indexstate: a line is shown while the index is fine ('$(index_note)')"
+    echo "ok: nothing is said while the index is fine"
+    clear_entry 8
+    echo 'Processing…|0.63' >"$INDEX_MINER_FILE"
+    sleep 3.2
+    typed zebrure
+    wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: results are held back while the indexer works ($(rows_shown))"
+    wait_note 'Indexation en cours (63 %) : des fichiers récents peuvent manquer.' || fail "indexstate: the line for a busy indexer is wrong ('$(index_note)')"
+    echo "ok: a busy indexer is said, the results still shown"
+    clear_entry 8
+    wait_note hidden || fail "indexstate: the line stays with an empty field ('$(index_note)')"
+    echo 'Idle|1' >"$INDEX_MINER_FILE"
+    sleep 3.2
+    typed zebrure
+    wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: files not found again ($(rows_shown))"
+    wait_note hidden || fail "indexstate: the line stays once the indexer is idle ('$(index_note)')"
+    echo "ok: the line goes when the indexer is idle"
+    clear_entry 8
+    kill "$INDEX_PID" 2>/dev/null
+    INDEX_PID=
+    sleep 3.2
+    typed zebrure
+    wait_note 'La recherche de fichiers est indisponible : activez-la dans Paramètres › Recherche.' || fail "indexstate: the line for a missing index is wrong ('$(index_note)')"
+    echo "ok: a missing index is said"
+    clear_entry 8
+fi
+
 # GNOME 51 warns at each use of a deprecated name: Loupiote uses none.
 DEPRECATED=$(grep -cE "St\.ButtonMask\.(ONE|THREE) is deprecated" "$LOG")
 [ "$DEPRECATED" = 0 ] || fail "deprecated names of the mouse buttons are used ($DEPRECATED warnings)"
-# (The failure of Show in Folder provoked on purpose in the menu test is the one error expected.)
-ERRORS=$(grep -iE "$EXTENSION_ERROR_PATTERN" "$LOG" | grep -vF 'the file is no longer there' | wc -l)
+# (The failures provoked on purpose are the errors expected: Show in Folder of a file that is gone, and the index stopped in the test of its state.)
+ERRORS=$(grep -iE "$EXTENSION_ERROR_PATTERN" "$LOG" | grep -vF -e 'the file is no longer there' -e 'LocalSearch3 exited' | wc -l)
 echo "log lines mentioning an error about the extension: $ERRORS"
 if [ "$ERRORS" -gt 0 ]; then
-    grep -iE "$EXTENSION_ERROR_PATTERN" "$LOG" | grep -vF 'the file is no longer there' | head -10
+    grep -iE "$EXTENSION_ERROR_PATTERN" "$LOG" | grep -vF -e 'the file is no longer there' -e 'LocalSearch3 exited' | head -10
     fail "errors found in the shell log"
 fi
 echo "PASS"

@@ -53,7 +53,7 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch, now, zone} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch, now, zone, onIndexDown} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
@@ -98,6 +98,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
             },
             monitor: () => monitor,
         }),
+        ...onIndexDown ? {onIndexDown} : {},
         openConnection: openConnection ?? (async () => {
             opened.push(true);
             return database;
@@ -344,6 +345,70 @@ test('when the index service is missing, searches return nothing, with one warni
     assertEquals(await t.search('facture'), []);
     assertEquals(attempts, 1, 'does not retry on every keystroke');
     assertEquals(t.log.lines.filter(l => l.startsWith('warn:') && l.includes('no such service')).length, 1);
+});
+
+test('the state of the index is told when it cannot be reached, once, and not when a report fails', async () => {
+    const told = [];
+    const down = setupProvider({
+        onIndexDown: error => told.push(error.message),
+        openConnection: async () => {
+            throw new Error('no such service');
+        },
+    });
+    await down.ready;
+    await down.search('rapport');
+    await down.search('facture');
+    assertEquals(told, ['no such service']);
+    const broken = setupProvider({
+        onIndexDown: () => {
+            throw new Error('report failed');
+        },
+        openConnection: async () => {
+            throw new Error('no such service');
+        },
+    });
+    await broken.ready;
+    assertEquals(await broken.search('rapport'), [], 'the search still answers nothing');
+    assert(broken.log.lines.some(l => l.includes('report failed')), 'the failure of the report is logged');
+    // The index goes away after the connection was made: the search fails with what the bus says.
+    const gone = GLib.Error.new_literal(Gio.dbus_error_quark(), Gio.DBusError.SPAWN_CHILD_EXITED, 'exited with status 1');
+    const lost = setupProvider({
+        onIndexDown: error => told.push(error.message),
+        openConnection: async () => ({
+            query_statement: () => {
+                throw gone;
+            },
+        }),
+    });
+    await lost.ready;
+    let failed = null;
+    try {
+        await lost.search('rapport');
+    } catch (error) {
+        failed = error;
+    }
+    assert(failed === gone, 'the failure goes on to the session, which logs it');
+    assertEquals(told.length, 2, 'and the index is said down');
+    // Another failure (a bad query) is not the index being away.
+    const odd = setupProvider({
+        onIndexDown: error => told.push(error.message),
+        openConnection: async () => ({
+            query_statement: () => {
+                throw new Error('syntax error');
+            },
+        }),
+    });
+    await odd.ready;
+    try {
+        await odd.search('rapport');
+    } catch {
+        // expected
+    }
+    assertEquals(told.length, 2);
+    const fine = setupProvider({onIndexDown: error => told.push(error.message)});
+    await fine.ready;
+    await fine.search('rapport');
+    assertEquals(told.length, 2, 'nothing is told while the index answers');
 });
 
 test('a cancelled search is reported as a cancellation', async () => {

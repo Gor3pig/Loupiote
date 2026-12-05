@@ -1,0 +1,184 @@
+{
+ "description": "Mutants for the state of the file index and what is said of it: each one breaks the code on purpose and the unit tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/index-state.js",
+   "label": "unknown endpoint said unavailable",
+   "old": "if (endpoint === false)",
+   "new": "if (endpoint !== true)"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "unavailable never said",
+   "old": "if (endpoint === false)",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "idle said busy",
+   "old": "status !== 'Idle' && ",
+   "new": ""
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "empty status said busy",
+   "old": "status !== '' && ",
+   "new": ""
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "finished said busy",
+   "old": "progress >= 0 && progress < 1",
+   "new": "progress >= 0 && progress <= 1"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "negative progress said busy",
+   "old": "progress >= 0 && progress < 1",
+   "new": "progress < 1"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "unknown progress said busy",
+   "old": "Number.isFinite(progress) && ",
+   "new": ""
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "percent can reach 100",
+   "old": "Math.min(99, Math.floor(progress * 100))",
+   "new": "Math.floor(progress * 100 + 0.5)"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "percent rounded up",
+   "old": "Math.floor(progress * 100)",
+   "new": "Math.ceil(progress * 100)"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "nothing said when busy",
+   "old": "if (info.state === 'indexing') {",
+   "new": "if (false) {"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "percent not shown",
+   "old": "replace('%s', shown)",
+   "new": "replace('%s', '')"
+  },
+  {
+   "file": "src/core/index-state.js",
+   "label": "fallback percent lost",
+   "old": "shown = `${info.percent ?? 0}%`;",
+   "new": "shown = '';"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "read not shared",
+   "old": "if (current && (current.endedAt === null || this.#now() - current.endedAt < REUSE_MS))",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "read kept for ever",
+   "old": "this.#now() - current.endedAt < REUSE_MS",
+   "new": "true"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "read kept too short",
+   "old": "this.#now() - current.endedAt < REUSE_MS",
+   "new": "this.#now() - current.endedAt < 1"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "failure said as a state",
+   "old": "indexState({endpoint: null, status: null, progress: null})",
+   "new": "indexState({endpoint: false, status: null, progress: null})"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "down not said",
+   "old": "if (this.#down)\n            return Promise.resolve({state: 'unavailable', percent: null});",
+   "new": ""
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "markDown does nothing",
+   "old": "markDown() {\n        this.#down = true;",
+   "new": "markDown() {\n        this.#down = false;"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "markUp does nothing",
+   "old": "markUp() {\n        this.#down = false;",
+   "new": "markUp() {\n        this.#down = true;"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "markUp keeps the old read",
+   "old": "this.#down = false;\n        this.#entry = null;",
+   "new": "this.#down = false;"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "any error means nobody",
+   "old": "return error instanceof GLib.Error && NOBODY.some",
+   "new": "return error instanceof GLib.Error || NOBODY.some"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "a timeout means nobody",
+   "old": "'SERVICE_UNKNOWN', 'NAME_HAS_NO_OWNER',",
+   "new": "'SERVICE_UNKNOWN', 'NAME_HAS_NO_OWNER', 'NO_REPLY',"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "service unknown is not nobody",
+   "old": "'SERVICE_UNKNOWN', 'NAME_HAS_NO_OWNER',",
+   "new": "'NAME_HAS_NO_OWNER',"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "spawn failure is not nobody",
+   "old": "'SPAWN_CHILD_EXITED', ",
+   "new": ""
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "answer without value taken as answering",
+   "old": "if (answer && 'value' in answer)\n        return true;",
+   "new": "if (true)\n        return true;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "index loss not told after connecting",
+   "old": "if (nobodyAnswers(error))\n                this.#reportIndexDown(error);",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "every failure told as the index away",
+   "old": "if (nobodyAnswers(error))\n                this.#reportIndexDown(error);",
+   "new": "this.#reportIndexDown(error);"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "failed report breaks the search",
+   "old": "            this.#log?.warn(`the state of the index could not be reported: ${reportError.message}`);",
+   "new": "            throw reportError;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "connect failure not told",
+   "old": "                this.#reportIndexDown(error);\n                // Files and Folders",
+   "new": "                // Files and Folders"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:00+0100\n"
+"POT-Creation-Date: 2026-12-05 13:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -491,6 +491,15 @@ msgstr ""
 
 #: src/core/help-bar.js src/providers/files-query.js
 msgid "Ctrl+Y"
+msgstr ""
+
+#: src/core/index-state.js
+msgid "Search of files is unavailable: turn it on in Settings › Search."
+msgstr ""
+
+#: src/core/index-state.js
+#, javascript-format
+msgid "Indexing in progress (%s): recent files may be missing."
 msgstr ""
 
 #: src/core/ipcalc.js

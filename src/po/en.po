@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:00+0100\n"
+"POT-Creation-Date: 2026-12-05 13:08+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -497,6 +497,15 @@ msgstr "Space"
 #: src/core/help-bar.js src/providers/files-query.js
 msgid "Ctrl+Y"
 msgstr "Ctrl+Y"
+
+#: src/core/index-state.js
+msgid "Search of files is unavailable: turn it on in Settings › Search."
+msgstr "Search of files is unavailable: turn it on in Settings › Search."
+
+#: src/core/index-state.js
+#, javascript-format
+msgid "Indexing in progress (%s): recent files may be missing."
+msgstr "Indexing in progress (%s): recent files may be missing."
 
 #: src/core/ipcalc.js
 msgid "Usable address · 1 host"
@@ -1437,7 +1446,9 @@ msgstr "Aliases"
 msgid ""
 "A short word of your own for an application, a file or a folder. Typed alone "
 "in Loupiote, it brings its target first."
-msgstr "A short word of your own for an application, a file or a folder. Typed alone in Loupiote, it brings its target first."
+msgstr ""
+"A short word of your own for an application, a file or a folder. Typed alone "
+"in Loupiote, it brings its target first."
 
 #: src/prefs.js
 msgid "Add Alias"

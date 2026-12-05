@@ -86,6 +86,10 @@
     font-size: 13px;
     color: #5e5c64;
 }
+.loupiote-index-note {
+    padding: 8px 16px 0 16px;
+    font-size: 12px;
+}
 .loupiote-help-bar {
     padding: 8px 10px 2px 10px;
     margin-top: 6px;

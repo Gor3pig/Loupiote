@@ -15,6 +15,7 @@ import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import {readFileSyntax, quoteTime} from '../core/file-syntax.js';
+import {indexNotice} from '../core/index-state.js';
 import {timeLabel} from '../core/time-label.js';
 import {ghostSuffix} from '../core/typed-path.js';
 import {gridMove} from '../core/emoji.js';
@@ -74,6 +75,7 @@ export class Launcher {
     #getMenuTransparent;
     #getPathTip;
     #getFilesOn;
+    #getIndexStatus;
     // The opacity and blur of this opening, for the menu of actions too.
     // blur: the radius of the blur behind, in pixels of the screen, 0 for none.
     #look = {opacity: OPACITY_MAX, blur: 0};
@@ -108,6 +110,9 @@ export class Launcher {
     #filter = null;
     #chips = null;
     #emptyHint = null;
+    // Under the results: the file index is still being built, or is not there.
+    #indexNote = null;
+    #noteToken = 0;
     #history = new HistoryCursor();
     #recalling = false;
     #overlay = null;
@@ -148,6 +153,7 @@ export class Launcher {
      * @param {() => boolean} [options.getBlur] - whether what shows through is blurred
      * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
      * @param {() => boolean} [options.getPathTip] - whether the whole path of a shortened folder shows in a tip
+     * @param {() => Promise<{state: string, percent: number | null}>} [options.getIndexStatus] - the state of the file index, asked after the results are in
      * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
@@ -155,7 +161,7 @@ export class Launcher {
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getIndexStatus = () => Promise.resolve(null)}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -172,6 +178,7 @@ export class Launcher {
         this.#getMenuTransparent = getMenuTransparent;
         this.#getPathTip = getPathTip;
         this.#getFilesOn = getFilesOn;
+        this.#getIndexStatus = getIndexStatus;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -215,6 +222,8 @@ export class Launcher {
         this.#lastClick = null;
         this.#history.reset();
         this.#setTypeChip(null);
+        this.#noteToken++;
+        this.#indexNote.hide();
         this.#entry.set_text('');
         this.#showDate('');
         this.#showHint();
@@ -304,6 +313,8 @@ export class Launcher {
         if (!this.#isOpen)
             return;
         this.#isOpen = false;
+        this.#noteToken++;
+        this.#indexNote?.hide();
         this.#resetMenu();
         this.#hold.release();
         this.#view.clear();
@@ -356,6 +367,7 @@ export class Launcher {
             this.#log.debug(`perf query to final results: ${ms.toFixed(2)} ms`);
         }
         this.#updateEmptyHint(state.done);
+        this.#updateIndexNote(state.done);
         this.#updateHelpBar();
         const first = merged.topHit ?? merged.items[0];
         this.#log.debug(`results: ${merged.items.length} first=${first ? first.result.title : '-'} query=${this.#currentQuery()}`);
@@ -380,6 +392,8 @@ export class Launcher {
         this.#overlay = null;
         this.#panel = null;
         this.#field = null;
+        this.#noteToken++;
+        this.#indexNote = null;
         this.#entry = null;
         this.#view = null;
         this.#items = [];
@@ -584,6 +598,30 @@ export class Launcher {
         if (text)
             this.#emptyHint.set_text(text);
         this.#emptyHint.visible = text !== null;
+    }
+
+    // Under the results, once every source has answered a search of files: that the index of GNOME is
+    // still being built (recent files may be missing), or that it is not there. Nothing when all is well,
+    // or when the answer is not known. Asked after the results are shown, never before.
+    #updateIndexNote(done) {
+        const note = this.#indexNote;
+        const token = ++this.#noteToken;
+        const files = ['files', 'folders', 'content'];
+        const searching = done && this.#entry.get_text().trim() !== '' && this.#getFilesOn() && (this.#filter === null || files.includes(this.#filter));
+        if (!searching) {
+            note.hide();
+            return;
+        }
+        this.#log.guardAsync('reading the state of the index', async () => {
+            const info = await this.#getIndexStatus();
+            // Another search, or another state of the window, came since: that answer is stale.
+            if (token !== this.#noteToken || !this.#isOpen || !this.#indexNote)
+                return;
+            const text = indexNotice(info, this.#gettext, new Intl.DateTimeFormat().resolvedOptions().locale);
+            if (text)
+                note.set_text(text);
+            note.visible = text !== null;
+        });
     }
 
     // ---- The type of file a search is restricted to ("/pdf facture") ----
@@ -888,6 +926,8 @@ export class Launcher {
         this.#chips.actor.hide();
         this.#helpBar.actor.hide();
         this.#emptyHint.hide();
+        this.#noteToken++;
+        this.#indexNote.hide();
         this.#view.actor.hide();
         this.#confirmation.actor.show();
     }
@@ -1033,16 +1073,19 @@ export class Launcher {
         });
         const chips = new CategoryChips();
         const emptyHint = new St.Label({style_class: 'loupiote-empty-hint', visible: false});
+        const indexNote = new St.Label({style_class: 'loupiote-empty-hint loupiote-index-note', visible: false});
         const helpBar = new HelpBar();
         const confirmation = new Confirmation();
         panel.add_child(field.actor);
         panel.add_child(chips.actor);
         panel.add_child(emptyHint);
         panel.add_child(view.actor);
+        panel.add_child(indexNote);
         panel.add_child(helpBar.actor);
         panel.add_child(confirmation.actor);
         this.#chips = chips;
         this.#emptyHint = emptyHint;
+        this.#indexNote = indexNote;
         this.#helpBar = helpBar;
         this.#confirmation = confirmation;
 
