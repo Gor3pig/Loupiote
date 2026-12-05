@@ -76,7 +76,8 @@ function takeTime(text) {
         const spec = build(match);
         if (!validTime(spec))
             continue;
-        return {spec, rest: `${text.slice(0, match.index)} ${text.slice(match.index + match[0].length)}`};
+        // Same length as the text, so a position in it is a position in what was typed.
+        return {spec, rest: `${text.slice(0, match.index)}${' '.repeat(match[0].length)}${text.slice(match.index + match[0].length)}`, span: [match.index, match.index + match[0].length]};
     }
     return null;
 }
@@ -89,6 +90,7 @@ function takeTime(text) {
  * @property {Array<{words: string[], closed: boolean}>} phrases - in the order typed; one not closed yet is still being typed
  * @property {string[]} exclude - folded words or phrases (one space between words)
  * @property {object | null} time - what time is said, for dateRange
+ * @property {[number, number] | null} timeSpan - where it is said in the text typed, [start, end)
  */
 
 /**
@@ -104,10 +106,10 @@ export function readFileSyntax(raw) {
         if (exclude.length < MAX_EXCLUDED && !exclude.includes(item))
             exclude.push(item);
     };
-    let rest = raw.replace(SYNTAX, (_match, lead1, excluded, _closedExcluded, phrase, closed, lead2, word) => {
+    let rest = raw.replace(SYNTAX, (match, lead1, excluded, _closedExcluded, phrase, closed, lead2, word) => {
         if (word !== undefined) {
             leave(fold(word));
-            return lead2;
+            return `${lead2}${' '.repeat(match.length - lead2.length)}`;
         }
         const words = wordsOf(excluded ?? phrase).slice(0, MAX_WORDS);
         if (words.length > 0) {
@@ -116,16 +118,32 @@ export function readFileSyntax(raw) {
             else if (phrases.length < MAX_PHRASES && words.join('').length >= MIN_WORD_LENGTH)
                 phrases.push({words, closed: closed === '"'});
         }
-        return lead1 ?? ' ';
+        return `${lead1 ?? ''}${' '.repeat(match.length - (lead1 ?? '').length)}`;
     });
     let time = null;
+    let timeSpan = null;
     const taken = takeTime(rest);
     // A time is read only beside something to search for.
     if (taken && (phrases.length > 0 || wordsOf(taken.rest).length > 0)) {
         time = taken.spec;
         rest = taken.rest;
+        timeSpan = taken.span;
     }
-    return {rest, phrases, exclude, time};
+    return {rest, phrases, exclude, time, timeSpan};
+}
+
+/**
+ * The text typed with the words of its time between quotes, which makes them words to search for
+ * (what leaving the time out means): "photos last week" becomes 'photos "last week"'.
+ *
+ * @param {string} raw
+ */
+export function quoteTime(raw) {
+    const {timeSpan} = readFileSyntax(raw);
+    if (!timeSpan)
+        return raw;
+    const [start, end] = timeSpan;
+    return `${raw.slice(0, start)}"${raw.slice(start, end)}"${raw.slice(end)}`;
 }
 
 /**

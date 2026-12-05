@@ -88,6 +88,7 @@ export default class LoupioteExtension extends Extension {
                 getBlurStrength: () => settings.get_string('blur-strength'),
                 getMenuTransparent: () => settings.get_boolean('menu-transparency'),
                 getPathTip: () => settings.get_boolean('path-tip'),
+                getFilesOn: () => settings.get_strv('providers-enabled').includes('files'),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,

@@ -14,6 +14,8 @@ import {backdropClass, motionEnabled, verticalLayout} from '../core/layout.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
+import {readFileSyntax, quoteTime} from '../core/file-syntax.js';
+import {timeLabel} from '../core/time-label.js';
 import {ghostSuffix} from '../core/typed-path.js';
 import {gridMove} from '../core/emoji.js';
 import * as compat from '../shell/compat.js';
@@ -71,6 +73,7 @@ export class Launcher {
     #getBlurStrength;
     #getMenuTransparent;
     #getPathTip;
+    #getFilesOn;
     // The opacity and blur of this opening, for the menu of actions too.
     // blur: the radius of the blur behind, in pixels of the screen, 0 for none.
     #look = {opacity: OPACITY_MAX, blur: 0};
@@ -145,13 +148,14 @@ export class Launcher {
      * @param {() => boolean} [options.getBlur] - whether what shows through is blurred
      * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
      * @param {() => boolean} [options.getPathTip] - whether the whole path of a shortened folder shows in a tip
+     * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -167,6 +171,7 @@ export class Launcher {
         this.#getBlurStrength = getBlurStrength;
         this.#getMenuTransparent = getMenuTransparent;
         this.#getPathTip = getPathTip;
+        this.#getFilesOn = getFilesOn;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -211,6 +216,7 @@ export class Launcher {
         this.#history.reset();
         this.#setTypeChip(null);
         this.#entry.set_text('');
+        this.#showDate('');
         this.#showHint();
         this.#resetMenu();
         this.#hideMenu();
@@ -587,6 +593,25 @@ export class Launcher {
         this.#queryAt = GLib.get_monotonic_time();
         this.#doneAt = this.#queryAt;
         this.#log.guard('searching', () => this.#onQuery(this.#currentQuery()));
+    }
+
+    // The time read in the text, if any, as a chip at the end of the field ("Last week ×"). Only when the
+    // files are a source: for nothing else is a time looked for.
+    #showDate(text) {
+        if (!this.#field)
+            return;
+        const time = text !== '' && this.#getFilesOn() ? readFileSyntax(text).time : null;
+        this.#field.setDate(time ? timeLabel(time, this.#gettext, new Intl.DateTimeFormat().resolvedOptions().locale) : null);
+    }
+
+    // The chip was clicked: the words of the time become words to search for, between quotes.
+    #leaveTimeOut() {
+        const text = this.#entry.get_text();
+        const quoted = quoteTime(text);
+        if (quoted === text)
+            return;
+        this.#entry.set_text(quoted);
+        this.#entry.clutter_text.set_cursor_position(-1);
     }
 
     // What the search is: the words, after the type when there is one.
@@ -992,6 +1017,7 @@ export class Launcher {
         const field = new SearchField(this.#gettext);
         const entry = field.entry;
         this.#field = field;
+        field.onDateClear(() => this.#log.guard('leaving the time out', () => this.#leaveTimeOut()));
 
         const view = new ResultsView({
             gettext: this.#gettext,
@@ -1058,6 +1084,7 @@ export class Launcher {
             }
             if (this.#restoring)
                 return;
+            this.#showDate(now);
             // "/pdf " typed (or brought back from the history): the type becomes the label, and the
             // field keeps only the words. Done once this change is over, like the space above.
             if (this.#typeChip === null && !this.#chipPending && parseTypeQuery(now)?.type) {

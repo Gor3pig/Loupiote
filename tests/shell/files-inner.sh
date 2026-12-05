@@ -1550,6 +1550,33 @@ clear_entry 17
 typed 'zebrure last 7 days'
 wait_rows 'Zebrure recent.odt' || fail "syntax: 'last 7 days' did not keep the recent file ($(rows_shown))"
 echo "ok: a time ('last 7 days') keeps the files that changed in it"
+date_chip() { # the chip of the time read: its text, "hidden" or "none"
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-date-chip')) return a.visible ? a.get_label() : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'"
+}
+date_chip_center() {
+    shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-date-chip') && a.visible) { const [x, y] = a.get_transformed_position(); const [w, h] = a.get_transformed_size(); return Math.round(x + w / 2) + ' ' + Math.round(y + h / 2); } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)"
+}
+text_typed() { # the field's text (the quotes come back from the shell escaped)
+    shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-entry')) return a.get_text(); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)" | tr -d '\\'
+}
+[ "$(date_chip)" = "7 derniers jours ×" ] || fail "syntax: the chip should say the time read ('$(date_chip)')"
+set -- $(date_chip_center)
+pointer "$1" "$2"
+sleep 0.3
+click
+i=0; while [ "$(text_typed)" != 'zebrure "last 7 days"' ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
+[ "$(text_typed)" = 'zebrure "last 7 days"' ] || fail "syntax: a click on the chip did not put the words of the time between quotes ('$(text_typed)')"
+[ "$(date_chip)" = hidden ] || fail "syntax: the chip stays after the time was left out ('$(date_chip)')"
+wait_rows '' || fail "syntax: the words of the time between quotes are searched for, no file has them ($(rows_shown))"
+echo "ok: the chip says the time read; a click leaves the time out and searches its words"
+clear_entry 25
+typed zebrure
+wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "syntax: the four files were not found again ($(rows_shown))"
+[ "$(date_chip)" = hidden ] || fail "syntax: a chip is shown with no time in the text ('$(date_chip)')"
+clear_entry 7
+echo "ok: no chip when no time is read"
+typed 'zebrure last 7 days'
+wait_rows 'Zebrure recent.odt' || fail "syntax: 'last 7 days' did not keep the recent file again ($(rows_shown))"
 clear_entry 19
 typed 'zebrure in '"$(date -d '800 days ago' +%Y)"
 wait_rows 'Zebrure vieux.odt' || fail "syntax: 'in <year>' did not keep the old file ($(rows_shown))"

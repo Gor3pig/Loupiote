@@ -209,6 +209,78 @@
    "label": "time not bounded after",
    "old": "const NOT_WORD_AFTER = '(?![\\\\p{L}\\\\p{N}])';",
    "new": "const NOT_WORD_AFTER = '';"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "quoteTime does not quote the end",
+   "old": "`${raw.slice(0, start)}\"${raw.slice(start, end)}\"${raw.slice(end)}`",
+   "new": "`${raw.slice(0, start)}\"${raw.slice(start, end)}${raw.slice(end)}`"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "quoteTime off by one at start",
+   "old": "`${raw.slice(0, start)}\"${raw.slice(start, end)}\"",
+   "new": "`${raw.slice(0, start + 1)}\"${raw.slice(start, end)}\""
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "masked exclusion shortens the text",
+   "old": "return `${lead2}${' '.repeat(match.length - lead2.length)}`;",
+   "new": "return lead2;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "masked phrase shortens the text",
+   "old": "return `${lead1 ?? ''}${' '.repeat(match.length - (lead1 ?? '').length)}`;",
+   "new": "return lead1 ?? ' ';"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time span end off by one",
+   "old": "span: [match.index, match.index + match[0].length]",
+   "new": "span: [match.index, match.index + match[0].length - 1]"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time span not kept",
+   "old": "timeSpan = taken.span;",
+   "new": "timeSpan = null;"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "yesterday said as today",
+   "old": "by[time.kind][time.offset === 0 ? 0 : 1]",
+   "new": "by[time.kind][0]"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "this week said as last week",
+   "old": "by[time.kind][time.offset === 0 ? 0 : 1]",
+   "new": "by[time.kind][1]"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "month name not capitalised",
+   "old": "name = name.charAt(0).toUpperCase() + name.slice(1);",
+   "new": "name = name;"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "year of a month dropped",
+   "old": "return time.year === null ? name : `${name} ${time.year}`;",
+   "new": "return name;"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "count not filled in",
+   "old": "text.replace('%d', String(time.n))",
+   "new": "text"
+  },
+  {
+   "file": "src/core/time-label.js",
+   "label": "month off by one",
+   "old": "Date.UTC(2001, time.month - 1, 15)",
+   "new": "Date.UTC(2001, time.month, 15)"
   }
  ]
 }

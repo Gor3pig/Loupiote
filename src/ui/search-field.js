@@ -18,6 +18,9 @@ export class SearchField {
     #entry;
     #typeLabel;
     #hint;
+    // The time read in the text ("Last week"), at the end of the field; a click on it leaves the time out.
+    #dateChip;
+    #onDateClear = null;
     // The rest of a path typed, in grey after the text: what Tab would add.
     #ghost;
 
@@ -41,7 +44,15 @@ export class SearchField {
         entry.accessible_name = _('Search');
         // Shown while a remembered search is on screen.
         const hint = new St.Label({style_class: 'loupiote-history-hint', y_align: Clutter.ActorAlign.CENTER, visible: false});
-        entry.set_secondary_icon(hint);
+        const dateChip = new St.Button({
+            style_class: 'loupiote-type-chip loupiote-date-chip', y_align: Clutter.ActorAlign.CENTER, visible: false, reactive: true, can_focus: false,
+            accessible_name: _('Time read in the search'),
+        });
+        dateChip.connect('clicked', () => this.#onDateClear?.());
+        const end = new St.BoxLayout({y_align: Clutter.ActorAlign.CENTER});
+        end.add_child(hint);
+        end.add_child(dateChip);
+        entry.set_secondary_icon(end);
         entry.clutter_text.max_length = MAX_QUERY_LENGTH;
 
         // The field, with the rest of a path typed shown in grey over it, after the text.
@@ -59,6 +70,7 @@ export class SearchField {
         this.#entry = entry;
         this.#typeLabel = typeLabel;
         this.#hint = hint;
+        this.#dateChip = dateChip;
         this.#ghost = ghost;
     }
 
@@ -75,6 +87,25 @@ export class SearchField {
             this.#typeLabel.set_text(label);
             this.#typeLabel.show();
         }
+    }
+
+    /**
+     * The time read in the text, as the chip says it ("Last week ×"), or null for none.
+     *
+     * @param {string | null} label
+     */
+    setDate(label) {
+        if (label === null) {
+            this.#dateChip.hide();
+            return;
+        }
+        this.#dateChip.set_label(`${label} ×`);
+        this.#dateChip.show();
+    }
+
+    /** What to do when the chip is clicked. */
+    onDateClear(callback) {
+        this.#onDateClear = callback;
     }
 
     /** What is said of a remembered search on screen ("Previous search 2 of 3"), or null for nothing. */

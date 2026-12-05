@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:48+0100\n"
+"POT-Creation-Date: 2026-12-05 12:07+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -892,6 +892,58 @@ msgstr "{energy} Wh at {power} W"
 msgid "thermostat {th}"
 msgstr "thermostat {th}"
 
+#: src/core/time-label.js
+msgid "Today"
+msgstr "Today"
+
+#: src/core/time-label.js
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#: src/core/time-label.js
+msgid "This week"
+msgstr "This week"
+
+#: src/core/time-label.js
+msgid "Last week"
+msgstr "Last week"
+
+#: src/core/time-label.js
+msgid "This month"
+msgstr "This month"
+
+#: src/core/time-label.js
+msgid "Last month"
+msgstr "Last month"
+
+#: src/core/time-label.js
+msgid "This year"
+msgstr "This year"
+
+#: src/core/time-label.js
+msgid "Last year"
+msgstr "Last year"
+
+#: src/core/time-label.js
+#, javascript-format
+msgid "Last %d days"
+msgstr "Last %d days"
+
+#: src/core/time-label.js
+#, javascript-format
+msgid "Last %d weeks"
+msgstr "Last %d weeks"
+
+#: src/core/time-label.js
+#, javascript-format
+msgid "Last %d months"
+msgstr "Last %d months"
+
+#: src/core/time-label.js
+#, javascript-format
+msgid "Last %d years"
+msgstr "Last %d years"
+
 #: src/core/travel.js
 msgid "{size} at {rate}"
 msgstr "{size} at {rate}"
@@ -1617,3 +1669,7 @@ msgstr "Top Hit"
 #: src/ui/search-field.js
 msgid "Search"
 msgstr "Search"
+
+#: src/ui/search-field.js
+msgid "Time read in the search"
+msgstr "Time read in the search"
