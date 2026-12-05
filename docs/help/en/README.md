@@ -100,6 +100,8 @@ Type <kbd>/</kbd> and a type, then your words: `/pdf invoice`, `/images holiday`
 
 The names also work in French (`/dossiers`, `/musique`…).
 
+<img src="../../screenshots/types.png" alt="The search narrowed to PDF files with /pdf" width="400">
+
 ### Leaving some places out
 
 In **Search** (see [Preferences](#preferences)) you can exclude folders (`node_modules` is excluded by default) and types of files, so that they never appear.
@@ -112,7 +114,7 @@ In **Search** (see [Preferences](#preferences)) you can exclude folders (`node_m
 
 ### Preview a file
 
-<kbd>Space</kbd> (once you have moved with the arrows) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> previews the highlighted file in GNOME's previewer, if it is installed. Close the preview and Loupiote is where you left it.
+<kbd>Space</kbd> (once you have moved with the arrows: before that, it is a space in your search) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> previews the highlighted file in GNOME's previewer, if it is installed. Close the preview and Loupiote is where you left it.
 
 ### The menu of actions
 
@@ -130,6 +132,8 @@ In **Search** (see [Preferences](#preferences)) you can exclude folders (`node_m
 | **Copy Path**, **Copy Name** | puts the path or the name on the clipboard, as text |
 
 **Properties** appears only for a local file or folder, and only if Files answers.
+
+<img src="../../screenshots/menu.png" alt="The menu of actions of a file" width="400">
 
 > [!NOTE]
 > Nothing is ever written to the clipboard unless you ask: <kbd>Enter</kbd> on an answer or an emoji copies it, and the actions above copy what they name.
@@ -194,6 +198,8 @@ Loupiote understands questions typed the way you would ask them, in English or i
 | `1000 at 3% for 10 years` | savings with compound interest |
 | `2.49 for 750 g per kg` | the price per kilo or per litre |
 | `3 for 12, 7 for ?` | rule of three |
+
+<img src="../../screenshots/money.png" alt="A tip worked out in the field: the tip and the total" width="400">
 
 **Trips and data**
 
@@ -321,18 +327,26 @@ Open them from Extensions › Loupiote, with a right click on the magnifier in t
 
 The shortcut that opens Loupiote; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
+<img src="../../screenshots/prefs-general.png" alt="The General page of the preferences" width="400">
+
 ### Appearance
 
-The [theme](#themes-and-look); the opacity of the window and an optional blur of what shows through, with its strength; whether the menu of actions is see-through; the backdrop that dims the rest of the screen (none, light, standard); animations.
+The [theme](#themes-and-look); the opacity of the window, and an optional blur of what shows through, light, medium or strong (it may slow down a modest computer); whether the menu of actions is see-through too, with the same blur; the backdrop that dims the rest of the screen (none, light, standard); animations (they also follow GNOME's own setting).
+
+<img src="../../screenshots/prefs-appearance.png" alt="The Appearance page: the twelve themes" width="400">
+<img src="../../screenshots/prefs-blur.png" alt="The Transparency settings: opacity, blur and its strength" width="400">
 
 ### Search
 
-Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether the date and the size are shown after the folder of a file (each can be turned off); whether searches are remembered, with the button to forget them; learning from your choices.
+Which sources are searched (applications, files, folders, text in files, calculator, system, emoji); the folders and types of files to leave out; whether the date and the size are shown on the right of a file's row (each can be turned off); whether searches are remembered, with the button to forget them; learning from your choices.
+
+<img src="../../screenshots/prefs-search.png" alt="The Search page: file details and history" width="400">
 
 ## Themes and look
 
-By default Loupiote looks like the rest of your desktop and follows GNOME's light or dark style and its accent colour. Twelve themes are also offered (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, light and dark variants), and the window can be see-through, with a blur.
+By default Loupiote looks like the rest of your desktop and follows GNOME's light or dark style and its accent colour. Twelve themes are also offered (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, light and dark variants), and the window can be see-through, with a blur that makes the text easier to read over a busy wallpaper. The menu of actions can follow. When GNOME's high-contrast mode is on, the window is opaque and not blurred, whatever the settings say.
 
+<img src="../../screenshots/hero.png" alt="Loupiote in the dark style with a see-through, blurred window" width="400">
 <img src="../../screenshots/themes.png" alt="Loupiote in the Gruvbox theme" width="400">
 
 ## Keyboard shortcuts
@@ -346,7 +360,7 @@ By default Loupiote looks like the rest of your desktop and follows GNOME's ligh
 | <kbd>Alt</kbd>+<kbd>Enter</kbd> | the properties of the file |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> at the end of the field, or a right click | the menu of the result |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | copy the file or folder, to paste it in Files |
-| <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the file |
+| <kbd>Space</kbd> (after moving with the arrows) or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the file |
 | <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | everything, applications, files, folders, calculator, system, emoji |
 | <kbd>↑</kbd> in the empty field | a previous search |
 | <kbd>/</kbd> | a type of file: `/pdf`, `/images`… |

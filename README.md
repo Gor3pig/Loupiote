@@ -18,7 +18,7 @@ settings and answers are there.
 
 [Features](#features) · [Guide](docs/help/en/README.md) · [Principles](#principles) · [Installation](#installation) · [Keyboard](#keyboard) · [Privacy](#privacy) · [Development](#development)
 
-<img src="docs/screenshots/search.png" alt="Loupiote showing applications and files for a few letters" width="720">
+<img src="docs/screenshots/hero.png" alt="Loupiote with a see-through, blurred window in the dark style, showing files for a few letters" width="720">
 
 </div>
 
@@ -156,7 +156,7 @@ Then log out and back in, and enable it as above.
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | move in the results · jump to the next section |
 | <kbd>Enter</kbd> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> · <kbd>Alt</kbd>+<kbd>Enter</kbd> | open · show the file in its folder · its properties |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, or a right click | the menu of the selected result |
-| <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the selected file |
+| <kbd>Space</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> | preview the selected file (once you have moved with the arrows, for Space) |
 | <kbd>Esc</kbd> | clear the field, then close |
 
 All the keys are in the [guide](docs/help/en/README.md#keyboard-shortcuts).

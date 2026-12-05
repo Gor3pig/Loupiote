@@ -100,6 +100,8 @@ Tapez <kbd>/</kbd> et un type, puis vos mots : `/pdf facture`, `/images vacances
 
 Les noms anglais fonctionnent aussi (`/folders`, `/music`…).
 
+<img src="../../screenshots/types.fr.png" alt="La recherche limitée aux fichiers PDF avec /pdf" width="400">
+
 ### Écarter certains endroits
 
 Dans **Recherche** (voir [Préférences](#préférences)), vous pouvez exclure des dossiers (`node_modules` l’est par défaut) et des types de fichiers, pour qu’ils n’apparaissent jamais.
@@ -112,7 +114,7 @@ Dans **Recherche** (voir [Préférences](#préférences)), vous pouvez exclure d
 
 ### Voir un aperçu
 
-<kbd>Espace</kbd> (une fois que vous vous êtes déplacé avec les flèches) ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> affiche l’aperçu du fichier dans la visionneuse de GNOME, si elle est installée. Fermez l’aperçu : Loupiote est exactement où vous l’avez laissée.
+<kbd>Espace</kbd> (une fois que vous vous êtes déplacé avec les flèches : avant, c’est une espace dans votre recherche) ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> affiche l’aperçu du fichier dans la visionneuse de GNOME, si elle est installée. Fermez l’aperçu : Loupiote est exactement où vous l’avez laissée.
 
 ### Le menu d’actions
 
@@ -130,6 +132,8 @@ Dans **Recherche** (voir [Préférences](#préférences)), vous pouvez exclure d
 | **Copier le chemin**, **Copier le nom** | met le chemin ou le nom dans le presse-papiers, comme texte |
 
 **Propriétés** n’apparaît que pour un fichier ou un dossier local, et seulement si Fichiers répond.
+
+<img src="../../screenshots/menu.fr.png" alt="Le menu d’actions d’un fichier" width="400">
 
 > [!NOTE]
 > Rien n’est jamais écrit dans le presse-papiers sans que vous le demandiez : <kbd>Entrée</kbd> sur une réponse ou un émoji le copie, et les actions ci-dessus copient ce qu’elles nomment.
@@ -194,6 +198,8 @@ Loupiote comprend les questions posées comme on les dirait, en français ou en 
 | `1000 à 3 % pendant 10 ans` | épargne et intérêts composés |
 | `2,49 les 750 g au kg` | le prix au kilo ou au litre |
 | `3 pour 12, 7 pour ?` | règle de trois |
+
+<img src="../../screenshots/money.fr.png" alt="Un pourboire calculé dans le champ : le pourboire et le total" width="400">
 
 **Trajets et données**
 
@@ -321,18 +327,26 @@ Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la bar
 
 Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
+<img src="../../screenshots/prefs-general.fr.png" alt="La page Général des préférences" width="400">
+
 ### Apparence
 
-Le [thème](#thèmes-et-apparence) ; l’opacité de la fenêtre et un flou facultatif de ce qui transparaît, avec son intensité ; si le menu d’actions est transparent ; le fond qui assombrit le reste de l’écran (aucun, léger, standard) ; les animations.
+Le [thème](#thèmes-et-apparence) ; l’opacité de la fenêtre, et un flou facultatif de ce qui transparaît, léger, moyen ou fort (il peut ralentir un ordinateur modeste) ; si le menu d’actions est aussi transparent, avec le même flou ; le voile qui assombrit le reste de l’écran (aucun, léger, standard) ; les animations (elles suivent aussi le réglage de GNOME).
+
+<img src="../../screenshots/prefs-appearance.fr.png" alt="La page Apparence : les douze thèmes" width="400">
+<img src="../../screenshots/prefs-blur.fr.png" alt="Les réglages de transparence : opacité, flou et son intensité" width="400">
 
 ### Recherche
 
-Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si la date et la taille s’affichent après le dossier d’un fichier (chacune peut être désactivée) ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
+Les sources interrogées (applications, fichiers, dossiers, texte des fichiers, calculatrice, système, émojis) ; les dossiers et types de fichiers à écarter ; si la date et la taille s’affichent à droite de la ligne d’un fichier (chacune peut être désactivée) ; si les recherches sont mémorisées, avec le bouton pour les oublier ; l’apprentissage de vos choix.
+
+<img src="../../screenshots/prefs-search.fr.png" alt="La page Recherche : détails des fichiers et historique" width="400">
 
 ## Thèmes et apparence
 
-Par défaut, Loupiote ressemble au reste de votre bureau et suit le style clair ou sombre de GNOME et sa couleur d’accent. Douze thèmes sont aussi proposés (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, en variantes claire et sombre), et la fenêtre peut être transparente, avec un flou.
+Par défaut, Loupiote ressemble au reste de votre bureau et suit le style clair ou sombre de GNOME et sa couleur d’accent. Douze thèmes sont aussi proposés (Gruvbox, Dracula, Nord, Catppuccin, Tokyo Night, Solarized, One Dark…, en variantes claire et sombre), et la fenêtre peut être transparente, avec un flou qui rend le texte plus lisible sur un fond d’écran chargé. Le menu d’actions peut suivre. Quand le mode contraste élevé de GNOME est actif, la fenêtre est opaque et sans flou, quels que soient les réglages.
 
+<img src="../../screenshots/hero.fr.png" alt="Loupiote en style sombre, avec une fenêtre transparente et floutée" width="400">
 <img src="../../screenshots/themes.fr.png" alt="Loupiote avec le thème Gruvbox" width="400">
 
 ## Raccourcis clavier
@@ -346,7 +360,7 @@ Par défaut, Loupiote ressemble au reste de votre bureau et suit le style clair 
 | <kbd>Alt</kbd>+<kbd>Entrée</kbd> | les propriétés du fichier |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>→</kbd> en fin de champ, ou un clic droit | le menu du résultat |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | copier le fichier ou le dossier, pour le coller dans Fichiers |
-| <kbd>Espace</kbd> ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> | l’aperçu du fichier |
+| <kbd>Espace</kbd> (après un déplacement aux flèches) ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> | l’aperçu du fichier |
 | <kbd>Ctrl</kbd>+<kbd>0</kbd> … <kbd>6</kbd> | tout, applications, fichiers, dossiers, calculatrice, système, émojis |
 | <kbd>↑</kbd> dans le champ vide | une recherche précédente |
 | <kbd>/</kbd> | un type de fichier : `/pdf`, `/images`… |

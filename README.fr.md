@@ -18,7 +18,7 @@ fichiers, réglages et réponses sont là.
 
 [Fonctions](#fonctions) · [Guide](docs/help/fr/README.md) · [Principes](#principes) · [Installation](#installation) · [Clavier](#clavier) · [Vie privée](#vie-privée) · [Développement](#développement)
 
-<img src="docs/screenshots/search.fr.png" alt="Loupiote affiche des applications et des fichiers pour quelques lettres" width="720">
+<img src="docs/screenshots/hero.fr.png" alt="Loupiote avec une fenêtre transparente et floutée, en style sombre, qui affiche des fichiers pour quelques lettres" width="720">
 
 </div>
 
@@ -161,7 +161,7 @@ Puis fermez et rouvrez votre session, et activez-la comme ci-dessus.
 | <kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Tab</kbd> | se déplacer dans les résultats · passer à la section suivante |
 | <kbd>Entrée</kbd> · <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> · <kbd>Alt</kbd>+<kbd>Entrée</kbd> | ouvrir · afficher le fichier dans son dossier · ses propriétés |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, ou clic droit | le menu du résultat choisi |
-| <kbd>Espace</kbd> ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> | aperçu du fichier choisi |
+| <kbd>Espace</kbd> ou <kbd>Ctrl</kbd>+<kbd>Y</kbd> | aperçu du fichier choisi (pour Espace, une fois déplacé avec les flèches) |
 | <kbd>Échap</kbd> | vider le champ, puis fermer |
 
 Toutes les touches sont dans le [guide](docs/help/fr/README.md#raccourcis-clavier).
