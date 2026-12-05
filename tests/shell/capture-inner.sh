@@ -87,6 +87,9 @@ if [ -n "$PAGE" ]; then
     # CAPTURE_TABS=<n> moves the keyboard n places down the page, which scrolls it.
     n=0; while [ "$n" -lt "${CAPTURE_TABS:-0}" ]; do chord Tab; n=$((n + 1)); done
     [ "${CAPTURE_TABS:-0}" = 0 ] || sleep 1
+    # CAPTURE_BACKTABS=<n> goes back n places with Shift+Tab: from the top of the page it wraps to its end.
+    n=0; while [ "$n" -lt "${CAPTURE_BACKTABS:-0}" ]; do press ISO_Left_Tab; n=$((n + 1)); done
+    [ "${CAPTURE_BACKTABS:-0}" = 0 ] || sleep 1
     # CAPTURE_PREFS_ENTER=1 then presses Enter there, and says which theme is set.
     if [ "${CAPTURE_PREFS_ENTER:-0}" = 1 ]; then
         press Return
