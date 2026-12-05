@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:41+0100\n"
+"POT-Creation-Date: 2026-12-05 13:50+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1216,6 +1216,101 @@ msgid "Writes debug messages to the system journal"
 msgstr ""
 
 #: src/prefs.js
+msgid "Backup"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"Save the settings to a file, or restore them from one. The history and what "
+"was learned are never included."
+msgstr ""
+
+#: src/prefs.js
+msgid "Loupiote settings"
+msgstr ""
+
+#: src/prefs.js
+msgid "Export Settings…"
+msgstr ""
+
+#: src/prefs.js
+msgid "Export Settings"
+msgstr ""
+
+#: src/prefs.js
+msgid "Settings exported"
+msgstr ""
+
+#: src/prefs.js
+msgid "The settings could not be saved to this file"
+msgstr ""
+
+#: src/prefs.js
+msgid "Import Settings…"
+msgstr ""
+
+#: src/prefs.js
+msgid "Import Settings"
+msgstr ""
+
+#: src/prefs.js
+msgid "This file is too big to be a settings file"
+msgstr ""
+
+#: src/prefs.js
+msgid "This file could not be read"
+msgstr ""
+
+#: src/prefs.js
+msgid "This is not a Loupiote settings file"
+msgstr ""
+
+#: src/prefs.js
+msgid "This file comes from another version of Loupiote"
+msgstr ""
+
+#: src/prefs.js
+msgid "This file holds no setting"
+msgstr ""
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a setting that does not exist: %s"
+msgstr ""
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a value that is not valid: %s"
+msgstr ""
+
+#: src/prefs.js
+msgid "Import These Settings?"
+msgstr ""
+
+#: src/prefs.js
+#, javascript-format
+msgid ""
+"%d settings of this computer will be replaced by those of the file. The "
+"others stay as they are."
+msgstr ""
+
+#: src/prefs.js
+msgid "Cancel"
+msgstr ""
+
+#: src/prefs.js
+msgid "Import"
+msgstr ""
+
+#: src/prefs.js
+msgid "Settings imported"
+msgstr ""
+
+#: src/prefs.js
+msgid "The settings could not be imported"
+msgstr ""
+
+#: src/prefs.js
 msgid "Appearance"
 msgstr ""
 
@@ -1356,10 +1451,6 @@ msgstr ""
 #: src/prefs.js
 msgid ""
 "Press the new shortcut. Escape cancels, Backspace disables the shortcut."
-msgstr ""
-
-#: src/prefs.js
-msgid "Cancel"
 msgstr ""
 
 #. Translators: the name of the preferences page about searching (a noun)

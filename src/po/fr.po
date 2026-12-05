@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:41+0100\n"
+"POT-Creation-Date: 2026-12-05 13:50+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1232,6 +1232,101 @@ msgid "Writes debug messages to the system journal"
 msgstr "Écrit des messages de débogage dans le journal système"
 
 #: src/prefs.js
+msgid "Backup"
+msgstr "Sauvegarde"
+
+#: src/prefs.js
+msgid ""
+"Save the settings to a file, or restore them from one. The history and what "
+"was learned are never included."
+msgstr "Enregistrer les réglages dans un fichier, ou les restaurer depuis un fichier. L’historique et ce qui a été appris n’en font jamais partie."
+
+#: src/prefs.js
+msgid "Loupiote settings"
+msgstr "Réglages de Loupiote"
+
+#: src/prefs.js
+msgid "Export Settings…"
+msgstr "Exporter les réglages…"
+
+#: src/prefs.js
+msgid "Export Settings"
+msgstr "Exporter les réglages"
+
+#: src/prefs.js
+msgid "Settings exported"
+msgstr "Réglages exportés"
+
+#: src/prefs.js
+msgid "The settings could not be saved to this file"
+msgstr "Les réglages n’ont pas pu être enregistrés dans ce fichier"
+
+#: src/prefs.js
+msgid "Import Settings…"
+msgstr "Importer des réglages…"
+
+#: src/prefs.js
+msgid "Import Settings"
+msgstr "Importer des réglages"
+
+#: src/prefs.js
+msgid "This file is too big to be a settings file"
+msgstr "Ce fichier est trop gros pour être un fichier de réglages"
+
+#: src/prefs.js
+msgid "This file could not be read"
+msgstr "Ce fichier n’a pas pu être lu"
+
+#: src/prefs.js
+msgid "This is not a Loupiote settings file"
+msgstr "Ce n’est pas un fichier de réglages de Loupiote"
+
+#: src/prefs.js
+msgid "This file comes from another version of Loupiote"
+msgstr "Ce fichier vient d’une autre version de Loupiote"
+
+#: src/prefs.js
+msgid "This file holds no setting"
+msgstr "Ce fichier ne contient aucun réglage"
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a setting that does not exist: %s"
+msgstr "Ce fichier contient un réglage qui n’existe pas : %s"
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a value that is not valid: %s"
+msgstr "Ce fichier contient une valeur invalide : %s"
+
+#: src/prefs.js
+msgid "Import These Settings?"
+msgstr "Importer ces réglages ?"
+
+#: src/prefs.js
+#, javascript-format
+msgid ""
+"%d settings of this computer will be replaced by those of the file. The "
+"others stay as they are."
+msgstr "%d réglages de cet ordinateur seront remplacés par ceux du fichier. Les autres ne changent pas."
+
+#: src/prefs.js
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/prefs.js
+msgid "Import"
+msgstr "Importer"
+
+#: src/prefs.js
+msgid "Settings imported"
+msgstr "Réglages importés"
+
+#: src/prefs.js
+msgid "The settings could not be imported"
+msgstr "Les réglages n’ont pas pu être importés"
+
+#: src/prefs.js
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -1340,7 +1435,9 @@ msgstr "Reprendre la dernière recherche"
 msgid ""
 "Opening the window again within two minutes brings back the search you left. "
 "Kept in memory only, forgotten when the session is locked"
-msgstr "Rouvrir la fenêtre dans les deux minutes ramène la recherche laissée. Gardée en mémoire seulement, oubliée au verrouillage de la session"
+msgstr ""
+"Rouvrir la fenêtre dans les deux minutes ramène la recherche laissée. Gardée "
+"en mémoire seulement, oubliée au verrouillage de la session"
 
 #: src/prefs.js
 msgid "Learn From My Choices"
@@ -1388,10 +1485,6 @@ msgid ""
 msgstr ""
 "Appuyez sur le nouveau raccourci. Échap annule, Retour arrière désactive le "
 "raccourci."
-
-#: src/prefs.js
-msgid "Cancel"
-msgstr "Annuler"
 
 #. Translators: the name of the preferences page about searching (a noun)
 #: src/prefs.js

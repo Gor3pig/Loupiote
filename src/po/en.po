@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:41+0100\n"
+"POT-Creation-Date: 2026-12-05 13:50+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -1229,6 +1229,101 @@ msgid "Writes debug messages to the system journal"
 msgstr "Writes debug messages to the system journal"
 
 #: src/prefs.js
+msgid "Backup"
+msgstr "Backup"
+
+#: src/prefs.js
+msgid ""
+"Save the settings to a file, or restore them from one. The history and what "
+"was learned are never included."
+msgstr "Save the settings to a file, or restore them from one. The history and what was learned are never included."
+
+#: src/prefs.js
+msgid "Loupiote settings"
+msgstr "Loupiote settings"
+
+#: src/prefs.js
+msgid "Export Settings…"
+msgstr "Export Settings…"
+
+#: src/prefs.js
+msgid "Export Settings"
+msgstr "Export Settings"
+
+#: src/prefs.js
+msgid "Settings exported"
+msgstr "Settings exported"
+
+#: src/prefs.js
+msgid "The settings could not be saved to this file"
+msgstr "The settings could not be saved to this file"
+
+#: src/prefs.js
+msgid "Import Settings…"
+msgstr "Import Settings…"
+
+#: src/prefs.js
+msgid "Import Settings"
+msgstr "Import Settings"
+
+#: src/prefs.js
+msgid "This file is too big to be a settings file"
+msgstr "This file is too big to be a settings file"
+
+#: src/prefs.js
+msgid "This file could not be read"
+msgstr "This file could not be read"
+
+#: src/prefs.js
+msgid "This is not a Loupiote settings file"
+msgstr "This is not a Loupiote settings file"
+
+#: src/prefs.js
+msgid "This file comes from another version of Loupiote"
+msgstr "This file comes from another version of Loupiote"
+
+#: src/prefs.js
+msgid "This file holds no setting"
+msgstr "This file holds no setting"
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a setting that does not exist: %s"
+msgstr "This file holds a setting that does not exist: %s"
+
+#: src/prefs.js
+#, javascript-format
+msgid "This file holds a value that is not valid: %s"
+msgstr "This file holds a value that is not valid: %s"
+
+#: src/prefs.js
+msgid "Import These Settings?"
+msgstr "Import These Settings?"
+
+#: src/prefs.js
+#, javascript-format
+msgid ""
+"%d settings of this computer will be replaced by those of the file. The "
+"others stay as they are."
+msgstr "%d settings of this computer will be replaced by those of the file. The others stay as they are."
+
+#: src/prefs.js
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/prefs.js
+msgid "Import"
+msgstr "Import"
+
+#: src/prefs.js
+msgid "Settings imported"
+msgstr "Settings imported"
+
+#: src/prefs.js
+msgid "The settings could not be imported"
+msgstr "The settings could not be imported"
+
+#: src/prefs.js
 msgid "Appearance"
 msgstr "Appearance"
 
@@ -1336,7 +1431,9 @@ msgstr "Resume the Last Search"
 msgid ""
 "Opening the window again within two minutes brings back the search you left. "
 "Kept in memory only, forgotten when the session is locked"
-msgstr "Opening the window again within two minutes brings back the search you left. Kept in memory only, forgotten when the session is locked"
+msgstr ""
+"Opening the window again within two minutes brings back the search you left. "
+"Kept in memory only, forgotten when the session is locked"
 
 #: src/prefs.js
 msgid "Learn From My Choices"
@@ -1383,10 +1480,6 @@ msgid ""
 "Press the new shortcut. Escape cancels, Backspace disables the shortcut."
 msgstr ""
 "Press the new shortcut. Escape cancels, Backspace disables the shortcut."
-
-#: src/prefs.js
-msgid "Cancel"
-msgstr "Cancel"
 
 #. Translators: the name of the preferences page about searching (a noun)
 #: src/prefs.js

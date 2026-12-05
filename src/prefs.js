@@ -12,6 +12,7 @@ import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnom
 
 import {MAX_NAME_LENGTH, aliasKey, readAliases, withAlias, withoutAlias} from './core/aliases.js';
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
+import {MAX_FILE_BYTES, SPEC, exportSettings, parseImport} from './core/settings-transfer.js';
 import {helpUrl} from './core/help-url.js';
 import {chooseTerminal, parseTerminalList} from './core/terminal.js';
 import {DEFAULT_THEME, THEMES, gnomeColors, onAccentColor, parseHex, selectedColor, themeById} from './core/themes.js';
@@ -370,7 +371,124 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         settings.bind('debug-timings', debug, 'active', Gio.SettingsBindFlags.DEFAULT);
         advanced.add(debug);
         page.add(advanced);
+        page.add(this._backupGroup(window, settings));
         return page;
+    }
+
+    // Saving the settings to a file, and restoring them from one: to keep them or to carry them to another computer.
+    _backupGroup(window, settings) {
+        const group = new Adw.PreferencesGroup({
+            title: _('Backup'),
+            description: _('Save the settings to a file, or restore them from one. The history and what was learned are never included.'),
+        });
+        const toast = title => window.add_toast(new Adw.Toast({title}));
+        const filters = () => {
+            const filter = new Gtk.FileFilter({name: _('Loupiote settings')});
+            filter.add_suffix('json');
+            const list = new Gio.ListStore({item_type: Gtk.FileFilter});
+            list.append(filter);
+            return list;
+        };
+
+        const save = new Adw.ButtonRow({title: _('Export Settings…')});
+        save.connect('activated', () => {
+            const dialog = new Gtk.FileDialog({title: _('Export Settings'), initial_name: 'loupiote-settings.json', filters: filters()});
+            dialog.save(window, null, (source, result) => {
+                let file;
+                try {
+                    file = source.save_finish(result);
+                } catch {
+                    // The dialog was closed without a choice: nothing to do.
+                    return;
+                }
+                try {
+                    const text = exportSettings(key => settings.get_value(key).deepUnpack());
+                    file.replace_contents(new TextEncoder().encode(text), null, false,
+                        Gio.FileCreateFlags.REPLACE_DESTINATION | Gio.FileCreateFlags.PRIVATE, null);
+                    toast(_('Settings exported'));
+                } catch (error) {
+                    console.warn(`Loupiote: the settings could not be exported: ${error.message}`);
+                    toast(_('The settings could not be saved to this file'));
+                }
+            });
+        });
+        group.add(save);
+
+        const load = new Adw.ButtonRow({title: _('Import Settings…')});
+        load.connect('activated', () => {
+            const dialog = new Gtk.FileDialog({title: _('Import Settings'), filters: filters()});
+            dialog.open(window, null, (source, result) => {
+                let file;
+                try {
+                    file = source.open_finish(result);
+                } catch {
+                    return;
+                }
+                this._offerImport(window, settings, file, toast);
+            });
+        });
+        group.add(load);
+        return group;
+    }
+
+    // Reads the file chosen, says what is wrong with it or what it would change, and applies it once the user agrees.
+    _offerImport(window, settings, file, toast) {
+        let text;
+        try {
+            const size = file.query_info('standard::size', Gio.FileQueryInfoFlags.NONE, null).get_size();
+            if (size > MAX_FILE_BYTES) {
+                toast(_('This file is too big to be a settings file'));
+                return;
+            }
+            const [, bytes] = file.load_contents(null);
+            text = new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+        } catch (error) {
+            console.warn(`Loupiote: the settings file could not be read: ${error.message}`);
+            toast(_('This file could not be read'));
+            return;
+        }
+        const parsed = parseImport(text);
+        if (!parsed.ok) {
+            const says = {
+                size: _('This file is too big to be a settings file'),
+                json: _('This is not a Loupiote settings file'),
+                format: _('This is not a Loupiote settings file'),
+                version: _('This file comes from another version of Loupiote'),
+                empty: _('This file holds no setting'),
+                key: _('This file holds a setting that does not exist: %s').format(parsed.key ?? ''),
+                value: _('This file holds a value that is not valid: %s').format(parsed.key ?? ''),
+            };
+            toast(says[parsed.reason] ?? _('This is not a Loupiote settings file'));
+            return;
+        }
+        const keys = Object.keys(parsed.values);
+        const dialog = new Adw.AlertDialog({
+            heading: _('Import These Settings?'),
+            body: _('%d settings of this computer will be replaced by those of the file. The others stay as they are.').format(keys.length),
+        });
+        dialog.add_response('cancel', _('Cancel'));
+        dialog.add_response('import', _('Import'));
+        dialog.set_response_appearance('import', Adw.ResponseAppearance.SUGGESTED);
+        dialog.set_default_response('cancel');
+        dialog.set_close_response('cancel');
+        dialog.choose(window, null, (source, result) => {
+            if (source.choose_finish(result) !== 'import')
+                return;
+            try {
+                // All together or not at all: the settings are written once, at the end.
+                settings.delay();
+                for (const key of keys) {
+                    if (!settings.set_value(key, new GLib.Variant(SPEC[key].type, parsed.values[key])))
+                        throw new Error(`${key} was refused`);
+                }
+                settings.apply();
+                toast(_('Settings imported'));
+            } catch (error) {
+                settings.revert();
+                console.warn(`Loupiote: the settings could not be imported: ${error.message}`);
+                toast(_('The settings could not be imported'));
+            }
+        });
     }
 
     // How the window looks: its colours, how see-through it is, the dimming around it.

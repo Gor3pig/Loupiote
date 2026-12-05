@@ -1,0 +1,226 @@
+{
+ "description": "Mutants for the export and import of the settings: each one breaks the code on purpose and the unit tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "larger files taken",
+   "old": "export const MAX_FILE_BYTES = 64 * 1024;",
+   "new": "export const MAX_FILE_BYTES = 128 * 1024;"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "size not checked",
+   "old": "|| new TextEncoder().encode(text).length > MAX_FILE_BYTES",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "size counted in letters",
+   "old": "new TextEncoder().encode(text).length > MAX_FILE_BYTES",
+   "new": "text.length > MAX_FILE_BYTES"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "opacity below the range",
+   "old": "integer(60, 100)",
+   "new": "integer(59, 100)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "opacity above the range",
+   "old": "integer(60, 100)",
+   "new": "integer(60, 101)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "results below the range",
+   "old": "integer(3, 30)",
+   "new": "integer(2, 30)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "results above the range",
+   "old": "integer(3, 30)",
+   "new": "integer(3, 31)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "fractions taken",
+   "old": "Number.isInteger(value) && value >= min",
+   "new": "typeof value === 'number' && value >= min"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "strings taken as numbers",
+   "old": "const integer = (min, max) => ({type: 'i', check: value => Number.isInteger(value)",
+   "new": "const integer = (min, max) => ({type: 'i', check: value => Number.isInteger(Number(value))"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "bool taken as any",
+   "old": "check: value => typeof value === 'boolean'}",
+   "new": "check: value => value !== undefined}"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "any choice taken",
+   "old": "typeof value === 'string' && values.includes(value)",
+   "new": "typeof value === 'string'"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "default theme not taken",
+   "old": "[DEFAULT_THEME, ...THEMES.map(theme => theme.id)]",
+   "new": "[...THEMES.map(theme => theme.id)]"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "list limit raised",
+   "old": "strings(100, 512)",
+   "new": "strings(101, 512)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "long item taken",
+   "old": "item.length <= maxLength &&",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "control characters taken",
+   "old": "!CONTROL.test(item)",
+   "new": "true"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "item not a string taken",
+   "old": "typeof item === 'string' && item.length",
+   "new": "item.length"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "shortcut pattern lost",
+   "old": "(pattern === null || pattern.test(item))",
+   "new": "true"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "shortcut count raised",
+   "old": "strings(4, 80, ACCELERATOR)",
+   "new": "strings(5, 80, ACCELERATOR)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "unknown provider taken",
+   "old": "&& value.every(id => PROVIDER_IDS.includes(id)) ",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "providers twice taken",
+   "old": " && new Set(value).size === value.length",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "terminal not checked",
+   "old": "/^[A-Za-z0-9._-]*$/.test(value)",
+   "new": "true"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "terminal too long",
+   "old": "value.length <= 80 && /^[A-Za-z0-9._-]*$/",
+   "new": "value.length <= 8000 && /^[A-Za-z0-9._-]*$/"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "aliases dropped quietly",
+   "old": "readAliases(value).length === value.length",
+   "new": "true"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "aliases not a list",
+   "old": "Array.isArray(value) && readAliases(value)",
+   "new": "readAliases(value)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "export keeps invalid values",
+   "old": "if (spec.check(value))\n            settings[key] = value;",
+   "new": "settings[key] = value;"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "export stops at an unreadable setting",
+   "old": "        } catch {\n            continue;\n        }",
+   "new": "        } catch {\n            break;\n        }"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "export lacks the format",
+   "old": "format: FORMAT, version: VERSION, settings",
+   "new": "version: VERSION, settings"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "another format taken",
+   "old": "|| data.format !== FORMAT",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "another version taken",
+   "old": "if (data.version !== VERSION)",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "null taken as the file",
+   "old": "if (data === null || typeof data !== 'object' || data.format !== FORMAT)",
+   "new": "if (typeof data !== 'object' || data.format !== FORMAT)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "settings as a list taken",
+   "old": "settings === null || typeof settings !== 'object' || Array.isArray(settings)",
+   "new": "settings === null || typeof settings !== 'object'"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "unknown key taken",
+   "old": "if (!Object.hasOwn(SPEC, key))\n            return {ok: false, reason: 'key', key};",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "inherited key taken",
+   "old": "!Object.hasOwn(SPEC, key)",
+   "new": "!(key in SPEC)"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "invalid value taken",
+   "old": "if (!SPEC[key].check(value))\n            return {ok: false, reason: 'value', key};",
+   "new": ""
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "empty import taken",
+   "old": "return Object.keys(values).length === 0 ? {ok: false, reason: 'empty'} : {ok: true, values};",
+   "new": "return {ok: true, values};"
+  },
+  {
+   "file": "src/core/settings-transfer.js",
+   "label": "history exported",
+   "old": "'toggle-shortcut': strings(4, 80, ACCELERATOR),",
+   "new": "'history-generation': integer(0, 1000000),\n    'toggle-shortcut': strings(4, 80, ACCELERATOR),"
+  }
+ ]
+}
