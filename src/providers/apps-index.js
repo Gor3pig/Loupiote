@@ -56,6 +56,8 @@ export function buildAppResults(descriptors) {
             icon: app.icon,
             matchFields: fields.map(field => ({...field, folded: fold(field.text)})),
             frecencyKey: `apps:${app.id}`,
+            // The same application reached by an alias of the user's is one result, not two.
+            dedupeKey: `app:${app.id}`,
         });
     }
     return results;

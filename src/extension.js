@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import GLib from 'gi://GLib';
+import Shell from 'gi://Shell';
 
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -12,6 +13,7 @@ import {ProviderRegistry, withFollowers} from './core/registry.js';
 import {SearchController} from './core/session.js';
 import {TimerService} from './core/timer-service.js';
 import {formatLength} from './core/timers.js';
+import {AliasesProvider} from './providers/aliases.js';
 import {AppsProvider} from './providers/apps.js';
 import {CalcProvider} from './providers/calc.js';
 import {FilesProvider, SharedNameSearch} from './providers/files.js';
@@ -222,6 +224,7 @@ export default class LoupioteExtension extends Extension {
         registry.register('calc', () => new CalcProvider({copyText: text => compat.copyText(text)}));
         registry.register('emoji', () => new EmojiProvider({copyText: text => compat.copyText(text)}));
         registry.register('web', () => new WebProvider());
+        registry.register('aliases', () => new AliasesProvider({lookupApp: id => Shell.AppSystem.get_default().lookup_app(id)}));
         // The timers keep running while the window is closed; one that ended while the extension was off is said when it comes back.
         const timerService = new TimerService({
             list: timers,

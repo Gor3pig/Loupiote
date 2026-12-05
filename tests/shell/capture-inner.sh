@@ -33,6 +33,7 @@ gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" || fail "could 
 [ -z "${CAPTURE_STRENGTH:-}" ] || gsettings set org.gnome.shell.extensions.loupiote blur-strength "$CAPTURE_STRENGTH" || fail "could not set the strength of the blur"
 [ -z "${CAPTURE_THEME:-}" ] || gsettings set org.gnome.shell.extensions.loupiote theme "$CAPTURE_THEME" || fail "could not set the theme"
 [ -z "${CAPTURE_DETAILS:-}" ] || { gsettings set org.gnome.shell.extensions.loupiote show-file-date "$CAPTURE_DETAILS" && gsettings set org.gnome.shell.extensions.loupiote show-file-size "$CAPTURE_DETAILS"; } || fail "could not set the details"
+[ -z "${CAPTURE_ALIASES:-}" ] || gsettings set org.gnome.shell.extensions.loupiote aliases "$CAPTURE_ALIASES" || fail "could not set the aliases"
 [ -z "${CAPTURE_ACCENT:-}" ] || gsettings set org.gnome.desktop.interface accent-color "$CAPTURE_ACCENT" || fail "could not set the accent colour"
 [ -z "${CAPTURE_MAX:-}" ] || gsettings set org.gnome.shell.extensions.loupiote max-results "$CAPTURE_MAX" || fail "could not set the number of results"
 if [ "${CAPTURE_PLAIN:-0}" = 1 ]; then

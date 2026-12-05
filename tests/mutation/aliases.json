@@ -1,0 +1,178 @@
+{
+ "description": "Mutants for the personal aliases (reading, finding, the source): each one breaks the code on purpose and the unit tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/aliases.js",
+   "label": "limit of aliases raised",
+   "old": "export const MAX_ALIASES = 50;",
+   "new": "export const MAX_ALIASES = 51;"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "longer names accepted",
+   "old": "export const MAX_NAME_LENGTH = 24;",
+   "new": "export const MAX_NAME_LENGTH = 25;"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "name not folded",
+   "old": "const key = fold(name).trim();",
+   "new": "const key = name.trim();"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "spaces accepted in a name",
+   "old": "/^[\\p{L}\\p{N}._+#-]+$/u",
+   "new": "/^[\\p{L}\\p{N}._+# -]+$/u"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "entries of another length read",
+   "old": "entry.length !== 3",
+   "new": "entry.length < 2"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "unknown kind accepted",
+   "old": "|| !KINDS.includes(kind)",
+   "new": "|| false"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "empty target accepted",
+   "old": "target.trim() === '' || ",
+   "new": ""
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "huge target accepted",
+   "old": "target.length > MAX_TARGET_LENGTH",
+   "new": "false"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "duplicates kept",
+   "old": "|| seen.has(key) ||",
+   "new": "||"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "alias found by prefix",
+   "old": "aliases.find(alias => alias.key === key)",
+   "new": "aliases.find(alias => alias.key.startsWith(key))"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "adding keeps the old alias",
+   "old": "readAliases(value).filter(alias => alias.key !== key);\n    if (others.length",
+   "new": "readAliases(value);\n    if (others.length"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "full list takes more",
+   "old": "if (others.length >= MAX_ALIASES)",
+   "new": "if (others.length > MAX_ALIASES)"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "removing takes nothing",
+   "old": "readAliases(value).filter(alias => alias.key !== key).map",
+   "new": "readAliases(value).map"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "a sentence is looked up",
+   "old": "return this.#aliases.length > 0 && aliasKey(query) !== null;",
+   "new": "return true;"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "list not read again",
+   "old": "this.#disposables.connect(settings, 'changed::aliases', () => this.#read());",
+   "new": ""
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "list kept after a failure",
+   "old": "this.#aliases = [];\n            this.#log?.warn",
+   "new": "this.#log?.warn"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "missing application opened as found",
+   "old": "if (!app)\n                return {...base, title: alias.name",
+   "new": "if (false)\n                return {...base, title: alias.name"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "missing path not said",
+   "old": "const info = uri !== null && isLocalFileUri(uri) ? await this.#describe(uri, cancellable) : null;",
+   "new": "const info = await this.#describe(uri, cancellable);"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "folder icon lost",
+   "old": "icon: info.folder ? FOLDER_ICON : info.icon",
+   "new": "icon: info.icon"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "path not deduplicated with the files",
+   "old": "dedupeKey: uri, data",
+   "new": "data"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "application not deduplicated",
+   "old": "dedupeKey: `app:${alias.target}`",
+   "new": "dedupeKey: undefined"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "missing target activated",
+   "old": "if (!data || data.missing)",
+   "new": "if (!data)"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "removed application ignored",
+   "old": "if (!app)\n                throw new Error(`application ${data.target}",
+   "new": "if (false)\n                throw new Error(`application ${data.target}"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "gone file opened anyway",
+   "old": "if (!await this.#describe(data.uri, this.#lifetime))",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "home not expanded",
+   "old": "full = `${home}${path.slice(1)}`;",
+   "new": "full = path;"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "relative path accepted",
+   "old": "return full.startsWith('/') ?",
+   "new": "return true ?"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "more than one result",
+   "old": "get maxResults() {\n        return 1;",
+   "new": "get maxResults() {\n        return 8;"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "offered as a category",
+   "old": "get isCategory() {\n        return false;",
+   "new": "get isCategory() {\n        return true;"
+  }
+ ]
+}

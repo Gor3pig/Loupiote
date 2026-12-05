@@ -57,6 +57,20 @@ expect_first editeur "Éditeur Fantôme"
 expect_first azr "Application Zèbre Rapide"
 expect_first zebre "Application Zèbre Rapide"
 
+# Aliases of the user's: the word typed alone brings its application first, even though it is
+# nothing like its name; one for an application that is gone says so; the list is read again
+# when the setting changes.
+gsettings set "$SCHEMA" aliases "[('qz', 'app', 'loupiote-test-zebra.desktop'), ('Oups', 'app', 'removed.desktop')]" || fail "could not set the aliases"
+sleep 0.5
+expect_first qz "Application Zèbre Rapide"
+expect_first QZ "Application Zèbre Rapide"
+expect_first oups "Oups"
+gsettings set "$SCHEMA" aliases "[('qz', 'app', 'loupiote-test-phantom.desktop')]" || fail "could not change the aliases"
+sleep 0.5
+expect_first qz "Éditeur Fantôme"
+gsettings reset "$SCHEMA" aliases || fail "could not reset the aliases"
+sleep 0.5
+
 # Activation with Enter launches the application and records it.
 typed zzmark
 wait_log "first=Loupiote Test Marker query=zzmark" 2 || fail "results for the activation query never came"

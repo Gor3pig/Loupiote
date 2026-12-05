@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:07+0100\n"
+"POT-Creation-Date: 2026-12-05 13:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1401,11 +1401,101 @@ msgid "Size"
 msgstr ""
 
 #: src/prefs.js
+msgid "Aliases"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"A short word of your own for an application, a file or a folder. Typed alone "
+"in Loupiote, it brings its target first."
+msgstr ""
+
+#: src/prefs.js
+msgid "Add Alias"
+msgstr ""
+
+#: src/prefs.js
+msgid "For example “ff” for Firefox, or “docs” for a folder"
+msgstr ""
+
+#: src/prefs.js
+msgid "Word"
+msgstr ""
+
+#: src/prefs.js
+msgid "Stands For"
+msgstr ""
+
+#: src/prefs.js
+msgid "Application"
+msgstr ""
+
+#: src/prefs.js
+msgid "File or Folder"
+msgstr ""
+
+#: src/prefs.js
+msgid "None chosen"
+msgstr ""
+
+#: src/prefs.js
+msgid "Choose a Folder"
+msgstr ""
+
+#: src/prefs.js
+msgid "Choose a File"
+msgstr ""
+
+#: src/prefs.js
+msgid "File…"
+msgstr ""
+
+#: src/prefs.js
+msgid "Folder…"
+msgstr ""
+
+#: src/prefs.js
+msgid "Add"
+msgstr ""
+
+#: src/prefs.js
+msgid "Use one short word: letters, digits and . _ + # -"
+msgstr ""
+
+#: src/prefs.js
+msgid "Choose an application"
+msgstr ""
+
+#: src/prefs.js
+msgid "Choose a file or a folder"
+msgstr ""
+
+#: src/prefs.js
+msgid "This alias could not be added: the list may be full"
+msgstr ""
+
+#: src/prefs.js
 msgid "Remove"
 msgstr ""
 
 #: src/prefs.js
+msgid "Remove Alias"
+msgstr ""
+
+#: src/prefs.js
 msgid "Choose a Folder to Exclude"
+msgstr ""
+
+#: src/providers/aliases.js
+msgid "Alias"
+msgstr ""
+
+#: src/providers/aliases.js
+msgid "Application not found"
+msgstr ""
+
+#: src/providers/aliases.js
+msgid "Not found"
 msgstr ""
 
 #: src/providers/calc.js

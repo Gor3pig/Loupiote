@@ -10,6 +10,7 @@ import Pango from 'gi://Pango';
 
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import {MAX_NAME_LENGTH, aliasKey, readAliases, withAlias, withoutAlias} from './core/aliases.js';
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
 import {helpUrl} from './core/help-url.js';
 import {chooseTerminal, parseTerminalList} from './core/terminal.js';
@@ -637,6 +638,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             providers.add(row);
         }
         page.add(providers);
+        page.add(this._aliasesGroup(window, settings));
 
         page.add(this._listGroup(window, settings, 'excluded-folders', {
             title: _('Excluded Folders'),
@@ -662,6 +664,111 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         page.add(details);
         page.add(this._historyGroup(settings));
         return page;
+    }
+
+    // The aliases kept in a setting: the list, each with a remove button, and a row that unfolds to add one.
+    _aliasesGroup(window, settings) {
+        const group = new Adw.PreferencesGroup({
+            title: _('Aliases'),
+            description: _('A short word of your own for an application, a file or a folder. Typed alone in Loupiote, it brings its target first.'),
+        });
+        const current = () => settings.get_value('aliases').deepUnpack();
+        const save = list => settings.set_value('aliases', new GLib.Variant('a(sss)', list));
+        const toast = title => window.add_toast(new Adw.Toast({title}));
+        const home = GLib.get_home_dir();
+        const shorten = path => (path === home || path.startsWith(`${home}/`) ? `~${path.slice(home.length)}` : path);
+
+        // Adding: a word, what it stands for (an application of the list, or a file or folder to choose).
+        const add = new Adw.ExpanderRow({title: _('Add Alias'), subtitle: _('For example “ff” for Firefox, or “docs” for a folder')});
+        const word = new Adw.EntryRow({title: _('Word')});
+        word.max_length = MAX_NAME_LENGTH;
+        const kind = new Adw.ComboRow({title: _('Stands For'), model: Gtk.StringList.new([_('Application'), _('File or Folder')])});
+        const apps = Gio.AppInfo.get_all().filter(info => info.should_show() && info.get_id()).sort((a, b) => a.get_name().localeCompare(b.get_name()));
+        const appRow = new Adw.ComboRow({title: _('Application'), enable_search: true, model: Gtk.StringList.new(apps.map(info => info.get_name()))});
+        appRow.expression = Gtk.PropertyExpression.new(Gtk.StringObject, null, 'string');
+        let target = null;
+        const pathRow = new Adw.ActionRow({title: _('File or Folder'), subtitle: _('None chosen'), visible: false});
+        const choose = (label, folder) => {
+            const button = new Gtk.Button({label, valign: Gtk.Align.CENTER});
+            button.connect('clicked', () => {
+                const dialog = new Gtk.FileDialog({title: folder ? _('Choose a Folder') : _('Choose a File')});
+                const done = (source, result) => {
+                    try {
+                        const file = folder ? source.select_folder_finish(result) : source.open_finish(result);
+                        target = shorten(file.get_path());
+                        pathRow.subtitle = GLib.markup_escape_text(target, -1);
+                    } catch {
+                        // The dialog was closed without a choice: nothing to do.
+                    }
+                };
+                if (folder)
+                    dialog.select_folder(window, null, done);
+                else
+                    dialog.open(window, null, done);
+            });
+            return button;
+        };
+        pathRow.add_suffix(choose(_('File…'), false));
+        pathRow.add_suffix(choose(_('Folder…'), true));
+        const sync = () => {
+            const application = kind.selected === 0;
+            appRow.visible = application;
+            pathRow.visible = !application;
+        };
+        kind.connect('notify::selected', sync);
+        const confirm = new Adw.ButtonRow({title: _('Add'), css_classes: ['suggested-action']});
+        confirm.connect('activated', () => {
+            if (aliasKey(word.text) === null) {
+                toast(_('Use one short word: letters, digits and . _ + # -'));
+                return;
+            }
+            const application = kind.selected === 0;
+            const value = application ? apps[appRow.selected]?.get_id() : target;
+            if (!value) {
+                toast(application ? _('Choose an application') : _('Choose a file or a folder'));
+                return;
+            }
+            const list = withAlias(current(), word.text, application ? 'app' : 'path', value);
+            if (list === null) {
+                toast(_('This alias could not be added: the list may be full'));
+                return;
+            }
+            save(list);
+            word.text = '';
+            target = null;
+            pathRow.subtitle = _('None chosen');
+            add.expanded = false;
+        });
+        for (const row of [word, kind, appRow, pathRow, confirm])
+            add.add_row(row);
+        sync();
+        group.add(add);
+
+        const rows = [];
+        const rebuild = () => {
+            for (const row of rows.splice(0))
+                group.remove(row);
+            for (const alias of readAliases(current())) {
+                const what = alias.kind === 'app'
+                    ? Gio.DesktopAppInfo.new(alias.target)?.get_name() ?? alias.target
+                    : alias.target;
+                const row = new Adw.ActionRow({title: GLib.markup_escape_text(alias.name, -1), subtitle: GLib.markup_escape_text(what, -1)});
+                const remove = new Gtk.Button({
+                    icon_name: 'edit-delete-symbolic',
+                    valign: Gtk.Align.CENTER,
+                    css_classes: ['flat'],
+                    tooltip_text: _('Remove'),
+                });
+                remove.update_property([Gtk.AccessibleProperty.LABEL], [_('Remove Alias')]);
+                remove.connect('clicked', () => save(withoutAlias(current(), alias.name)));
+                row.add_suffix(remove);
+                group.add(row);
+                rows.push(row);
+            }
+        };
+        settings.connect('changed::aliases', rebuild);
+        rebuild();
+        return group;
     }
 
     // A list of strings kept in a setting, with a remove button on each and a way to add one.

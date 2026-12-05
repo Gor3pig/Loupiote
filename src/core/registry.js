@@ -82,8 +82,9 @@ export class ProviderRegistry {
 
 // The sources that come with another one, never chosen on their own: the paths typed, with the files.
 const FOLLOWERS = Object.freeze({files: 'paths'});
-// The sources always started, which no setting switches off: a web address typed, a timer asked for.
-const ALWAYS = Object.freeze(['web', 'timer']);
+// The sources always started, which no setting switches off: a web address typed, a timer asked for,
+// an alias of the user's own.
+const ALWAYS = Object.freeze(['web', 'timer', 'aliases']);
 
 /**
  * The sources to start: those enabled, each followed by the one that comes with it.

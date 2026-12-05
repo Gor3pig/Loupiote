@@ -144,6 +144,12 @@
       <summary>File types excluded from file results</summary>
     </key>
 
+    <key name="aliases" type="a(sss)">
+      <default>[]</default>
+      <summary>Personal aliases</summary>
+      <description>Short words that stand for an application, a file or a folder: each is a name, a kind (app or path) and a target (an application id, or a path). Typed alone, the name brings its target first.</description>
+    </key>
+
     <key name="remember-queries" type="b">
       <default>true</default>
       <summary>Remember the searches that led to opening a result</summary>

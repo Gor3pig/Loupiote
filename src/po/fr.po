@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 12:07+0100\n"
+"POT-Creation-Date: 2026-12-05 13:00+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1435,12 +1435,102 @@ msgid "Size"
 msgstr "Taille"
 
 #: src/prefs.js
+msgid "Aliases"
+msgstr "Alias"
+
+#: src/prefs.js
+msgid ""
+"A short word of your own for an application, a file or a folder. Typed alone "
+"in Loupiote, it brings its target first."
+msgstr "Un mot court de votre choix pour une application, un fichier ou un dossier. Tapé seul dans Loupiote, il amène sa cible en premier."
+
+#: src/prefs.js
+msgid "Add Alias"
+msgstr "Ajouter un alias"
+
+#: src/prefs.js
+msgid "For example “ff” for Firefox, or “docs” for a folder"
+msgstr "Par exemple « ff » pour Firefox, ou « docs » pour un dossier"
+
+#: src/prefs.js
+msgid "Word"
+msgstr "Mot"
+
+#: src/prefs.js
+msgid "Stands For"
+msgstr "Désigne"
+
+#: src/prefs.js
+msgid "Application"
+msgstr "Application"
+
+#: src/prefs.js
+msgid "File or Folder"
+msgstr "Fichier ou dossier"
+
+#: src/prefs.js
+msgid "None chosen"
+msgstr "Aucun choisi"
+
+#: src/prefs.js
+msgid "Choose a Folder"
+msgstr "Choisir un dossier"
+
+#: src/prefs.js
+msgid "Choose a File"
+msgstr "Choisir un fichier"
+
+#: src/prefs.js
+msgid "File…"
+msgstr "Fichier…"
+
+#: src/prefs.js
+msgid "Folder…"
+msgstr "Dossier…"
+
+#: src/prefs.js
+msgid "Add"
+msgstr "Ajouter"
+
+#: src/prefs.js
+msgid "Use one short word: letters, digits and . _ + # -"
+msgstr "Utilisez un seul mot court : lettres, chiffres et . _ + # -"
+
+#: src/prefs.js
+msgid "Choose an application"
+msgstr "Choisissez une application"
+
+#: src/prefs.js
+msgid "Choose a file or a folder"
+msgstr "Choisissez un fichier ou un dossier"
+
+#: src/prefs.js
+msgid "This alias could not be added: the list may be full"
+msgstr "Cet alias n’a pas pu être ajouté : la liste est peut-être pleine"
+
+#: src/prefs.js
 msgid "Remove"
 msgstr "Retirer"
 
 #: src/prefs.js
+msgid "Remove Alias"
+msgstr "Supprimer l’alias"
+
+#: src/prefs.js
 msgid "Choose a Folder to Exclude"
 msgstr "Choisir un dossier à exclure"
+
+#: src/providers/aliases.js
+msgid "Alias"
+msgstr "Alias"
+
+#: src/providers/aliases.js
+msgid "Application not found"
+msgstr "Application introuvable"
+
+#: src/providers/aliases.js
+msgid "Not found"
+msgstr "Introuvable"
 
 #: src/providers/calc.js
 msgid "KiB"
