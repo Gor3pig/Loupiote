@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:48+0100\n"
+"POT-Creation-Date: 2026-12-04 19:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1337,7 +1337,7 @@ msgid "File Details"
 msgstr ""
 
 #: src/prefs.js
-msgid "Shown after the folder of a file or folder result"
+msgid "Shown on the right of a file or folder result"
 msgstr ""
 
 #: src/prefs.js

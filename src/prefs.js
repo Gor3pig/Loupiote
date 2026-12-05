@@ -652,7 +652,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         }));
         const details = new Adw.PreferencesGroup({
             title: _('File Details'),
-            description: _('Shown after the folder of a file or folder result'),
+            description: _('Shown on the right of a file or folder result'),
         });
         for (const [key, title] of [['show-file-date', _('Date')], ['show-file-size', _('Size')]]) {
             const row = new Adw.SwitchRow({title});

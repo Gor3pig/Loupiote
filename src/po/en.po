@@ -1366,8 +1366,8 @@ msgid "File Details"
 msgstr "File Details"
 
 #: src/prefs.js
-msgid "Shown after the folder of a file or folder result"
-msgstr "Shown after the folder of a file or folder result"
+msgid "Shown on the right of a file or folder result"
+msgstr "Shown on the right of a file or folder result"
 
 #: src/prefs.js
 msgid "Date"
