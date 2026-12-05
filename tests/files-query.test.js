@@ -42,26 +42,26 @@ test('a short word is fine next to a longer one, and the number of words is capp
 });
 
 test('a phrase between quotes is searched as a phrase, after the words', () => {
-    assertEquals(parseFileSearch('"annual report"'), {terms: '"annual report"', exclude: []});
-    assertEquals(parseFileSearch('budget "annual report"'), {terms: 'budget* "annual report"', exclude: []});
-    assertEquals(parseFileSearch('"annual report" budget'), {terms: 'budget* "annual report"', exclude: []},
+    assertEquals(parseFileSearch('"annual report"'), {terms: '"annual report"', exclude: [], time: null});
+    assertEquals(parseFileSearch('budget "annual report"'), {terms: 'budget* "annual report"', exclude: [], time: null});
+    assertEquals(parseFileSearch('"annual report" budget'), {terms: 'budget* "annual report"', exclude: [], time: null},
         'the index refuses a phrase followed by a prefix: the phrase goes last');
-    assertEquals(parseFileSearch('"annual report" "tax 2026"'), {terms: '"annual report" "tax 2026"', exclude: []});
+    assertEquals(parseFileSearch('"annual report" "tax 2026"'), {terms: '"annual report" "tax 2026"', exclude: [], time: null});
 });
 
 test('a phrase still being typed matches its last word as a prefix', () => {
-    assertEquals(parseFileSearch('"annual rep'), {terms: '"annual rep*"', exclude: []});
-    assertEquals(parseFileSearch('"annual rep"'), {terms: '"annual rep"', exclude: []});
-    assertEquals(parseFileSearch('"annual'), {terms: '"annual*"', exclude: []});
+    assertEquals(parseFileSearch('"annual rep'), {terms: '"annual rep*"', exclude: [], time: null});
+    assertEquals(parseFileSearch('"annual rep"'), {terms: '"annual rep"', exclude: [], time: null});
+    assertEquals(parseFileSearch('"annual'), {terms: '"annual*"', exclude: [], time: null});
 });
 
 test('-word and -"a phrase" are exclusions, folded, and only at the start of a word', () => {
-    assertEquals(parseFileSearch('budget -Brouillon'), {terms: 'budget*', exclude: ['brouillon']});
-    assertEquals(parseFileSearch('budget -"premier jet"'), {terms: 'budget*', exclude: ['premier jet']});
-    assertEquals(parseFileSearch('-brouillon budget'), {terms: 'budget*', exclude: ['brouillon']});
-    assertEquals(parseFileSearch('wi-fi rapport-final'), {terms: 'wi* fi* rapport* final*', exclude: []},
+    assertEquals(parseFileSearch('budget -Brouillon'), {terms: 'budget*', exclude: ['brouillon'], time: null});
+    assertEquals(parseFileSearch('budget -"premier jet"'), {terms: 'budget*', exclude: ['premier jet'], time: null});
+    assertEquals(parseFileSearch('-brouillon budget'), {terms: 'budget*', exclude: ['brouillon'], time: null});
+    assertEquals(parseFileSearch('wi-fi rapport-final'), {terms: 'wi* fi* rapport* final*', exclude: [], time: null},
         'a hyphen inside a word is not an exclusion');
-    assertEquals(parseFileSearch('budget -été'), {terms: 'budget*', exclude: ['ete']});
+    assertEquals(parseFileSearch('budget -été'), {terms: 'budget*', exclude: ['ete'], time: null});
     assertEquals(parseFileSearch('budget -x -x -y -z -w -v').exclude, ['x', 'y', 'z', 'w'], 'repeated ones once, at most four');
 });
 
@@ -75,7 +75,7 @@ test('an exclusion alone, an empty or a lone short phrase search for nothing', (
 
 test('without quotes or exclusions the search is the one of buildFtsTerms', () => {
     for (const plain of ['annual rep', '  Facture   2026 ', 'éditeur', 'a report', 'one two three four five six seven', 'a b c', 'wi-fi'])
-        assertEquals(parseFileSearch(plain), {terms: buildFtsTerms(plain), exclude: []}, plain);
+        assertEquals(parseFileSearch(plain), {terms: buildFtsTerms(plain), exclude: [], time: null}, plain);
 });
 
 test('only letters and digits reach the index, in a phrase too', () => {

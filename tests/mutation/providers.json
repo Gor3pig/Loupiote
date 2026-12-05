@@ -86,18 +86,6 @@
   },
   {
    "file": "src/providers/files-query.js",
-   "label": "word cap removed",
-   "old": "const MAX_WORDS = 5;",
-   "new": "const MAX_WORDS = 50;"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "min length 1",
-   "old": "const MIN_WORD_LENGTH = 2;",
-   "new": "const MIN_WORD_LENGTH = 1;"
-  },
-  {
-   "file": "src/providers/files-query.js",
    "label": "needs every word long",
    "old": "Math.max(...words.map(word => word.length)) < MIN_WORD_LENGTH",
    "new": "Math.min(...words.map(word => word.length)) < MIN_WORD_LENGTH"
@@ -189,8 +177,8 @@
   {
    "file": "src/providers/files.js",
    "label": "short queries reach the index",
-   "old": "        if (!terms)\n            return [];\n        const connection",
-   "new": "        const connection"
+   "old": "        if (!terms)\n            return [];\n        const clock",
+   "new": "        const clock"
   },
   {
    "file": "src/providers/files.js",
@@ -459,8 +447,8 @@
   {
    "file": "src/providers/files.js",
    "label": "the content is searched with the names' query",
-   "old": "            const rows = await runQuery(connection, terms, cancellable, {content: true});",
-   "new": "            const rows = await runQuery(connection, terms, cancellable, {});"
+   "old": "            const rows = await runQuery(connection, terms, cancellable, {content: true, range});",
+   "new": "            const rows = await runQuery(connection, terms, cancellable, {range});"
   },
   {
    "file": "src/providers/files.js",
@@ -471,7 +459,7 @@
   {
    "file": "src/providers/files.js",
    "label": "the content is searched for two letters",
-   "old": "        return this.#kind !== 'content' || (query.match(/[\\p{L}\\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;",
+   "old": "        return this.#kind !== 'content' || (matchTextOf(readFileSyntax(query)).match(/[\\p{L}\\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;",
    "new": "        return true;"
   },
   {
@@ -609,7 +597,7 @@
   {
    "file": "src/providers/files.js",
    "label": "the content searched alongside the names",
-   "old": "            await this.#names.settled(terms);\n",
+   "old": "            await this.#names.settled(key);\n",
    "new": ""
   },
   {
@@ -716,51 +704,15 @@
   },
   {
    "file": "src/providers/files-query.js",
-   "label": "phrase limit lowered",
-   "old": "const MAX_PHRASES = 2;",
-   "new": "const MAX_PHRASES = 1;"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "exclusion limit raised",
-   "old": "const MAX_EXCLUDED = 4;",
-   "new": "const MAX_EXCLUDED = 5;"
-  },
-  {
-   "file": "src/providers/files-query.js",
    "label": "phrases before the words",
-   "old": "const parts = [...(plain ? [plain] : []), ...phrases];",
-   "new": "const parts = [...phrases, ...(plain ? [plain] : [])];"
+   "old": "const parts = [...(plain ? [plain] : []), ...quoted];",
+   "new": "const parts = [...quoted, ...(plain ? [plain] : [])];"
   },
   {
    "file": "src/providers/files-query.js",
    "label": "closed phrase treated as open",
-   "old": "index === last && closed === ''",
-   "new": "index === last && closed !== ''"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "exclusion not folded",
-   "old": "const kept = fold(word);",
-   "new": "const kept = word;"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "one-letter phrase accepted",
-   "old": "words.join('').length >= MIN_WORD_LENGTH",
-   "new": "words.join('').length >= 0"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "exclusion also inside a word",
-   "old": "(^|\\s)-([\\p{L}\\p{N}]+)/gu",
-   "new": "-([\\p{L}\\p{N}]+)/gu"
-  },
-  {
-   "file": "src/providers/files-query.js",
-   "label": "exclusion repeated",
-   "old": "if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))\n                exclude.push(kept);\n            return lead2;",
-   "new": "if (exclude.length < MAX_EXCLUDED)\n                exclude.push(kept);\n            return lead2;"
+   "old": "index === last && !closed ?",
+   "new": "index === last && closed ?"
   },
   {
    "file": "src/providers/files-query.js",
@@ -797,6 +749,96 @@
    "label": "exclusion ignores the passage",
    "old": "        !hasExcluded(row.name, exclude) &&\n        !hasExcluded(parseSnippet(row.snippet)?.text, exclude));",
    "new": "        !hasExcluded(row.name, exclude));"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a time is not applied",
+   "old": "    if (!range)\n        return query;",
+   "new": "    if (true)\n        return query;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a time starts at its end",
+   "old": "?modified >= \"${from}\"",
+   "new": "?modified <= \"${from}\""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a time ends at its start",
+   "old": "?modified < \"${to}\"",
+   "new": "?modified > \"${to}\""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a negative moment accepted",
+   "old": "if (!Number.isSafeInteger(ms) || ms < 0)",
+   "new": "if (!Number.isSafeInteger(ms))"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a fraction accepted as a moment",
+   "old": "if (!Number.isSafeInteger(ms) || ms < 0)",
+   "new": "if (ms < 0)"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a far moment accepted",
+   "old": "    if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$/.test(text))\n        throw new Error('not a moment the index can read');",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the time is not worked out",
+   "old": "const range = time ? dateRange(time, clock.now, clock.zone) : null;",
+   "new": "const range = null;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "names shared across times",
+   "old": "const key = range ? `${terms}|${range.from}|${range.to}` : terms;",
+   "new": "const key = terms;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the zone of the session is not used",
+   "old": "zone: this.#zone ?? options.timeZone ?? 'UTC'",
+   "new": "zone: options.timeZone ?? 'UTC'"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "Files do not say they read the syntax",
+   "old": "    get searchSyntax() {\n        return true;\n    }",
+   "new": "    get searchSyntax() {\n        return false;\n    }"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "content answers the typed text",
+   "old": "answers: matchTextOf(readFileSyntax(query)),",
+   "new": "answers: query,"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "content counts the letters of the syntax",
+   "old": "(matchTextOf(readFileSyntax(query)).match(",
+   "new": "(query.match("
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "Files do not say they read the syntax",
+   "old": "    get searchSyntax() {\n        return true;\n    }",
+   "new": "    get searchSyntax() {\n        return false;\n    }"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "content answers the typed text",
+   "old": "answers: matchTextOf(readFileSyntax(query)),",
+   "new": "answers: query,"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "content counts the letters of the syntax",
+   "old": "(matchTextOf(readFileSyntax(query)).match(",
+   "new": "(query.match("
   }
  ]
 }

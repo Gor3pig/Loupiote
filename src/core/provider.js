@@ -43,6 +43,15 @@ export class Provider {
     get isCategory() {
         return true;
     }
+    /**
+     * Whether the source reads what a search of files can say beyond words ("a phrase", -word, a
+     * time: see file-syntax.js) and is given, to score its results, the words alone. Only the
+     * sources of files say yes: the others are given the text as typed, whatever is in it.
+     */
+    get searchSyntax() {
+        return false;
+    }
+
     /** Lower comes first when sections are ordered. */
     get priority() {
         return 100;

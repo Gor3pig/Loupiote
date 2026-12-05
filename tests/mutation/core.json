@@ -1827,8 +1827,8 @@
   {
    "file": "src/providers/files.js",
    "label": "a typed search keeps every file",
-   "old": "rows = keepType(await runQuery(connection, terms, cancellable, {typed: true}), typeFilter);",
-   "new": "rows = await runQuery(connection, terms, cancellable, {typed: true});"
+   "old": "rows = keepType(await runQuery(connection, terms, cancellable, {typed: true, range}), typeFilter);",
+   "new": "rows = await runQuery(connection, terms, cancellable, {typed: true, range});"
   },
   {
    "file": "src/providers/files.js",
@@ -3503,6 +3503,36 @@
    "label": "a folder alone has no path to tell whole",
    "old": "...!passage && !extra && info ? {subtitlePath",
    "new": "...false ? {subtitlePath"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "files scored on the typed text",
+   "old": "const own = provider.searchSyntax && wordsMatcher ? wordsMatcher : matcher;",
+   "new": "const own = matcher;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "every source scored on the words",
+   "old": "const own = provider.searchSyntax && wordsMatcher ? wordsMatcher : matcher;",
+   "new": "const own = wordsMatcher ?? matcher;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "exclusions alone searched as empty",
+   "old": "return own !== matcher && own.isEmpty ? Promise.resolve() : this.#run(provider, query, own, alive, cancellable);",
+   "new": "return this.#run(provider, query, own, alive, cancellable);"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "syntax not looked for",
+   "old": "const wordsMatcher = hasSyntax(syntax) ? createMatcher(matchTextOf(syntax)) : null;",
+   "new": "const wordsMatcher = null;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "phrases not in the words",
+   "old": "const wordsMatcher = hasSyntax(syntax) ? createMatcher(matchTextOf(syntax)) : null;",
+   "new": "const wordsMatcher = hasSyntax(syntax) ? createMatcher(syntax.rest) : null;"
   }
  ]
 }

@@ -6,10 +6,8 @@
 // touches the index, so it is all tested without it.
 
 import {fileInfoParts} from '../core/file-info.js';
+import {MAX_WORDS, MIN_WORD_LENGTH, readFileSyntax} from '../core/file-syntax.js';
 import {fold} from '../core/text.js';
-
-const MAX_WORDS = 5;
-const MIN_WORD_LENGTH = 2;
 
 /**
  * Turns what the user typed into a full-text query: every word becomes a
@@ -28,18 +26,11 @@ export function buildFtsTerms(raw) {
     return words.map(word => `${word}*`).join(' ');
 }
 
-const MAX_PHRASES = 2;
-const MAX_EXCLUDED = 4;
-
-// "a phrase" (closed or not, as typed so far), -"a phrase", or -word at the start of a word.
-const SYNTAX = /(^|\s)-"([^"]*)("?)|"([^"]*)("?)|(^|\s)-([\p{L}\p{N}]+)/gu;
-
 const wordsOf = text => text.match(/[\p{L}\p{N}]+/gu) ?? [];
 
 /**
- * What the user typed, read for the two forms that go further than words: a phrase between quotes
- * ("annual report": the words together, in this order) and an exclusion (-draft or -"first draft":
- * not the files whose name has this). What is left is read as before, by buildFtsTerms.
+ * What the user typed, read for what goes further than words (see readFileSyntax): a phrase
+ * between quotes, an exclusion, a time. What is left is read as before, by buildFtsTerms.
  *
  * Only letters and digits ever reach the index, as with buildFtsTerms. The index takes a phrase
  * after the words but not before them ("a b" word* is a syntax error there), so the phrases come
@@ -47,37 +38,19 @@ const wordsOf = text => text.match(/[\p{L}\p{N}]+/gu) ?? [];
  * A phrase still being typed (no closing quote yet) matches its last word as a prefix.
  *
  * @param {string} raw
- * @returns {{terms: string | null, exclude: string[]}} terms: null when there is nothing worth searching
- *   for (a search of exclusions alone is none); exclude: folded words or phrases, one space between words
+ * @returns {{terms: string | null, exclude: string[], time: object | null}} terms: null when there is
+ *   nothing worth searching for (a search of exclusions or of a time alone is none); exclude: folded
+ *   words or phrases, one space between words; time: see readFileSyntax
  */
 export function parseFileSearch(raw) {
-    const phrases = [];
-    const exclude = [];
-    const rest = raw.replace(SYNTAX, (_match, lead1, excluded, _closed1, phrase, closed, lead2, word) => {
-        if (word !== undefined) {
-            const kept = fold(word);
-            if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))
-                exclude.push(kept);
-            return lead2;
-        }
-        const quoted = excluded ?? phrase;
-        const words = wordsOf(quoted).slice(0, MAX_WORDS);
-        if (words.length === 0)
-            return lead1 ?? ' ';
-        if (excluded !== undefined) {
-            const kept = fold(words.join(' '));
-            if (exclude.length < MAX_EXCLUDED && !exclude.includes(kept))
-                exclude.push(kept);
-        } else if (phrases.length < MAX_PHRASES && words.join('').length >= MIN_WORD_LENGTH) {
-            const last = words.length - 1;
-            const text = words.map((piece, index) => index === last && closed === '' ? `${piece}*` : piece).join(' ');
-            phrases.push(`"${text}"`);
-        }
-        return lead1 ?? ' ';
+    const {rest, phrases, exclude, time} = readFileSyntax(raw);
+    const quoted = phrases.map(({words, closed}) => {
+        const last = words.length - 1;
+        return `"${words.map((piece, index) => index === last && !closed ? `${piece}*` : piece).join(' ')}"`;
     });
     const plain = buildFtsTerms(rest);
-    const parts = [...(plain ? [plain] : []), ...phrases];
-    return {terms: parts.length ? parts.join(' ') : null, exclude};
+    const parts = [...(plain ? [plain] : []), ...quoted];
+    return {terms: parts.length ? parts.join(' ') : null, exclude, time};
 }
 
 /**

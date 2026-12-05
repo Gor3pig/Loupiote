@@ -10,8 +10,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "query keeps any non-space character",
-   "old": "/[\\p{L}\\p{N}]+/gu",
-   "new": "/\\S+/gu"
+   "old": "(raw.match(/[\\p{L}\\p{N}]+/gu) ?? [])",
+   "new": "(raw.match(/\\S+/gu) ?? [])"
   },
   {
    "file": "src/core/text.js",

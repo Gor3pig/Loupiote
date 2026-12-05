@@ -7,6 +7,7 @@ import {cleanActions} from './action-menu.js';
 import {categoriesOf, effectiveFilter} from './categories.js';
 import {isEmojiQuery} from './emoji.js';
 import {isTypedPath} from './typed-path.js';
+import {hasSyntax, matchTextOf, readFileSyntax} from './file-syntax.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
 import {mergeResults} from './merge.js';
@@ -200,13 +201,20 @@ export class SearchController {
         this.#emojiQuery = this.#typeFilter === null && isEmojiQuery(rawQuery) && this.#getProviders().some(provider => provider.id === 'emoji');
         const query = typed ? typed.text : this.#query;
         const matcher = createMatcher(query);
+        // The sources of files read a phrase, an exclusion or a time in the text and score their
+        // results against the words alone; the others keep the text as typed.
+        const syntax = readFileSyntax(query);
+        const wordsMatcher = hasSyntax(syntax) ? createMatcher(matchTextOf(syntax)) : null;
         this.#emptyQuery = matcher.isEmpty;
         const alive = () => !cancellable.is_cancelled();
 
         // A type with no word yet finds nothing: listing every PDF is not a search.
         const providers = this.#typeFilter !== null && matcher.isEmpty ? [] : this.#searched();
-        const runs = providers.map(provider =>
-            this.#run(provider, query, matcher, alive, cancellable));
+        const runs = providers.map(provider => {
+            const own = provider.searchSyntax && wordsMatcher ? wordsMatcher : matcher;
+            // Only exclusions: nothing to search for, which is not an empty search (that lists the usual files).
+            return own !== matcher && own.isEmpty ? Promise.resolve() : this.#run(provider, query, own, alive, cancellable);
+        });
         return Promise.all(runs).then(() => {
             if (!alive())
                 return;

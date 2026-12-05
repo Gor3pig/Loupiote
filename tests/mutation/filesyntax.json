@@ -1,0 +1,214 @@
+{
+ "description": "Mutants for the syntax of a search of files (phrases, exclusions, times): each one breaks the code on purpose and the unit tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "phrase limit raised",
+   "old": "const MAX_PHRASES = 2;",
+   "new": "const MAX_PHRASES = 3;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "exclusion limit raised",
+   "old": "const MAX_EXCLUDED = 4;",
+   "new": "const MAX_EXCLUDED = 5;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "phrase words limit raised",
+   "old": "export const MAX_WORDS = 5;",
+   "new": "export const MAX_WORDS = 6;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "one-letter phrase accepted",
+   "old": "export const MIN_WORD_LENGTH = 2;",
+   "new": "export const MIN_WORD_LENGTH = 1;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "exclusion may start with a digit",
+   "old": "(\\p{L}[\\p{L}\\p{N}]*)/gu",
+   "new": "([\\p{L}\\p{N}]+)/gu"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "today is tomorrow",
+   "old": "today'), () => ({kind: 'day', offset: 0})",
+   "new": "today'), () => ({kind: 'day', offset: 1})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "yesterday is today",
+   "old": "yesterday'), () => ({kind: 'day', offset: -1})",
+   "new": "yesterday'), () => ({kind: 'day', offset: 0})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "last week is this week",
+   "old": ") week'), () => ({kind: 'week', offset: -1})",
+   "new": ") week'), () => ({kind: 'week', offset: 0})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "last month is this month",
+   "old": ") month'), () => ({kind: 'month', offset: -1})",
+   "new": ") month'), () => ({kind: 'month', offset: 0})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "last year is this year",
+   "old": ") year'), () => ({kind: 'year', offset: -1})",
+   "new": ") year'), () => ({kind: 'year', offset: 0})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "French article left in the words",
+   "old": "`(?:les )?(\\\\d{1,3}) derniers? ${UNIT}`",
+   "new": "`(\\\\d{1,3}) derniers? ${UNIT}`"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "zero days accepted",
+   "old": "return spec.n >= 1 && spec.unit !== undefined;",
+   "new": "return spec.n >= 0 && spec.unit !== undefined;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "any year accepted in a month",
+   "old": "return spec.year === null || (spec.year >= 1990 && spec.year <= 2100);",
+   "new": "return true;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "any year accepted",
+   "old": "return spec.year >= 1990 && spec.year <= 2100;\n    return true;",
+   "new": "return true;\n    return true;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "a time alone counts",
+   "old": "if (taken && (phrases.length > 0 || wordsOf(taken.rest).length > 0)) {",
+   "new": "if (taken) {"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "phrases left out of the match text",
+   "old": "[syntax.rest, ...syntax.phrases.map(phrase => phrase.words.join(' '))]",
+   "new": "[syntax.rest]"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time does not count as syntax",
+   "old": "|| syntax.time !== null;",
+   "new": "|| false;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "exclusion does not count as syntax",
+   "old": "syntax.exclude.length > 0 ||",
+   "new": "false ||"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "week begins on Sunday",
+   "old": "(new Date(Date.UTC(...[today[0], today[1] - 1, today[2]])).getUTCDay() + 6) % 7",
+   "new": "new Date(Date.UTC(...[today[0], today[1] - 1, today[2]])).getUTCDay()"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "week offset ignored",
+   "old": "-sinceMonday + 7 * time.offset",
+   "new": "-sinceMonday"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "month offset ignored",
+   "old": "first = [year, month + time.offset, 1];",
+   "new": "first = [year, month, 1];"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "month end offset ignored",
+   "old": "after = [year, month + time.offset + 1, 1];",
+   "new": "after = [year, month + 1, 1];"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "year offset ignored",
+   "old": "first = [year + time.offset, 1, 1];",
+   "new": "first = [year, 1, 1];"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "year end offset ignored",
+   "old": "after = [year + time.offset + 1, 1, 1];",
+   "new": "after = [year + 1, 1, 1];"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "month without year is always this year",
+   "old": "time.month > month ? year - 1 : year",
+   "new": "year"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "weeks counted as days",
+   "old": "time.unit === 'week' ? addDays(today, -7 * time.n)",
+   "new": "time.unit === 'week' ? addDays(today, -time.n)"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "months counted as days",
+   "old": "time.unit === 'month' ? addMonths(today, -time.n)",
+   "new": "time.unit === 'month' ? addDays(today, -time.n)"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "years counted as months",
+   "old": "addMonths(today, -12 * time.n)",
+   "new": "addMonths(today, -time.n)"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "last range stops before today",
+   "old": "after = addDays(today, 1);\n        break;\n    case 'month-of'",
+   "new": "after = today;\n        break;\n    case 'month-of'"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "a reversed range accepted",
+   "old": "from < to ? {from, to} : null",
+   "new": "true ? {from, to} : null"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "a closed phrase read as open",
+   "old": "phrases.push({words, closed: closed === '\"'})",
+   "new": "phrases.push({words, closed: closed !== '\"'})"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time kept in the words",
+   "old": "rest = taken.rest;",
+   "new": "rest = rest;"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time not bounded before",
+   "old": "const NOT_WORD_BEFORE = '(?<![\\\\p{L}\\\\p{N}])';",
+   "new": "const NOT_WORD_BEFORE = '';"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time not bounded after",
+   "old": "const NOT_WORD_AFTER = '(?![\\\\p{L}\\\\p{N}])';",
+   "new": "const NOT_WORD_AFTER = '';"
+  }
+ ]
+}

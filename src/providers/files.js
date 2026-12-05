@@ -7,6 +7,7 @@ import Tracker from 'gi://Tracker';
 
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
+import {dateRange, matchTextOf, readFileSyntax} from '../core/file-syntax.js';
 import {fileActionList, hasExcluded, isLocalFileUri, parseFileSearch, pathOfUrl, rowsToResults} from './files-query.js';
 import {InstalledTerminals, currentTerminal} from './terminals.js';
 
@@ -28,6 +29,7 @@ WHERE {
                nfo:fileName ?name ;
                nfo:fileLastModified ?modified ;
                fts:match ~terms .
+            # time
         }
         ORDER BY DESC(?rank)
         LIMIT 200
@@ -52,6 +54,7 @@ WHERE {
                nfo:fileName ?name ;
                nfo:fileLastModified ?modified ;
                fts:match ~terms .
+            # time
             OPTIONAL { ?content nie:isStoredAs ?f ; nie:mimeType ?mime }
         }
         ORDER BY DESC(?rank)
@@ -75,6 +78,7 @@ WHERE {
             ?f nie:url ?url ;
                nfo:fileName ?name ;
                nfo:fileLastModified ?modified .
+            # time
             FILTER NOT EXISTS { ?c a nfo:Folder }
         }
         ORDER BY DESC(?rank)
@@ -83,6 +87,38 @@ WHERE {
     OPTIONAL { ?f nfo:fileSize ?size }
 }
 ORDER BY DESC(?rank)`;
+
+// Where a time said ("last week") puts its condition on the date the file changed (see withTime). The
+// mark is a comment, which the index ignores, so a search with no time runs the very same text as before.
+const TIME_MARK = '            # time\n';
+
+// A moment as the index reads it, to the second, in UTC: "2027-03-08T23:00:00Z".
+function momentText(ms) {
+    if (!Number.isSafeInteger(ms) || ms < 0)
+        throw new Error('not a moment');
+    const text = new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(text))
+        throw new Error('not a moment the index can read');
+    return text;
+}
+
+/**
+ * The text of a query with the condition of a time: the files that changed in a range of moments.
+ * The index does not compare a date bound as a value with the date a file changed, so the two
+ * moments are written in the text, and only after being made, here, from whole numbers: nothing
+ * the user typed is ever part of the text (what the user typed stays the bound value ~terms).
+ *
+ * @param {string} query
+ * @param {{from: number, to: number} | null} range
+ */
+export function withTime(query, range) {
+    if (!range)
+        return query;
+    const from = momentText(range.from);
+    const to = momentText(range.to);
+    return query.replace(TIME_MARK,
+        `            FILTER(?modified >= "${from}"^^xsd:dateTime && ?modified < "${to}"^^xsd:dateTime)\n`);
+}
 
 // A search in the content needs a few letters: fewer find too much to be of use.
 const MIN_CONTENT_LETTERS = 3;
@@ -212,11 +248,11 @@ function openUri(uri, cancellable) {
  *
  * @returns {Promise<Array<{url: string, name: string, modified: string, rank: number}>>}
  */
-function runQuery(connection, terms, cancellable, {typed = false, content = false} = {}) {
+function runQuery(connection, terms, cancellable, {typed = false, content = false, range = null} = {}) {
     return new Promise((resolve, reject) => {
         let statement;
         try {
-            statement = connection.query_statement(content ? CONTENT_QUERY : typed ? TYPED_QUERY : QUERY, null);
+            statement = connection.query_statement(withTime(content ? CONTENT_QUERY : typed ? TYPED_QUERY : QUERY, range), null);
             statement.bind_string('terms', terms);
         } catch (error) {
             reject(error);
@@ -369,6 +405,8 @@ export class FilesProvider extends Provider {
     #findTerminal;
     #installedTerminals;
     #connection = null;
+    #now;
+    #zone;
     #connecting = null;
     #destroyed = false;
     #settings = null;
@@ -399,11 +437,15 @@ export class FilesProvider extends Provider {
      *   the terminal chosen in the preferences ("" for automatic), or null when none is installed
      * @param {InstalledTerminals} [options.installedTerminals] - the usable terminals, kept between uses
      * @param {SharedNameSearch} [options.nameSearch] - the search of the names, shared by Files, Folders and the content
+     * @param {() => number} [options.now] - the time now, in milliseconds, for tests
+     * @param {string} [options.zone] - the time zone, for tests (the session's by default)
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder, showProperties = showItemProperties, fileManager = fileManagerAvailable,
         copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals(),
-        nameSearch = new SharedNameSearch()} = {}) {
+        nameSearch = new SharedNameSearch(), now = () => Date.now(), zone = null} = {}) {
         super();
+        this.#now = now;
+        this.#zone = zone;
         this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
         this.#open = open;
@@ -421,6 +463,10 @@ export class FilesProvider extends Provider {
 
     get id() {
         return this.#kind;
+    }
+
+    get searchSyntax() {
+        return true;
     }
 
     get name() {
@@ -450,7 +496,7 @@ export class FilesProvider extends Provider {
 
     // The content is searched for a few letters at least: fewer find too much to be of use.
     wants(query) {
-        return this.#kind !== 'content' || (query.match(/[\p{L}\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;
+        return this.#kind !== 'content' || (matchTextOf(readFileSyntax(query)).match(/[\p{L}\p{N}]/gu) ?? []).length >= MIN_CONTENT_LETTERS;
     }
 
     // The content follows the files: no chip of its own, never the top hit.
@@ -491,7 +537,7 @@ export class FilesProvider extends Provider {
             }
         };
         return {
-            now: Date.now(), zone: options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US', gettext: this.#gettext ?? (text => text),
+            now: this.#now(), zone: this.#zone ?? options.timeZone ?? 'UTC', locale: options.locale ?? 'en-US', gettext: this.#gettext ?? (text => text),
             date: shown('show-file-date'), size: shown('show-file-size'),
         };
     }
@@ -539,9 +585,13 @@ export class FilesProvider extends Provider {
     }
 
     async #search(query, {cancellable, typeFilter = null}) {
-        const {terms, exclude} = parseFileSearch(query);
+        const {terms, exclude, time} = parseFileSearch(query);
         if (!terms)
             return [];
+        const clock = time ? this.#info() : null;
+        const range = time ? dateRange(time, clock.now, clock.zone) : null;
+        // The names of Files and Folders are shared for one same search: the same words in the same time.
+        const key = range ? `${terms}|${range.from}|${range.to}` : terms;
         const connection = await this.#connect();
         if (!connection || this.#destroyed || cancellable.is_cancelled())
             return [];
@@ -551,10 +601,10 @@ export class FilesProvider extends Provider {
         if (this.#kind === 'content') {
             if (typeFilter !== null || !this.wants(query))
                 return [];
-            await this.#names.settled(terms);
+            await this.#names.settled(key);
             if (this.#destroyed || cancellable.is_cancelled())
                 return [];
-            const rows = await runQuery(connection, terms, cancellable, {content: true});
+            const rows = await runQuery(connection, terms, cancellable, {content: true, range});
             return rowsToResults(rows, {
                 home: GLib.get_home_dir(),
                 excludedFolders: this.#settings.get_strv('excluded-folders'),
@@ -562,7 +612,7 @@ export class FilesProvider extends Provider {
                 exclude,
                 iconFor: iconForName,
                 source: 'content',
-                answers: query,
+                answers: matchTextOf(readFileSyntax(query)),
                 info: this.#info(),
             });
         }
@@ -573,9 +623,9 @@ export class FilesProvider extends Provider {
             return [];
         let rows;
         if (typeFilter !== null && !folders) {
-            rows = keepType(await runQuery(connection, terms, cancellable, {typed: true}), typeFilter);
+            rows = keepType(await runQuery(connection, terms, cancellable, {typed: true, range}), typeFilter);
         } else {
-            const names = await this.#namesFor(terms, connection, cancellable);
+            const names = await this.#namesFor(key, terms, range, connection, cancellable);
             rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);
         }
         return rowsToResults(rows, {
@@ -592,14 +642,14 @@ export class FilesProvider extends Provider {
     // The rows of the names: those of the other source when it searched the same terms, else from
     // this source's own query. If the other source's search was stopped for that source alone (it
     // was turned off, or took too long), this one asks again.
-    async #namesFor(terms, connection, cancellable) {
-        const run = () => runQuery(connection, terms, cancellable);
+    async #namesFor(key, terms, range, connection, cancellable) {
+        const run = () => runQuery(connection, terms, cancellable, {range});
         try {
-            return await this.#names.rows(terms, run);
+            return await this.#names.rows(key, run);
         } catch (error) {
             if (cancellable.is_cancelled() || this.#destroyed || !error.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
                 throw error;
-            return this.#names.rows(terms, run);
+            return this.#names.rows(key, run);
         }
     }
 

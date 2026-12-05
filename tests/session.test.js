@@ -1077,3 +1077,48 @@ test('learning: turning it off puts the usual order back at once, and a failing 
     assert(failing.log.lines.some(line => line.includes('learn-choices')), 'logged');
     assertEquals(learnedShown[learnedShown.length - 1], ['Terminal A', 'Terminal B'], 'a failing setting counts as off: the learned result is not lifted');
 });
+
+// A phrase, an exclusion or a time in the text: read by the sources of files, whose results are
+// scored against the words alone; the other sources keep the text as typed.
+function syntaxSetup() {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', priority: 1, results: [result('a', 'Rapport App')], recents: [result('r', 'Firefox')]});
+    const files = fakeProvider(scheduler, {id: 'files', priority: 2, results: [result('f', 'Rapport annuel.odt'), result('p', 'Photos vacances.jpg')], recents: [result('q', 'Recent.txt')]});
+    files.searchSyntax = true;
+    const updates = [];
+    const controller = new SearchController({
+        getProviders: () => [apps, files], frecency: new Frecency(), scheduler, log: recordingLog(),
+        onUpdate: (merged, state) => updates.push({titles: merged.items.map(i => i.result.title), done: state.done}),
+    });
+    return {apps, files, updates, controller};
+}
+
+test('files are scored against the words of "rapport -brouillon", the others against the text', async () => {
+    const t = syntaxSetup();
+    await t.controller.search('rapport -brouillon');
+    assertEquals(lastTitles(t.updates), ['Rapport annuel.odt'], 'the exclusion is not a word the title must have; an application is still asked for the whole text');
+    assertEquals(t.files.searches, ['rapport -brouillon'], 'the source reads the syntax itself');
+    assertEquals(t.apps.searches, ['rapport -brouillon']);
+});
+
+test('a phrase and a time are not words the title must have', async () => {
+    const t = syntaxSetup();
+    await t.controller.search('"rapport annuel"');
+    assertEquals(lastTitles(t.updates), ['Rapport annuel.odt']);
+    await t.controller.search('photos last week');
+    assertEquals(lastTitles(t.updates), ['Photos vacances.jpg']);
+});
+
+test('exclusions alone search nothing, and are not an empty search that lists the usual results', async () => {
+    const t = syntaxSetup();
+    await t.controller.search('-brouillon');
+    assertEquals(t.files.searches, []);
+    assert(!lastTitles(t.updates).includes('Recent.txt'), 'no list of usual files');
+});
+
+test('a text with none of it is scored as before', async () => {
+    const t = syntaxSetup();
+    await t.controller.search('rapport annuel');
+    assertEquals(lastTitles(t.updates), ['Rapport annuel.odt'], 'both words needed');
+    assertEquals(t.files.searches, ['rapport annuel']);
+});

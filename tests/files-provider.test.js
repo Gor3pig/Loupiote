@@ -9,7 +9,7 @@ import GLib from 'gi://GLib';
 import Tracker from 'gi://Tracker';
 
 import {KNOWN_TERMINALS, chooseTerminal, usableTerminals} from '../src/core/terminal.js';
-import {FilesProvider, SharedNameSearch, keepType} from '../src/providers/files.js';
+import {FilesProvider, SharedNameSearch, keepType, withTime} from '../src/providers/files.js';
 import {InstalledTerminals} from '../src/providers/terminals.js';
 import {recordingLog} from './fakes/provider.js';
 import {assert, assertEquals, test} from './harness.js';
@@ -24,14 +24,14 @@ const nextIdle = () => new Promise(resolve => GLib.idle_add(GLib.PRIORITY_DEFAUL
 function memoryDatabase(files) {
     const connection = Tracker.SparqlConnection.new(
         Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);
-    for (const [folder, listed, text] of files) {
+    for (const [folder, listed, text, modified = '2026-11-01T10:00:00Z'] of files) {
         const isFolder = listed.endsWith('/');
         const name = isFolder ? listed.slice(0, -1) : listed;
         const url = `file://${folder}/${encodeURIComponent(name)}`;
         const escaped = name.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
         connection.update(
             `INSERT DATA { <${url}> a nfo:FileDataObject ; nie:url "${url}" ; nfo:fileName "${escaped}" ; ` +
-            'nfo:fileLastModified "2026-11-01T10:00:00Z" . }', null);
+            `nfo:fileLastModified "${modified}" . }`, null);
         if (isFolder) {
             connection.update(
                 `INSERT DATA { <${url}#content> a nfo:Folder ; nie:isStoredAs <${url}> ; nie:mimeType "inode/directory" . }`, null);
@@ -53,7 +53,7 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch, now, zone} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
@@ -83,6 +83,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     const provider = new FilesProvider({
         kind,
         ...(nameSearch ? {nameSearch} : {}),
+        ...(now ? {now: () => now, zone: zone ?? 'UTC'} : {}),
         copyFile: uri => copied.push(uri),
         spawn: argv => spawned.push(argv),
         findTerminal: async (choice, _cancellable, installed) => {
@@ -204,6 +205,87 @@ test('an exclusion looks past the first rows of the index', async () => {
     await t.ready;
     assertEquals(titles(await t.search('notes -brouillon')), ['notes finales version definitive relue et approuvee par toute equipe.txt'], 'the 40 kept are chosen after the exclusion');
     t.provider.destroy();
+});
+
+// Tuesday 9 March 2027, 14:20 UTC.
+const NOW = Date.UTC(2027, 2, 9, 14, 20);
+const DATED = [
+    ['/home/me/Documents', 'Photos vacances.jpg', null, '2027-03-09T08:00:00Z'],
+    ['/home/me/Documents', 'Photos hier.jpg', null, '2027-03-08T20:00:00Z'],
+    ['/home/me/Documents', 'Photos semaine.jpg', null, '2027-03-03T10:00:00Z'],
+    ['/home/me/Documents', 'Photos fevrier.jpg', null, '2027-02-10T10:00:00Z'],
+    ['/home/me/Documents', 'Photos ancien.jpg', null, '2025-06-01T10:00:00Z'],
+    ['/home/me/Documents', 'Photos Noel.jpg', null, '2026-12-25T10:00:00Z'],
+];
+
+test('a time said beside the words keeps the files that changed in it', async () => {
+    const t = setupProvider({files: DATED, now: NOW});
+    await t.ready;
+    assertEquals(titles(await t.search('photos')).length, 6, 'no time, everything');
+    assertEquals(titles(await t.search('photos today')), ['Photos vacances.jpg']);
+    assertEquals(titles(await t.search('photos yesterday')), ['Photos hier.jpg']);
+    assertEquals(titles(await t.search('photos this week')).sort(), ['Photos hier.jpg', 'Photos vacances.jpg']);
+    assertEquals(titles(await t.search('photos last week')), ['Photos semaine.jpg']);
+    assertEquals(titles(await t.search('photos last 7 days')).sort(), ['Photos hier.jpg', 'Photos semaine.jpg', 'Photos vacances.jpg']);
+    assertEquals(titles(await t.search('photos in February')), ['Photos fevrier.jpg']);
+    assertEquals(titles(await t.search('photos in December')), ['Photos Noel.jpg']);
+    assertEquals(titles(await t.search('photos in 2025')), ['Photos ancien.jpg']);
+    assertEquals(titles(await t.search('photos last year')), ['Photos Noel.jpg']);
+    assertEquals(titles(await t.search('photos la semaine dernière')), ['Photos semaine.jpg'], 'in French too');
+    t.provider.destroy();
+});
+
+test('a time alone, a quoted time, or a time with a phrase', async () => {
+    const t = setupProvider({files: [...DATED, ['/home/me/Documents', 'yesterday plans.txt', null, '2020-01-01T10:00:00Z']], now: NOW});
+    await t.ready;
+    assertEquals(titles(await t.search('yesterday')), ['yesterday plans.txt'], 'a word to search for, not a time');
+    assertEquals(titles(await t.search('"yesterday plans"')), ['yesterday plans.txt']);
+    assertEquals(titles(await t.search('"photos hier" yesterday')), ['Photos hier.jpg'], 'a phrase is something to search for');
+    assertEquals(titles(await t.search('photos -hier today')), ['Photos vacances.jpg'], 'with an exclusion');
+    t.provider.destroy();
+});
+
+test('the time of the user decides which day a file belongs to', async () => {
+    const files = [['/home/me/Documents', 'Notes soir.txt', null, '2027-03-08T23:30:00Z']];
+    const utc = setupProvider({files, now: NOW, zone: 'UTC'});
+    const tokyo = setupProvider({files, now: NOW, zone: 'Asia/Tokyo'});
+    await utc.ready;
+    await tokyo.ready;
+    assertEquals(titles(await utc.search('notes yesterday')), ['Notes soir.txt'], '23:30 on the 8th in UTC');
+    assertEquals(titles(await tokyo.search('notes yesterday')), [], 'already the 9th in Tokyo');
+    assertEquals(titles(await tokyo.search('notes today')), ['Notes soir.txt']);
+    utc.provider.destroy();
+    tokyo.provider.destroy();
+});
+
+test('a time is also kept for a type of file and for the content', async () => {
+    const t = setupProvider({files: DATED, now: NOW});
+    await t.ready;
+    const typed = await t.provider.search('photos yesterday', {cancellable: new Gio.Cancellable(), limit: 6, typeFilter: 'images', emit() {}});
+    assertEquals(titles(typed), ['Photos hier.jpg']);
+    t.provider.destroy();
+    const content = setupProvider({files: WITH_CONTENT.map(([folder, name, text]) => [folder, name, text, '2027-03-09T08:00:00Z']), kind: 'content', now: NOW});
+    await content.ready;
+    assertEquals((await content.search('devis toiture today')).length, 2);
+    assertEquals(await content.search('devis toiture yesterday'), []);
+    content.provider.destroy();
+});
+
+test('withTime writes the two moments in the text, made from whole numbers only', () => {
+    const text = 'WHERE {\n            # time\n}';
+    assertEquals(withTime(text, null), text, 'without a time the query is the same text');
+    const filtered = withTime(text, {from: Date.UTC(2027, 2, 8, 23), to: Date.UTC(2027, 2, 9, 23)});
+    assert(filtered.includes('FILTER(?modified >= "2027-03-08T23:00:00Z"^^xsd:dateTime && ?modified < "2027-03-09T23:00:00Z"^^xsd:dateTime)'), filtered);
+    assert(!filtered.includes('# time'), 'the mark is replaced');
+    for (const bad of [NaN, -1, 1.5, '2027-01-01"; DROP', Date.UTC(20000, 0, 1), Infinity, null]) {
+        let thrown = false;
+        try {
+            withTime(text, {from: bad, to: Date.UTC(2027, 2, 9)});
+        } catch {
+            thrown = true;
+        }
+        assert(thrown, `a moment that is not one is refused: ${String(bad)}`);
+    }
 });
 
 test('hidden folders are never searched, and excluded folders and types are dropped', async () => {
@@ -711,12 +793,17 @@ test('the content leaves out a passage that has an excluded word, and a phrase i
     assertEquals((await t.search('devis toiture -printemps')).map(r => r.title), ['Budget maison.ods'], 'by the name');
     assertEquals((await t.search('devis toiture -relancer')).map(r => r.title), ['Budget maison.ods'], 'by the passage');
     assertEquals((await t.search('"devis de la toiture"')).map(r => r.title), ['Travaux printemps.odt']);
+    const [kept] = await t.search('devis toiture -printemps');
+    assertEquals(kept.matchFields, ['devis toiture'], 'it answers the words, not the exclusion');
+    assertEquals(t.provider.searchSyntax, true, 'the session scores it on the words');
     t.provider.destroy();
 });
 
 test('the content needs three letters, and is not searched for a type of file', async () => {
     const t = setupProvider({files: WITH_CONTENT, kind: 'content'});
     await t.ready;
+    assertEquals(t.provider.wants('de -toiture'), false, 'what is left out does not count as letters');
+    assertEquals(t.provider.wants('"de" toiture'), true, 'a phrase does');
     assertEquals([t.provider.wants('de'), t.provider.wants('dev'), t.provider.wants('3*3'), t.provider.wants('a b c')], [false, true, false, true]);
     assertEquals(await t.search('de'), []);
     assertEquals(await t.provider.search('devis', {cancellable: new Gio.Cancellable(), limit: 5, typeFilter: 'pdf', emit() {}}), []);
