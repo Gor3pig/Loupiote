@@ -97,6 +97,7 @@ export default class LoupioteExtension extends Extension {
                 getFilesOn: () => settings.get_strv('providers-enabled').some(id => ['files', 'folders', 'content'].includes(id)),
                 getIndexStatus: () => indexStatus.read(),
                 getThumbnails: () => settings.get_boolean('show-thumbnails'),
+                getResume: () => settings.get_boolean('resume-last-search'),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,
@@ -109,6 +110,9 @@ export default class LoupioteExtension extends Extension {
 
             const close = () => log.guard('close', () => launcher.close());
             compat.connectScreenLock(disposables, close);
+            // Locking the session forgets the search left, which is only ever kept in memory.
+            compat.connectScreenLock(disposables, () => log.guard('forgetting the last search', () => launcher.forgetLastSearch()));
+            disposables.connect(settings, 'changed::resume-last-search', () => log.guard('forgetting the last search', () => launcher.forgetLastSearch()));
             compat.connectSessionModeChanged(disposables, close);
             // A monitor appeared or went away while the launcher was open: close it rather than
             // move it under the user's eyes.

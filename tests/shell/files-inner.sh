@@ -1846,6 +1846,77 @@ WORST=$(sort -n "$LOG.q" | tail -n 1)
 echo "keystroke to complete results, files included, 50 ms debounce included (this VM): worst ${WORST} ms, budget ${FILES_BUDGET_MS} ms"
 awk -v w="$WORST" -v b="$FILES_BUDGET_MS" 'BEGIN { exit !(w + 0 <= b + 0) }' || fail "results took longer than ${FILES_BUDGET_MS} ms"
 
+# ---- Resuming the search left (an option, off by default) ----
+if part resume; then
+    fresh_start
+    SCHEMA=org.gnome.shell.extensions.loupiote
+    entry_state() { # the text in the field, then what is selected in it
+        shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-entry')) return a.get_text() + '|' + (a.clutter_text.get_selection() || ''); for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+    }
+    reopen() { # close the window with the shortcut (Escape would clear the text first), then open it again
+        closed_before=$(grep -cF "[Loupiote] closed" "$LOG")
+        opened_before=$(grep -cF "[Loupiote] opened" "$LOG")
+        combo
+        wait_log "[Loupiote] closed" $((closed_before + 1)) || fail "resume: the launcher did not close"
+        combo
+        wait_log "[Loupiote] opened" $((opened_before + 1)) || fail "resume: the launcher did not open again"
+        sleep 0.4
+    }
+    state_is() { # state_is <expected>: polls for a moment
+        i=0
+        while [ "$(entry_state)" != "$1" ] && [ "$i" -lt 20 ]; do sleep 0.1; i=$((i + 1)); done
+        [ "$(entry_state)" = "$1" ]
+    }
+    [ "$(gsettings get "$SCHEMA" resume-last-search 2>/dev/null | tail -n 1)" = false ] || fail "resume: the option should be off by default"
+    typed zzresume
+    sleep 0.5
+    reopen
+    state_is '|' || fail "resume: with the option off, the text came back ('$(entry_state)')"
+    echo "ok: the search left does not come back unless asked"
+    gsettings set "$SCHEMA" resume-last-search true || fail "could not turn the resume on"
+    sleep 0.3
+    typed zzresume
+    sleep 0.5
+    reopen
+    state_is 'zzresume|zzresume' || fail "resume: the search left should come back selected ('$(entry_state)')"
+    echo "ok: the search left comes back, selected"
+    typed q
+    state_is 'q|' || fail "resume: typing should replace the text ('$(entry_state)')"
+    echo "ok: typing replaces it"
+    reopen
+    state_is 'q|q' || fail "resume: the newest search should come back ('$(entry_state)')"
+    press BackSpace
+    sleep 0.3
+    reopen
+    state_is '|' || fail "resume: closing on an empty field should leave nothing ('$(entry_state)')"
+    echo "ok: an empty field leaves nothing to bring back"
+    typed zzesc
+    sleep 0.3
+    escape
+    sleep 0.3
+    reopen
+    state_is '|' || fail "resume: a search cleared with Escape came back ('$(entry_state)')"
+    echo "ok: a search cleared with Escape is not brought back"
+    typed zimage
+    wait_rows 'zimage-red.png' || fail "resume: the image was not found ($(rows_shown))"
+    press Return
+    sleep 1
+    reopen_launcher
+    state_is '|' || fail "resume: a search that led to a choice came back ('$(entry_state)')"
+    echo "ok: a search that led to a choice is not brought back"
+    typed zzresume
+    sleep 0.3
+    gsettings set "$SCHEMA" resume-last-search false || fail "could not turn the resume off"
+    sleep 0.3
+    reopen
+    gsettings set "$SCHEMA" resume-last-search true
+    sleep 0.3
+    reopen
+    state_is '|' || fail "resume: turning the option off should forget the search ('$(entry_state)')"
+    echo "ok: turning the option off forgets the search"
+    gsettings reset "$SCHEMA" resume-last-search
+fi
+
 # ---- Thumbnails of images and PDF files, once GNOME made them ----
 if part thumbs; then
     fresh_start

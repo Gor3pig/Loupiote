@@ -162,6 +162,12 @@
       <description>Lets the up arrow bring back a previous search. They stay on this computer. Turning it off erases the remembered searches.</description>
     </key>
 
+    <key name="resume-last-search" type="b">
+      <default>false</default>
+      <summary>Bring back the search left when the window is opened again</summary>
+      <description>The search left by closing the window without choosing anything comes back, selected, if the window is opened again within two minutes. It is kept in memory only, never written down, and forgotten when the session is locked or this is turned off.</description>
+    </key>
+
     <key name="learn-choices" type="b">
       <default>false</default>
       <summary>Learn from the results the user chooses</summary>

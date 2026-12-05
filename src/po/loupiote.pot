@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:19+0100\n"
+"POT-Creation-Date: 2026-12-05 13:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1304,6 +1304,16 @@ msgstr ""
 #: src/prefs.js
 msgid ""
 "Lets the up arrow bring back a previous search. Turning this off erases them"
+msgstr ""
+
+#: src/prefs.js
+msgid "Resume the Last Search"
+msgstr ""
+
+#: src/prefs.js
+msgid ""
+"Opening the window again within two minutes brings back the search you left. "
+"Kept in memory only, forgotten when the session is locked"
 msgstr ""
 
 #: src/prefs.js

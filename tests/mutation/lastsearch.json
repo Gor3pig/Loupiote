@@ -1,0 +1,106 @@
+{
+ "description": "Mutants for the search resumed on reopening: each one breaks the code on purpose and the unit tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/last-search.js",
+   "label": "kept longer",
+   "old": "export const KEEP_MS = 2 * 60 * 1000;",
+   "new": "export const KEEP_MS = 3 * 60 * 1000;"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "kept shorter",
+   "old": "export const KEEP_MS = 2 * 60 * 1000;",
+   "new": "export const KEEP_MS = 60 * 1000;"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "limit is included",
+   "old": "now - entry.at >= KEEP_MS",
+   "new": "now - entry.at > KEEP_MS"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "old search not forgotten",
+   "old": "if (!Number.isFinite(now) || now < entry.at || now - entry.at >= KEEP_MS) {\n            this.#entry = null;\n            return null;",
+   "new": "if (!Number.isFinite(now) || now < entry.at || now - entry.at >= KEEP_MS) {\n            return null;"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "clock going back believed",
+   "old": "now < entry.at || ",
+   "new": ""
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "unknown time believed",
+   "old": "!Number.isFinite(now) || now < entry.at",
+   "new": "now < entry.at"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "unknown time kept",
+   "old": "|| !Number.isFinite(now))\n            return false;",
+   "new": "|| false)\n            return false;"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "too long kept",
+   "old": "text.length > MAX_QUERY_CHARS || ",
+   "new": ""
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "empty kept",
+   "old": "if (clean === '' || isHealthQuery(clean))",
+   "new": "if (isHealthQuery(clean))"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "health kept",
+   "old": "if (clean === '' || isHealthQuery(clean))",
+   "new": "if (clean === '')"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "old search kept after a refusal",
+   "old": "        this.#entry = null;\n        const {text",
+   "new": "        const {text"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "type lost",
+   "old": "typeId: typeof typeId === 'string' ? typeId : null, at: now",
+   "new": "typeId: null, at: now"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "any type kept",
+   "old": "typeof typeId === 'string' ? typeId : null, at: now",
+   "new": "typeId, at: now"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "text changed",
+   "old": "this.#entry = {text, typeId",
+   "new": "this.#entry = {text: clean, typeId"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "forget does nothing",
+   "old": "forget() {\n        this.#entry = null;",
+   "new": "forget() {"
+  },
+  {
+   "file": "src/core/last-search.js",
+   "label": "recall gives no type",
+   "old": "return {text: entry.text, typeId: entry.typeId};",
+   "new": "return {text: entry.text, typeId: null};"
+  }
+ ]
+}

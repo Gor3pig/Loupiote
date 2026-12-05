@@ -132,6 +132,6 @@ export class HistoryCursor {
     }
 }// A body mass index typed with its numbers is about a person's health: it is never remembered.
 const HEALTH_WORDS = /\b(?:imc|bmi|indice de masse corporelle|body mass index)\b/;
-const isHealthQuery = text => HEALTH_WORDS.test(fold(text)) && /\d/.test(text);
+export const isHealthQuery = text => HEALTH_WORDS.test(fold(text)) && /\d/.test(text);
 
 

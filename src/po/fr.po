@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:19+0100\n"
+"POT-Creation-Date: 2026-12-05 13:41+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1331,6 +1331,16 @@ msgid ""
 msgstr ""
 "Permet de rappeler une recherche avec la flèche haut. Désactiver efface les "
 "recherches retenues"
+
+#: src/prefs.js
+msgid "Resume the Last Search"
+msgstr "Reprendre la dernière recherche"
+
+#: src/prefs.js
+msgid ""
+"Opening the window again within two minutes brings back the search you left. "
+"Kept in memory only, forgotten when the session is locked"
+msgstr "Rouvrir la fenêtre dans les deux minutes ramène la recherche laissée. Gardée en mémoire seulement, oubliée au verrouillage de la session"
 
 #: src/prefs.js
 msgid "Learn From My Choices"

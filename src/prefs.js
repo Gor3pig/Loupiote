@@ -540,6 +540,12 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         });
         settings.bind('remember-queries', remember, 'active', Gio.SettingsBindFlags.DEFAULT);
         group.add(remember);
+        const resume = new Adw.SwitchRow({
+            title: _('Resume the Last Search'),
+            subtitle: _('Opening the window again within two minutes brings back the search you left. Kept in memory only, forgotten when the session is locked'),
+        });
+        settings.bind('resume-last-search', resume, 'active', Gio.SettingsBindFlags.DEFAULT);
+        group.add(resume);
         const learn = new Adw.SwitchRow({
             title: _('Learn From My Choices'),
             subtitle: _('A result chosen twice for the same search comes first among results that match equally well. Nothing is added or hidden. Turning this off erases what was learned'),

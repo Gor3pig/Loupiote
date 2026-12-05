@@ -16,6 +16,7 @@ import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import {readFileSyntax, quoteTime} from '../core/file-syntax.js';
 import {indexNotice} from '../core/index-state.js';
+import {LastSearch} from '../core/last-search.js';
 import {timeLabel} from '../core/time-label.js';
 import {ghostSuffix} from '../core/typed-path.js';
 import {gridMove} from '../core/emoji.js';
@@ -76,6 +77,7 @@ export class Launcher {
     #getPathTip;
     #getFilesOn;
     #getThumbnails;
+    #getResume;
     #getIndexStatus;
     // The opacity and blur of this opening, for the menu of actions too.
     // blur: the radius of the blur behind, in pixels of the screen, 0 for none.
@@ -114,6 +116,10 @@ export class Launcher {
     // Under the results: the file index is still being built, or is not there.
     #indexNote = null;
     #noteToken = 0;
+    // The search left by closing without choosing, for a moment, in memory only (see last-search.js).
+    #lastSearch = new LastSearch();
+    // A result was chosen: the search is over, nothing to bring back.
+    #concluded = false;
     #history = new HistoryCursor();
     #recalling = false;
     #overlay = null;
@@ -155,6 +161,7 @@ export class Launcher {
      * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
      * @param {() => boolean} [options.getPathTip] - whether the whole path of a shortened folder shows in a tip
      * @param {() => Promise<{state: string, percent: number | null}>} [options.getIndexStatus] - the state of the file index, asked after the results are in
+     * @param {() => boolean} [options.getResume] - whether the search left comes back when the window opens again
      * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
      * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
@@ -163,7 +170,7 @@ export class Launcher {
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getIndexStatus = () => Promise.resolve(null)}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getResume = () => false, getIndexStatus = () => Promise.resolve(null)}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -181,6 +188,7 @@ export class Launcher {
         this.#getPathTip = getPathTip;
         this.#getFilesOn = getFilesOn;
         this.#getThumbnails = getThumbnails;
+        this.#getResume = getResume;
         this.#getIndexStatus = getIndexStatus;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
@@ -214,6 +222,7 @@ export class Launcher {
         // Opened again while a preview is shown: a fresh start, and no coming back from that preview.
         this.#endSuspension();
 
+        this.#concluded = false;
         this.#ensureBuilt();
         this.#place();
         this.#applyBackdrop();
@@ -259,6 +268,7 @@ export class Launcher {
         this.#doneAt = this.#queryAt;
         this.#log.guard('searching the recent items', () => this.#onQuery(''));
         this.#settled = true;
+        this.#resumeLastSearch();
 
         if (this.#motion()) {
             this.#overlay.opacity = 0;
@@ -315,6 +325,7 @@ export class Launcher {
     close() {
         if (!this.#isOpen)
             return;
+        this.#rememberLastSearch();
         this.#isOpen = false;
         this.#noteToken++;
         this.#indexNote?.hide();
@@ -486,6 +497,7 @@ export class Launcher {
             this.#completeWith(item.result.completesTo);
             return;
         }
+        this.#concluded = true;
         const confirmation = this.#confirmationOf(item);
         if (confirmation) {
             this.#log.guardAsync('activating a result', () => this.#activateConfirmed(item, confirmation));
@@ -636,6 +648,42 @@ export class Launcher {
         this.#queryAt = GLib.get_monotonic_time();
         this.#doneAt = this.#queryAt;
         this.#log.guard('searching', () => this.#onQuery(this.#currentQuery()));
+    }
+
+    // Closing without having chosen anything: the search is kept for a moment, if the user wants that.
+    #rememberLastSearch() {
+        const wanted = this.#log.guard('reading the resume setting', () => this.#getResume(), false) === true;
+        if (!wanted || this.#concluded || !this.#entry) {
+            this.#lastSearch.forget();
+            return;
+        }
+        this.#lastSearch.remember({text: this.#entry.get_text(), typeId: this.#typeChip}, GLib.get_monotonic_time() / 1000);
+    }
+
+    // Opening again soon after: the search left comes back, selected, so that typing replaces it.
+    #resumeLastSearch() {
+        const wanted = this.#log.guard('reading the resume setting', () => this.#getResume(), false) === true;
+        const last = wanted ? this.#lastSearch.recall(GLib.get_monotonic_time() / 1000) : null;
+        if (!last) {
+            if (!wanted)
+                this.#lastSearch.forget();
+            return;
+        }
+        this.#log.debug('resuming the last search');
+        this.#recalling = true;
+        try {
+            if (last.typeId !== null)
+                this.#setTypeChip(last.typeId);
+            this.#entry.set_text(last.text);
+            this.#entry.clutter_text.set_selection(0, -1);
+        } finally {
+            this.#recalling = false;
+        }
+    }
+
+    /** The session was locked, or the option turned off: nothing is brought back. */
+    forgetLastSearch() {
+        this.#lastSearch.forget();
     }
 
     // The time read in the text, if any, as a chip at the end of the field ("Last week ×"). Only when the
