@@ -1,0 +1,15 @@
+{
+ "description": "Mutants for the welcome line of the first openings.",
+ "command": ["gjs", "-m", "tests/run.js"],
+ "mutants": [
+  {"file": "src/core/welcome.js", "label": "four openings", "old": "export const WELCOME_OPENINGS = 3;", "new": "export const WELCOME_OPENINGS = 4;"},
+  {"file": "src/core/welcome.js", "label": "two openings", "old": "export const WELCOME_OPENINGS = 3;", "new": "export const WELCOME_OPENINGS = 2;"},
+  {"file": "src/core/welcome.js", "label": "bad count shows the line", "old": "? value : WELCOME_OPENINGS;", "new": "? value : 0;"},
+  {"file": "src/core/welcome.js", "label": "negative count accepted", "old": "value >= 0 && value < WELCOME_OPENINGS", "new": "value < WELCOME_OPENINGS"},
+  {"file": "src/core/welcome.js", "label": "fraction accepted", "old": "Number.isInteger(value) && ", "new": "Number.isFinite(value) && "},
+  {"file": "src/core/welcome.js", "label": "never counts", "old": "return Math.min(readSeen(seen) + 1, WELCOME_OPENINGS);", "new": "return readSeen(seen);"},
+  {"file": "src/core/welcome.js", "label": "count goes past the end", "old": "return Math.min(readSeen(seen) + 1, WELCOME_OPENINGS);", "new": "return readSeen(seen) + 1;"},
+  {"file": "src/core/welcome.js", "label": "line not translated", "old": "gettext('Type to search · ? for help · Esc to close')", "new": "'Type to search · ? for help · Esc to close'"},
+  {"file": "src/core/welcome.js", "label": "last opening dropped", "old": "readSeen(seen) < WELCOME_OPENINGS ?", "new": "readSeen(seen) < WELCOME_OPENINGS - 1 ?"}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "description": "Mutants for the help of \"?\".",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {"file": "src/core/syntax-help.js", "label": "spaces not ignored", "old": "query.trim() === HELP_KEYWORD", "new": "query === HELP_KEYWORD"},
+  {"file": "src/core/syntax-help.js", "label": "any text with a mark", "old": "query.trim() === HELP_KEYWORD", "new": "query.includes(HELP_KEYWORD)"},
+  {"file": "src/core/syntax-help.js", "label": "non-text accepted", "old": "typeof query === 'string' && ", "new": ""},
+  {"file": "src/core/syntax-help.js", "label": "period example without a word", "old": "example: _('report last week')", "new": "example: _('last week')"},
+  {"file": "src/core/syntax-help.js", "label": "type without its space", "old": "example: '/pdf '", "new": "example: '/pdf'"},
+  {"file": "src/core/syntax-help.js", "label": "path example changed", "old": "example: '~/'", "new": "example: '~'"},
+  {"file": "src/providers/help.js", "label": "answers any text", "old": "        if (!asksForHelp(query))\n            return [];\n        return syntaxHelp", "new": "        return syntaxHelp"},
+  {"file": "src/providers/help.js", "label": "wants everything", "old": "return asksForHelp(query);", "new": "return true;"},
+  {"file": "src/providers/help.js", "label": "enter does not complete", "old": "            completesTo: line.example,\n", "new": ""},
+  {"file": "src/providers/help.js", "label": "unordered", "old": "providerScore: 1 - index / 100,", "new": "providerScore: 1,"},
+  {"file": "src/providers/help.js", "label": "highlighted", "old": "            highlight: false,\n", "new": ""},
+  {"file": "src/providers/help.js", "label": "a chip of its own", "old": "    get isCategory() {\n        return false;", "new": "    get isCategory() {\n        return true;"},
+  {"file": "src/core/registry.js", "label": "help not always started", "old": "'aliases', 'help']", "new": "'aliases']"}
+ ]
+}

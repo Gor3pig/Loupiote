@@ -15,6 +15,7 @@ import {TimerService} from './core/timer-service.js';
 import {formatLength} from './core/timers.js';
 import {AliasesProvider} from './providers/aliases.js';
 import {AppsProvider} from './providers/apps.js';
+import {HelpProvider} from './providers/help.js';
 import {IndexStatus} from './providers/index-status.js';
 import {CalcProvider} from './providers/calc.js';
 import {FilesProvider, SharedNameSearch} from './providers/files.js';
@@ -98,6 +99,8 @@ export default class LoupioteExtension extends Extension {
                 getIndexStatus: () => indexStatus.read(),
                 getThumbnails: () => settings.get_boolean('show-thumbnails'),
                 getResume: () => settings.get_boolean('resume-last-search'),
+                getWelcomeSeen: () => settings.get_int('welcome-shown'),
+                setWelcomeSeen: count => settings.set_int('welcome-shown', count),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,
@@ -126,6 +129,7 @@ export default class LoupioteExtension extends Extension {
             // The magnifier in the top bar: a click does what the shortcut does.
             this._topBar = new TopBarIndicator({
                 settings, log, disposables,
+                path: this.path,
                 gettext: this.gettext.bind(this),
                 onOpen: toggle,
                 onPreferences: () => this.openPreferences(),
@@ -246,6 +250,7 @@ export default class LoupioteExtension extends Extension {
         });
         disposables.add(() => timerService.destroy());
         registry.register('timer', () => new TimerProvider({service: timerService}));
+        registry.register('help', () => new HelpProvider());
         disposables.add(() => registry.stop());
 
         const controller = new SearchController({

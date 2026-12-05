@@ -13,7 +13,9 @@ DIRS    := $(patsubst $(SRC)/%/,%,$(wildcard $(SRC)/*/))
 # Translations are compiled by pack itself from src/po; src/locale is for local runs only.
 # The icon shown in the preferences (a copy of the 128 px one from data/icons, see `make icon`).
 ICON    := loupiote-128x128.png
-EXTRA   := stylesheet-dark.css stylesheet-light.css $(ICON) $(filter-out schemas po locale,$(DIRS))
+# The icon of the button in the top bar (see `make icon`).
+SYMBOLIC := loupiote-symbolic.svg
+EXTRA   := stylesheet-dark.css stylesheet-light.css $(ICON) $(SYMBOLIC) $(filter-out schemas po locale,$(DIRS))
 PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 	$(foreach d,$(EXTRA),--extra-source=$(d)) \
 	$(if $(wildcard $(SRC)/po),--podir=po)
@@ -106,6 +108,7 @@ locale:
 
 icon:
 	cp data/icons/$(ICON) $(SRC)/$(ICON)
+	cp data/icons/$(SYMBOLIC) $(SRC)/$(SYMBOLIC)
 
 themes:
 	gjs -m tests/tools/make-themes.js

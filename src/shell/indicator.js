@@ -2,12 +2,15 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {INDICATOR_ICONS, indicatorIconId} from '../core/indicator-icon.js';
 import {shortcutLabel} from '../core/shortcut-label.js';
 import * as compat from './compat.js';
 
@@ -19,7 +22,8 @@ class LoupioteTopBarButton extends PanelMenu.Button {
         const _ = gettext;
         super._init(0.5, 'Loupiote');
         this.add_style_class_name('loupiote-top-bar-button');
-        this.add_child(new St.Icon({icon_name: 'system-search-symbolic', style_class: 'system-status-icon'}));
+        this._icon = new St.Icon({icon_name: 'system-search-symbolic', style_class: 'system-status-icon'});
+        this.add_child(this._icon);
         // A left click opens Loupiote, as the shortcut; a right click (or Enter on the button) shows
         // the menu.
         compat.splitTopBarClicks(this, onOpen);
@@ -36,6 +40,7 @@ class LoupioteTopBarButton extends PanelMenu.Button {
         };
         this.connect('destroy', () => {
             this._showShortcut = null;
+            this._icon = null;
         });
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         const preferences = new PopupMenu.PopupMenuItem(_('Preferences'));
@@ -48,6 +53,16 @@ class LoupioteTopBarButton extends PanelMenu.Button {
 
     setShortcut(text) {
         this._showShortcut?.(text);
+    }
+
+    // The icon of the button: a theme icon by its name, or a file that ships with the extension.
+    setIcon({name, file}) {
+        if (!this._icon)
+            return;
+        if (file)
+            this._icon.gicon = new Gio.FileIcon({file});
+        else
+            this._icon.icon_name = name;
     }
 });
 
@@ -62,6 +77,7 @@ export class TopBarIndicator {
     #onOpen;
     #onPreferences;
     #onGuide;
+    #path;
     #button = null;
 
     /**
@@ -69,19 +85,22 @@ export class TopBarIndicator {
      * @param {Gio.Settings} options.settings - 'show-indicator', and 'toggle-shortcut' for the menu
      * @param {(text: string) => string} options.gettext
      * @param {object} options.log
+     * @param {string} options.path - the folder of the extension, where its own icon is
      * @param {() => void} options.onOpen - what the shortcut does
      * @param {() => void} options.onPreferences
      * @param {() => void} options.onGuide - shows the user guide
      * @param {import('../core/disposables.js').Disposables} options.disposables
      */
-    constructor({settings, gettext, log, onOpen, onPreferences, onGuide, disposables}) {
+    constructor({settings, gettext, log, path, onOpen, onPreferences, onGuide, disposables}) {
         this.#settings = settings;
         this.#gettext = gettext;
         this.#log = log;
         this.#onOpen = onOpen;
         this.#onPreferences = onPreferences;
         this.#onGuide = onGuide;
+        this.#path = path;
         disposables.connect(settings, 'changed::show-indicator', () => this.#sync());
+        disposables.connect(settings, 'changed::indicator-icon', () => this.#showIcon());
         disposables.connect(settings, 'changed::toggle-shortcut', () => this.#showShortcut());
         disposables.add(() => this.#remove());
         this.#sync();
@@ -104,10 +123,20 @@ export class TopBarIndicator {
                 });
                 this.#button = button;
                 this.#showShortcut();
+                this.#showIcon();
                 compat.addToTopBar(ROLE, button);
             } else if (!wanted) {
                 this.#remove();
             }
+        });
+    }
+
+    #showIcon() {
+        if (!this.#button)
+            return;
+        this.#log.guard('changing the icon in the top bar', () => {
+            const icon = INDICATOR_ICONS[indicatorIconId(this.#settings.get_string('indicator-icon'))];
+            this.#button.setIcon(icon.file ? {file: Gio.File.new_for_path(GLib.build_filenamev([this.#path, icon.file]))} : icon);
         });
     }
 

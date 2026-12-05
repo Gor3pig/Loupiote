@@ -10,6 +10,7 @@
 // and the file is the preferences' business.
 
 import {readAliases} from './aliases.js';
+import {INDICATOR_ICONS} from './indicator-icon.js';
 import {DEFAULT_THEME, THEMES} from './themes.js';
 
 export const FORMAT = 'loupiote-settings';
@@ -35,6 +36,7 @@ const PROVIDER_IDS = ['apps', 'files', 'content', 'folders', 'calc', 'system', '
 export const SPEC = Object.freeze({
     'toggle-shortcut': strings(4, 80, ACCELERATOR),
     'show-indicator': bool,
+    'indicator-icon': choice(Object.keys(INDICATOR_ICONS)),
     'timer-sound': bool,
     'path-tip': bool,
     'show-file-date': bool,
@@ -67,6 +69,7 @@ export const SPEC = Object.freeze({
 export const NOT_EXPORTED = Object.freeze({
     'history-generation': 'a counter of the history, which does not travel',
     'debug-timings': 'a switch for developers',
+    'welcome-shown': 'how many times the welcome line was shown, specific to this installation',
 });
 
 /**

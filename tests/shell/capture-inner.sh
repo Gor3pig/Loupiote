@@ -96,6 +96,15 @@ if [ -n "$PAGE" ]; then
         sleep 1
         echo "captured theme: $(G_MESSAGES_DEBUG= gsettings get org.gnome.shell.extensions.loupiote theme 2>/dev/null)"
     fi
+    # CAPTURE_PREFS_TYPE=<text> moves on to the next field (after Enter has unfolded a row) and types the text there.
+    if [ -n "${CAPTURE_PREFS_TYPE:-}" ]; then
+        press Tab
+        typed "$CAPTURE_PREFS_TYPE"
+        sleep 1
+        # CAPTURE_PREFS_AFTER=<n> then goes n fields further, which scrolls the form into view.
+        n=0; while [ "$n" -lt "${CAPTURE_PREFS_AFTER:-0}" ]; do press Tab; n=$((n + 1)); done
+        [ "${CAPTURE_PREFS_AFTER:-0}" = 0 ] || sleep 1
+    fi
 fi
 
 # CAPTURE_BARS=1: thin black and white bars behind the window, a test card that nothing in the desktop gets in the way of.

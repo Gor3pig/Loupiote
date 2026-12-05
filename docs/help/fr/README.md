@@ -60,6 +60,11 @@ Loupiote fonctionne avec GNOME Shell 50 et 51.
 3. Appuyez sur <kbd>Entrée</kbd> pour ouvrir le résultat en surbrillance, ou sur <kbd>↑</kbd> et <kbd>↓</kbd> pour en choisir un autre.
 4. Appuyez sur <kbd>Échap</kbd> pour vider le champ, et encore sur <kbd>Échap</kbd> pour tout ranger.
 
+Les trois premières fois que la fenêtre s’ouvre, une ligne sous le champ dit quoi taper ; elle disparaît dès que vous tapez, et ne revient pas.
+
+> [!TIP]
+> Tapez `?` seul pour voir ce qu’on peut taper : un type de fichier, une période, une phrase exacte, un mot à écarter, un minuteur, une conversion, un chemin. <kbd>Entrée</kbd> sur une ligne met son exemple dans le champ, prêt à être modifié.
+
 > [!TIP]
 > <kbd>Tab</kbd> saute à la section suivante, et <kbd>Ctrl</kbd>+<kbd>0</kbd> à <kbd>Ctrl</kbd>+<kbd>6</kbd> n’affichent qu’une section (voir [Raccourcis clavier](#raccourcis-clavier)). Les boutons sous le champ font la même chose à la souris.
 
@@ -114,7 +119,7 @@ Une période ne compte que dite avec son mot (*semaine dernière*, *en mars*) : 
 
 ### Vos propres alias
 
-Un alias est un mot court de votre choix pour une application, un fichier ou un dossier : tapé seul, il amène sa cible en premier, quel que soit son vrai nom (`ff` pour Firefox, `docs` pour un dossier). On les crée dans **Préférences › Recherche › Alias**. Un alias dont la cible a disparu est signalé comme manquant et ne fait rien.
+Un alias est un mot court de votre choix pour une application, un fichier ou un dossier : tapé seul, il amène sa cible en premier, quel que soit son vrai nom (`ff` pour Firefox, `docs` pour un dossier). On les crée dans **Préférences › Recherche › Alias**. Pendant que vous tapez le mot, le formulaire signale s’il est déjà le début du nom d’une application (`fir` mène à Firefox) : l’alias est quand même accepté, et passe devant. Un alias dont la cible a disparu est signalé comme manquant et ne fait rien.
 
 ### Miniatures
 
@@ -348,7 +353,7 @@ Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la bar
 
 ### Général
 
-Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
+Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut, et son icône (la loupe, la loupe avec un plus, ou l’icône de Loupiote) ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
 **Sauvegarde** : *Exporter les réglages…* enregistre vos réglages dans un petit fichier, et *Importer des réglages…* les restaure depuis un fichier, par exemple sur un autre ordinateur. Votre historique et ce que Loupiote a appris ne sont jamais dans le fichier. Un import se fait en bloc ou pas du tout : un fichier qui n’est pas de Loupiote, qui vient d’une autre version ou qui contient une valeur invalide ne change rien, et une confirmation est demandée avant tout remplacement.
 

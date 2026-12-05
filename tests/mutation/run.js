@@ -43,7 +43,7 @@ const SPEC_DIR = ROOT.get_child('tests').get_child('mutation');
 const OLD_BACKUP_DIR = GLib.build_filenamev([GLib.get_tmp_dir(), 'loupiote-mutation-backup']);
 const TIMEOUT_SECONDS = 180;
 // What a copy holds: everything a test needs to run.
-const COPIED = ['src', 'tests', 'Makefile', 'package.json', 'eslint.config.js'];
+const COPIED = ['src', 'data', 'tests', 'Makefile', 'package.json', 'eslint.config.js'];
 const FAST_JOBS = 3;
 const CACHE_FILE = GLib.build_filenamev([GLib.get_user_cache_dir(), 'loupiote', 'mutation-cache.json']);
 const CACHE_MAX = 5000;

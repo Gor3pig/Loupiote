@@ -15,6 +15,17 @@
       <description>A click opens Loupiote, as the shortcut does; a right click shows a menu to open it, its preferences or its user guide.</description>
     </key>
 
+    <key name="indicator-icon" type="s">
+      <choices>
+        <choice value="search"/>
+        <choice value="zoom"/>
+        <choice value="loupiote"/>
+      </choices>
+      <default>'search'</default>
+      <summary>Icon of the button in the top bar</summary>
+      <description>The magnifier of GNOME (search), the magnifier with a plus (zoom) or the icon of Loupiote (loupiote).</description>
+    </key>
+
     <key name="timer-sound" type="b">
       <default>true</default>
       <summary>Play a sound when a timer ends</summary>
@@ -160,6 +171,13 @@
       <default>true</default>
       <summary>Remember the searches that led to opening a result</summary>
       <description>Lets the up arrow bring back a previous search. They stay on this computer. Turning it off erases the remembered searches.</description>
+    </key>
+
+    <key name="welcome-shown" type="i">
+      <range min="0" max="3"/>
+      <default>0</default>
+      <summary>Openings that showed the welcome line</summary>
+      <description>The line under the field that says what to type is shown for the first three openings, and no more once something has been typed. Not part of the exported settings.</description>
     </key>
 
     <key name="resume-last-search" type="b">

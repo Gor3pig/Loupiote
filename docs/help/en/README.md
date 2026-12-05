@@ -60,6 +60,11 @@ Loupiote runs on GNOME Shell 50 and 51.
 3. Press <kbd>Enter</kbd> to open the highlighted result, or use <kbd>↑</kbd> and <kbd>↓</kbd> to choose another.
 4. Press <kbd>Esc</kbd> to clear the field, and <kbd>Esc</kbd> again to put everything away.
 
+The first three times the window opens, a line under the field says what to type; it goes away as soon as you type, and does not come back.
+
+> [!TIP]
+> Type `?` alone to see what can be typed: a type of file, a period, an exact phrase, a word to leave out, a timer, a conversion, a path. <kbd>Enter</kbd> on a line puts its example in the field, ready to change.
+
 > [!TIP]
 > <kbd>Tab</kbd> jumps to the next section, and <kbd>Ctrl</kbd>+<kbd>0</kbd> to <kbd>Ctrl</kbd>+<kbd>6</kbd> show one section only (see [Keyboard shortcuts](#keyboard-shortcuts)). The buttons under the field do the same with the mouse.
 
@@ -114,7 +119,7 @@ A time counts only when said with its word (*last week*, *in March*): a file cal
 
 ### Your own aliases
 
-An alias is a short word of your own for an application, a file or a folder: type it alone and its target comes first, whatever its real name (`ff` for Firefox, `docs` for a folder). They are made in **Preferences › Search › Aliases**. An alias whose target has gone is shown as missing and does nothing.
+An alias is a short word of your own for an application, a file or a folder: type it alone and its target comes first, whatever its real name (`ff` for Firefox, `docs` for a folder). They are made in **Preferences › Search › Aliases**. While you type the word, the form says when it is already the beginning of an application's name (`fir` leads to Firefox): the alias is still accepted, and comes first. An alias whose target has gone is shown as missing and does nothing.
 
 ### Thumbnails
 
@@ -348,7 +353,7 @@ Open them from Extensions › Loupiote, with a right click on the magnifier in t
 
 ### General
 
-The shortcut that opens Loupiote; the magnifier in the top bar; whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
+The shortcut that opens Loupiote; the magnifier in the top bar, and its icon (the magnifier, the magnifier with a plus, or the icon of Loupiote); whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
 **Backup**: *Export Settings…* saves your settings to a small file, and *Import Settings…* restores them from one, for example on another computer. Your history and what Loupiote learned are never in the file. An import is all or nothing: a file that is not a Loupiote one, comes from another version or holds an invalid value changes nothing, and you are asked before anything is replaced.
 

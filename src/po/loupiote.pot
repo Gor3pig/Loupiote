@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:50+0100\n"
+"POT-Creation-Date: 2026-12-05 14:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -850,6 +850,54 @@ msgstr ""
 msgid "File Types"
 msgstr ""
 
+#: src/core/syntax-help.js
+msgid "Only one type of file"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "report last week"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Files changed in a period"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "\"annual report\""
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Words together, in this order"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "report -draft"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Leave out a word"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "timer 10 min"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Start a timer"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "10 km in miles"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Convert a unit"
+msgstr ""
+
+#: src/core/syntax-help.js
+msgid "Open a folder by its path"
+msgstr ""
+
 #: src/core/system-items.js
 msgid "System action"
 msgstr ""
@@ -1015,6 +1063,10 @@ msgstr ""
 msgid "Archives"
 msgstr ""
 
+#: src/core/welcome.js
+msgid "Type to search · ? for help · Esc to close"
+msgstr ""
+
 #: src/extension.js
 msgid "{what} (ended at {time})"
 msgstr ""
@@ -1101,6 +1153,22 @@ msgstr ""
 
 #: src/prefs.js
 msgid "Strong"
+msgstr ""
+
+#: src/prefs.js
+msgid "Top Bar Icon"
+msgstr ""
+
+#: src/prefs.js
+msgid "Magnifier"
+msgstr ""
+
+#: src/prefs.js
+msgid "Magnifier with a Plus"
+msgstr ""
+
+#: src/prefs.js
+msgid "Loupiote"
 msgstr ""
 
 #: src/prefs.js
@@ -1573,6 +1641,10 @@ msgid "Folder…"
 msgstr ""
 
 #: src/prefs.js
+msgid "“{word}” already leads to {app}: your alias will come first"
+msgstr ""
+
+#: src/prefs.js
 msgid "Add"
 msgstr ""
 
@@ -1720,6 +1792,10 @@ msgstr ""
 
 #: src/providers/files-query.js
 msgid "File copied"
+msgstr ""
+
+#: src/providers/help.js
+msgid "Help"
 msgstr ""
 
 #: src/providers/paths.js

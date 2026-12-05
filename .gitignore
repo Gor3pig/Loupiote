@@ -4,3 +4,4 @@ dist/
 gschemas.compiled
 src/locale/
 src/loupiote-128x128.png
+src/loupiote-symbolic.svg

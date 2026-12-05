@@ -1,0 +1,15 @@
+{
+ "slow": true,
+ "timeout": 400,
+ "description": "Mutants for the welcome line and the help of \"?\" in the live shell (tests/shell/search.sh must notice each).",
+ "command": ["sh", "tests/shell/search.sh"],
+ "mutants": [
+  {"file": "src/ui/launcher.js", "label": "welcome never shown", "old": "        this.#showHint();\n        this.#showWelcome();\n", "new": "        this.#showHint();\n"},
+  {"file": "src/ui/launcher.js", "label": "welcome openings not counted", "old": "this.#setWelcomeSeen(afterShown(seen)));", "new": "this.#setWelcomeSeen(seen));"},
+  {"file": "src/ui/launcher.js", "label": "typing does not end the welcome", "old": "            if (now !== '')\n                this.#endWelcome(!this.#recalling);\n", "new": ""},
+  {"file": "src/ui/launcher.js", "label": "typing hides it but does not remember", "old": "        if (learned)\n            this.#log.guard('keeping the welcome count', () => this.#setWelcomeSeen(WELCOME_OPENINGS));\n", "new": ""},
+  {"file": "src/extension.js", "label": "the count is not read", "old": "getWelcomeSeen: () => settings.get_int('welcome-shown'),", "new": "getWelcomeSeen: () => 3,"},
+  {"file": "src/extension.js", "label": "the help source is not registered", "old": "        registry.register('help', () => new HelpProvider());\n", "new": ""},
+  {"file": "src/ui/launcher.js", "label": "a line of the help closes the window", "old": "        if (typeof item.result.completesTo === 'string') {\n            this.#completeWith(item.result.completesTo);\n            return;\n        }", "new": "        if (typeof item.result.completesTo === 'string') {\n            this.#completeWith(item.result.completesTo);\n            this.close();\n            return;\n        }"}
+ ]
+}

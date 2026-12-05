@@ -12,6 +12,7 @@ import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
 import {helpItems} from '../core/help-bar.js';
 import {backdropClass, motionEnabled, panelWidth, verticalLayout} from '../core/layout.js';
+import {WELCOME_OPENINGS, afterShown, welcomeLine} from '../core/welcome.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
@@ -114,6 +115,11 @@ export class Launcher {
     #filter = null;
     #chips = null;
     #emptyHint = null;
+    // The welcome line of the first openings, and whether it is on screen.
+    #welcome = null;
+    #welcomeShown = false;
+    #getWelcomeSeen;
+    #setWelcomeSeen;
     // Under the results: the file index is still being built, or is not there.
     #indexNote = null;
     #noteToken = 0;
@@ -166,13 +172,15 @@ export class Launcher {
      * @param {() => boolean} [options.getResume] - whether the search left comes back when the window opens again
      * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
      * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
+     * @param {() => number} [options.getWelcomeSeen] - how many openings showed the welcome line
+     * @param {(count: number) => void} [options.setWelcomeSeen] - keeps that count
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
     constructor({log, gettext, onQuery, onActivate, onSecondary, getBackdrop, getAnimations, getOpenClick = () => 'single', getQueries = () => [], getCategories = () => [], onFilter = () => {},
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getResume = () => false, getIndexStatus = () => Promise.resolve(null)}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getResume = () => false, getIndexStatus = () => Promise.resolve(null), getWelcomeSeen = () => WELCOME_OPENINGS, setWelcomeSeen = () => {}}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -192,6 +200,8 @@ export class Launcher {
         this.#getThumbnails = getThumbnails;
         this.#getResume = getResume;
         this.#getIndexStatus = getIndexStatus;
+        this.#getWelcomeSeen = getWelcomeSeen;
+        this.#setWelcomeSeen = setWelcomeSeen;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
         this.#onFilter = onFilter;
@@ -241,6 +251,7 @@ export class Launcher {
         this.#entry.set_text('');
         this.#showDate('');
         this.#showHint();
+        this.#showWelcome();
         this.#resetMenu();
         this.#hideMenu();
         // Every opening starts on "All", like the empty field.
@@ -1044,6 +1055,29 @@ export class Launcher {
         this.#showHint();
     }
 
+    // The welcome line of the first openings, under the field. Each opening that shows it counts.
+    #showWelcome() {
+        this.#welcomeShown = false;
+        const seen = this.#log.guard('reading the welcome count', () => this.#getWelcomeSeen(), WELCOME_OPENINGS);
+        const text = welcomeLine(seen, this.#gettext);
+        this.#welcome.visible = text !== null;
+        if (text === null)
+            return;
+        this.#welcome.set_text(text);
+        this.#welcomeShown = true;
+        this.#log.guard('keeping the welcome count', () => this.#setWelcomeSeen(afterShown(seen)));
+    }
+
+    // Takes the line away; typed by the user, it will not come back.
+    #endWelcome(learned) {
+        if (!this.#welcomeShown)
+            return;
+        this.#welcomeShown = false;
+        this.#welcome.hide();
+        if (learned)
+            this.#log.guard('keeping the welcome count', () => this.#setWelcomeSeen(WELCOME_OPENINGS));
+    }
+
     #showHint() {
         if (!this.#field)
             return;
@@ -1138,18 +1172,21 @@ export class Launcher {
         });
         const chips = new CategoryChips();
         const emptyHint = new St.Label({style_class: 'loupiote-empty-hint', visible: false});
+        const welcome = new St.Label({style_class: 'loupiote-empty-hint', visible: false});
         const indexNote = new St.Label({style_class: 'loupiote-empty-hint loupiote-index-note', visible: false});
         const helpBar = new HelpBar();
         const confirmation = new Confirmation();
         panel.add_child(field.actor);
         panel.add_child(chips.actor);
         panel.add_child(emptyHint);
+        panel.add_child(welcome);
         panel.add_child(view.actor);
         panel.add_child(indexNote);
         panel.add_child(helpBar.actor);
         panel.add_child(confirmation.actor);
         this.#chips = chips;
         this.#emptyHint = emptyHint;
+        this.#welcome = welcome;
         this.#indexNote = indexNote;
         this.#helpBar = helpBar;
         this.#confirmation = confirmation;
@@ -1214,6 +1251,9 @@ export class Launcher {
                     }
                 });
             }
+            // Something typed: the welcome line has said what it had to.
+            if (now !== '')
+                this.#endWelcome(!this.#recalling);
             // What is typed changes the search: the menu of the old result goes away.
             this.#closeMenu();
             // Typing, or Escape, leaves the remembered searches; bringing one back does not.

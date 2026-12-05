@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:50+0100\n"
+"POT-Creation-Date: 2026-12-05 14:33+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -858,6 +858,54 @@ msgstr "Activé"
 msgid "File Types"
 msgstr "Types de fichiers"
 
+#: src/core/syntax-help.js
+msgid "Only one type of file"
+msgstr "Un seul type de fichier"
+
+#: src/core/syntax-help.js
+msgid "report last week"
+msgstr "rapport semaine dernière"
+
+#: src/core/syntax-help.js
+msgid "Files changed in a period"
+msgstr "Fichiers modifiés pendant une période"
+
+#: src/core/syntax-help.js
+msgid "\"annual report\""
+msgstr "\"rapport annuel\""
+
+#: src/core/syntax-help.js
+msgid "Words together, in this order"
+msgstr "Les mots ensemble, dans cet ordre"
+
+#: src/core/syntax-help.js
+msgid "report -draft"
+msgstr "rapport -brouillon"
+
+#: src/core/syntax-help.js
+msgid "Leave out a word"
+msgstr "Écarter un mot"
+
+#: src/core/syntax-help.js
+msgid "timer 10 min"
+msgstr "minuteur 10 min"
+
+#: src/core/syntax-help.js
+msgid "Start a timer"
+msgstr "Lancer un minuteur"
+
+#: src/core/syntax-help.js
+msgid "10 km in miles"
+msgstr "10 km en miles"
+
+#: src/core/syntax-help.js
+msgid "Convert a unit"
+msgstr "Convertir une unité"
+
+#: src/core/syntax-help.js
+msgid "Open a folder by its path"
+msgstr "Ouvrir un dossier par son chemin"
+
 #: src/core/system-items.js
 msgid "System action"
 msgstr "Action du système"
@@ -1024,6 +1072,10 @@ msgstr "Vidéos"
 msgid "Archives"
 msgstr "Archives"
 
+#: src/core/welcome.js
+msgid "Type to search · ? for help · Esc to close"
+msgstr "Tapez pour chercher · ? pour l'aide · Échap pour fermer"
+
 #: src/extension.js
 msgid "{what} (ended at {time})"
 msgstr "{what} (terminé à {time})"
@@ -1111,6 +1163,22 @@ msgstr "Moyen"
 #: src/prefs.js
 msgid "Strong"
 msgstr "Fort"
+
+#: src/prefs.js
+msgid "Top Bar Icon"
+msgstr "Icône de la barre du haut"
+
+#: src/prefs.js
+msgid "Magnifier"
+msgstr "Loupe"
+
+#: src/prefs.js
+msgid "Magnifier with a Plus"
+msgstr "Loupe avec un plus"
+
+#: src/prefs.js
+msgid "Loupiote"
+msgstr "Loupiote"
 
 #: src/prefs.js
 msgid "Open a Result"
@@ -1239,7 +1307,9 @@ msgstr "Sauvegarde"
 msgid ""
 "Save the settings to a file, or restore them from one. The history and what "
 "was learned are never included."
-msgstr "Enregistrer les réglages dans un fichier, ou les restaurer depuis un fichier. L’historique et ce qui a été appris n’en font jamais partie."
+msgstr ""
+"Enregistrer les réglages dans un fichier, ou les restaurer depuis un "
+"fichier. L’historique et ce qui a été appris n’en font jamais partie."
 
 #: src/prefs.js
 msgid "Loupiote settings"
@@ -1308,7 +1378,9 @@ msgstr "Importer ces réglages ?"
 msgid ""
 "%d settings of this computer will be replaced by those of the file. The "
 "others stay as they are."
-msgstr "%d réglages de cet ordinateur seront remplacés par ceux du fichier. Les autres ne changent pas."
+msgstr ""
+"%d réglages de cet ordinateur seront remplacés par ceux du fichier. Les "
+"autres ne changent pas."
 
 #: src/prefs.js
 msgid "Cancel"
@@ -1613,6 +1685,10 @@ msgid "Folder…"
 msgstr "Dossier…"
 
 #: src/prefs.js
+msgid "“{word}” already leads to {app}: your alias will come first"
+msgstr "« {word} » mène déjà à {app} : votre alias passera devant"
+
+#: src/prefs.js
 msgid "Add"
 msgstr "Ajouter"
 
@@ -1761,6 +1837,10 @@ msgstr "Copier le fichier"
 #: src/providers/files-query.js
 msgid "File copied"
 msgstr "Fichier copié"
+
+#: src/providers/help.js
+msgid "Help"
+msgstr "Aide"
 
 #: src/providers/paths.js
 msgid "Path"

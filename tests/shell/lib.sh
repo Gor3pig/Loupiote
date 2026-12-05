@@ -36,6 +36,9 @@ start_shell() {
         exit 1
     fi
     gsettings set org.gnome.desktop.screen-time-limits history-enabled false
+    # The welcome line of the first openings would move the window in every test: it is counted as seen,
+    # but for the test that looks at it (KEEP_WELCOME=1).
+    [ "${KEEP_WELCOME:-}" = 1 ] || gsettings set org.gnome.shell.extensions.loupiote welcome-shown 3 2>/dev/null || true
     # A runtime directory of its own too: the shell keeps files there (its display socket, a
     # marker that extensions crashed it), which must not be the real session's nor shared with
     # another test shell running at the same time.

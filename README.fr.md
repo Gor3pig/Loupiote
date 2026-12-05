@@ -47,7 +47,7 @@ dossier, quand il a changé et sa taille.
 **Fichiers et dossiers**<br>Depuis l'index que GNOME tient déjà, les dossiers dans leur propre
 section, et un document retrouvé par un mot de son contenu ; <kbd>/pdf</kbd>, <kbd>/images</kbd>…
 limitent une recherche à un type de fichier, `"phrase exacte"`, `-exclu` et `semaine dernière` l’affinent encore,
-et vos propres alias, des miniatures et un avis d’indexation s’y ajoutent.
+et vos propres alias, des miniatures, un avis d’indexation et une aide `?` s’y ajoutent.
 
 </td>
 <td width="33%" valign="top">

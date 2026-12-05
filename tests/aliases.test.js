@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {MAX_ALIASES, aliasKey, findAlias, readAliases, withAlias, withoutAlias} from '../src/core/aliases.js';
+import {MAX_ALIASES, aliasKey, appItShadows, findAlias, readAliases, withAlias, withoutAlias} from '../src/core/aliases.js';
 import {assertEquals, test} from './harness.js';
 
 test('an alias is one short word, compared without case or accents', () => {
@@ -72,4 +72,23 @@ test('adding replaces an alias of the same name, removing takes it away', () => 
     const full = Array.from({length: MAX_ALIASES}, (_, i) => [`a${i}`, 'app', 'x.desktop']);
     assertEquals(withAlias(full, 'new', 'app', 'x.desktop'), null, 'a full list takes no more');
     assertEquals(withAlias(full, 'a3', 'path', '/tmp').length, MAX_ALIASES, 'but one of its aliases can change');
+});
+
+test('aliases: the application a word already leads to, for a warning', () => {
+    const apps = ['Files', 'Firefox', 'Visual Studio Code', 'Éditeur Fantôme'];
+    assertEquals(appItShadows('fir', apps), 'Firefox');
+    assertEquals(appItShadows('FIR', apps), 'Firefox', 'case is ignored');
+    assertEquals(appItShadows('firefox', apps), 'Firefox', 'the whole name');
+    assertEquals(appItShadows('code', apps), 'Visual Studio Code', 'the start of a later word');
+    assertEquals(appItShadows('edit', apps), 'Éditeur Fantôme', 'accents are ignored');
+    assertEquals(appItShadows('fi', apps), 'Files', 'the first one of the list');
+    assertEquals(appItShadows('ff', apps), null, 'not the start of anything');
+    assertEquals(appItShadows('ire', apps), null, 'the middle of a word does not count');
+    assertEquals(appItShadows('f', apps), null, 'one letter says nothing');
+    assertEquals(appItShadows('two words', apps), null, 'not a usable alias');
+    assertEquals(appItShadows('', apps), null);
+    assertEquals(appItShadows('fir', []), null);
+    assertEquals(appItShadows('fir', null), null);
+    assertEquals(appItShadows(null, apps), null);
+    assertEquals(appItShadows('fir', [3, null, 'Firefox']), 'Firefox', 'a bad entry is skipped');
 });

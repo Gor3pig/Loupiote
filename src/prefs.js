@@ -10,7 +10,8 @@ import Pango from 'gi://Pango';
 
 import {ExtensionPreferences, gettext as _, pgettext} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {MAX_NAME_LENGTH, aliasKey, readAliases, withAlias, withoutAlias} from './core/aliases.js';
+import {DEFAULT_INDICATOR_ICON, INDICATOR_ICONS, indicatorIconId} from './core/indicator-icon.js';
+import {MAX_NAME_LENGTH, aliasKey, appItShadows, readAliases, withAlias, withoutAlias} from './core/aliases.js';
 import {OPACITY_MAX, OPACITY_MIN} from './core/appearance.js';
 import {MAX_FILE_BYTES, SPEC, exportSettings, parseImport} from './core/settings-transfer.js';
 import {helpUrl} from './core/help-url.js';
@@ -251,6 +252,26 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         return row;
     }
 
+    // The icon of the button in the top bar, one of a short list.
+    _indicatorIconRow(settings) {
+        const ids = Object.keys(INDICATOR_ICONS);
+        const row = new Adw.ComboRow({
+            title: _('Top Bar Icon'),
+            model: Gtk.StringList.new([_('Magnifier'), _('Magnifier with a Plus'), _('Loupiote')]),
+        });
+        const sync = () => {
+            row.selected = Math.max(0, ids.indexOf(indicatorIconId(settings.get_string('indicator-icon'))));
+        };
+        row.connect('notify::selected', () => {
+            const value = ids[row.selected] ?? DEFAULT_INDICATOR_ICON;
+            if (value !== settings.get_string('indicator-icon'))
+                settings.set_string('indicator-icon', value);
+        });
+        settings.connect('changed::indicator-icon', sync);
+        sync();
+        return row;
+    }
+
     _openClickRow(settings) {
         const modes = ['single', 'double'];
         const row = new Adw.ComboRow({
@@ -347,6 +368,9 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         });
         settings.bind('show-indicator', topBar, 'active', Gio.SettingsBindFlags.DEFAULT);
         shortcutGroup.add(topBar);
+        const iconRow = this._indicatorIconRow(settings);
+        settings.bind('show-indicator', iconRow, 'sensitive', Gio.SettingsBindFlags.GET);
+        shortcutGroup.add(iconRow);
         page.add(shortcutGroup);
 
         const behaviorGroup = new Adw.PreferencesGroup({title: _('Behavior')});
@@ -840,6 +864,19 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             appRow.visible = application;
             pathRow.visible = !application;
         };
+        // A word that already leads to an application: said, never refused: the alias can still be added.
+        const warningRow = new Adw.ActionRow({visible: false});
+        warningRow.add_prefix(new Gtk.Image({icon_name: 'dialog-warning-symbolic'}));
+        const appNames = apps.map(info => info.get_name());
+        const warn = () => {
+            const shadowed = appItShadows(word.text, appNames);
+            warningRow.visible = shadowed !== null;
+            if (shadowed !== null) {
+                warningRow.title = GLib.markup_escape_text(_('“{word}” already leads to {app}: your alias will come first')
+                    .replace('{word}', () => word.text.trim()).replace('{app}', () => shadowed), -1);
+            }
+        };
+        word.connect('changed', warn);
         kind.connect('notify::selected', sync);
         const confirm = new Adw.ButtonRow({title: _('Add'), css_classes: ['suggested-action']});
         confirm.connect('activated', () => {
@@ -864,7 +901,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             pathRow.subtitle = _('None chosen');
             add.expanded = false;
         });
-        for (const row of [word, kind, appRow, pathRow, confirm])
+        for (const row of [word, warningRow, kind, appRow, pathRow, confirm])
             add.add_row(row);
         sync();
         group.add(add);

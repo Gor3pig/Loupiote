@@ -26,6 +26,8 @@
 # preferences need a taller screen for it (TEST_MONITOR=1280x900).
 # CAPTURE_TABS=<n> presses Tab n times in the preferences, to scroll down the page; with
 # CAPTURE_PREFS_ENTER=1 it then presses Enter and prints the theme set.
+# CAPTURE_PREFS_TYPE=<text> then moves to the next field and types the text (the form to add an alias, for one);
+# CAPTURE_PREFS_AFTER=<n> then presses Tab n more times, which scrolls the form into view.
 # CAPTURE_OPACITY=<60..100> lets the background through; CAPTURE_BLUR=1 blurs what shows through,
 # as much as CAPTURE_STRENGTH says (light, medium, strong).
 # CAPTURE_THEME=<id> sets Loupiote's theme (gnome, gruvbox-dark... see src/core/themes.js).

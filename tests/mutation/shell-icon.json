@@ -1,0 +1,12 @@
+{
+ "slow": true,
+ "timeout": 400,
+ "description": "Mutants for the icon of the top bar in the live shell (tests/shell/openclose.sh must notice each).",
+ "command": ["sh", "tests/shell/openclose.sh", "20"],
+ "mutants": [
+  {"file": "src/shell/indicator.js", "label": "the icon is not set when the button is made", "old": "                this.#showShortcut();\n                this.#showIcon();\n", "new": "                this.#showShortcut();\n"},
+  {"file": "src/shell/indicator.js", "label": "a change of the setting is not followed", "old": "        disposables.connect(settings, 'changed::indicator-icon', () => this.#showIcon());\n", "new": ""},
+  {"file": "src/shell/indicator.js", "label": "the file icon is a theme name", "old": "this._icon.gicon = new Gio.FileIcon({file});", "new": "this._icon.icon_name = 'loupiote-symbolic';"},
+  {"file": "src/shell/indicator.js", "label": "the extension folder is not used", "old": "GLib.build_filenamev([this.#path, icon.file])", "new": "GLib.build_filenamev(['/nonexistent', icon.file])"}
+ ]
+}

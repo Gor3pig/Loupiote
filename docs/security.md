@@ -65,7 +65,7 @@ others, and anything malformed in it gives an empty memory.
    64 kB, and accepted only whole: the format and version must be ours, every key must
    be one that travels, and every value must be within the bounds of the schema
    (a test compares them with the schema file). One bad value refuses the whole file.
-   The history and what was learned are never exported.
+   The history and what was learned are never exported, nor the count of welcome lines shown.
 
 ## How each source is handled
 

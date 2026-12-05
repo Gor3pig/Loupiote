@@ -130,6 +130,9 @@ test('one unknown or invalid value refuses the whole import, and says which', ()
     };
     assertEquals(refused({theme: 'dracula', 'history-generation': 5}), [false, 'key', 'history-generation']);
     assertEquals(refused({theme: 'dracula', 'debug-timings': true}), [false, 'key', 'debug-timings']);
+    assertEquals(refused({theme: 'dracula', 'welcome-shown': 1}), [false, 'key', 'welcome-shown']);
+    assertEquals(refused({'indicator-icon': 'star'}), [false, 'value', 'indicator-icon']);
+    assertEquals(refused({'indicator-icon': 'toString'}), [false, 'value', 'indicator-icon']);
     assertEquals(refused({theme: 'dracula', unknown: 1}), [false, 'key', 'unknown']);
     assertEquals(refused({__proto__: null, constructor: 1}), [false, 'key', 'constructor']);
     assertEquals(refused({theme: 'dracula', 'panel-opacity': 59}), [false, 'value', 'panel-opacity']);

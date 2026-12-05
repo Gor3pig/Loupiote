@@ -167,9 +167,9 @@ test('a provider missing search() or activate() is rejected even if the rest is 
 });
 
 test('the paths typed start with the files, right after them, and never on their own', () => {
-    assertEquals(withFollowers(['apps', 'files', 'folders']), ['apps', 'files', 'paths', 'folders', 'web', 'timer', 'aliases']);
-    assertEquals(withFollowers(['apps', 'paths']), ['apps', 'web', 'timer', 'aliases'], 'not without the files');
-    assertEquals(withFollowers(['files', 'files', 'paths']), ['files', 'paths', 'web', 'timer', 'aliases']);
-    assertEquals(withFollowers(['web', 'apps']), ['apps', 'web', 'timer', 'aliases'], 'the web address, the timer and the aliases always, once, last');
+    assertEquals(withFollowers(['apps', 'files', 'folders']), ['apps', 'files', 'paths', 'folders', 'web', 'timer', 'aliases', 'help']);
+    assertEquals(withFollowers(['apps', 'paths']), ['apps', 'web', 'timer', 'aliases', 'help'], 'not without the files');
+    assertEquals(withFollowers(['files', 'files', 'paths']), ['files', 'paths', 'web', 'timer', 'aliases', 'help']);
+    assertEquals(withFollowers(['web', 'apps']), ['apps', 'web', 'timer', 'aliases', 'help'], 'the web address, the timer, the aliases and the help always, once, last');
     assertEquals(withFollowers(null), []);
 });

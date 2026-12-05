@@ -1,0 +1,15 @@
+{
+ "description": "Mutants for the icon of the top bar.",
+ "command": ["gjs", "-m", "tests/run.js"],
+ "mutants": [
+  {"file": "src/core/indicator-icon.js", "label": "inherited names accepted", "old": "Object.hasOwn(INDICATOR_ICONS, value)", "new": "value in INDICATOR_ICONS"},
+  {"file": "src/core/indicator-icon.js", "label": "non-text accepted", "old": "typeof value === 'string' && ", "new": ""},
+  {"file": "src/core/indicator-icon.js", "label": "unknown is the zoom", "old": "? value : DEFAULT_INDICATOR_ICON;", "new": "? value : 'zoom';"},
+  {"file": "src/core/indicator-icon.js", "label": "default changed", "old": "export const DEFAULT_INDICATOR_ICON = 'search';", "new": "export const DEFAULT_INDICATOR_ICON = 'zoom';"},
+  {"file": "src/core/indicator-icon.js", "label": "own icon file renamed", "old": "file: 'loupiote-symbolic.svg'", "new": "file: 'loupiote.svg'"},
+  {"file": "src/core/indicator-icon.js", "label": "zoom icon without symbol", "old": "name: 'zoom-in-symbolic'", "new": "name: 'zoom-in'"},
+  {"file": "src/core/settings-transfer.js", "label": "icon not exported", "old": "    'indicator-icon': choice(Object.keys(INDICATOR_ICONS)),\n", "new": ""},
+  {"file": "src/core/settings-transfer.js", "label": "icon free text", "old": "'indicator-icon': choice(Object.keys(INDICATOR_ICONS)),", "new": "'indicator-icon': {type: 's', check: value => typeof value === 'string'},"},
+  {"file": "src/core/settings-transfer.js", "label": "welcome count exported", "old": "    'welcome-shown': 'how many times the welcome line was shown, specific to this installation',\n", "new": ""}
+ ]
+}

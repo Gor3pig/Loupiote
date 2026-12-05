@@ -1,0 +1,54 @@
+{
+ "description": "Mutants for the warning of the alias form.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js",
+  "--only",
+  "aliases.test.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/aliases.js",
+   "label": "one letter warns",
+   "old": "key.length < 2 || ",
+   "new": ""
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "only the start of the name",
+   "old": "folded.startsWith(key) || wordStarts(folded).some(start => folded.startsWith(key, start))",
+   "new": "folded.startsWith(key)"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "the middle of a word",
+   "old": "folded.startsWith(key) || wordStarts(folded).some(start => folded.startsWith(key, start))",
+   "new": "folded.includes(key)"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "accents matter",
+   "old": "const folded = fold(appName);",
+   "new": "const folded = appName.toLowerCase();"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "returns the key",
+   "old": "            return appName;\n    }\n    return null;",
+   "new": "            return key;\n    }\n    return null;"
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "bad entries not skipped",
+   "old": "        if (typeof appName !== 'string')\n            continue;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/aliases.js",
+   "label": "non-list accepted",
+   "old": "key.length < 2 || !Array.isArray(appNames))",
+   "new": "key.length < 2)"
+  }
+ ]
+}

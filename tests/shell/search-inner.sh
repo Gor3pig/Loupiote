@@ -13,6 +13,8 @@ SCHEMA=org.gnome.shell.extensions.loupiote
 QUERY_BUDGET_MS=50
 MEDIAN_BUDGET_MS=16
 
+KEEP_WELCOME=1
+SHELL_EXTRA_ARGS=--unsafe-mode
 start_shell "$LOG_FILE"
 wait_for_extension
 gsettings set "$SCHEMA" debug-timings true || fail "could not set debug-timings"
@@ -37,6 +39,9 @@ clear_entry() { # clear_entry <number of characters>
         n=$((n - 1))
     done
 }
+type_chip() { # "chip" while the field shows a type of file ("/pdf") before the text
+    shell_eval "(function f(a) { const c = a.style_class || ''; if (c.includes('loupiote-type-chip') && !c.includes('date-chip') && a.visible && a.mapped) return 'chip'; for (const k of a.get_children()) { const r = f(k); if (r) return r; } return ''; })(global.stage)"
+}
 expect_first() { # expect_first <query> <title>: types the query and waits for that top result
     typed "$1"
     wait_log "results: " 1
@@ -46,8 +51,61 @@ expect_first() { # expect_first <query> <title>: types the query and waits for t
 }
 
 wait_log "search ready" || fail "the search never became ready"
+
+# The welcome line: shown for the first three openings, taken away for good by typing.
+welcome_text() { # the text of the welcome line while it shows, else nothing
+    shell_eval "(function f(a) { if ((a.style_class || '').includes('loupiote-empty-hint') && a.visible && a.mapped && (a.text || '').includes('?') && (a.text || '').includes('·')) return 'shown'; for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
+}
+welcome_count() { gsettings get "$SCHEMA" welcome-shown 2>/dev/null | tail -n 1; }
+OPENED=0
+open_once() { # open_once <typing?>: opens the window, says what the welcome line shows, then closes it
+    combo
+    OPENED=$((OPENED + 1))
+    wait_log "[Loupiote] opened" "$OPENED" || fail "the launcher did not open"
+    sleep 0.3
+    WELCOME=$(welcome_text)
+    if [ "$1" = typing ]; then
+        typed a
+        sleep 0.3
+        AFTER=$(welcome_text)
+        clear_entry 1
+        [ -z "$AFTER" ] || fail "welcome: still shown after typing ('$AFTER')"
+    fi
+    escape
+    wait_log "[Loupiote] closed" "$OPENED" || fail "the launcher did not close"
+    sleep 0.2
+}
+[ "$(welcome_count)" = 0 ] || fail "welcome: the count does not start at 0 (it is $(welcome_count))"
+open_once no; FIRST=$WELCOME
+[ "$FIRST" = shown ] || fail "welcome: not shown at the first opening ('$FIRST')"
+[ "$(welcome_count)" = 1 ] || fail "welcome: the first opening was not counted"
+open_once no; [ -n "$WELCOME" ] || fail "welcome: not shown at the second opening"
+open_once no; [ -n "$WELCOME" ] || fail "welcome: not shown at the third opening"
+open_once no; [ -z "$WELCOME" ] || fail "welcome: shown a fourth time ('$WELCOME')"
+[ "$(welcome_count)" = 3 ] || fail "welcome: the count went past 3"
+gsettings set "$SCHEMA" welcome-shown 1
+open_once typing; [ -n "$WELCOME" ] || fail "welcome: not shown before typing"
+[ "$(welcome_count)" = 3 ] || fail "welcome: typing did not end it for good"
+open_once no; [ -z "$WELCOME" ] || fail "welcome: back after it was understood ('$WELCOME')"
+echo "ok: the welcome line shows for three openings, and typing ends it"
+gsettings set "$SCHEMA" welcome-shown 3
 combo
-wait_log "[Loupiote] opened" || fail "the launcher did not open"
+OPENED=$((OPENED + 1))
+wait_log "[Loupiote] opened" "$OPENED" || fail "the launcher did not open"
+
+# The help: "?" lists what can be typed, and Enter on a line puts its example in the field.
+typed '?'
+wait_log "query=?" || fail "the help: no answer to '?'"
+grep -F "query=?" "$LOG" | grep -q "results: [5-9]" || fail "the help: a list was expected, saw: $(grep -F 'query=?' "$LOG" | tail -n 1)"
+grep -F "query=?" "$LOG" | tail -n 1 | grep -q "first=/pdf" || fail "the help: the first line should be the type of file, saw: $(grep -F 'query=?' "$LOG" | tail -n 1)"
+CLOSED_BEFORE=$(grep -cF "[Loupiote] closed" "$LOG")
+press Return
+sleep 0.4
+[ "$(grep -cF "[Loupiote] closed" "$LOG")" = "$CLOSED_BEFORE" ] || fail "the help: Enter on a line closed the window"
+[ "$(type_chip)" = chip ] || fail "the help: Enter did not put the example in the field (the type of file is not there)"
+echo "ok: '?' lists the syntaxes, Enter puts the example in the field and the window stays"
+clear_entry 2
+sleep 0.3
 
 # Matching: name, keyword, accents, initials.
 expect_first zzmark "Loupiote Test Marker"
