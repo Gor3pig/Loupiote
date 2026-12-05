@@ -1124,8 +1124,9 @@ case "$GAP" in "2 0"|"3 0"|"4 0") ;; *) fail "path: the grey rest is not just pa
 press Tab
 i=0; while [ "$(entry_text)" != "$WORK/docs/" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i + 1)); done
 [ "$(entry_text)" = "$WORK/docs/" ] || fail "path: Tab did not complete the folder (field: '$(entry_text)')"
-wait_last 'results: 1 first=rapport-test.txt ' || fail "path: the completed folder's entries did not follow (last: $(last_results))"
-[ "$(ghost_text)" = "rapport-test.txt" ] || fail "path: the only entry should show in grey (got '$(ghost_text)')"
+# (The folder holds two files: the report and the test image of the thumbnails.)
+wait_last 'results: 2 first=zimage-red.png ' || fail "path: the completed folder's entries did not follow (last: $(last_results))"
+[ "$(ghost_text)" = "zimage-red.png" ] || fail "path: the first entry should show in grey (got '$(ghost_text)')"
 # The field emptied key by key, as everywhere here; then the empty field's list is back.
 clear_entry $(( ${#WORK} + 24 ))
 wait_last 'results: [0-9]+ first=.* query=$' || fail "path: the field was not emptied (last: $(last_results))"
@@ -1944,7 +1945,9 @@ if part thumbs; then
     gsettings set org.gnome.shell.extensions.loupiote show-thumbnails false || fail "thumbs: could not turn the thumbnails off"
     sleep 0.5
     typed zimage
-    wait_icons '-' || fail "thumbs: the thumbnail shows although it is turned off ('$(icon_files)')"
+    wait_last 'results: [1-9][0-9]* first=zimage-red.png query=zimage' || fail "thumbs: the image was not found with the thumbnails off (last: $(last_results))"
+    sleep 0.5
+    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: the thumbnail shows although it is turned off ('$(icon_files)')" ;; esac
     echo "ok: turned off, the icon stays"
     clear_entry 6
     gsettings reset org.gnome.shell.extensions.loupiote show-thumbnails
