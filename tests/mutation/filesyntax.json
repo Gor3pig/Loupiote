@@ -281,6 +281,12 @@
    "label": "month off by one",
    "old": "Date.UTC(2001, time.month - 1, 15)",
    "new": "Date.UTC(2001, time.month, 15)"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time before 1970 not clamped",
+   "old": "Math.max(0, momentAt(zone, normalDay(first), 0, 0))",
+   "new": "momentAt(zone, normalDay(first), 0, 0)"
   }
  ]
 }

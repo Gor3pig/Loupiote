@@ -230,7 +230,8 @@ export function dateRange(time, now, zone) {
     default:
         return null;
     }
-    const from = momentAt(zone, normalDay(first), 0, 0);
+    // Nothing was changed before 1970, and the index reads no earlier date: "last 999 years" starts there.
+    const from = Math.max(0, momentAt(zone, normalDay(first), 0, 0));
     const to = momentAt(zone, normalDay(after), 0, 0);
     return Number.isFinite(from) && Number.isFinite(to) && from < to ? {from, to} : null;
 }

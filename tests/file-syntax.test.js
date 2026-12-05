@@ -145,3 +145,10 @@ test('hasSyntax says whether a phrase, an exclusion or a time was read', () => {
     assert(hasSyntax(readFileSyntax('notes yesterday')));
     assert(!hasSyntax(readFileSyntax('notes yesterday2')));
 });
+
+test('a time far back starts at 1970, never before: the index reads no earlier date', () => {
+    const far = dateRange(readFileSyntax('x last 999 years').time, NOW, ZONE);
+    assertEquals(far.from, 0);
+    assert(far.to > NOW, 'and it still runs up to today');
+    assertEquals(dateRange(readFileSyntax('x last 50 years').time, NOW, ZONE).from > 0, true);
+});
