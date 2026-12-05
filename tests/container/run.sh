@@ -19,8 +19,8 @@ podman build --quiet -t "$IMAGE" -f "$ROOT/tests/container/Containerfile" "$ROOT
 podman run -d --name "$NAME" --systemd=always --security-opt label=disable --device /dev/dri "$IMAGE" >/dev/null
 trap 'podman rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 
-# A copy of the sources and tests, owned by the test user.
-tar -C "$ROOT" -cf - src tests Makefile | podman exec -i "$NAME" sh -c 'mkdir -p /work && tar -C /work -xf - && chown -R tester /work'
+# A copy of the sources, icons and tests, owned by the test user.
+tar -C "$ROOT" -cf - src data tests Makefile | podman exec -i "$NAME" sh -c 'mkdir -p /work && tar -C /work -xf - && chown -R tester /work'
 
 i=0
 until podman exec "$NAME" systemctl is-system-running --wait >/dev/null 2>&1 || [ "$i" -ge 30 ]; do
