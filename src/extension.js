@@ -96,6 +96,7 @@ export default class LoupioteExtension extends Extension {
                 getPathTip: () => settings.get_boolean('path-tip'),
                 getFilesOn: () => settings.get_strv('providers-enabled').some(id => ['files', 'folders', 'content'].includes(id)),
                 getIndexStatus: () => indexStatus.read(),
+                getThumbnails: () => settings.get_boolean('show-thumbnails'),
                 getActions: item => backend.controller?.actionsFor(item) ?? Promise.resolve([]),
                 onRunAction: (item, action) => backend.controller?.runAction(item, action) ?? Promise.resolve({ok: false, confirmation: null}),
                 previewer,

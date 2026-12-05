@@ -31,6 +31,7 @@
 # CAPTURE_THEME=<id> sets Loupiote's theme (gnome, gruvbox-dark... see src/core/themes.js).
 # CAPTURE_DETAILS=true|false shows or hides the date and the size of the files (both settings at once).
 # CAPTURE_ALIASES="[('ff', 'app', 'org.gnome.Nautilus.desktop')]" sets the aliases (a GSettings value).
+# CAPTURE_THUMBNAIL=1 adds an image with its thumbnail to the stand-in index (type "zimage").
 # CAPTURE_ACCENT=<name> sets GNOME's accent colour (blue, teal, green, yellow, orange, red, pink, purple, slate).
 # CAPTURE_HOVER=1 rests the pointer on the first row (its tip, when its folder is cut short, shows).
 # CAPTURE_GNOME_APPS=1 lists only GNOME's own applications (see below).
@@ -60,6 +61,12 @@ mkdir -p "$(dirname "$OUTPUT")" "$WORK/config/glib-2.0/settings" "$WORK/data/gno
 printf '[D-BUS Service]\nName=org.freedesktop.LocalSearch3\nExec=/usr/bin/false\n' >"$WORK/services/dbus-1/services/org.freedesktop.LocalSearch3.service"
 glib-compile-schemas "$ROOT/src/schemas"
 ln -s "$ROOT/src" "$WORK/data/gnome-shell/extensions/$UUID"
+# CAPTURE_THUMBNAIL=1: the index also holds an image ("zimage-red.png"), with the thumbnail GNOME would have made.
+if [ "${CAPTURE_THUMBNAIL:-0}" = 1 ]; then
+    mkdir -p "$WORK/docs" "$WORK/cache"
+    gjs -m "$ROOT/tests/shell/make-thumbnail.js" "$WORK/docs/zimage-red.png" "$WORK/cache" >/dev/null || { echo "FAIL: the test thumbnail was not made"; exit 1; }
+    export INDEX_IMAGE_FILE="$WORK/docs/zimage-red.png"
+fi
 # CAPTURE_GNOME_APPS=1: only GNOME's own applications and Settings panels are listed, so a public
 # screenshot does not show what this machine has installed. An application of the same name in the
 # test's private folder that says Hidden=true hides the one of the system.
@@ -77,7 +84,7 @@ if [ "${CAPTURE_GNOME_APPS:-0}" = 1 ]; then
     done
 fi
 
-XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LOUPIOTE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] || [ "${CAPTURE_SCREEN:-0}" = 1 ] || [ -n "${CAPTURE_FRAMES:-}" ] || [ -n "${CAPTURE_TIMES:-}" ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" INDEX_REAL_FILE="${INDEX_REAL_FILE:-}" CAPTURE_CHORD_WAIT="${CAPTURE_CHORD_WAIT:-1}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
+XDG_DATA_HOME="$WORK/data" XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" XDG_DATA_DIRS="$WORK/services:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" CAPTURE_INDEX="${CAPTURE_INDEX:-0}" CAPTURE_DOWN="${CAPTURE_DOWN:-}" CAPTURE_UP="${CAPTURE_UP:-}" CAPTURE_CHORD="${CAPTURE_CHORD:-}" CAPTURE_CROP="${CAPTURE_CROP:-0}" CAPTURE_PLAIN="${CAPTURE_PLAIN:-0}" LOUPIOTE_TEST_LANG="${CAPTURE_LANG:-}" SHELL_EXTRA_ARGS="$([ "${CAPTURE_CROP:-0}" = 1 ] || [ "${CAPTURE_SCREEN:-0}" = 1 ] || [ -n "${CAPTURE_FRAMES:-}" ] || [ -n "${CAPTURE_TIMES:-}" ] && echo --unsafe-mode || true)" INDEX_EXTRA="${INDEX_EXTRA:-0}" INDEX_DEMO="${INDEX_DEMO:-}" INDEX_REAL_FILE="${INDEX_REAL_FILE:-}" INDEX_IMAGE_FILE="${INDEX_IMAGE_FILE:-}" CAPTURE_CHORD_WAIT="${CAPTURE_CHORD_WAIT:-1}" CAPTURE_MAX="${CAPTURE_MAX:-}" GSETTINGS_BACKEND=keyfile \
     GSETTINGS_SCHEMA_DIR="$ROOT/src/schemas" G_MESSAGES_DEBUG=all XDG_SESSION_TYPE=wayland \
     dbus-run-session -- sh "$ROOT/tests/shell/capture-inner.sh" "$OUTPUT" "$SCHEME" "$WORK/shell.log" "${3:-open}" "${4:-}" \
     >"$WORK/out.txt" 2>&1 || true

@@ -314,3 +314,15 @@ test('a row found in a content shows its passage; the others their folder', () =
     const [file] = rowsToResults([rows[1]], {home: '/h'});
     assertEquals([file.matchFields, file.frecencyKey], [undefined, 'files:file:///h/b.odt']);
 });
+
+test('an image or a PDF that is a local file may show its thumbnail; nothing else does', () => {
+    const urls = names => rowsToResults(names.map(name => row(name, 5)), {home: HOME}).map(result => result.thumbnailUrl);
+    assertEquals(urls(['a.png', 'b.JPG', 'c.pdf', 'd.webp']), [
+        'file:///home/me/Documents/a.png', 'file:///home/me/Documents/b.JPG', 'file:///home/me/Documents/c.pdf', 'file:///home/me/Documents/d.webp',
+    ]);
+    assertEquals(urls(['a.odt', 'b.txt', 'png', 'c.pdf.bak']), [undefined, undefined, undefined, undefined]);
+    const [folder] = rowsToResults([{...row('photos.png', 5), folder: true}], {home: HOME, source: 'folders'});
+    assert(!('thumbnailUrl' in folder), 'a folder is not an image, whatever its name');
+    const [remote] = rowsToResults([{url: 'smb://server/share/a.png', name: 'a.png', rank: 5}], {home: HOME});
+    assert(!('thumbnailUrl' in remote), 'nothing is asked of a file that is not local');
+});

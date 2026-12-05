@@ -72,6 +72,10 @@ for (let i = 1; i <= Number(GLib.getenv('INDEX_EXTRA') ?? 0); i++)
 const realFile = GLib.getenv('INDEX_REAL_FILE');
 if (realFile)
     FILES.push([GLib.path_get_dirname(realFile), GLib.path_get_basename(realFile)]);
+// INDEX_IMAGE_FILE=<path> adds an image that really exists (for the thumbnails).
+const imageFile = GLib.getenv('INDEX_IMAGE_FILE');
+if (imageFile)
+    FILES.push([GLib.path_get_dirname(imageFile), GLib.path_get_basename(imageFile)]);
 
 const database = Tracker.SparqlConnection.new(
     Tracker.SparqlConnectionFlags.NONE, null, Tracker.sparql_get_ontology_nepomuk(), null);

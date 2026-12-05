@@ -12,12 +12,15 @@ import {splitSubtitle} from '../core/file-info.js';
 import {needsHeightEase} from '../core/layout.js';
 import {splitByRanges} from '../core/text.js';
 import * as compat from '../shell/compat.js';
+import {readThumbnail} from '../providers/thumbnails.js';
 import {describeList, describeResult, setSelected} from './a11y.js';
 
 const HEIGHT_MS = 120;
 // The pointer stays still this long on a row with a shortened folder before its whole path is shown.
 const TIP_DELAY_MS = 1000;
 const FALLBACK_ICON = 'application-x-executable-symbolic';
+// How many thumbnails (or their absence) are remembered: the rows are rebuilt on every update.
+const THUMBNAILS_KEPT = 100;
 
 /**
  * The list of results: a "top hit" heading, then one section per provider.
@@ -35,14 +38,21 @@ export class ResultsView {
     // The result of each row, by key (what a click on a row is about).
     #itemsByKey = new Map();
     #rows = new Map();
+    #getThumbnails;
+    // Thumbnails read already, by address: an icon, or null when there is none.
+    #thumbnails = new Map();
+    #reading = new Map();
+    #lifetime = new Gio.Cancellable();
 
     /**
      * @param {object} options
      * @param {(tip: {text: string, point: {x: number, y: number}} | null) => void} [options.onTip] -
      *   shows the whole path of a row next to the pointer, or hides it (null)
+     * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
      */
-    constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}}) {
+    constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}, getThumbnails = () => false}) {
         this.#gettext = gettext;
+        this.#getThumbnails = getThumbnails;
         this.#onTip = onTip;
         this.#onClick = onClick;
         this.#onContextMenu = onContextMenu;
@@ -176,6 +186,51 @@ export class ResultsView {
         this.#rows.clear();
         this.#itemsByKey.clear();
         this.#box.destroy_all_children();
+    }
+
+    // The thumbnail of an image or a PDF in place of its icon, once read; the icon stays when there is none.
+    // Read after the row is shown, never before: the list does not wait for it.
+    #showThumbnail(icon, url) {
+        const known = this.#thumbnails.get(url);
+        if (known !== undefined) {
+            if (known)
+                icon.gicon = known;
+            return;
+        }
+        const waiting = {icon, gone: false};
+        icon.connect('destroy', () => {
+            waiting.gone = true;
+        });
+        // Rebuilt while it is being read: the new row waits for the same answer.
+        const others = this.#reading.get(url);
+        if (others) {
+            others.push(waiting);
+            return;
+        }
+        const waits = [waiting];
+        this.#reading.set(url, waits);
+        readThumbnail(url, this.#lifetime).then(thumbnail => {
+            if (this.#reading.get(url) !== waits)
+                return;
+            this.#reading.delete(url);
+            if (this.#thumbnails.size >= THUMBNAILS_KEPT)
+                this.#thumbnails.delete(this.#thumbnails.keys().next().value);
+            this.#thumbnails.set(url, thumbnail);
+            if (!thumbnail)
+                return;
+            for (const wait of waits) {
+                if (!wait.gone)
+                    wait.icon.gicon = thumbnail;
+            }
+        });
+    }
+
+    /** The window closes: what is being read is no longer wanted, and what was read may be out of date by the next opening. */
+    forgetThumbnails() {
+        this.#lifetime.cancel();
+        this.#lifetime = new Gio.Cancellable();
+        this.#reading.clear();
+        this.#thumbnails.clear();
     }
 
     /** Cancels the wait for a tip and hides the one shown. */
@@ -351,12 +406,15 @@ export class ResultsView {
         }
 
         const content = new St.BoxLayout({style_class: 'loupiote-row-content', x_expand: true});
-        content.add_child(new St.Icon({
+        const icon = new St.Icon({
             style_class: 'loupiote-row-icon',
             ...(result.icon instanceof Gio.Icon
                 ? {gicon: result.icon}
                 : {icon_name: typeof result.icon === 'string' ? result.icon : FALLBACK_ICON}),
-        }));
+        });
+        content.add_child(icon);
+        if (typeof result.thumbnailUrl === 'string' && this.#getThumbnails())
+            this.#showThumbnail(icon, result.thumbnailUrl);
         content.add_child(text);
         if (sideColumn)
             content.add_child(sideColumn);

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:08+0100\n"
+"POT-Creation-Date: 2026-12-05 13:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1407,6 +1407,14 @@ msgstr ""
 
 #: src/prefs.js
 msgid "Size"
+msgstr ""
+
+#: src/prefs.js
+msgid "Thumbnails"
+msgstr ""
+
+#: src/prefs.js
+msgid "Of images and PDF files, once GNOME has made them"
 msgstr ""
 
 #: src/prefs.js

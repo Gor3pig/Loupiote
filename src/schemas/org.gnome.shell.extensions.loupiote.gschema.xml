@@ -39,6 +39,12 @@
       <description>The size after the folder of a file result.</description>
     </key>
 
+    <key name="show-thumbnails" type="b">
+      <default>true</default>
+      <summary>Show the thumbnails of images and PDF files</summary>
+      <description>In place of the icon of an image or a PDF file, when GNOME has already made its thumbnail. Loupiote makes none and never reads the file.</description>
+    </key>
+
     <key name="providers-enabled" type="as">
       <default>["apps", "files", "content", "folders", "calc", "system", "emoji"]</default>
       <summary>Enabled result providers</summary>

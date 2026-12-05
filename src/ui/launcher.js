@@ -75,6 +75,7 @@ export class Launcher {
     #getMenuTransparent;
     #getPathTip;
     #getFilesOn;
+    #getThumbnails;
     #getIndexStatus;
     // The opacity and blur of this opening, for the menu of actions too.
     // blur: the radius of the blur behind, in pixels of the screen, 0 for none.
@@ -154,6 +155,7 @@ export class Launcher {
      * @param {() => string} [options.getBlurStrength] - how strongly: 'light', 'medium' or 'strong'
      * @param {() => boolean} [options.getPathTip] - whether the whole path of a shortened folder shows in a tip
      * @param {() => Promise<{state: string, percent: number | null}>} [options.getIndexStatus] - the state of the file index, asked after the results are in
+     * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
      * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
      * @param {() => boolean} [options.getMenuTransparent] - whether the menu of actions is as see-through
      */
@@ -161,7 +163,7 @@ export class Launcher {
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getIndexStatus = () => Promise.resolve(null)}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getIndexStatus = () => Promise.resolve(null)}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -178,6 +180,7 @@ export class Launcher {
         this.#getMenuTransparent = getMenuTransparent;
         this.#getPathTip = getPathTip;
         this.#getFilesOn = getFilesOn;
+        this.#getThumbnails = getThumbnails;
         this.#getIndexStatus = getIndexStatus;
         this.#getQueries = getQueries;
         this.#getCategories = getCategories;
@@ -318,6 +321,7 @@ export class Launcher {
         this.#resetMenu();
         this.#hold.release();
         this.#view.clear();
+        this.#view.forgetThumbnails();
         this.#view.resetHeight();
         this.#log.debug('closed');
 
@@ -395,6 +399,7 @@ export class Launcher {
         this.#noteToken++;
         this.#indexNote = null;
         this.#entry = null;
+        this.#view?.forgetThumbnails();
         this.#view = null;
         this.#items = [];
     }
@@ -1061,6 +1066,7 @@ export class Launcher {
 
         const view = new ResultsView({
             gettext: this.#gettext,
+            getThumbnails: () => this.#log.guard('reading the thumbnails setting', () => this.#getThumbnails(), false) === true,
             onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
             onTip: tip => this.#log.guard('showing the path of a row', () => (tip && this.#getPathTip() ? this.#tip.show(tip.text, tip.point) : this.#tip.hide())),

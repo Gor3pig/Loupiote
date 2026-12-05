@@ -8,6 +8,7 @@
 import {fileInfoParts} from '../core/file-info.js';
 import {MAX_WORDS, MIN_WORD_LENGTH, readFileSyntax} from '../core/file-syntax.js';
 import {fold} from '../core/text.js';
+import {fileIsOfType} from '../core/type-filter.js';
 
 /**
  * Turns what the user typed into a full-text query: every word becomes a
@@ -253,9 +254,16 @@ export function rowsToResults(rows, {home, excludedFolders = [], excludedTypes =
             data: {url: row.url, parentUrl: parentUrl(row.url), folder},
             // A local file can be shown in GNOME's previewer; a folder is opened instead.
             previewable: !folder && isLocalFileUri(row.url),
+            // An image or a PDF: the window may show its thumbnail, once GNOME made one (see thumbnails.js).
+            ...!folder && hasThumbnail(row) ? {thumbnailUrl: row.url} : {},
         });
     }
     return results;
+}
+
+// Images and PDF files, local ones: the files whose thumbnail tells more than their icon.
+function hasThumbnail(row) {
+    return isLocalFileUri(row.url) && (fileIsOfType('images', {name: row.name}) || fileIsOfType('pdf', {name: row.name}));
 }
 
 // The theme's icon for a folder, as Files shows it.

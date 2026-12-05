@@ -656,8 +656,9 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             title: _('File Details'),
             description: _('Shown on the right of a file or folder result'),
         });
-        for (const [key, title] of [['show-file-date', _('Date')], ['show-file-size', _('Size')]]) {
-            const row = new Adw.SwitchRow({title});
+        for (const [key, title, subtitle] of [['show-file-date', _('Date')], ['show-file-size', _('Size')],
+            ['show-thumbnails', _('Thumbnails'), _('Of images and PDF files, once GNOME has made them')]]) {
+            const row = new Adw.SwitchRow({title, ...subtitle ? {subtitle} : {}});
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
             details.add(row);
         }

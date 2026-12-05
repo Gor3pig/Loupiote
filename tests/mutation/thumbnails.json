@@ -1,0 +1,46 @@
+{
+ "description": "Mutants for the thumbnails of images and PDF files: each one breaks the code on purpose and the tests must fail.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/providers/files-query.js",
+   "label": "every file has a thumbnail",
+   "old": "return isLocalFileUri(row.url) && (fileIsOfType('images', {name: row.name}) || fileIsOfType('pdf', {name: row.name}));",
+   "new": "return isLocalFileUri(row.url);"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "images only",
+   "old": "|| fileIsOfType('pdf', {name: row.name})",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "PDF only",
+   "old": "fileIsOfType('images', {name: row.name}) ||",
+   "new": ""
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "remote files too",
+   "old": "return isLocalFileUri(row.url) && (",
+   "new": "return ("
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "folders too",
+   "old": "...!folder && hasThumbnail(row) ?",
+   "new": "...hasThumbnail(row) ?"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "no address given",
+   "old": "{thumbnailUrl: row.url}",
+   "new": "{thumbnailUrl: row.name}"
+  }
+ ]
+}

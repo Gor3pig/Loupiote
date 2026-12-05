@@ -47,6 +47,10 @@ DESKTOP
 mkdir -p "$WORK/docs"
 printf 'a test file\n' >"$WORK/docs/rapport-test.txt"
 export INDEX_REAL_FILE="$WORK/docs/rapport-test.txt"
+# An image that really exists, with the thumbnail GNOME would have made for it (see make-thumbnail.js).
+mkdir -p "$WORK/cache"
+THUMBNAIL=$(gjs -m "$ROOT/tests/shell/make-thumbnail.js" "$WORK/docs/zimage-red.png" "$WORK/cache") || { echo "FAIL: the test thumbnail was not made"; exit 1; }
+export INDEX_IMAGE_FILE="$WORK/docs/zimage-red.png" THUMBNAIL
 # The file manager is a stand-in too, started by the bus when asked: it notes what it is asked to
 # show (in FILEMANAGER_RECORD) and opens nothing; the real one is never started.
 export FILEMANAGER_RECORD="$WORK/shown.txt"

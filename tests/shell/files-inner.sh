@@ -1846,6 +1846,66 @@ WORST=$(sort -n "$LOG.q" | tail -n 1)
 echo "keystroke to complete results, files included, 50 ms debounce included (this VM): worst ${WORST} ms, budget ${FILES_BUDGET_MS} ms"
 awk -v w="$WORST" -v b="$FILES_BUDGET_MS" 'BEGIN { exit !(w + 0 <= b + 0) }' || fail "results took longer than ${FILES_BUDGET_MS} ms"
 
+# ---- Thumbnails of images and PDF files, once GNOME made them ----
+if part thumbs; then
+    fresh_start
+    icon_files() { # the file behind the icon of each row shown ("-" when the icon is a theme icon), in order
+        shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'loupiote-row-icon') out.push(a.gicon && a.gicon.file ? a.gicon.file.get_path() : '-'); a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
+    }
+    wait_icons() { # wait_icons <expected>: polls for a few seconds
+        i=0
+        while [ "$(icon_files)" != "$1" ] && [ "$i" -lt 40 ]; do sleep 0.1; i=$((i + 1)); done
+        [ "$(icon_files)" = "$1" ]
+    }
+    typed zimage
+    wait_icons "$THUMBNAIL" || fail "thumbs: the thumbnail GNOME made is not the icon of the image ('$(icon_files)')"
+    echo "ok: an image shows the thumbnail GNOME made"
+    clear_entry 6
+    typed quokka
+    sleep 1
+    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: an image with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
+    echo "ok: an image without a thumbnail keeps its icon"
+    clear_entry 6
+    typed facture
+    sleep 1
+    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: a PDF with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
+    clear_entry 7
+    gsettings set org.gnome.shell.extensions.loupiote show-thumbnails false || fail "thumbs: could not turn the thumbnails off"
+    sleep 0.5
+    typed zimage
+    wait_icons '-' || fail "thumbs: the thumbnail shows although it is turned off ('$(icon_files)')"
+    echo "ok: turned off, the icon stays"
+    clear_entry 6
+    gsettings reset org.gnome.shell.extensions.loupiote show-thumbnails
+    sleep 0.5
+    typed zimage
+    wait_icons "$THUMBNAIL" || fail "thumbs: the thumbnail does not come back once turned on ('$(icon_files)')"
+    echo "ok: turned on again, it comes back"
+    clear_entry 6
+    # What the thumbnails cost to show the list: "show results" of searches whose rows are images, on and off.
+    show_times() { # show_times <on|off>: writes the time to show the results of 12 searches (ms), sorted, in "$LOG.<on|off>" (not on the output: fail must stay readable)
+        gsettings set org.gnome.shell.extensions.loupiote show-thumbnails "$([ "$1" = on ] && echo true || echo false)"
+        sleep 0.5
+        before=$(grep -c 'perf show results:' "$LOG")
+        round=0
+        while [ "$round" -lt 12 ]; do
+            typed zimage
+            sleep 0.5
+            clear_entry 6
+            sleep 0.3
+            round=$((round + 1))
+        done
+        grep 'perf show results:' "$LOG" | tail -n +$((before + 1)) | sed -n 's/.*results: \([0-9.]*\) ms.*/\1/p' | sort -n >"$LOG.$1"
+    }
+    show_times off
+    show_times on
+    MED_OFF=$(awk '{ v[NR] = $1 } END { printf "%s", v[int((NR + 1) / 2)] }' "$LOG.off")
+    MED_ON=$(awk '{ v[NR] = $1 } END { printf "%s", v[int((NR + 1) / 2)] }' "$LOG.on")
+    echo "ok: time to show the rows (this VM), median: thumbnails off ${MED_OFF} ms, on ${MED_ON} ms"
+    awk -v a="$MED_ON" -v b="$MED_OFF" 'BEGIN { exit !(a + 0 <= b + 2) }' || fail "thumbs: showing the rows is slower with the thumbnails (${MED_ON} ms against ${MED_OFF} ms)"
+    gsettings reset org.gnome.shell.extensions.loupiote show-thumbnails
+fi
+
 # ---- The state of the file index, under the results ----
 if part indexstate; then
     fresh_start

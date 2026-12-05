@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:08+0100\n"
+"POT-Creation-Date: 2026-12-05 13:19+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -501,7 +501,9 @@ msgstr "Ctrl+Y"
 
 #: src/core/index-state.js
 msgid "Search of files is unavailable: turn it on in Settings › Search."
-msgstr "La recherche de fichiers est indisponible : activez-la dans Paramètres › Recherche."
+msgstr ""
+"La recherche de fichiers est indisponible : activez-la dans Paramètres › "
+"Recherche."
 
 #: src/core/index-state.js
 #, javascript-format
@@ -1442,6 +1444,14 @@ msgstr "Date"
 #: src/prefs.js
 msgid "Size"
 msgstr "Taille"
+
+#: src/prefs.js
+msgid "Thumbnails"
+msgstr "Miniatures"
+
+#: src/prefs.js
+msgid "Of images and PDF files, once GNOME has made them"
+msgstr "Des images et des fichiers PDF, une fois créées par GNOME"
 
 #: src/prefs.js
 msgid "Aliases"
