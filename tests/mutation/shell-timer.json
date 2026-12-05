@@ -34,8 +34,8 @@
   {
    "file": "src/core/registry.js",
    "label": "the timer source is not always started",
-   "old": "const ALWAYS = Object.freeze(['web', 'timer']);",
-   "new": "const ALWAYS = Object.freeze(['web']);"
+   "old": "const ALWAYS = Object.freeze(['web', 'timer', 'aliases']);",
+   "new": "const ALWAYS = Object.freeze(['web', 'aliases']);"
   },
   {
    "file": "src/extension.js",

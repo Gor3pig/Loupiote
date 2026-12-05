@@ -1898,8 +1898,9 @@ if part resume; then
     reopen
     state_is '|' || fail "resume: a search cleared with Escape came back ('$(entry_state)')"
     echo "ok: a search cleared with Escape is not brought back"
-    typed zimage
-    wait_rows 'zimage-red.png' || fail "resume: the image was not found ($(rows_shown))"
+    # (An application of the test: choosing it runs `true`, whatever else is installed.)
+    typed "facture express"
+    wait_last 'first=Facture Express query=facture express' || fail "resume: the test application was not found ($(last_results))"
     press Return
     sleep 1
     reopen_launcher

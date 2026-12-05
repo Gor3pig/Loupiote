@@ -111,7 +111,7 @@
   {
    "file": "src/stylesheet-dark.css",
    "label": "dark stylesheet loses a property",
-   "old": "    color: #f4f4f6;\n    font-size: 17px;\n",
+   "old": "    color: #f4f4f6;\n    font-size: 12.75pt;\n",
    "new": "    color: #f4f4f6;\n"
   },
   {

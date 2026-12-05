@@ -466,8 +466,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "reopening keeps the type",
-   "old": "        this.#setTypeChip(null);\n        this.#entry.set_text('');",
-   "new": "        this.#entry.set_text('');",
+   "old": "        this.#setTypeChip(null);\n        this.#noteToken++;\n        this.#indexNote.hide();\n        this.#entry.set_text('');",
+   "new": "        this.#noteToken++;\n        this.#indexNote.hide();\n        this.#entry.set_text('');",
    "command": [
     "env",
     "FILES_PARTS=types",
@@ -1180,8 +1180,8 @@
   {
    "file": "src/extension.js",
    "label": "a source switched on or off waits for the next start",
-   "old": "                controller.dispose();\n                registry.stop();\n                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
-   "new": "                controller.dispose();",
+   "old": "                controller.dispose();\n                registry.stop();\n                backend.indexStatus?.markUp();\n                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "                controller.dispose();\n                backend.indexStatus?.markUp();",
    "command": [
     "env",
     "FILES_PARTS=sources",
@@ -1466,8 +1466,8 @@
   {
    "file": "src/ui/results-view.js",
    "label": "the date and size may be cut",
-   "old": "tail.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;",
-   "new": "tail.clutter_text.ellipsize = Pango.EllipsizeMode.END;",
+   "old": "label.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;",
+   "new": "label.clutter_text.ellipsize = Pango.EllipsizeMode.END;",
    "command": [
     "env",
     "FILES_PARTS=longpath",
