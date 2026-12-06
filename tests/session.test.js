@@ -111,6 +111,24 @@ test('a provider that takes too long is given up on, with a warning', async () =
     assertEquals(updates[updates.length - 1], {titles: ['Firefox'], done: true});
 });
 
+test('a source too slow at every keystroke is warned about once, not at each search', async () => {
+    const scheduler = new FakeScheduler();
+    const stuck = fakeProvider(scheduler, {id: 'files', latency: 5000, timeoutMs: 200, results: [result('1', 'Fiche.odt')]});
+    const late = fakeProvider(scheduler, {id: 'content', latency: 5000, timeoutMs: 200, results: [result('2', 'Note.odt')]});
+    const log = recordingLog();
+    const c = new SearchController({
+        getProviders: () => [stuck, late], frecency: new Frecency(), scheduler, log, onUpdate() {},
+    });
+    for (const query of ['fi', 'fic', 'fich']) {
+        const done = c.search(query);
+        await scheduler.advance(200);
+        await done;
+    }
+    const warned = id => log.lines.filter(l => l.startsWith('warn:') && l.includes(`"${id}" gave no answer`)).length;
+    assertEquals(warned('files'), 1, log.lines.join('\n'));
+    assertEquals(warned('content'), 1, 'each source is said once');
+});
+
 test('a new keystroke cancels the previous search and ignores its late answer', async () => {
     const scheduler = new FakeScheduler();
     const apps = fakeProvider(scheduler, {id: 'apps', latency: 100, results: q => [result('1', q === 'f' ? 'Fedora' : 'Firefox')]});

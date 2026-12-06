@@ -106,6 +106,8 @@ export class SearchController {
     #typedPath = false;
     // The query asks for emoji (":coeur"): only their source answers it.
     #emojiQuery = false;
+    // The sources already said to be too slow (see #tooSlow).
+    #slow = new Set();
 
     /**
      * @param {object} options
@@ -396,7 +398,7 @@ export class SearchController {
             if (outcome === TIMED_OUT) {
                 own.cancel();
                 if (alive())
-                    this.#log.warn(`provider "${provider.id}" gave no answer within ${provider.timeoutMs} ms`);
+                    this.#tooSlow(provider);
                 return;
             }
             if (alive()) {
@@ -411,6 +413,18 @@ export class SearchController {
             timer?.cancel();
             parent.disconnect(link);
         }
+    }
+
+    // A source too slow to answer is said once as a warning; afterwards only in the debug log: an index
+    // still being built is slow at every keystroke, and the journal would fill with the same line.
+    #tooSlow(provider) {
+        const message = `provider "${provider.id}" gave no answer within ${provider.timeoutMs} ms`;
+        if (this.#slow.has(provider.id)) {
+            this.#log.debug(message);
+            return;
+        }
+        this.#slow.add(provider.id);
+        this.#log.warn(`${message} (said once; again only in the debug log)`);
     }
 
     #accept(provider, batch, matcher) {
