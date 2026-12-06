@@ -447,8 +447,8 @@
   {
    "file": "src/providers/files.js",
    "label": "the content is searched with the names' query",
-   "old": "            const rows = await runQuery(connection, terms, cancellable, {content: true, range});",
-   "new": "            const rows = await runQuery(connection, terms, cancellable, {range});"
+   "old": "            const rows = await runQuery(connection, wanted, cancellable, {content: true, range});",
+   "new": "            const rows = await runQuery(connection, wanted, cancellable, {range});"
   },
   {
    "file": "src/providers/files.js",

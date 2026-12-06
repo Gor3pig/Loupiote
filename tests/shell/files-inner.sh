@@ -2047,10 +2047,12 @@ if part indexstate; then
     index_note() { # the line under the results: its text, "hidden" or "none"
         shell_eval "(function find(a) { if ((a.style_class || '').includes('loupiote-index-note')) return a.visible ? a.text : 'hidden'; for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage) || 'none'" | sed 's/\xe2\x80\xaf/ /g; s/\xc2\xa0/ /g' # (French sets a no-break space before the %)
     }
+    # The percent and the colon are separated by non-breaking spaces here: read as plain ones, so the sentence is compared as it is written.
+    plain_note() { index_note | sed 's/\xc2\xa0/ /g; s/\xe2\x80\xaf/ /g'; }
     wait_note() { # wait_note <text, or hidden>: polls for a few seconds
         i=0
-        while [ "$(index_note)" != "$1" ] && [ "$i" -lt 40 ]; do sleep 0.1; i=$((i + 1)); done
-        [ "$(index_note)" = "$1" ]
+        while [ "$(plain_note)" != "$1" ] && [ "$i" -lt 40 ]; do sleep 0.1; i=$((i + 1)); done
+        [ "$(plain_note)" = "$1" ]
     }
     typed zebrure
     wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: the files were not found ($(rows_shown))"
@@ -2061,7 +2063,7 @@ if part indexstate; then
     sleep 3.2
     typed zebrure
     wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: results are held back while the indexer works ($(rows_shown))"
-    wait_note 'Indexation en cours (63 %) : des fichiers récents peuvent manquer.' || fail "indexstate: the line for a busy indexer is wrong ('$(index_note)')"
+    wait_note 'Indexation en cours (63 %) : des fichiers récents peuvent manquer.' || fail "indexstate: the line for a busy indexer is wrong ('$(index_note)')"
     echo "ok: a busy indexer is said, the results still shown"
     clear_entry 8
     wait_note hidden || fail "indexstate: the line stays with an empty field ('$(index_note)')"

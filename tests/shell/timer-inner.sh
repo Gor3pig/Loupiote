@@ -71,7 +71,7 @@ turn_on() {
 # 1. Enter on "timer 4 s tea" starts a timer, written to a private file.
 open_launcher
 ask "timer 4 s tea"
-grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | grep -q 'results: 1 first=Démarrer : tea, 4 s' || fail "start: the row is not 'Démarrer : tea, 4 s' ($(grep -F '[Loupiote] results:' "$LOG" | tail -n 1))"
+grep -F '[Loupiote] results:' "$LOG" | tail -n 1 | grep -q 'results: 1 first=Démarrer : tea, 4 s' || fail "start: the row is not 'Démarrer : tea, 4 s' ($(grep -F '[Loupiote] results:' "$LOG" | tail -n 1))"
 CLOSED=$(count closed)
 press Return
 wait_count 'closed' $((CLOSED + 1)) || fail "start: the launcher did not close after Enter"
