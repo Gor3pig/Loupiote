@@ -16,6 +16,9 @@ export function sessionDecimalMark() {
     }
 }
 
+// What groups the digits of a number (space, no-break spaces): not part of its value.
+const UNGROUP = /[\s\u00a0\u202f]/gu;
+
 const ICONS = Object.freeze({
     calc: 'accessories-calculator-symbolic',
     convert: 'accessories-calculator-symbolic',
@@ -124,9 +127,14 @@ export class CalcProvider extends Provider {
         // calculator already reads, which keeps its answer and its place.
         const sentence = this.#sentence(query, evaluateSentence);
         const rows = outcome ? [this.#row(outcome, 0)] : [];
-        if (sentence && outcome?.result === sentence.result)
+        // The same answer said twice ("1024" and "1 024" for 2^10, or a power with decimals shown at two
+        // precisions): one row, with the calculator's number, grouped when it is the same number.
+        const sameNumber = sentence && outcome && sentence.result.replace(UNGROUP, '') === outcome.result.replace(UNGROUP, '');
+        if (sentence && outcome && (sameNumber || (outcome.kind === 'calc' && sentence.calc === 'puissance'))) {
             Object.assign(rows[0].data, {answer: sentence.answer, also: sentence.also ?? []});
-        else if (sentence)
+            if (sameNumber)
+                rows[0].title = sentence.result;
+        } else if (sentence)
             rows.push(this.#row(sentence, rows.length), ...(sentence.rows ?? []).map((row, i) => this.#row({...sentence, ...row, full: row.result, answer: null}, rows.length + 1 + i)));
         else if (outcome?.kind === 'calc') {
             // "25/12" is a division, and a date when there is one: the day it is, second.

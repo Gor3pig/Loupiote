@@ -172,3 +172,14 @@ test('a network gives its rows, in order, each copied on its own', async () => {
     assertEquals(copied, ['255.255.255.0']);
     assertEquals(results[1].activationConfirmation, 'Result copied');
 });
+
+test('a power gives one row: the number grouped to read, copied as it is', async () => {
+    const t = await setup();
+    const rows = await t.search('2^10');
+    assertEquals(rows.map(row => row.title), ['1\u202f024']);
+    assertEquals(rows[0].data.copy, '1024');
+    assertEquals(rows[0].data.answer.calc, 'puissance', 'what the sentence says is kept');
+    // A number that is not grouped by the sentence stays as it is, and a power with decimals too.
+    assertEquals((await t.search('2^3')).map(row => row.title), ['8']);
+    assertEquals((await t.search('2^0.5')).length, 1, 'a power with decimals is not told twice either');
+});

@@ -182,3 +182,27 @@ test('keyword: a keyword that is the title itself is not given as the reason', (
     const same = {id: 'a', title: 'Terminal', matchFields: [{text: 'Terminal', weight: 0.5, kind: 'keyword'}]};
     assertEquals(scoreResult(same, createMatcher('term'), null, 0).via, null);
 });
+
+test('keyword: only the start of a word of the keyword finds a result, never letters here and there', () => {
+    const settings = {id: 's', title: 'Settings', matchFields: [
+        {text: 'Settings', weight: 1}, {text: 'time zone', weight: 0.7, kind: 'keyword'}, {text: 'Firmware', weight: 0.7, kind: 'keyword'},
+    ]};
+    assertEquals(scoreResult(settings, createMatcher('fire'), null, 0), null, 'f-i-r-e spread over "time zone" is no match');
+    assertEquals(scoreResult(settings, createMatcher('ime'), null, 0), null, 'the middle of a word is not its start');
+    assertEquals(scoreResult(settings, createMatcher('tz'), null, 0), null, 'the initials of a keyword are not its start either');
+    assertEquals(scoreResult(settings, createMatcher('zon'), null, 0).via, 'time zone', 'the start of a word of the keyword');
+    assertEquals(scoreResult(settings, createMatcher('time z'), null, 0).via, 'time zone');
+    // The same letters spread over a field that is not a keyword still find, as before.
+    const named = {id: 'n', title: 'x', matchFields: [{text: 'time zone', weight: 1}]};
+    assert(scoreResult(named, createMatcher('tz'), null, 0) !== null, 'a field that is not a keyword keeps its tolerance');
+    assert(scoreResult({id: 'n', title: 'Firefox', matchFields: ['Firefox']}, createMatcher('ffx'), null, 0) !== null, 'a title keeps its tolerance');
+});
+
+test('keyword: a keyword that only repeats the name is not shown, and the others are in lower case', () => {
+    const wifi = {id: 'w', title: 'Wi-Fi', subtitle: 'Settings'};
+    assertEquals(withKeyword(wifi, 'Wifi', text => text), wifi);
+    assertEquals(withKeyword(wifi, 'WI FI', text => text), wifi);
+    assertEquals(withKeyword({id: 'e', title: 'Éditeur'}, 'editeur', text => text).subtitle, undefined);
+    assertEquals(withKeyword(wifi, 'Wifi router', text => text).subtitle, 'Keyword: wifi router · Settings', 'longer than the name: shown');
+    assertEquals(withKeyword(wifi, 'Wireless Network', text => text).subtitle, 'Keyword: wireless network · Settings');
+});

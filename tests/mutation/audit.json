@@ -5,7 +5,7 @@
   "-m",
   "tests/run.js",
   "--only",
-  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js"
+  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js"
  ],
  "mutants": [
   {
@@ -113,14 +113,14 @@
   {
    "file": "src/core/scoring.js",
    "label": "keyword not made safe",
-   "old": "const word = sanitizeLabel(keyword);",
-   "new": "const word = typeof keyword === 'string' ? keyword : '';"
+   "old": "const word = sanitizeLabel(keyword).toLowerCase();",
+   "new": "const word = typeof keyword === 'string' ? keyword.toLowerCase() : '';"
   },
   {
    "file": "src/core/scoring.js",
    "label": "empty keyword shown",
-   "old": "    if (word === '')\n        return result;\n    const found",
-   "new": "    const found"
+   "old": "if (word === '' || bare(word) === bare(result.title ?? ''))",
+   "new": "if (bare(word) === bare(result.title ?? ''))"
   },
   {
    "file": "src/core/scoring.js",
@@ -163,6 +163,72 @@
    "label": "panel keyword not marked",
    "old": "weight: 0.7, kind: 'keyword'",
    "new": "weight: 0.7"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword scattered letters accepted",
+   "old": "if (field.kind === 'keyword' && found.score < TIER.WORD_PREFIX)",
+   "new": "if (field.kind === 'keyword' && found.score < 0)"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword initials accepted",
+   "old": "found.score < TIER.WORD_PREFIX)",
+   "new": "found.score < TIER.INITIALS)"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "every field held to word start",
+   "old": "if (field.kind === 'keyword' && found.score",
+   "new": "if (found.score"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "redundant keyword shown",
+   "old": "if (word === '' || bare(word) === bare(result.title ?? ''))",
+   "new": "if (word === '')"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword hidden when it contains the name",
+   "old": "bare(word) === bare(result.title ?? '')",
+   "new": "bare(word).includes(bare(result.title ?? ''))"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword not in lower case",
+   "old": "sanitizeLabel(keyword).toLowerCase()",
+   "new": "sanitizeLabel(keyword)"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "bare keeps punctuation",
+   "old": "replace(/[^\\p{L}\\p{N}]/gu, '')",
+   "new": "replace(/[^\\p{L}\\p{N}\\p{P}]/gu, '')"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "bare keeps accents",
+   "old": "const bare = text => fold(text)",
+   "new": "const bare = text => text.toLowerCase()"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "power told twice",
+   "old": "(outcome.kind === 'calc' && sentence.calc === 'puissance')",
+   "new": "false"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "grouped title not used",
+   "old": "            if (sameNumber)\n                rows[0].title = sentence.result;",
+   "new": "            void 0;"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "group not ignored in comparison",
+   "old": "sentence.result.replace(UNGROUP, '') === outcome.result.replace(UNGROUP, '')",
+   "new": "sentence.result === outcome.result"
   }
  ]
 }

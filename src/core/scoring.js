@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+import {TIER} from './matching.js';
 import {fold, sanitizeLabel} from './text.js';
 
 export const SCORING = {
@@ -64,6 +65,10 @@ export function scoreResult(result, matcher, frecency, now, learnedKey = null) {
         const found = matcher.matchFolded(field.folded ?? fold(field.text));
         if (!found)
             return;
+        // A keyword counts when what was typed starts one of its words: letters found here and there in
+        // it ("fire" in "time zone") would show a keyword that has nothing to do with the search.
+        if (field.kind === 'keyword' && found.score < TIER.WORD_PREFIX)
+            return;
         const score = found.score * field.weight;
         if (!best || score > best.score)
             best = {score, ranges: found.ranges, text: field.text, kind: field.kind};
@@ -106,6 +111,9 @@ export function scoreForEmptyQuery(result, frecency, now) {
     return {text: 0, bonus: f, final: f, ranges: [], via: null};
 }
 
+// A text without case, accents, spaces or punctuation: "Wi-Fi" and "wifi" are the same.
+const bare = text => fold(text).replace(/[^\p{L}\p{N}]/gu, '');
+
 /**
  * The result as it is shown when it was found by one of its keywords: the keyword leads its subtitle
  * ("Keyword: world clock · Clocks"), so that it is clear why it is there. The keyword comes from a
@@ -116,8 +124,8 @@ export function scoreForEmptyQuery(result, frecency, now) {
  * @param {(text: string) => string} gettext
  */
 export function withKeyword(result, keyword, gettext) {
-    const word = sanitizeLabel(keyword);
-    if (word === '')
+    const word = sanitizeLabel(keyword).toLowerCase();
+    if (word === '' || bare(word) === bare(result.title ?? ''))
         return result;
     const found = gettext('Keyword: {word}').replace('{word}', () => word);
     return {...result, subtitle: result.subtitle ? `${found} · ${result.subtitle}` : found};
