@@ -16,12 +16,6 @@
    "new": ": [];"
   },
   {
-   "file": "src/core/session.js",
-   "label": "a folder of the root is not a path",
-   "old": "this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders()",
-   "new": "false && this.#getProviders()"
-  },
-  {
    "file": "src/providers/timer.js",
    "label": "the timer word alone shows no line",
    "old": "if (running.length === 0) {",

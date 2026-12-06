@@ -906,10 +906,15 @@ test('a path typed goes to the paths alone; without them, to every source as usu
     const s = setup([apps, paths]);
     await s.controller.search('~/Doc');
     assertEquals([apps.searches, paths.searches], [[], ['~/Doc']]);
+    // A folder of the root typed without its bar goes to the paths alone too; the start of a type does not.
+    await s.controller.search('/usr');
+    assertEquals([apps.searches, paths.searches], [[], ['~/Doc', '/usr']]);
+    await s.controller.search('/pd');
+    assertEquals([apps.searches, paths.searches], [[], ['~/Doc', '/usr']], 'the start of a type is no path');
     await s.controller.search('docu');
-    assertEquals([apps.searches, paths.searches], [['docu'], ['~/Doc', 'docu']]);
+    assertEquals([apps.searches, paths.searches], [['docu'], ['~/Doc', '/usr', 'docu']]);
     await s.controller.search('/pdf facture');
-    assertEquals(paths.searches.length, 2, 'a type of file is not a path');
+    assertEquals(paths.searches.length, 3, 'a type of file is not a path');
     const alone = fakeProvider(scheduler, {id: 'apps', results: []});
     const t = setup([alone]);
     await t.controller.search('~/Doc');
