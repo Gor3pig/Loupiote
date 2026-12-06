@@ -354,7 +354,7 @@ Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la bar
 
 ### Général
 
-Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut, et son icône (dix au choix : la loupe, l’icône de Loupiote, une ampoule, des étincelles, un œil, une cible, un éclair, une boussole, une loupe inversée ou la loupe avec un plus) ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
+Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut, et son icône (neuf au choix : la loupe, l’icône de Loupiote, une ampoule, des étincelles, un œil, une cible, un éclair, une boussole ou une loupe inversée) ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
 **Sauvegarde** : *Exporter les réglages…* enregistre vos réglages dans un petit fichier, et *Importer des réglages…* les restaure depuis un fichier, par exemple sur un autre ordinateur. Votre historique et ce que Loupiote a appris ne sont jamais dans le fichier. Un import se fait en bloc ou pas du tout : un fichier qui n’est pas de Loupiote, qui vient d’une autre version ou qui contient une valeur invalide ne change rien, et une confirmation est demandée avant tout remplacement.
 

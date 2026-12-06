@@ -9,10 +9,9 @@ import {assert, assertEquals, test} from './harness.js';
 const root = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent();
 
 test('indicator icon: the choices, the magnifier of GNOME first', () => {
-    assertEquals(Object.keys(INDICATOR_ICONS), ['search', 'loupiote', 'bulb', 'sparks', 'eye', 'target', 'bolt', 'compass', 'flipped', 'zoom']);
+    assertEquals(Object.keys(INDICATOR_ICONS), ['search', 'loupiote', 'bulb', 'sparks', 'eye', 'target', 'bolt', 'compass', 'flipped']);
     assertEquals(DEFAULT_INDICATOR_ICON, 'search');
     assertEquals(INDICATOR_ICONS.search.name, 'system-search-symbolic');
-    assertEquals(INDICATOR_ICONS.zoom.name, 'zoom-in-symbolic');
     // The one of Loupiote is the symbolic one, which takes the colour of the bar.
     assertEquals(INDICATOR_ICONS.loupiote.file, 'loupiote-symbolic.svg');
     // The others are files of the extension too, named after their choice.
@@ -23,7 +22,7 @@ test('indicator icon: the choices, the magnifier of GNOME first', () => {
 test('indicator icon: an unknown or odd value is the usual magnifier', () => {
     for (const value of Object.keys(INDICATOR_ICONS))
         assertEquals(indicatorIconId(value), value);
-    for (const value of ['', 'Search', 'toString', '__proto__', 'constructor', null, undefined, 3, {}, ['zoom']])
+    for (const value of ['', 'Search', 'toString', '__proto__', 'constructor', null, undefined, 3, {}, ['bulb'], 'zoom'])
         assertEquals(indicatorIconId(value), 'search', String(value));
 });
 

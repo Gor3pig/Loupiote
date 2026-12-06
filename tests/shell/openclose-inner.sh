@@ -400,9 +400,10 @@ if [ "$ENABLE" = 1 ]; then
         shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-top-bar-button')) { const i = a.get_children().find(c => c.icon_name !== undefined); return i.gicon && i.gicon.get_file ? 'file:' + i.gicon.get_file().get_basename() + ':' + i.gicon.get_file().query_exists(null) : i.icon_name; } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
     }
     [ "$(top_bar_icon)" = system-search-symbolic ] || fail "top bar icon: the usual magnifier is not the default (got '$(top_bar_icon)')"
-    gsettings set org.gnome.shell.extensions.loupiote indicator-icon zoom
+    # A choice that no longer exists (the 1.8 preview had one) is the usual magnifier.
+    gsettings set org.gnome.shell.extensions.loupiote indicator-icon search
     sleep 0.4
-    [ "$(top_bar_icon)" = zoom-in-symbolic ] || fail "top bar icon: 'zoom' gave '$(top_bar_icon)'"
+    [ "$(top_bar_icon)" = system-search-symbolic ] || fail "top bar icon: 'search' gave '$(top_bar_icon)'"
     gsettings set org.gnome.shell.extensions.loupiote indicator-icon loupiote
     sleep 0.4
     [ "$(top_bar_icon)" = "file:loupiote-symbolic.svg:true" ] || fail "top bar icon: the icon of Loupiote gave '$(top_bar_icon)'"

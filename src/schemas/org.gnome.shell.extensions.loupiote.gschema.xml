@@ -26,11 +26,10 @@
         <choice value="bolt"/>
         <choice value="compass"/>
         <choice value="flipped"/>
-        <choice value="zoom"/>
       </choices>
       <default>'search'</default>
       <summary>Icon of the button in the top bar</summary>
-      <description>The magnifier of GNOME (search), the icon of Loupiote (loupiote), a light bulb (bulb), sparks (sparks), an eye (eye), a target (target), a lightning bolt (bolt), a compass (compass), a flipped magnifier (flipped) or the magnifier with a plus (zoom).</description>
+      <description>The magnifier of GNOME (search), the icon of Loupiote (loupiote), a light bulb (bulb), sparks (sparks), an eye (eye), a target (target), a lightning bolt (bolt), a compass (compass), or a flipped magnifier (flipped).</description>
     </key>
 
     <key name="timer-sound" type="b">

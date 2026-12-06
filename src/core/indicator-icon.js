@@ -13,7 +13,6 @@ export const INDICATOR_ICONS = Object.freeze({
     bolt: Object.freeze({file: 'top-bar-bolt-symbolic.svg'}),
     compass: Object.freeze({file: 'top-bar-compass-symbolic.svg'}),
     flipped: Object.freeze({file: 'top-bar-flipped-symbolic.svg'}),
-    zoom: Object.freeze({name: 'zoom-in-symbolic'}),
 });
 
 export const DEFAULT_INDICATOR_ICON = 'search';

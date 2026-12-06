@@ -354,7 +354,7 @@ Open them from Extensions › Loupiote, with a right click on the magnifier in t
 
 ### General
 
-The shortcut that opens Loupiote; the magnifier in the top bar, and its icon (ten to choose from: the magnifier, the icon of Loupiote, a light bulb, sparks, an eye, a target, a lightning bolt, a compass, a flipped magnifier, or the magnifier with a plus); whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
+The shortcut that opens Loupiote; the magnifier in the top bar, and its icon (nine to choose from: the magnifier, the icon of Loupiote, a light bulb, sparks, an eye, a target, a lightning bolt, a compass, or a flipped magnifier); whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
 **Backup**: *Export Settings…* saves your settings to a small file, and *Import Settings…* restores them from one, for example on another computer. Your history and what Loupiote learned are never in the file. An import is all or nothing: a file that is not a Loupiote one, comes from another version or holds an invalid value changes nothing, and you are asked before anything is replaced.
 

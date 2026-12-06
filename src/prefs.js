@@ -258,7 +258,6 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         const labels = {
             search: _('Magnifier'), loupiote: _('Loupiote'), bulb: _('Light Bulb'), sparks: _('Sparks'), eye: _('Eye'),
             target: _('Target'), bolt: _('Lightning Bolt'), compass: _('Compass'), flipped: _('Flipped Magnifier'),
-            zoom: _('Magnifier with a Plus'),
         };
         const row = new Adw.ComboRow({
             title: _('Top Bar Icon'),

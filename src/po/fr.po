@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:13+0100\n"
+"POT-Creation-Date: 2026-12-06 19:02+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1219,10 +1219,6 @@ msgid "Flipped Magnifier"
 msgstr "Loupe inversée"
 
 #: src/prefs.js
-msgid "Magnifier with a Plus"
-msgstr "Loupe avec un plus"
-
-#: src/prefs.js
 msgid "Top Bar Icon"
 msgstr "Icône de la barre du haut"
 
@@ -2091,9 +2087,3 @@ msgstr "Rechercher"
 #: src/ui/search-field.js
 msgid "Time read in the search"
 msgstr "Date lue dans la recherche"
-
-#~ msgid "The background only: the text and the icons stay sharp"
-#~ msgstr "Le fond seulement : le texte et les icônes restent nets"
-
-#~ msgid "Shortcut"
-#~ msgstr "Raccourci"
