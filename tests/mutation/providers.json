@@ -839,6 +839,36 @@
    "label": "content counts the letters of the syntax",
    "old": "(matchTextOf(readFileSyntax(query)).match(",
    "new": "(query.match("
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a source stopping says the index is down",
+   "old": "                if (this.#destroyed)\n                    return null;\n                this.#failedAt",
+   "new": "                this.#failedAt"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a missing index never tried again",
+   "old": "Math.abs(this.#now() - this.#failedAt) >= RETRY_MS",
+   "new": "false"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a missing index tried at every keystroke",
+   "old": "Math.abs(this.#now() - this.#failedAt) >= RETRY_MS",
+   "new": "true"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "a missing index warned at every attempt",
+   "old": "if (this.#kind === 'files' && !this.#toldUnavailable) {",
+   "new": "if (this.#kind === 'files') {"
+  },
+  {
+   "file": "src/shell/persistence.js",
+   "label": "writes of a file not kept in order",
+   "old": "this.#writes = this.#writes.then(() => this.#write(bytes)).catch(",
+   "new": "this.#writes = this.#write(bytes).catch("
   }
  ]
 }

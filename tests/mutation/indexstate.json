@@ -123,8 +123,8 @@
   {
    "file": "src/providers/index-status.js",
    "label": "markUp keeps the old read",
-   "old": "this.#down = false;\n        this.#entry = null;",
-   "new": "this.#down = false;"
+   "old": "this.#down = false;\n        this.#entry = null;\n    }\n\n    destroy()",
+   "new": "this.#down = false;\n    }\n\n    destroy()"
   },
   {
    "file": "src/providers/index-status.js",
@@ -179,6 +179,24 @@
    "label": "connect failure not told",
    "old": "                this.#reportIndexDown(error);\n                // Files and Folders",
    "new": "                // Files and Folders"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "answered leaves the index down",
+   "old": "        this.#down = false;\n        this.#entry = null;\n    }\n\n    /** The sources",
+   "new": "        this.#entry = null;\n    }\n\n    /** The sources"
+  },
+  {
+   "file": "src/providers/index-status.js",
+   "label": "answered forgets a fresh read",
+   "old": "        if (!this.#down)\n            return;\n        this.#down = false;",
+   "new": "        this.#down = false;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "an answer of the index is not said",
+   "old": "            const names = await this.#namesFor(key, terms, range, connection, cancellable);\n            this.#indexAnswered();",
+   "new": "            const names = await this.#namesFor(key, terms, range, connection, cancellable);"
   }
  ]
 }

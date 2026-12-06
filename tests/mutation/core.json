@@ -441,8 +441,8 @@
   {
    "file": "src/core/session.js",
    "label": "timed-out provider not cancelled",
-   "old": "                own.cancel();\n                if (alive())\n                    this.#log.warn",
-   "new": "                if (alive())\n                    this.#log.warn"
+   "old": "                own.cancel();\n                if (alive())\n                    this.#tooSlow",
+   "new": "                if (alive())\n                    this.#tooSlow"
   },
   {
    "file": "src/core/session.js",
@@ -3533,6 +3533,18 @@
    "label": "phrases not in the words",
    "old": "const wordsMatcher = hasSyntax(syntax) ? createMatcher(matchTextOf(syntax)) : null;",
    "new": "const wordsMatcher = hasSyntax(syntax) ? createMatcher(syntax.rest) : null;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a slow source warned at every search",
+   "old": "        if (this.#slow.has(provider.id)) {",
+   "new": "        if (false) {"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "one slow source silences the others",
+   "old": "        this.#slow.add(provider.id);",
+   "new": "        this.#slow.add('');"
   }
  ]
 }
