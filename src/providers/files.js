@@ -798,6 +798,10 @@ export class FilesProvider extends Provider {
                 this.#connection = connection;
                 return connection;
             }, error => {
+                // Given up by destroy() (the sources stop, or start anew): the index is not down, and
+                // saying so would come after the sources' restart marked it up again.
+                if (this.#destroyed)
+                    return null;
                 this.#reportIndexDown(error);
                 // Files and Folders read the same index: its absence is said once, by Files.
                 if (this.#kind === 'files')

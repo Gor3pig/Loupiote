@@ -411,6 +411,25 @@ test('the state of the index is told when it cannot be reached, once, and not wh
     assertEquals(told.length, 2, 'nothing is told while the index answers');
 });
 
+test('a connection given up because the source stops is not the index being down', async () => {
+    const told = [];
+    let refuse = null;
+    const t = setupProvider({
+        onIndexDown: error => told.push(error.message),
+        // Like Tracker's bus_new_async: the cancellable of the source cancels the opening.
+        openConnection: cancellable => new Promise((_resolve, reject) => {
+            refuse = () => reject(GLib.Error.new_literal(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED, 'Operation was cancelled'));
+            cancellable.connect(() => refuse());
+        }),
+    });
+    await t.ready;
+    const pending = t.search('rapport');
+    t.provider.destroy();
+    assertEquals(await pending, []);
+    assertEquals(told, [], 'the index is not said down');
+    assertEquals(t.log.lines.filter(l => l.startsWith('warn:')), [], 'and nothing is written as a warning');
+});
+
 test('a cancelled search is reported as a cancellation', async () => {
     const t = setupProvider();
     await t.ready;
