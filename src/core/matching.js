@@ -16,6 +16,9 @@ export const TIER = {
     FUZZY: 0.5,
 };
 
+/** From this many letters, a fuzzy match may run over several words ("gnometerm"). */
+const FUZZY_SPREAD = 5;
+
 /** A fuzzy match must be at least this dense (query length / span in the text). */
 const MIN_FUZZY_DENSITY = 0.25;
 
@@ -60,16 +63,17 @@ function substring(token, text) {
     return {score, ranges: [[index, index + token.length]]};
 }
 
-// "ff" matches "Firefox": letters in order, not necessarily next to each other. They count only inside
-// one word, from its first letter: "son" is no part of "Visionneur d’images" and "term" none of
-// "Éditeur d’image GIMP" (letters found here and there in a name only make noise), while "firefx"
-// still finds "Firefox".
+// "ff" matches "Firefox": letters in order, not necessarily next to each other. They start at the
+// first letter of a word, and a short text (under FUZZY_SPREAD letters) stays inside that word:
+// "son" is no part of "Visionneur d’images" and "term" none of "Éditeur d’image GIMP" (letters found
+// here and there in a name only make noise), while "firefx" still finds "Firefox" and "latearr"
+// "Late Arrival" (the words typed together).
 function subsequence(token, text, starts) {
     for (let at = 0; at < starts.length; at++) {
         const start = starts[at];
         if (text[start] !== token[0])
             continue;
-        const end = at + 1 < starts.length ? starts[at + 1] : text.length;
+        const end = [...token].length >= FUZZY_SPREAD || at + 1 >= starts.length ? text.length : starts[at + 1];
         const positions = [];
         let from = start;
         for (const unit of token) {

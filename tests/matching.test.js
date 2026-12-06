@@ -104,6 +104,14 @@ test('letters found here and there count only inside one word, from its first le
     assertEquals(match('term', 'Éditeur d’image GIMP'), null, 'spread over two words');
     assertEquals(match('vid', 'Visionneur de documents'), null, 'the last letter is in another word');
     assertEquals(match('mus', 'Moniteur système'), null, 'letters of two words');
+    assertEquals(match('souris', 'Visionneur d’images'), null, 'five letters or more still start a word');
+});
+
+test('five letters or more may be the words typed together', () => {
+    assert(match('latearr', 'Late Arrival') !== null, 'latearr');
+    assert(match('gnometerm', 'GNOME Terminal') !== null, 'gnometerm');
+    assertEquals(match('latea', 'Late Arrival') === null, false, 'five letters');
+    assertEquals(match('late', 'Late Arrival')?.score, TIER.PREFIX, 'a start of the text, not a spread');
 });
 
 test('the letters of a word are looked for from each word that starts with the first one', () => {

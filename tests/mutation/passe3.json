@@ -137,8 +137,20 @@
   {
    "file": "src/core/matching.js",
    "label": "the last word runs to the end of the text only when it is the last",
-   "old": "const end = at + 1 < starts.length ? starts[at + 1] : text.length;",
+   "old": "const end = [...token].length >= FUZZY_SPREAD || at + 1 >= starts.length ? text.length : starts[at + 1];",
    "new": "const end = text.length;"
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "long tokens stay in one word",
+   "old": "[...token].length >= FUZZY_SPREAD ||",
+   "new": "false ||"
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "short tokens spread too",
+   "old": "[...token].length >= FUZZY_SPREAD ||",
+   "new": "true ||"
   }
  ]
 }
