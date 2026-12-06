@@ -98,6 +98,22 @@ test('a search of files that could not reach the index makes it unavailable at o
     status.destroy();
 });
 
+test('a search of files the index answered makes it available again, and keeps what was read while it was', async () => {
+    let reads = 0;
+    const status = new IndexStatus({now: () => 0, facts: async () => {
+        reads++;
+        return {endpoint: true, status: 'Idle', progress: 1};
+    }});
+    status.markDown();
+    status.answered();
+    assertEquals((await status.read()).state, 'ok', 'the index came back');
+    assertEquals(reads, 1);
+    status.answered();
+    await status.read();
+    assertEquals(reads, 1, 'an index that was never down keeps its recent read: answered at every search, it asks nothing');
+    status.destroy();
+});
+
 test('the index answers when the question was answered, is away when nobody is there, and is not known otherwise', () => {
     const error = code => GLib.Error.new_literal(Gio.dbus_error_quark(), code, 'x');
     assertEquals(endpointFrom({value: 'Idle'}), true);

@@ -53,7 +53,7 @@ const FILES = [
     ['/home/me/Documents', 'say "hi" now.txt'],
 ];
 
-function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch, now, zone, onIndexDown} = {}) {
+function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [], openConnection, missing = [], chooserFails = false, noFileManager = false, fileManagerFails = false, kind = 'files', terminals = [], terminalChoice = '', nameSearch, now, zone, onIndexDown, onIndexUp} = {}) {
     const log = recordingLog();
     const database = openConnection ? null : memoryDatabase(files);
     const opened = [];
@@ -83,7 +83,8 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
     const provider = new FilesProvider({
         kind,
         ...(nameSearch ? {nameSearch} : {}),
-        ...(now ? {now: () => now, zone: zone ?? 'UTC'} : {}),
+        // A number is a fixed time; a function, a clock the test moves.
+        ...(now ? {now: typeof now === 'function' ? now : () => now, zone: zone ?? 'UTC'} : {}),
         copyFile: uri => copied.push(uri),
         spawn: argv => spawned.push(argv),
         findTerminal: async (choice, _cancellable, installed) => {
@@ -99,6 +100,7 @@ function setupProvider({files = FILES, excludedFolders = [], excludedTypes = [],
             monitor: () => monitor,
         }),
         ...onIndexDown ? {onIndexDown} : {},
+        ...onIndexUp ? {onIndexUp} : {},
         openConnection: openConnection ?? (async () => {
             opened.push(true);
             return database;
@@ -409,6 +411,86 @@ test('the state of the index is told when it cannot be reached, once, and not wh
     await fine.ready;
     await fine.search('rapport');
     assertEquals(told.length, 2, 'nothing is told while the index answers');
+});
+
+test('an index missing at the first search is tried again after a while, not at every keystroke', async () => {
+    let clock = 1_700_000_000_000;
+    let attempts = 0;
+    let missing = true;
+    const t = setupProvider({
+        now: () => clock,
+        openConnection: async () => {
+            attempts++;
+            if (missing)
+                throw new Error('no such service');
+            return memoryDatabase(FILES);
+        },
+    });
+    await t.ready;
+    assertEquals(await t.search('rapport'), []);
+    // The user turns the search of files on in GNOME's settings, as the window advises.
+    missing = false;
+    clock += 10_000;
+    assertEquals(await t.search('rapport'), [], 'not tried again at once');
+    assertEquals(attempts, 1);
+    clock += 20_000;
+    assert((await t.search('rapport')).length > 0, 'found once the index is there, a while later');
+    assertEquals(attempts, 2);
+    await t.search('facture');
+    assertEquals(attempts, 2, 'the connection made is kept');
+    assertEquals(t.log.lines.filter(l => l.startsWith('warn:')).length, 1, 'the absence was said once');
+    t.provider.destroy();
+});
+
+test('an index still missing when tried again is not said again as a warning', async () => {
+    let clock = 1_700_000_000_000;
+    let attempts = 0;
+    const t = setupProvider({
+        now: () => clock,
+        openConnection: async () => {
+            attempts++;
+            throw new Error('no such service');
+        },
+    });
+    await t.ready;
+    for (let i = 0; i < 4; i++) {
+        await t.search('rapport');
+        clock += 31_000;
+    }
+    assertEquals(attempts, 4, 'tried again each time the while has passed');
+    assertEquals(t.log.lines.filter(l => l.startsWith('warn:')).length, 1, t.log.lines.join('\n'));
+    t.provider.destroy();
+});
+
+test('a search the index answers says the index is there again', async () => {
+    const up = [];
+    const t = setupProvider({onIndexUp: () => up.push(true)});
+    await t.ready;
+    await t.search('r');
+    assertEquals(up.length, 0, 'too short to be asked: nothing said');
+    await t.search('rapport');
+    assert(up.length >= 1, 'said once the index answered');
+    const down = setupProvider({
+        onIndexUp: () => up.push('wrong'),
+        openConnection: async () => {
+            throw new Error('no such service');
+        },
+    });
+    await down.ready;
+    await down.search('rapport');
+    assert(!up.includes('wrong'), 'never when the index could not be reached');
+    t.provider.destroy();
+    // A search of one type of file, and one in the content, are answers of the index too.
+    const typedUp = [];
+    const typed = setupProvider({onIndexUp: () => typedUp.push(true)});
+    await typed.ready;
+    await typed.provider.search('rapport', {cancellable: new Gio.Cancellable(), limit: 6, emit() {}, typeFilter: 'text'});
+    assertEquals(typedUp.length, 1, 'a search of a type');
+    const contentUp = [];
+    const content = setupProvider({files: WITH_CONTENT, kind: 'content', onIndexUp: () => contentUp.push(true)});
+    await content.ready;
+    await content.search('devis');
+    assertEquals(contentUp.length, 1, 'a search in the content');
 });
 
 test('a connection given up because the source stops is not the index being down', async () => {

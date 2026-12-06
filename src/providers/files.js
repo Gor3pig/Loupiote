@@ -121,6 +121,10 @@ export function withTime(query, range) {
         `            FILTER(?modified >= "${from}"^^xsd:dateTime && ?modified < "${to}"^^xsd:dateTime)\n`);
 }
 
+// An index that could not be reached is tried again after this long, at the next search: not at every
+// keystroke, yet the search of files comes back once the user turns it on in GNOME's settings.
+const RETRY_MS = 30_000;
+
 // A search in the content needs a few letters: fewer find too much to be of use.
 const MIN_CONTENT_LETTERS = 3;
 
@@ -396,6 +400,7 @@ function iconForName(name) {
 export class FilesProvider extends Provider {
     #openConnection;
     #onIndexDown;
+    #onIndexUp;
     #open;
     #exists;
     #openWith;
@@ -410,6 +415,9 @@ export class FilesProvider extends Provider {
     #now;
     #zone;
     #connecting = null;
+    // When the last attempt to reach the index failed (see #connect), or null; and whether that was said.
+    #failedAt = null;
+    #toldUnavailable = false;
     #destroyed = false;
     #settings = null;
     #log = null;
@@ -442,14 +450,16 @@ export class FilesProvider extends Provider {
      * @param {() => number} [options.now] - the time now, in milliseconds, for tests
      * @param {string} [options.zone] - the time zone, for tests (the session's by default)
      * @param {(error: Error) => void} [options.onIndexDown] - told when the index cannot be reached
+     * @param {() => void} [options.onIndexUp] - told when the index answered a search
      */
     constructor({kind = 'files', openConnection = openLocalSearch, openUri: open = openUri, exists = uriExists, openWith = openWithChooser, showItem = showItemInFolder, showProperties = showItemProperties, fileManager = fileManagerAvailable,
         copyFile = unavailable, spawn = unavailable, findTerminal = currentTerminal, installedTerminals = new InstalledTerminals(),
-        nameSearch = new SharedNameSearch(), now = () => Date.now(), zone = null, onIndexDown = () => {}} = {}) {
+        nameSearch = new SharedNameSearch(), now = () => Date.now(), zone = null, onIndexDown = () => {}, onIndexUp = () => {}} = {}) {
         super();
         this.#now = now;
         this.#zone = zone;
         this.#onIndexDown = onIndexDown;
+        this.#onIndexUp = onIndexUp;
         this.#kind = ['folders', 'content'].includes(kind) ? kind : 'files';
         this.#openConnection = openConnection;
         this.#open = open;
@@ -593,6 +603,15 @@ export class FilesProvider extends Provider {
         }
     }
 
+    // The index answered: what said it was away is out of date.
+    #indexAnswered() {
+        try {
+            this.#onIndexUp();
+        } catch (error) {
+            this.#log?.warn(`the state of the index could not be reported: ${error.message}`);
+        }
+    }
+
     #reportIndexDown(error) {
         try {
             this.#onIndexDown(error);
@@ -626,6 +645,7 @@ export class FilesProvider extends Provider {
             if (wanted === null)
                 return [];
             const rows = await runQuery(connection, wanted, cancellable, {content: true, range});
+            this.#indexAnswered();
             return rowsToResults(rows, {
                 home: GLib.get_home_dir(),
                 excludedFolders: this.#settings.get_strv('excluded-folders'),
@@ -645,8 +665,10 @@ export class FilesProvider extends Provider {
         let rows;
         if (typeFilter !== null && !folders) {
             rows = keepType(await runQuery(connection, terms, cancellable, {typed: true, range}), typeFilter);
+            this.#indexAnswered();
         } else {
             const names = await this.#namesFor(key, terms, range, connection, cancellable);
+            this.#indexAnswered();
             rows = names.filter(row => row.folder === folders && !hasExcluded(row.name, exclude)).slice(0, LIST_ROWS);
         }
         return rowsToResults(rows, {
@@ -784,11 +806,17 @@ export class FilesProvider extends Provider {
         }
     }
 
-    // One connection, opened on demand and shared by searches that overlap. If it
-    // cannot be opened the failed attempt is kept, so there is no retry per keystroke.
+    // One connection, opened on demand and shared by searches that overlap. If it cannot be opened the
+    // failed attempt is kept for RETRY_MS, so there is no retry per keystroke; the next search after
+    // that tries again (the index may have been turned on since). The absence is said once as a warning.
     async #connect() {
         if (this.#connection || this.#destroyed)
             return this.#connection;
+        // (Either way: a clock set back must not put the next attempt off for as long.)
+        if (this.#failedAt !== null && Math.abs(this.#now() - this.#failedAt) >= RETRY_MS) {
+            this.#failedAt = null;
+            this.#connecting = null;
+        }
         if (!this.#connecting) {
             this.#connecting = this.#openConnection(this.#lifetime).then(connection => {
                 if (this.#destroyed) {
@@ -802,12 +830,15 @@ export class FilesProvider extends Provider {
                 // saying so would come after the sources' restart marked it up again.
                 if (this.#destroyed)
                     return null;
+                this.#failedAt = this.#now();
                 this.#reportIndexDown(error);
                 // Files and Folders read the same index: its absence is said once, by Files.
-                if (this.#kind === 'files')
+                if (this.#kind === 'files' && !this.#toldUnavailable) {
+                    this.#toldUnavailable = true;
                     this.#log.warn(`file search is unavailable: ${error.message}`);
-                else
-                    this.#log.debug(`folder search is unavailable: ${error.message}`);
+                } else {
+                    this.#log.debug(`${this.#kind} search is unavailable: ${error.message}`);
+                }
                 return null;
             });
         }

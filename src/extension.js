@@ -229,7 +229,7 @@ export default class LoupioteExtension extends Extension {
         const registry = new ProviderRegistry({log});
         registry.register('apps', () => new AppsProvider());
         // Files, Folders and the content ask the index through one search of the names.
-        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv), nameSearch: new SharedNameSearch(), onIndexDown: () => backend.indexStatus?.markDown()};
+        const fileOptions = {copyFile: uri => compat.copyFile(uri), spawn: argv => compat.spawn(argv), nameSearch: new SharedNameSearch(), onIndexDown: () => backend.indexStatus?.markDown(), onIndexUp: () => backend.indexStatus?.answered()};
         registry.register('files', () => new FilesProvider(fileOptions));
         registry.register('folders', () => new FilesProvider({kind: 'folders', ...fileOptions}));
         registry.register('content', () => new FilesProvider({kind: 'content', ...fileOptions}));

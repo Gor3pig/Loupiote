@@ -97,6 +97,17 @@ export class IndexStatus {
         this.#down = true;
     }
 
+    /**
+     * A search of files got its answer from the index: it is there again, whatever was said before.
+     * Called at every such search, so a read still fresh is kept when nothing was down.
+     */
+    answered() {
+        if (!this.#down)
+            return;
+        this.#down = false;
+        this.#entry = null;
+    }
+
     /** The sources start anew and will try again. */
     markUp() {
         this.#down = false;
