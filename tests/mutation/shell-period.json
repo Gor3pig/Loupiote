@@ -1,0 +1,10 @@
+{
+ "slow": true,
+ "timeout": 600,
+ "description": "Mutants for the message of an empty search that has a time in it (tests/shell/files.sh must notice each).",
+ "command": ["sh", "tests/shell/files.sh"],
+ "mutants": [
+  {"file": "src/ui/launcher.js", "label": "the period is never said", "old": "const period = this.#getFilesOn() ? this.#periodOf(words) : null;", "new": "const period = null;"},
+  {"file": "src/ui/launcher.js", "label": "the period is said without the words", "old": ".format(period.words, period.label)", "new": ".format(words.trim(), period.label)"}
+ ]
+}

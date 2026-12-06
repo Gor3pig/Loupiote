@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:33+0100\n"
+"POT-Creation-Date: 2026-12-05 21:29+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -854,6 +854,10 @@ msgstr "Désactivé"
 msgid "Turned on"
 msgstr "Activé"
 
+#: src/core/scoring.js
+msgid "Keyword: {word}"
+msgstr "Mot-clé : {word}"
+
 #: src/core/session.js
 msgid "File Types"
 msgstr "Types de fichiers"
@@ -1262,8 +1266,8 @@ msgid "Opens the guide in your browser"
 msgstr "Ouvre le guide dans votre navigateur"
 
 #: src/prefs.js
-msgid "Shortcut"
-msgstr "Raccourci"
+msgid "Shortcut and Top Bar"
+msgstr "Raccourci et barre du haut"
 
 #: src/prefs.js
 msgid "Magnifier in the Top Bar"
@@ -1933,6 +1937,11 @@ msgstr "Rechercher dans %s"
 
 #: src/ui/launcher.js
 #, javascript-format
+msgid "No results for “%s” in the period “%s”"
+msgstr "Aucun résultat pour « %s » sur la période « %s »"
+
+#: src/ui/launcher.js
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "Aucun résultat pour « %s »"
 
@@ -1972,3 +1981,6 @@ msgstr "Rechercher"
 #: src/ui/search-field.js
 msgid "Time read in the search"
 msgstr "Date lue dans la recherche"
+
+#~ msgid "Shortcut"
+#~ msgstr "Raccourci"

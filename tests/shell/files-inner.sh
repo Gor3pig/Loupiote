@@ -1592,6 +1592,7 @@ sleep 0.5
 typed 'ere'
 sleep 0.8
 [ "$(rows_shown)" = '' ] || fail "syntax: no file changed last week, but rows are shown ($(rows_shown))"
+[ "$(empty_hint_text)" = 'Aucun résultat pour « zebrure » sur la période « La semaine dernière »' ] || fail "syntax: nothing found, the window does not say the time that narrowed it ('$(empty_hint_text)')"
 clear_entry 28
 typed '"zebrure co'
 wait_rows 'Zebrure compte.odt' || fail "syntax: a phrase still being typed was not read as a prefix ($(rows_shown))"

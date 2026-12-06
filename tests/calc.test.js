@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {evaluateQuery, formatNumber, MAX_DEPTH, MAX_INPUT, MAX_TOKENS} from '../src/core/calc.js';
+import {evaluateQuery, formatConverted, formatNumber, MAX_DEPTH, MAX_INPUT, MAX_TOKENS} from '../src/core/calc.js';
 import {convert, findUnit} from '../src/core/units.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -136,9 +136,9 @@ test('the answer carries the text as typed, the result and the whole calculation
 });
 
 test('a conversion: the same kind of unit, French or English names, several ways to say "to"', () => {
-    assertEquals(evaluateQuery('5 km en miles', {decimal: ','}), {kind: 'convert', text: '5 km en miles', result: '3,10685596119 mi', full: '5 km = 3,10685596119 mi'});
+    assertEquals(evaluateQuery('5 km en miles', {decimal: ','}), {kind: 'convert', text: '5 km en miles', result: '3,1069 mi', full: '5 km = 3,1069 mi'});
     for (const text of ['5 km to mi', '5 km vers mi', '5km en mi', '5 KM EN MI', '5 km -> mi', '5 km => mi', '5 km → mi', '5 kilomètres en miles'])
-        assertEquals(evaluateQuery(text)?.result, '3.10685596119 mi', text);
+        assertEquals(evaluateQuery(text)?.result, '3.1069 mi', text);
 });
 
 test('conversions take an expression on the left', () => {
@@ -149,7 +149,7 @@ test('conversions take an expression on the left', () => {
 test('the usual conversions give the usual numbers', () => {
     const results = {
         '1 mile en km': '1.609344 km', '1 in en cm': '2.54 cm', '10 ft en m': '3.048 m', '3 yd en m': '2.7432 m',
-        '1 kg en lb': '2.20462262185 lb', '1 oz en g': '28.349523125 g', '2 tonnes en kg': '2000 kg',
+        '1 kg en lb': '2.2046 lb', '1 oz en g': '28.349523125 g', '2 tonnes en kg': '2000 kg',
         '1 gallon en l': '3.785411784 l', '1 cup en ml': '236.5882365 ml', '2 l en cl': '200 cl',
         '2 h en min': '120 min', '1 jour en h': '24 h', '1 semaine en jours': '7 j', '90 s en min': '1.5 min',
         '0 °C en °F': '32 °F', '100 °C en K': '373.15 K', '32 °F en °C': '0 °C', '212 °F en °C': '100 °C', '0 K en °C': '-273.15 °C',
@@ -222,7 +222,7 @@ test('"in" separates a conversion, and is still the inch where it is a unit', ()
     assertEquals(evaluateQuery('20 °C in °F')?.result, '68 °F');
     assertEquals(evaluateQuery('10 in in cm')?.result, '25.4 cm', 'the first "in" is the inch, the second separates');
     assertEquals(evaluateQuery('2 in to cm')?.result, '5.08 cm');
-    assertEquals(evaluateQuery('5 km in mi')?.result, '3.10685596119 mi');
+    assertEquals(evaluateQuery('5 km in mi')?.result, '3.1069 mi');
     for (const text of ['5 in', '3 in', 'in', 'in m', '5 km in', 'five in m', 'log in', 'sign in'])
         assertEquals(evaluateQuery(text), null, text);
 });
@@ -248,4 +248,19 @@ test('bits and bytes: case tells the symbols apart, as the standard says', () =>
     };
     for (const [text, shown] of Object.entries(cases))
         assertEquals(evaluateQuery(text)?.result, shown, text);
+});
+
+test('a long decimal of a conversion is shown with 5 significant digits, a whole number is never cut', () => {
+    for (const [value, shown] of Object.entries({
+        '6.21371192237': '6.2137', '0.000123456789012': '0.00012346', '1234567.891234': '1234568',
+        '12345.678901234': '12346', '98765432.1234567': '98765432', '1609.344': '1609.344', '28.349523125': '28.349523125', '0': '0',
+    }))
+        assertEquals(formatConverted(Number(value)), shown, value);
+    assertEquals(formatConverted(Number('6.21371192237'), ','), '6,2137', 'the decimal mark of the session');
+    assertEquals(formatConverted(-6.21371192237), '-6.2137', 'negative');
+    assertEquals(formatConverted(Infinity), null);
+    assertEquals(formatConverted(NaN), null);
+    // The result of a conversion keeps its readable form in what is copied too.
+    assertEquals(evaluateQuery('10 km en miles', {decimal: ','})?.full, '10 km = 6,2137 mi');
+    assertEquals(evaluateQuery('1234567.891234 m en km')?.result, '1234.6 km', 'a long decimal, whatever the unit');
 });

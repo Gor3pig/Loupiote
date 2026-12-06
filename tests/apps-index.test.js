@@ -148,3 +148,8 @@ test('declared actions that are malformed are left out', () => {
     assertEquals(appActionList(undefined), []);
     assertEquals(appActionList('x'), []);
 });
+
+test('apps: the keywords are marked as such, the name and the rest are not', () => {
+    const [result] = buildAppResults([{id: 'a.desktop', name: 'Alpha', genericName: 'Gen', keywords: ['one', '', 'two']}]);
+    assertEquals(result.matchFields.map(field => [field.text, field.kind ?? null]), [['Alpha', null], ['Gen', null], ['one', 'keyword'], ['two', 'keyword'], ['a', null]]);
+});

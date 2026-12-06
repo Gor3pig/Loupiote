@@ -51,7 +51,7 @@ test('the panels of Settings become results matched on their name and, less, the
     assertEquals(result.id, `${PANEL_PREFIX}gnome-wifi-panel.desktop`);
     assertEquals(result.title, 'Wi-Fi');
     assertEquals(result.subtitle, '[Settings]');
-    assertEquals(result.matchFields, ['Wi-Fi', {text: 'Réseau', weight: 0.7}, {text: 'Sans fil', weight: 0.7}]);
+    assertEquals(result.matchFields, ['Wi-Fi', {text: 'Réseau', weight: 0.7, kind: 'keyword'}, {text: 'Sans fil', weight: 0.7, kind: 'keyword'}]);
     assertEquals(result.data, {kind: 'panel', panel: 'gnome-wifi-panel.desktop'});
     assertEquals(result.closeBeforeActivate, true);
     assert(!('explicitSelectionOnly' in result) && !('providerScore' in result), 'a panel is an ordinary result');
@@ -66,7 +66,7 @@ test('only real panel files with a name become results', () => {
         {id: 'gnome-sound-panel.desktop', name: 'Son', keywords: [3, '', null, 'Volume']},
     ], echo);
     assertEquals(results.map(result => result.title), ['Son']);
-    assertEquals(results[0].matchFields, ['Son', {text: 'Volume', weight: 0.7}]);
+    assertEquals(results[0].matchFields, ['Son', {text: 'Volume', weight: 0.7, kind: 'keyword'}]);
     assertEquals(panelResults(undefined, echo), []);
 });
 

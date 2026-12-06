@@ -360,7 +360,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
         helpGroup.add(help);
         page.add(helpGroup);
 
-        const shortcutGroup = new Adw.PreferencesGroup({title: _('Shortcut')});
+        const shortcutGroup = new Adw.PreferencesGroup({title: _('Shortcut and Top Bar')});
         shortcutGroup.add(this._shortcutRow(window, settings));
         const topBar = new Adw.SwitchRow({
             title: _('Magnifier in the Top Bar'),

@@ -16,6 +16,11 @@ export const MAX_DEPTH = 16;
 // A result shows this many significant digits: enough for the units defined exactly (an ounce is
 // 28.349523125 g), few enough to hide the noise of floating point (0.1 + 0.2 = 0.30000000000000004).
 const SIGNIFICANT_DIGITS = 12;
+// A conversion that does not come out short is shown with this many significant digits.
+const CONVERSION_DIGITS = 5;
+// A result that ends within this many digits is exact (a mile is 1609.344 m) and shown whole; one that runs
+// out of digits (6.21371192237 mi) is a long decimal.
+const SHORT_RESULT_DIGITS = SIGNIFICANT_DIGITS - 1;
 
 const FUNCTIONS = new Map([
     ['sqrt', Math.sqrt], ['racine', Math.sqrt],
@@ -297,6 +302,27 @@ export function formatNumber(value, decimal = '.') {
     return decimal === ',' ? text.replace('.', ',') : text;
 }
 
+/**
+ * The result of a conversion as it is shown and copied. A result that ends by itself is kept whole
+ * (a mile is exactly 1609.344 m, an ounce 28.349523125 g); a long decimal is rounded to 5
+ * significant digits, never dropping a digit before the decimal mark: 6.21371192237 mi is shown
+ * 6.2137, 1234567.8912345 m is shown 1234568.
+ *
+ * @param {number} value
+ * @param {string} [decimal] - "." or ","
+ * @returns {string | null}
+ */
+export function formatConverted(value, decimal = '.') {
+    if (!Number.isFinite(value))
+        return null;
+    const whole = Number(value.toPrecision(SIGNIFICANT_DIGITS));
+    const digits = whole.toExponential().split('e')[0].replace(/[-.]/gu, '').length;
+    if (digits <= SHORT_RESULT_DIGITS)
+        return formatNumber(whole, decimal);
+    const decimals = Math.min(Math.max(0, CONVERSION_DIGITS - 1 - Math.floor(Math.log10(Math.abs(whole)))), 20);
+    return formatNumber(Number(whole.toFixed(decimals)), decimal);
+}
+
 // ---- The entry point ----
 
 /**
@@ -333,7 +359,7 @@ export function evaluateQuery(text, {decimal = '.', symbol = shownAs => shownAs}
         const to = findUnit(right[0].value);
         const value = convert(left.value, from, to);
         const input = formatNumber(left.value, decimal);
-        const output = formatNumber(value, decimal);
+        const output = formatConverted(value, decimal);
         if (value === null || input === null || output === null)
             continue;
         return {

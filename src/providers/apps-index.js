@@ -45,7 +45,7 @@ export function buildAppResults(descriptors) {
             fields.push({text: app.genericName, weight: WEIGHT.GENERIC_NAME});
         for (const keyword of app.keywords ?? []) {
             if (keyword)
-                fields.push({text: keyword, weight: WEIGHT.KEYWORD});
+                fields.push({text: keyword, weight: WEIGHT.KEYWORD, kind: 'keyword'});
         }
         fields.push({text: app.id.replace(/\.desktop$/, ''), weight: WEIGHT.ID});
 

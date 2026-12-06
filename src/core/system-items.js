@@ -76,7 +76,7 @@ export function panelResults(panels, gettext) {
             subtitle: gettext('Settings'),
             icon: panel.icon,
             // The name counts fully, the keywords a little less.
-            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7}))],
+            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],
             closeBeforeActivate: true,
             topHitMin: PANEL_TOP_HIT_MIN,
             data: {kind: 'panel', panel: panel.id},

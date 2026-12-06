@@ -429,8 +429,8 @@
   {
    "file": "src/core/scoring.js",
    "label": "scoring.js:33 === -> !==",
-   "old": "d === ",
-   "new": "d !== "
+   "old": "typeof field === ",
+   "new": "typeof field !== "
   },
   {
    "file": "src/core/scoring.js",
@@ -525,8 +525,8 @@
   {
    "file": "src/core/scoring.js",
    "label": "scoring.js:96 && -> ||",
-   "old": "t && ",
-   "new": "t || "
+   "old": "ranges: best && best.text",
+   "new": "ranges: best || best.text"
   },
   {
    "file": "src/core/scoring.js",

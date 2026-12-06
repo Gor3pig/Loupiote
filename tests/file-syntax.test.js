@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {dateRange, hasSyntax, matchTextOf, readFileSyntax} from '../src/core/file-syntax.js';
+import {dateRange, hasSyntax, matchTextOf, readFileSyntax, withoutTime} from '../src/core/file-syntax.js';
 import {assert, assertEquals, test} from './harness.js';
 
 // Tuesday 9 March 2027, 14:20 in Paris (the clocks were at UTC+1; they go forward on the 28th).
@@ -151,4 +151,15 @@ test('a time far back starts at 1970, never before: the index reads no earlier d
     assertEquals(far.from, 0);
     assert(far.to > NOW, 'and it still runs up to today');
     assertEquals(dateRange(readFileSyntax('x last 50 years').time, NOW, ZONE).from > 0, true);
+});
+
+test('file syntax: the words without their time, for saying what was narrowed down', () => {
+    assertEquals(withoutTime('photos last week'), 'photos');
+    assertEquals(withoutTime('facture semaine dernière'), 'facture');
+    assertEquals(withoutTime('last 30 days report'), 'report');
+    assertEquals(withoutTime('report  last week  final'), 'report final', 'spaces are tidied');
+    assertEquals(withoutTime('report'), null, 'no time');
+    assertEquals(withoutTime('last week'), null, 'a time alone is only words');
+    assertEquals(withoutTime('mars.txt'), null, 'a file name is not a time');
+    assertEquals(withoutTime(''), null);
 });

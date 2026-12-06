@@ -147,6 +147,20 @@ export function quoteTime(raw) {
 }
 
 /**
+ * What is typed without the words of its time, or null when it has none ("photos last week" gives
+ * "photos"): the search the time narrows down.
+ *
+ * @param {string} raw
+ */
+export function withoutTime(raw) {
+    const {timeSpan} = readFileSyntax(raw);
+    if (!timeSpan)
+        return null;
+    const [start, end] = timeSpan;
+    return `${raw.slice(0, start)} ${raw.slice(end)}`.replace(/\s+/g, ' ').trim();
+}
+
+/**
  * The text the results are matched against: the words and the words of the phrases.
  *
  * @param {FileSyntax} syntax

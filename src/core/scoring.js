@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {fold} from './text.js';
+import {fold, sanitizeLabel} from './text.js';
 
 export const SCORING = {
     /** Below this text score a result is dropped. */
@@ -39,6 +39,7 @@ function normalizeFields(result) {
  * @property {number} bonus - what frecency added
  * @property {number} final - text + bonus
  * @property {Array<[number, number]>} ranges - parts of the title to highlight
+ * @property {string | null} via - the keyword the result was found by, when that is all it matched (a field marked `kind: 'keyword'`), else null
  */
 
 /**
@@ -65,7 +66,7 @@ export function scoreResult(result, matcher, frecency, now, learnedKey = null) {
             return;
         const score = found.score * field.weight;
         if (!best || score > best.score)
-            best = {score, ranges: found.ranges, text: field.text};
+            best = {score, ranges: found.ranges, text: field.text, kind: field.kind};
     });
 
     let text;
@@ -94,11 +95,30 @@ export function scoreResult(result, matcher, frecency, now, learnedKey = null) {
         // Ranges are positions in the field that matched: they only make sense for
         // the title, so they are kept only when that field IS the title.
         ranges: best && best.text === result.title ? best.ranges : [],
+        // A result found by a keyword nothing on the row shows would look unrelated to what was typed.
+        via: best && best.kind === 'keyword' && best.text !== result.title ? best.text : null,
     };
 }
 
 /** Score of a result shown for an empty query: only frecency ranks it. */
 export function scoreForEmptyQuery(result, frecency, now) {
     const f = frecency && result.frecencyKey ? frecency.score(result.frecencyKey, now) : 0;
-    return {text: 0, bonus: f, final: f, ranges: []};
+    return {text: 0, bonus: f, final: f, ranges: [], via: null};
+}
+
+/**
+ * The result as it is shown when it was found by one of its keywords: the keyword leads its subtitle
+ * ("Keyword: world clock · Clocks"), so that it is clear why it is there. The keyword comes from a
+ * file of an application: it is made safe to show first.
+ *
+ * @param {object} result
+ * @param {string} keyword
+ * @param {(text: string) => string} gettext
+ */
+export function withKeyword(result, keyword, gettext) {
+    const word = sanitizeLabel(keyword);
+    if (word === '')
+        return result;
+    const found = gettext('Keyword: {word}').replace('{word}', () => word);
+    return {...result, subtitle: result.subtitle ? `${found} · ${result.subtitle}` : found};
 }

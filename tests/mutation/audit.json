@@ -1,0 +1,168 @@
+{
+ "description": "Mutants for the corrections after the UX audit: the display of a conversion, the words of a search without its time, and the keyword a result was found by.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js",
+  "--only",
+  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/calc.js",
+   "label": "conversion not rounded",
+   "old": "    if (digits <= SHORT_RESULT_DIGITS)\n        return formatNumber(whole, decimal);",
+   "new": "    return formatNumber(whole, decimal);"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "everything rounded",
+   "old": "    if (digits <= SHORT_RESULT_DIGITS)\n        return formatNumber(whole, decimal);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "4 digits",
+   "old": "const CONVERSION_DIGITS = 5;",
+   "new": "const CONVERSION_DIGITS = 4;"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "6 digits",
+   "old": "const CONVERSION_DIGITS = 5;",
+   "new": "const CONVERSION_DIGITS = 6;"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "whole digits dropped",
+   "old": "Math.max(0, CONVERSION_DIGITS - 1 - Math.floor(Math.log10(Math.abs(whole))))",
+   "new": "CONVERSION_DIGITS - 1 - Math.floor(Math.log10(Math.abs(whole)))"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "short threshold too low",
+   "old": "const SHORT_RESULT_DIGITS = SIGNIFICANT_DIGITS - 1;",
+   "new": "const SHORT_RESULT_DIGITS = 7;"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "short threshold too high",
+   "old": "const SHORT_RESULT_DIGITS = SIGNIFICANT_DIGITS - 1;",
+   "new": "const SHORT_RESULT_DIGITS = SIGNIFICANT_DIGITS;"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "non-finite shown",
+   "old": "export function formatConverted(value, decimal = '.') {\n    if (!Number.isFinite(value))\n        return null;",
+   "new": "export function formatConverted(value, decimal = '.') {"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "decimal mark ignored",
+   "old": "return formatNumber(Number(whole.toFixed(decimals)), decimal);",
+   "new": "return formatNumber(Number(whole.toFixed(decimals)));"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "conversion uses the plain format",
+   "old": "const output = formatConverted(value, decimal);",
+   "new": "const output = formatNumber(value, decimal);"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "time kept in the words",
+   "old": "return `${raw.slice(0, start)} ${raw.slice(end)}`.replace(/\\s+/g, ' ').trim();",
+   "new": "return raw.trim();"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "spaces not tidied",
+   "old": "return `${raw.slice(0, start)} ${raw.slice(end)}`.replace(/\\s+/g, ' ').trim();",
+   "new": "return `${raw.slice(0, start)} ${raw.slice(end)}`.trim();"
+  },
+  {
+   "file": "src/core/file-syntax.js",
+   "label": "no time gives empty text",
+   "old": "export function withoutTime(raw) {\n    const {timeSpan} = readFileSyntax(raw);\n    if (!timeSpan)\n        return null;",
+   "new": "export function withoutTime(raw) {\n    const {timeSpan} = readFileSyntax(raw);\n    if (!timeSpan)\n        return '';"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword never given",
+   "old": "via: best && best.kind === 'keyword' && best.text !== result.title ? best.text : null,",
+   "new": "via: null,"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "every field given as the reason",
+   "old": "via: best && best.kind === 'keyword' && best.text !== result.title ? best.text : null,",
+   "new": "via: best && best.text !== result.title ? best.text : null,"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "title given as the keyword",
+   "old": "best.kind === 'keyword' && best.text !== result.title ?",
+   "new": "best.kind === 'keyword' ?"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "kind lost",
+   "old": "best = {score, ranges: found.ranges, text: field.text, kind: field.kind};",
+   "new": "best = {score, ranges: found.ranges, text: field.text};"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword not made safe",
+   "old": "const word = sanitizeLabel(keyword);",
+   "new": "const word = typeof keyword === 'string' ? keyword : '';"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "empty keyword shown",
+   "old": "    if (word === '')\n        return result;\n    const found",
+   "new": "    const found"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "subtitle replaced",
+   "old": "subtitle: result.subtitle ? `${found} · ${result.subtitle}` : found",
+   "new": "subtitle: found"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword placed last",
+   "old": "`${found} · ${result.subtitle}`",
+   "new": "`${result.subtitle} · ${found}`"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "keyword text interpreted",
+   "old": "replace('{word}', () => word)",
+   "new": "replace('{word}', word)"
+  },
+  {
+   "file": "src/core/scoring.js",
+   "label": "text not translated",
+   "old": "gettext('Keyword: {word}')",
+   "new": "'Keyword: {word}'"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "keyword not shown",
+   "old": "result: scored.via ? withKeyword(result, scored.via, this.#gettext) : result,",
+   "new": "result,"
+  },
+  {
+   "file": "src/providers/apps-index.js",
+   "label": "apps keyword not marked",
+   "old": "weight: WEIGHT.KEYWORD, kind: 'keyword'",
+   "new": "weight: WEIGHT.KEYWORD"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "panel keyword not marked",
+   "old": "weight: 0.7, kind: 'keyword'",
+   "new": "weight: 0.7"
+  }
+ ]
+}

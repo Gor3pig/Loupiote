@@ -16,7 +16,7 @@ import {WELCOME_OPENINGS, afterShown, welcomeLine} from '../core/welcome.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
-import {readFileSyntax, quoteTime} from '../core/file-syntax.js';
+import {quoteTime, readFileSyntax, withoutTime} from '../core/file-syntax.js';
 import {indexNotice} from '../core/index-state.js';
 import {LastSearch} from '../core/last-search.js';
 import {timeLabel} from '../core/time-label.js';
@@ -621,7 +621,11 @@ export class Launcher {
         const empty = done && this.#items.length === 0;
         let text = null;
         if (empty && words.trim() !== '') {
-            text = _('No results for “%s”').format(words.trim());
+            // A time in the search narrows the files down: say so, or a missing file looks as if it did not exist.
+            const period = this.#getFilesOn() ? this.#periodOf(words) : null;
+            text = period
+                ? _('No results for “%s” in the period “%s”').format(period.words, period.label)
+                : _('No results for “%s”').format(words.trim());
         } else if (empty && this.#filter !== null && words === '') {
             const waiting = {apps: _('Type to search your applications'), files: _('Type to search your files')};
             text = waiting[this.#filter] ?? _('Type to search in this category');
@@ -629,6 +633,15 @@ export class Launcher {
         if (text)
             this.#emptyHint.set_text(text);
         this.#emptyHint.visible = text !== null;
+    }
+
+    // The time a search of files says ("invoice last week"): what it is about and how the field's label names it, or null.
+    #periodOf(text) {
+        const time = readFileSyntax(text).time;
+        const words = withoutTime(text);
+        if (!time || !words)
+            return null;
+        return {words, label: timeLabel(time, this.#gettext, new Intl.DateTimeFormat().resolvedOptions().locale)};
     }
 
     // Under the results, once every source has answered a search of files: that the index of GNOME is

@@ -11,7 +11,7 @@ import {hasSyntax, matchTextOf, readFileSyntax} from './file-syntax.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
 import {mergeResults} from './merge.js';
-import {scoreForEmptyQuery, scoreResult} from './scoring.js';
+import {scoreForEmptyQuery, scoreResult, withKeyword} from './scoring.js';
 import {sanitizeLabel} from './text.js';
 
 const TYPE_ICONS = {
@@ -442,7 +442,7 @@ export class SearchController {
                 : scoreResult(result, matcher, this.#frecency, now, learnedKey);
             if (scored) {
                 const weight = provider.scoreWeight ?? 1;
-                store.set(result.id, {result, final: scored.final * weight, ranges: result.highlight === false ? [] : scored.ranges});
+                store.set(result.id, {result: scored.via ? withKeyword(result, scored.via, this.#gettext) : result, final: scored.final * weight, ranges: result.highlight === false ? [] : scored.ranges});
             }
         }
         this.#schedulePublish();

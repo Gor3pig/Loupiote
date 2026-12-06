@@ -1122,3 +1122,19 @@ test('a text with none of it is scored as before', async () => {
     assertEquals(lastTitles(t.updates), ['Rapport annuel.odt'], 'both words needed');
     assertEquals(t.files.searches, ['rapport annuel']);
 });
+
+test('a result found only by a keyword says so in its subtitle; one found by its title does not', async () => {
+    const scheduler = new FakeScheduler();
+    const clocks = {id: 'clocks', title: 'Clocks', subtitle: 'Clocks', matchFields: [{text: 'Clocks', weight: 1}, {text: 'time zone', weight: 0.5, kind: 'keyword'}]};
+    const apps = fakeProvider(scheduler, {id: 'apps', results: [clocks]});
+    const subtitles = [];
+    const c = new SearchController({
+        getProviders: () => [apps], frecency: new Frecency(), scheduler, log: recordingLog(), gettext: text => text,
+        onUpdate: merged => subtitles.push(merged.items.map(item => item.result.subtitle)),
+    });
+    await c.search('zone');
+    assertEquals(subtitles[subtitles.length - 1], ['Keyword: time zone · Clocks']);
+    await c.search('cloc');
+    assertEquals(subtitles[subtitles.length - 1], ['Clocks']);
+    assertEquals(clocks.subtitle, 'Clocks', 'the provider keeps its own result');
+});

@@ -3,7 +3,7 @@
 
 import {Frecency} from '../src/core/frecency.js';
 import {createMatcher} from '../src/core/matching.js';
-import {SCORING, learnedBonus, scoreForEmptyQuery, scoreResult} from '../src/core/scoring.js';
+import {SCORING, learnedBonus, scoreForEmptyQuery, scoreResult, withKeyword} from '../src/core/scoring.js';
 import {assert, assertEquals, test} from './harness.js';
 
 const NOW = 1_700_000_000_000;
@@ -136,4 +136,49 @@ test('learned: only the learned result gains, only with a good enough match, and
     // Found by its content only (text 0.25): too weak a match for anything to lift it.
     const weak = scoreResult(make({title: 'zzz', providerScore: 0.5}), matcher('fire'), f, NOW, 'apps:firefox');
     assertEquals([weak.text, weak.bonus], [0.25, 0]);
+});
+
+// ---- A result found only by a keyword says so ----
+
+const CLOCKS = {id: 'clocks', title: 'Clocks', subtitle: 'Clocks', matchFields: [
+    {text: 'Clocks', weight: 1}, {text: 'world clock', weight: 0.5, kind: 'keyword'}, {text: 'time zone', weight: 0.5, kind: 'keyword'},
+]};
+
+test('keyword: a result found by one of its keywords says which', () => {
+    const found = scoreResult(CLOCKS, createMatcher('zone'), null, 0);
+    assertEquals(found.via, 'time zone');
+    assertEquals(found.ranges, [], 'nothing of the title is highlighted');
+});
+
+test('keyword: a result found by its title says nothing', () => {
+    assertEquals(scoreResult(CLOCKS, createMatcher('cloc'), null, 0).via, null);
+    // Found by the title and by a keyword alike: the better match decides, here the title.
+    assertEquals(scoreResult(CLOCKS, createMatcher('clocks'), null, 0).via, null);
+});
+
+test('keyword: fields that are not keywords are never given as the reason', () => {
+    const plain = {id: 'a', title: 'Alpha', matchFields: ['Alpha', {text: 'beta', weight: 0.5}]};
+    assertEquals(scoreResult(plain, createMatcher('beta'), null, 0).via, null);
+    assertEquals(scoreForEmptyQuery(CLOCKS, null, 0).via, null);
+});
+
+test('keyword: the keyword leads the subtitle, and the rest of the row is untouched', () => {
+    const shown = withKeyword(CLOCKS, 'time zone', text => `[${text}]`);
+    assertEquals(shown.subtitle, '[Keyword: {word}]'.replace('{word}', 'time zone') + ' · Clocks');
+    assertEquals([shown.id, shown.title, shown.matchFields], [CLOCKS.id, CLOCKS.title, CLOCKS.matchFields]);
+    assertEquals(CLOCKS.subtitle, 'Clocks', 'the result of the provider is not changed');
+    assertEquals(withKeyword({id: 'x', title: 'X'}, 'one', text => text).subtitle, 'Keyword: one', 'no subtitle before');
+});
+
+test('keyword: a keyword from a file is made safe to show, and an empty one changes nothing', () => {
+    assertEquals(withKeyword(CLOCKS, 'a\nb\u202e  c', text => text).subtitle, 'Keyword: a b c · Clocks');
+    assertEquals(withKeyword(CLOCKS, '\u202e\n', text => text), CLOCKS);
+    assertEquals(withKeyword(CLOCKS, 42, text => text), CLOCKS);
+    const injected = withKeyword(CLOCKS, '{word} $& %s', text => text).subtitle;
+    assertEquals(injected, 'Keyword: {word} $& %s · Clocks', 'the keyword is taken as it is');
+});
+
+test('keyword: a keyword that is the title itself is not given as the reason', () => {
+    const same = {id: 'a', title: 'Terminal', matchFields: [{text: 'Terminal', weight: 0.5, kind: 'keyword'}]};
+    assertEquals(scoreResult(same, createMatcher('term'), null, 0).via, null);
 });

@@ -315,8 +315,8 @@
   {
    "file": "src/core/scoring.js",
    "label": "empty query frecency ignored",
-   "old": "return {text: 0, bonus: f, final: f, ranges: []};",
-   "new": "return {text: 0, bonus: 0, final: 0, ranges: []};"
+   "old": "return {text: 0, bonus: f, final: f, ranges: [], via: null};",
+   "new": "return {text: 0, bonus: 0, final: 0, ranges: [], via: null};"
   },
   {
    "file": "src/core/merge.js",
@@ -1545,8 +1545,8 @@
   {
    "file": "src/core/system-items.js",
    "label": "a panel does not close the window first",
-   "old": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7}))],\n            closeBeforeActivate: true,",
-   "new": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7}))],\n            closeBeforeActivate: false,"
+   "old": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],\n            closeBeforeActivate: true,",
+   "new": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],\n            closeBeforeActivate: false,"
   },
   {
    "file": "src/core/system-items.js",
@@ -1569,13 +1569,13 @@
   {
    "file": "src/core/system-items.js",
    "label": "keywords count as much as the name",
-   "old": "{text, weight: 0.7}",
-   "new": "{text, weight: 1}"
+   "old": "{text, weight: 0.7, kind: 'keyword'}",
+   "new": "{text, weight: 1, kind: 'keyword'}"
   },
   {
    "file": "src/core/system-items.js",
    "label": "keywords are not used",
-   "old": "matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7}))],",
+   "old": "matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],",
    "new": "matchFields: [panel.name],"
   },
   {

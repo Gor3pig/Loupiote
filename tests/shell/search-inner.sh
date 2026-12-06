@@ -108,6 +108,23 @@ clear_entry 2
 sleep 0.3
 
 # Matching: name, keyword, accents, initials.
+# A result found by a keyword says so in its subtitle (its name does not contain what was typed).
+row_subtitles() { # the subtitles shown, one per line, joined with "|"
+    shell_eval "(function f(a, out) { if ((a.style_class || '').split(' ').includes('loupiote-row-subtitle') && a.text) out.push(a.text); a.get_children().forEach(c => f(c, out)); return out; })(global.stage, []).join('|')"
+}
+first_subtitle() { row_subtitles | cut -d'|' -f1; }
+typed zzmark
+i=0; until case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) true ;; *) false ;; esac || [ "$i" -ge 40 ]; do sleep 0.1; i=$((i + 1)); done
+case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) ;; *) fail "keyword: the result found by its keyword does not say so (got '$(first_subtitle)')" ;; esac
+clear_entry 6
+typed lou
+i=0; until [ -n "$(first_subtitle)" ] || [ "$i" -ge 40 ]; do sleep 0.1; i=$((i + 1)); done
+sleep 0.5
+case "$(first_subtitle)" in *"Mot-clé"*) fail "keyword: a result found by its name should not say a keyword (got '$(first_subtitle)')" ;; esac
+[ -n "$(first_subtitle)" ] || fail "keyword: the search by name shows no row"
+clear_entry 3
+echo "ok: a result found by a keyword says which; one found by its name does not"
+
 expect_first zzmark "Loupiote Test Marker"
 expect_first lou "Loupiote Test Marker"
 expect_first fantome "Éditeur Fantôme"
@@ -130,8 +147,9 @@ gsettings reset "$SCHEMA" aliases || fail "could not reset the aliases"
 sleep 0.5
 
 # Activation with Enter launches the application and records it.
+SEEN=$(grep -cF "first=Loupiote Test Marker query=zzmark" "$LOG")
 typed zzmark
-wait_log "first=Loupiote Test Marker query=zzmark" 2 || fail "results for the activation query never came"
+wait_log "first=Loupiote Test Marker query=zzmark" $((SEEN + 1)) || fail "results for the activation query never came"
 press Return
 i=0
 until [ -e "$WORK/launched" ]; do
