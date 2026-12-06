@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {evaluateQuery, formatConverted, formatNumber, MAX_DEPTH, MAX_INPUT, MAX_TOKENS} from '../src/core/calc.js';
+import {evaluateQuery, explainFailure, formatConverted, formatNumber, MAX_DEPTH, MAX_INPUT, MAX_TOKENS} from '../src/core/calc.js';
 import {convert, findUnit} from '../src/core/units.js';
 import {assert, assertEquals, test} from './harness.js';
 
@@ -263,4 +263,28 @@ test('a long decimal of a conversion is shown with 5 significant digits, a whole
     // The result of a conversion keeps its readable form in what is copied too.
     assertEquals(evaluateQuery('10 km en miles', {decimal: ','})?.full, '10 km = 6,2137 mi');
     assertEquals(evaluateQuery('1234567.891234 m en km')?.result, '1234.6 km', 'a long decimal, whatever the unit');
+});
+
+test('a calculation that reads and has no answer says why: a division by zero, units that do not go together', () => {
+    assertEquals(explainFailure('5/0'), {kind: 'zero'});
+    assertEquals(explainFailure('5 mod 0'), {kind: 'zero'});
+    assertEquals(explainFailure('(3+4)/(2-2)'), {kind: 'zero'});
+    assertEquals(explainFailure('10 kg en km'), {kind: 'incompatible', from: 'kg', to: 'km'});
+    assertEquals(explainFailure('10 kg to km', {symbol: shown => `<${shown}>`}), {kind: 'incompatible', from: '<kg>', to: '<km>'});
+});
+
+test('nothing is said when there is nothing to explain, or when another source may understand', () => {
+    // It has an answer.
+    assertEquals(explainFailure('2+2'), null);
+    assertEquals(explainFailure('10 km en miles'), null);
+    // Not a calculation at all: a search like another.
+    assertEquals(explainFailure('bonjour en anglais'), null);
+    assertEquals(explainFailure('firefox'), null);
+    assertEquals(explainFailure(''), null);
+    assertEquals(explainFailure(42), null);
+    assertEquals(explainFailure('1/0'.repeat(MAX_INPUT)), null);
+    // A unit the calculator does not know may be money, a recipe or a year: not called unknown.
+    assertEquals(explainFailure('100 dollars en euros'), null);
+    assertEquals(explainFailure('10 xyz en abc'), null);
+    assertEquals(explainFailure('1 an en jours'), null);
 });

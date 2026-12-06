@@ -16,6 +16,7 @@ import {WELCOME_OPENINGS, afterShown, welcomeLine} from '../core/welcome.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
+import {explainFailure} from '../core/calc.js';
 import {quoteTime, readFileSyntax, withoutTime} from '../core/file-syntax.js';
 import {indexNotice} from '../core/index-state.js';
 import {LastSearch} from '../core/last-search.js';
@@ -628,7 +629,7 @@ export class Launcher {
             const period = this.#getFilesOn() ? this.#periodOf(words) : null;
             text = period
                 ? _('No results for “%s” in the period “%s”').format(period.words, period.label)
-                : _('No results for “%s”').format(words.trim());
+                : this.#calcFailure(words) ?? _('No results for “%s”').format(words.trim());
         } else if (empty && this.#filter !== null && words === '') {
             const waiting = {
                 apps: _('Type to search your applications'), files: _('Type to search your files'),
@@ -642,6 +643,19 @@ export class Launcher {
         if (text)
             this.#emptyHint.set_text(text);
         this.#emptyHint.visible = text !== null;
+    }
+
+    // A calculation that reads and has no answer says why ("5/0"), when the calculator is a source here.
+    #calcFailure(words) {
+        if (!this.#categories.some(category => category.id === 'calc') || (this.#filter !== null && this.#filter !== 'calc'))
+            return null;
+        const _ = this.#gettext;
+        const why = explainFailure(words);
+        if (why?.kind === 'zero')
+            return _('Division by zero in “%s”').format(words.trim());
+        if (why?.kind === 'incompatible')
+            return _('Cannot convert %s to %s').format(why.from, why.to);
+        return null;
     }
 
     // The time a search of files says ("invoice last week"): what it is about and how the field's label names it, or null.

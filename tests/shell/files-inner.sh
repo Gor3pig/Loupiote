@@ -713,6 +713,28 @@ wait_last 'results: 0 first=- query=2026-11-26' || fail "a date was taken for a 
 echo "ok: the Calculator category, and a date is left alone"
 clear_entry 10
 sleep 0.3
+# A calculation that reads and has no answer says why; the empty categories say what to type.
+typed "5/0"
+wait_last 'results: 0 first=- query=5/0' || fail "calculator: 5/0 found something (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Division par zéro dans « 5/0 »' ] || fail "calculator: 5/0 is not explained ('$(empty_hint_text)')"
+clear_entry 3
+typed "10 kg en km"
+wait_last 'results: 0 first=- query=10 kg en km' || fail "calculator: 10 kg en km found something (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Conversion impossible : kg en km' ] || fail "calculator: kg to km is not explained ('$(empty_hint_text)')"
+clear_entry 11
+typed "10 xyz en abc"
+wait_last 'results: 0 first=- query=10 xyz en abc' || fail "calculator: an unknown unit found something (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Aucun résultat pour « 10 xyz en abc »' ] || fail "calculator: a unit that is not known is said wrongly ('$(empty_hint_text)')"
+clear_entry 13
+chord Control_L+4
+sleep 0.5
+[ "$(empty_hint_text)" = 'Tapez un calcul ou une conversion : 12*8, 10 km en miles' ] || fail "calculator: the empty category gives no example ('$(empty_hint_text)')"
+chord Control_L+0
+echo "ok: an impossible calculation says why (and a unit not known says nothing wrong); an empty category gives an example"
+sleep 0.3
 fi
 
 if part folders; then

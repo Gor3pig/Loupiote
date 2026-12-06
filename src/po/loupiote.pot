@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:29+0100\n"
+"POT-Creation-Date: 2026-12-06 10:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1950,6 +1950,16 @@ msgstr ""
 
 #: src/ui/launcher.js
 msgid "Type to search in this category"
+msgstr ""
+
+#: src/ui/launcher.js
+#, javascript-format
+msgid "Division by zero in “%s”"
+msgstr ""
+
+#: src/ui/launcher.js
+#, javascript-format
+msgid "Cannot convert %s to %s"
 msgstr ""
 
 #: src/ui/launcher.js

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:29+0100\n"
+"POT-Creation-Date: 2026-12-06 10:37+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -1483,7 +1483,9 @@ msgstr "Opacity"
 msgid ""
 "The background only: the text and the icons stay sharp. Below 80 %, turn on "
 "“Blur the Background” to keep the text easy to read"
-msgstr "The background only: the text and the icons stay sharp. Below 80 %, turn on “Blur the Background” to keep the text easy to read"
+msgstr ""
+"The background only: the text and the icons stay sharp. Below 80 %, turn on "
+"“Blur the Background” to keep the text easy to read"
 
 #. Translators: an opacity in percent, such as "75 %"
 #: src/prefs.js
@@ -1988,6 +1990,16 @@ msgstr "Type a name: heart, smile, or “:heart”"
 #: src/ui/launcher.js
 msgid "Type to search in this category"
 msgstr "Type to search in this category"
+
+#: src/ui/launcher.js
+#, javascript-format
+msgid "Division by zero in “%s”"
+msgstr "Division by zero in “%s”"
+
+#: src/ui/launcher.js
+#, javascript-format
+msgid "Cannot convert %s to %s"
+msgstr "Cannot convert %s to %s"
 
 #: src/ui/launcher.js
 #, javascript-format

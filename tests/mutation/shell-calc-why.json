@@ -1,0 +1,13 @@
+{
+ "slow": true,
+ "timeout": 600,
+ "description": "Mutants for the line that says why a calculation has no answer, and the example of an empty category (the calculator part of tests/shell/files.sh must notice each).",
+ "command": ["env", "FILES_PARTS=calc", "sh", "tests/shell/files.sh"],
+ "mutants": [
+  {"file": "src/ui/launcher.js", "label": "a failure is never explained", "old": "const why = explainFailure(words);", "new": "const why = null;"},
+  {"file": "src/ui/launcher.js", "label": "a division by zero is not explained", "old": "if (why?.kind === 'zero')", "new": "if (why?.kind === 'zzz')"},
+  {"file": "src/ui/launcher.js", "label": "units that do not go together are not explained", "old": "if (why?.kind === 'incompatible')", "new": "if (why?.kind === 'zzz')"},
+  {"file": "src/ui/launcher.js", "label": "the conversion is said the wrong way round", "old": ".format(why.from, why.to)", "new": ".format(why.to, why.from)"},
+  {"file": "src/ui/launcher.js", "label": "the calculator has no example", "old": "                calc: _('Type a calculation or a conversion: 12*8, 10 km in miles'),\n", "new": ""}
+ ]
+}

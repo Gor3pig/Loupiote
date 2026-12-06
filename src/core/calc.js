@@ -110,6 +110,9 @@ function readNumber(text, start) {
 
 class Stop extends Error {}
 
+// A division or a remainder by zero: a calculation that reads, and has no answer.
+class DivisionByZero extends Stop {}
+
 // A recursive-descent reader over the tokens. Every method returns {v, pct}: the value, and whether
 // it is a bare percentage ("20 %"), which "150 + 20 %" reads as 20 % of 150.
 class Reader {
@@ -167,7 +170,7 @@ class Reader {
                     left = {v: left.v * right.v, pct: false};
                 } else {
                     if (right.v === 0)
-                        throw new Stop();
+                        throw new DivisionByZero();
                     left = {v: op === '/' ? left.v / right.v : left.v % right.v, pct: false};
                 }
             } else {
@@ -378,4 +381,50 @@ export function evaluateQuery(text, {decimal = '.', symbol = shownAs => shownAs}
     if (result === null)
         return null;
     return {kind: 'calc', text: shown, result, full: `${shown} = ${result}`};
+}
+
+/**
+ * Why a text that looks like a calculation or a conversion has no answer, when it can be said:
+ * `{kind: 'zero'}` (a division by zero) or `{kind: 'incompatible', from, to}` (the symbols of two known
+ * units of different kinds). null for anything else, which is not told: a text that is not a calculation
+ * is just a search, and a unit that is not known may be understood by another source.
+ *
+ * @param {string} text
+ * @param {{symbol?: (symbol: string) => string}} [options] - how a unit's symbol is shown (translated)
+ * @returns {{kind: 'zero'} | {kind: 'incompatible', from: string, to: string} | null}
+ */
+export function explainFailure(text, {symbol = shownAs => shownAs} = {}) {
+    if (typeof text !== 'string')
+        return null;
+    const query = text.trim();
+    if (query === '' || query.length > MAX_INPUT || DATE_LIKE.test(query))
+        return null;
+    const tokens = tokenize(query);
+    if (!tokens || tokens.length < 2)
+        return null;
+    for (let i = 1; i < tokens.length - 1; i++) {
+        const token = tokens[i];
+        if (token.type !== 'word' || !TO_WORDS.has(token.value.toLowerCase()))
+            continue;
+        const left = readExpression(tokens.slice(0, i), {allowUnit: true});
+        const right = tokens.slice(i + 1);
+        if (!left || left.unit === null || right.length !== 1 || right[0].type !== 'word')
+            continue;
+        const from = findUnit(left.unit);
+        const to = findUnit(right[0].value);
+        // A unit the calculator does not know may be one the sentences read (money, a recipe's spoons, a year):
+        // nothing is said about it.
+        if (from && to && from.kind !== to.kind)
+            return {kind: 'incompatible', from: symbol(from.symbol), to: symbol(to.symbol)};
+        return null;
+    }
+    try {
+        new Reader(tokens).expression();
+    } catch (error) {
+        if (error instanceof DivisionByZero)
+            return {kind: 'zero'};
+        if (!(error instanceof Stop))
+            throw error;
+    }
+    return null;
 }

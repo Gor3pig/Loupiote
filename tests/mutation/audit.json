@@ -5,7 +5,7 @@
   "-m",
   "tests/run.js",
   "--only",
-  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js,paths-provider.test.js,aliases-provider.test.js"
+  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js,paths-provider.test.js,aliases-provider.test.js,calc.test.js"
  ],
  "mutants": [
   {
@@ -253,6 +253,36 @@
    "label": "undeclared action launched",
    "old": "        if (name === null)\n            throw new Error(`unknown action ${action?.id}`);\n        app.launch_action",
    "new": "        app.launch_action"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "zero not told apart",
+   "old": "if (error instanceof DivisionByZero)\n            return {kind: 'zero'};",
+   "new": "if (error instanceof DivisionByZero)\n            return null;"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "every stop is a zero",
+   "old": "if (error instanceof DivisionByZero)",
+   "new": "if (error instanceof Stop)"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "same kind called incompatible",
+   "old": "from.kind !== to.kind)\n            return {kind: 'incompatible'",
+   "new": "from.kind === to.kind)\n            return {kind: 'incompatible'"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "unknown unit called incompatible",
+   "old": "if (from && to && from.kind !== to.kind)",
+   "new": "if (!(from && to && from.kind === to.kind))"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "symbols not translated",
+   "old": "from: symbol(from.symbol), to: symbol(to.symbol)",
+   "new": "from: from.symbol, to: to.symbol"
   }
  ]
 }
