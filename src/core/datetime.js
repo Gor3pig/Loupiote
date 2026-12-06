@@ -5,6 +5,7 @@
 //   "heure à Tokyo", "time in New York"        the time there now
 //   "15h Tokyo", "3pm New York to London"       a time there, here (or in another city)
 //   "dans 45 jours", "in 2 weeks", "il y a 3 jours"   the date then
+//   "lundi prochain", "last friday"                  the date of that day, from today
 //   "jours jusqu'au 25/12", "days until Dec 25"       how many days until then
 // The words are read in French and in English whatever the language of the session; the answer
 // is written in the session's. Pure: the time now, the place and the language are given.
@@ -243,7 +244,7 @@ export function evaluateDateQuery(text, {now, zone, locale, zones = systemZones(
     const query = fold(shown).replaceAll('\u2019', '\'').replace(/\s*->\s*/g, ' -> ');
     const ctx = {now, zone, locale, zones, _: gettext, shown};
     try {
-        return timeIn(query, ctx) ?? timeConversion(query, ctx) ?? relativeDate(query, ctx) ?? daysUntil(query, ctx);
+        return timeIn(query, ctx) ?? timeConversion(query, ctx) ?? relativeDate(query, ctx) ?? weekdayDate(query, ctx) ?? daysUntil(query, ctx);
     } catch {
         // A time zone Intl does not know after all, a date out of range: not one of these.
         return null;
@@ -375,6 +376,33 @@ function relativeDate(query, ctx) {
         return null;
     const result = formatDay(target, 'UTC', locale, true);
     const said = new Intl.RelativeTimeFormat(locale, {numeric: 'always'}).format(sign * count, unit);
+    return {kind: 'date', text: ctx.shown, result, detail: said, full: `${said} = ${result}`};
+}
+
+// Days of the week, folded, French and English, from Sunday (0).
+const WEEKDAYS = Object.freeze({
+    dimanche: 0, lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6,
+    sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6,
+});
+
+// "lundi prochain", "vendredi dernier", "next monday", "last friday": the first such day after today, or
+// the last one before it (never today itself: that is "today").
+function weekdayDate(query, ctx) {
+    const match = /^([a-z]+) (prochain|dernier)$/.exec(query) ?? /^(next|last) ([a-z]+)$/.exec(query);
+    if (!match)
+        return null;
+    const [name, which] = ['next', 'last'].includes(match[1]) ? [match[2], match[1]] : [match[1], match[2]];
+    if (!Object.hasOwn(WEEKDAYS, name))
+        return null;
+    const ahead = ['prochain', 'next'].includes(which);
+    const {now, zone, locale} = ctx;
+    const [year, month, day] = dayIn(zone, now);
+    const start = Date.UTC(year, month - 1, day);
+    const today = new Date(start).getUTCDay();
+    // 1 to 7 days away, the same weekday a week away when it is today's.
+    const away = ahead ? (WEEKDAYS[name] - today + 6) % 7 + 1 : -((today - WEEKDAYS[name] + 6) % 7 + 1);
+    const result = formatDay(start + away * DAY_MS, 'UTC', locale, true);
+    const said = new Intl.RelativeTimeFormat(locale, {numeric: 'always'}).format(away, 'day');
     return {kind: 'date', text: ctx.shown, result, detail: said, full: `${said} = ${result}`};
 }
 

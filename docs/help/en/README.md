@@ -181,6 +181,7 @@ Type a calculation, a conversion, a date or a question: the answer comes first, 
 |---|---|
 | `3pm Tokyo` | the time here, and the gap |
 | `in 45 days` | the date |
+| `next monday`, `last friday` | the date of that day of the week (never today: a week ahead or back) |
 | `days until Dec 25` | the number of days, and in weeks |
 | `25/12` | the division **and**, below it, the date (December 25) |
 

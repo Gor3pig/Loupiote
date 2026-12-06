@@ -129,3 +129,21 @@ test('times and dates as typed', () => {
     assertEquals(parseDate('29/02/2027'), null);
     assertEquals(parseDate('25 decembre noel'), null);
 });
+
+test('a day of the week, next or last: "lundi prochain", "last friday" (today is Sunday 29 November 2026)', () => {
+    assertEquals(said(fr('lundi prochain')), 'lundi 30 novembre 2026 | dans 1 jour');
+    assertEquals(said(fr('vendredi dernier')), 'vendredi 27 novembre 2026 | il y a 2 jours');
+    assertEquals(said(en('next friday')), 'Friday, December 4, 2026 | in 5 days');
+    assertEquals(said(en('last monday')), 'Monday, November 23, 2026 | 6 days ago');
+    // Today's own day is a week away, never today.
+    assertEquals(said(fr('dimanche prochain')), 'dimanche 6 décembre 2026 | dans 7 jours');
+    assertEquals(said(fr('dimanche dernier')), 'dimanche 22 novembre 2026 | il y a 7 jours');
+    // Either language, whatever the session's, with accents and capitals as typed.
+    assertEquals(said(fr('Next Monday')), 'lundi 30 novembre 2026 | dans 1 jour');
+    assertEquals(fr('lundi prochain').kind, 'date');
+});
+
+test('only a day of the week with "prochain/dernier" or "next/last" is read as one', () => {
+    for (const other of ['lundi', 'next', 'lundi prochain 3', 'prochain lundi', 'lundis prochain', 'fevrier prochain', 'next lundiii', 'last week', 'dernier', 'toString prochain', 'next toString'])
+        assertEquals(fr(other), null, other);
+});

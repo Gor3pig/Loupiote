@@ -5,7 +5,7 @@
   "-m",
   "tests/run.js",
   "--only",
-  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js,paths-provider.test.js,aliases-provider.test.js,calc.test.js"
+  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js,paths-provider.test.js,aliases-provider.test.js,calc.test.js,datetime.test.js"
  ],
  "mutants": [
   {
@@ -283,6 +283,54 @@
    "label": "symbols not translated",
    "old": "from: symbol(from.symbol), to: symbol(to.symbol)",
    "new": "from: from.symbol, to: to.symbol"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "next goes back",
+   "old": "const ahead = ['prochain', 'next'].includes(which);",
+   "new": "const ahead = !['prochain', 'next'].includes(which);"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "same day is today",
+   "old": "(WEEKDAYS[name] - today + 6) % 7 + 1",
+   "new": "(WEEKDAYS[name] - today + 7) % 7"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "last same day is today",
+   "old": "-((today - WEEKDAYS[name] + 6) % 7 + 1)",
+   "new": "-((today - WEEKDAYS[name] + 7) % 7)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "last off by one",
+   "old": "-((today - WEEKDAYS[name] + 6) % 7 + 1)",
+   "new": "-((today - WEEKDAYS[name] + 6) % 7)"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "English order not read",
+   "old": "?? /^(next|last) ([a-z]+)$/.exec(query)",
+   "new": "?? null"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "French order not read",
+   "old": "/^([a-z]+) (prochain|dernier)$/.exec(query) ??",
+   "new": "null ??"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "weekday not tried",
+   "old": "relativeDate(query, ctx) ?? weekdayDate(query, ctx) ??",
+   "new": "relativeDate(query, ctx) ??"
+  },
+  {
+   "file": "src/core/datetime.js",
+   "label": "relative wording absolute",
+   "old": "format(away, 'day');",
+   "new": "format(Math.abs(away), 'day');"
   }
  ]
 }

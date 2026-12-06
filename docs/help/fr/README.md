@@ -181,6 +181,7 @@ Tapez un calcul, une conversion, une date ou une question : la réponse vient en
 |---|---|
 | `15h Tokyo` | l’heure ici, et l’écart |
 | `dans 45 jours` | la date |
+| `lundi prochain`, `vendredi dernier` | la date de ce jour de la semaine (jamais aujourd’hui : la semaine d’après ou d’avant) |
 | `jours jusqu’au 25/12` | le nombre de jours, et en semaines |
 | `25/12` | la division **et**, dessous, la date (25 décembre) |
 
