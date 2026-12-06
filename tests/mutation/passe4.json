@@ -1,0 +1,88 @@
+{
+ "description": "Mutants for the corrections of audit pass 4: timer lines, the bar when nothing is chosen, a folder of the root typed without its bar.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/help-bar.js",
+   "label": "bar says nothing when nothing is chosen",
+   "old": "    if (!items.some(item => item.result?.explicitSelectionOnly === true))\n        return [];",
+   "new": "    if (true)\n        return [];"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "bar speaks for any list",
+   "old": "!items.some(item => item.result?.explicitSelectionOnly === true)",
+   "new": "items.length === 0"
+  },
+  {
+   "file": "src/core/help-bar.js",
+   "label": "bar hint is another key",
+   "old": "key: '↓'}];",
+   "new": "key: '↑'}];"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "a type of file is taken for a folder",
+   "old": " && parseTypeQuery(typed) === null)",
+   "new": ")"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "root word with a space accepted",
+   "old": "/^\\/[^\\s/]+$/.test(typed)",
+   "new": "/^\\/[^/]+$/.test(typed)"
+  },
+  {
+   "file": "src/core/typed-path.js",
+   "label": "root word not a path",
+   "old": "/^\\/[^\\s/]+$/.test(typed) && ",
+   "new": "false && "
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "number alone is not a timer line",
+   "old": "return {kind: 'needsUnit'};",
+   "new": "return null;"
+  },
+  {
+   "file": "src/core/timer-parse.js",
+   "label": "needs a number in every word",
+   "old": "folded.slice(1).some(word => NUMBER.test(word))",
+   "new": "folded.slice(1).every(word => NUMBER.test(word)) && folded.length > 2"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "unit line without its completion",
+   "old": "                completesTo: query,\n",
+   "new": ""
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "unit line is not offered",
+   "old": "if (parsed.kind === 'needsUnit') {",
+   "new": "if (parsed.kind === 'needsUnit' && false) {"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "no-timer line is not offered",
+   "old": "if (running.length === 0) {",
+   "new": "if (running.length < 0) {"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "no-timer line starts something",
+   "old": "                    id: 'timer:none',",
+   "new": "                    id: 'timer:none', data: {action: 'start', seconds: 600, label: ''},"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "no-timer line has no example",
+   "old": "                    completesTo: _('timer 10 min'),\n",
+   "new": ""
+  }
+ ]
+}

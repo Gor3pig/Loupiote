@@ -375,6 +375,7 @@ typed "deconnecter"
 wait_last 'results: 1 first=Fermer la session query=deconnecter' || fail "the log out action was not found (last: $(last_results))"
 sleep 0.4
 [ "$(selected_row)" = none ] || fail "system: log out was selected for the user ('$(selected_row)')"
+[ "$(help_text)" = 'Choisir ↓' ] || fail "system: the bar does not say to use the arrow when log out is not chosen ('$(help_text)')"
 CLOSED_SYS=$(launcher_closed_count)
 press Return
 sleep 0.6
@@ -382,6 +383,7 @@ sleep 0.6
 press Down
 sleep 0.3
 [ "$(selected_row)" = "Fermer la session" ] || fail "system: the down arrow did not choose log out ('$(selected_row)')"
+[ "$(help_text)" = 'Ouvrir Entrée' ] || fail "system: the bar did not go back to Open once log out was chosen ('$(help_text)')"
 echo "ok: an action that ends the session is never chosen for the user; Enter does nothing until an arrow does"
 
 # Locking is not drastic: it is chosen like any result (and not run here: it would lock the test shell).
@@ -589,7 +591,11 @@ typed "/etc/hosts"
 sleep 0.8
 [ "$(type_label)" = hidden ] || fail "type filter: '/etc/hosts' was taken for a type"
 last_results | grep -q 'query=/etc/hosts' || fail "type filter: '/etc/hosts' was not searched as text (last: $(last_results))"
-clear_entry 12
+clear_entry 10
+typed "/etc"
+wait_last 'results: [1-9][0-9]* first=etc query=/etc' || fail "path: '/etc' did not offer the folder (last: $(last_results))"
+[ "$(type_label)" = hidden ] || fail "path: '/etc' was taken for a type"
+clear_entry 4
 typed "/pd"
 wait_last 'results: 1 first=PDF query=/pd' || fail "type filter: '/pd' did not suggest PDF (last: $(last_results))"
 press Tab
@@ -743,10 +749,13 @@ sleep 0.4
 [ "$(empty_hint_text)" = 'Les devises ne sont pas converties' ] || fail "calculator: money is not said to be left alone ('$(empty_hint_text)')"
 clear_entry 14
 typed "timer"
-wait_last 'results: 0 first=- query=timer' || fail "timer: the word alone found something (last: $(last_results))"
+wait_last 'results: 1 first=Aucun minuteur en cours query=timer' || fail "timer: the word alone does not say that none is running (last: $(last_results))"
 sleep 0.4
-[ "$(empty_hint_text)" = 'Aucun minuteur en cours. Tapez une durée : minuteur 10 min' ] || fail "timer: the word alone gives no example ('$(empty_hint_text)')"
+[ "$(selected_row)" = 'Aucun minuteur en cours' ] || fail "timer: the line that says how to start one is not the chosen one ('$(selected_row)')"
 clear_entry 5
+typed "timer 10"
+wait_last 'results: [1-9][0-9]* first=Ajoutez une unité au nombre query=timer 10' || fail "timer: a number with no unit is not told to have one (last: $(last_results))"
+clear_entry 8
 chord Control_L+4
 sleep 0.4
 typed "timer"

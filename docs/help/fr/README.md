@@ -320,7 +320,7 @@ Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `ti
 
 <img src="../../screenshots/timer.fr.png" alt="Un minuteur prêt à démarrer, avec l’heure à laquelle il sonnera" width="400">
 
-- Tapez `minuteur` seul pour voir les minuteurs en cours, avec le temps restant (s’il n’y en a aucun, une ligne rappelle comment en lancer un).
+- Tapez `minuteur` seul pour voir les minuteurs en cours, avec le temps restant (s’il n’y en a aucun, une première ligne rappelle comment en lancer un : <kbd>Entrée</kbd> met l’exemple dans le champ). Un nombre sans unité (`minuteur 10`) n’est pas deviné : une ligne demande d’en ajouter une (`minuteur 10 min`).
 - Le menu d’un minuteur en cours (<kbd>Ctrl</kbd>+<kbd>K</kbd>) ne propose que **Annuler le minuteur** : un minuteur en cours n’a rien à ouvrir.
 - Les minuteurs survivent à une fermeture et une réouverture de session. Un minuteur arrivé à échéance pendant que la session était verrouillée ou fermée est annoncé à votre retour, une seule fois.
 
@@ -338,7 +338,7 @@ Tapez <kbd>:</kbd> et un mot : `:coeur`, `:flèche`, `:euro`. Une grille appara�
 
 ## Chemins et adresses web
 
-- Un chemin (`~/Doc`, `/etc/ho`) liste le dossier ; <kbd>Tab</kbd> complète le nom, comme dans un terminal. <kbd>Entrée</kbd> ouvre le dossier dans Fichiers.
+- Un chemin (`~/Doc`, `/etc/ho`, ou simplement `/usr`) liste le dossier ; <kbd>Tab</kbd> complète le nom, comme dans un terminal. <kbd>Entrée</kbd> ouvre le dossier dans Fichiers.
 - Une adresse web (`github.com`) propose de l’ouvrir dans votre navigateur. Loupiote elle-même ne se connecte jamais à rien.
 
 ## Se souvenir de ce que vous avez fait
@@ -354,7 +354,7 @@ Ouvrez-les par Extensions › Loupiote, par un clic droit sur la loupe de la bar
 
 ### Général
 
-Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut, et son icône (la loupe, la loupe avec un plus, ou l’icône de Loupiote) ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
+Le raccourci qui ouvre Loupiote ; la loupe de la barre du haut, et son icône (dix au choix : la loupe, l’icône de Loupiote, une ampoule, des étincelles, un œil, une cible, un éclair, une boussole, une loupe inversée ou la loupe avec un plus) ; si un résultat s’ouvre d’un clic ou d’un double clic ; le nombre de résultats par source ; le terminal utilisé par « Ouvrir dans le terminal » (automatique par défaut) ; le son des minuteurs ; l’infobulle qui montre le chemin complet d’un dossier raccourci.
 
 **Sauvegarde** : *Exporter les réglages…* enregistre vos réglages dans un petit fichier, et *Importer des réglages…* les restaure depuis un fichier, par exemple sur un autre ordinateur. Votre historique et ce que Loupiote a appris ne sont jamais dans le fichier. Un import se fait en bloc ou pas du tout : un fichier qui n’est pas de Loupiote, qui vient d’une autre version ou qui contient une valeur invalide ne change rien, et une confirmation est demandée avant tout remplacement.
 

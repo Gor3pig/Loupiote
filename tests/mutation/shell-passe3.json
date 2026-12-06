@@ -17,18 +17,6 @@
   },
   {
    "file": "src/ui/launcher.js",
-   "label": "a timer word alone says nothing",
-   "old": "else if (this.#filter === null && parseTimer(words)?.kind === 'list')",
-   "new": "else if (false)"
-  },
-  {
-   "file": "src/ui/launcher.js",
-   "label": "the timer example is shown in a chosen source",
-   "old": "else if (this.#filter === null && parseTimer(words)?.kind === 'list')",
-   "new": "else if (parseTimer(words)?.kind === 'list')"
-  },
-  {
-   "file": "src/ui/launcher.js",
    "label": "empty Folders has no sentence",
    "old": "                folders: _('Type to search your folders'),\n",
    "new": ""

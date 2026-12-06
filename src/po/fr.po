@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:41+0100\n"
+"POT-Creation-Date: 2026-12-06 16:13+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -890,7 +890,8 @@ msgstr "rapport -brouillon"
 msgid "Leave out a word"
 msgstr "Écarter un mot"
 
-#: src/core/syntax-help.js
+#. Translators: the example put in the field; keep the word that starts a timer in your language.
+#: src/core/syntax-help.js src/providers/timer.js
 msgid "timer 10 min"
 msgstr "minuteur 10 min"
 
@@ -1182,20 +1183,48 @@ msgid "Strong"
 msgstr "Fort"
 
 #: src/prefs.js
-msgid "Top Bar Icon"
-msgstr "Icône de la barre du haut"
-
-#: src/prefs.js
 msgid "Magnifier"
 msgstr "Loupe"
+
+#: src/prefs.js
+msgid "Loupiote"
+msgstr "Loupiote"
+
+#: src/prefs.js
+msgid "Light Bulb"
+msgstr "Ampoule"
+
+#: src/prefs.js
+msgid "Sparks"
+msgstr "Étincelles"
+
+#: src/prefs.js
+msgid "Eye"
+msgstr "Œil"
+
+#: src/prefs.js
+msgid "Target"
+msgstr "Cible"
+
+#: src/prefs.js
+msgid "Lightning Bolt"
+msgstr "Éclair"
+
+#: src/prefs.js
+msgid "Compass"
+msgstr "Boussole"
+
+#: src/prefs.js
+msgid "Flipped Magnifier"
+msgstr "Loupe inversée"
 
 #: src/prefs.js
 msgid "Magnifier with a Plus"
 msgstr "Loupe avec un plus"
 
 #: src/prefs.js
-msgid "Loupiote"
-msgstr "Loupiote"
+msgid "Top Bar Icon"
+msgstr "Icône de la barre du haut"
 
 #: src/prefs.js
 msgid "Open a Result"
@@ -1880,6 +1909,22 @@ msgid "rings tomorrow at {time}"
 msgstr "sonnera demain à {time}"
 
 #: src/providers/timer.js
+msgid "Add a unit to the number"
+msgstr "Ajoutez une unité au nombre"
+
+#: src/providers/timer.js
+msgid "For example: timer 10 min"
+msgstr "Par exemple : minuteur 10 min"
+
+#: src/providers/timer.js
+msgid "No timer is running"
+msgstr "Aucun minuteur en cours"
+
+#: src/providers/timer.js
+msgid "Type a duration, for example: timer 10 min"
+msgstr "Tapez une durée, par exemple : minuteur 10 min"
+
+#: src/providers/timer.js
 msgid "{left} left · {time}"
 msgstr "reste {left} · {time}"
 
@@ -1973,10 +2018,6 @@ msgstr "Aucun résultat pour « %s » sur la période « %s »"
 #, javascript-format
 msgid "No results for “%s” in the type “%s”"
 msgstr "Aucun résultat pour « %s » dans le type « %s »"
-
-#: src/ui/launcher.js
-msgid "No timer is running. Type a duration: timer 10 min"
-msgstr "Aucun minuteur en cours. Tapez une durée : minuteur 10 min"
 
 #: src/ui/launcher.js
 #, javascript-format

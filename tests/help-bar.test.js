@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Loupiote contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-import {helpItems} from '../src/core/help-bar.js';
+import {helpItems, unchosenItems} from '../src/core/help-bar.js';
 import {assertEquals, test} from './harness.js';
 
 const echo = text => text;
@@ -68,4 +68,13 @@ test('a timer to start says Start, a running one has only its menu, the full one
     assertEquals(said({providerId: 'timer', result: {data: {action: 'show'}}}), ['Actions Ctrl+K']);
     assertEquals(said({providerId: 'timer', result: {data: {action: 'full'}}}), []);
     assertEquals(said({providerId: 'timer', result: {}}), []);
+});
+
+test('results that must be chosen with the arrows first: the bar says so', () => {
+    const away = items => unchosenItems(items, {gettext: echo}).map(({label, key}) => `${label} ${key}`);
+    assertEquals(away([{result: {explicitSelectionOnly: true}}]), ['Choose ↓']);
+    assertEquals(away([{result: {}}, {result: {explicitSelectionOnly: true}}]), ['Choose ↓']);
+    assertEquals(away([{result: {}}]), []);
+    assertEquals(away([]), []);
+    assertEquals(unchosenItems([{result: {explicitSelectionOnly: true}}], {gettext: text => `[${text}]`}), [{label: '[Choose]', key: '↓'}]);
 });

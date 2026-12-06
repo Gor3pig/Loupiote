@@ -1,0 +1,37 @@
+{
+ "slow": true,
+ "timeout": 900,
+ "description": "Mutants for the corrections of audit pass 4 in the live shell: the bar when nothing is chosen, a folder of the root typed without its bar, the timer lines.",
+ "command": [
+  "env",
+  "FILES_PARTS=system types calc",
+  "sh",
+  "tests/shell/files.sh"
+ ],
+ "mutants": [
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the bar does not speak when nothing is chosen",
+   "old": ": unchosenItems(this.#items, {gettext: this.#gettext});",
+   "new": ": [];"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a folder of the root is not a path",
+   "old": "this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders()",
+   "new": "false && this.#getProviders()"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "the timer word alone shows no line",
+   "old": "if (running.length === 0) {",
+   "new": "if (running.length < 0) {"
+  },
+  {
+   "file": "src/providers/timer.js",
+   "label": "a number alone shows no line",
+   "old": "if (parsed.kind === 'needsUnit') {",
+   "new": "if (parsed.kind === 'needsUnit' && false) {"
+  }
+ ]
+}

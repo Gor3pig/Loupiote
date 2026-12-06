@@ -395,7 +395,7 @@ if [ "$ENABLE" = 1 ]; then
     [ "$(top_bar_button)" != none ] || fail "top bar: the magnifier did not come back with the setting on"
     gsettings reset org.gnome.shell.extensions.loupiote show-indicator
     echo "top bar: a click opens Loupiote, a right click its menu, which opens it too; the setting shows and hides it at once"
-    # The icon of the magnifier is one of three, changed at once, the usual one by default; an unknown value is the usual one.
+    # The icon of the magnifier is one of a short list, changed at once, the usual one by default; an unknown value is the usual one.
     top_bar_icon() { # the icon's theme name, or the name of its file
         shell_eval "(function f(a) { if ((a.style_class || '').split(' ').includes('loupiote-top-bar-button')) { const i = a.get_children().find(c => c.icon_name !== undefined); return i.gicon && i.gicon.get_file ? 'file:' + i.gicon.get_file().get_basename() + ':' + i.gicon.get_file().query_exists(null) : i.icon_name; } for (const c of a.get_children()) { const r = f(c); if (r) return r; } return ''; })(global.stage)"
     }
@@ -406,6 +406,13 @@ if [ "$ENABLE" = 1 ]; then
     gsettings set org.gnome.shell.extensions.loupiote indicator-icon loupiote
     sleep 0.4
     [ "$(top_bar_icon)" = "file:loupiote-symbolic.svg:true" ] || fail "top bar icon: the icon of Loupiote gave '$(top_bar_icon)'"
+    for choice in bulb sparks eye target bolt compass flipped; do
+        gsettings set org.gnome.shell.extensions.loupiote indicator-icon $choice
+        sleep 0.4
+        [ "$(top_bar_icon)" = "file:top-bar-$choice-symbolic.svg:true" ] || fail "top bar icon: '$choice' gave '$(top_bar_icon)'"
+    done
+    gsettings set org.gnome.shell.extensions.loupiote indicator-icon loupiote
+    sleep 0.4
     gsettings set org.gnome.shell.extensions.loupiote show-indicator false
     sleep 0.3
     gsettings set org.gnome.shell.extensions.loupiote show-indicator true
@@ -414,7 +421,7 @@ if [ "$ENABLE" = 1 ]; then
     gsettings reset org.gnome.shell.extensions.loupiote indicator-icon
     sleep 0.4
     [ "$(top_bar_icon)" = system-search-symbolic ] || fail "top bar icon: back to the default gave '$(top_bar_icon)'"
-    echo "top bar icon: three choices, changed at once, kept when the magnifier comes back"
+    echo "top bar icon: the choices, changed at once, kept when the magnifier comes back"
     # The same click, reached from the top-right corner: the way to move the pointer in a real session,
     # where the top-left corner is GNOME's hot corner.
     set -- $(top_bar_button)

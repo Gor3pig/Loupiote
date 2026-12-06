@@ -2,6 +2,11 @@
  "description": "Mutants for the icon of the top bar.",
  "command": ["gjs", "-m", "tests/run.js"],
  "mutants": [
+  {"file": "src/core/indicator-icon.js", "label": "eye icon file renamed", "old": "file: 'top-bar-eye-symbolic.svg'", "new": "file: 'top-bar-eye.svg'"},
+  {"file": "src/core/indicator-icon.js", "label": "flipped choice dropped", "old": "    flipped: Object.freeze({file: 'top-bar-flipped-symbolic.svg'}),\n", "new": ""},
+  {"file": "src/core/indicator-icon.js", "label": "zoom choice dropped", "old": "    zoom: Object.freeze({name: 'zoom-in-symbolic'}),\n", "new": ""},
+  {"file": "src/top-bar-eye-symbolic.svg", "label": "eye drawn with a stroke", "old": "<g fill=\"#2e3436\">", "new": "<g fill=\"#2e3436\" stroke=\"#2e3436\">"},
+  {"file": "src/top-bar-bolt-symbolic.svg", "label": "bolt not filled", "old": "<g fill=\"#2e3436\">", "new": "<g>"},
   {"file": "src/core/indicator-icon.js", "label": "inherited names accepted", "old": "Object.hasOwn(INDICATOR_ICONS, value)", "new": "value in INDICATOR_ICONS"},
   {"file": "src/core/indicator-icon.js", "label": "non-text accepted", "old": "typeof value === 'string' && ", "new": ""},
   {"file": "src/core/indicator-icon.js", "label": "unknown is the zoom", "old": "? value : DEFAULT_INDICATOR_ICON;", "new": "? value : 'zoom';"},

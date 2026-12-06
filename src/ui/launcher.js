@@ -10,14 +10,13 @@ import {ActionMenu, menuEntries} from '../core/action-menu.js';
 import {DEFAULT_BLUR_STRENGTH, OPACITY_MAX, blurApplies, blurRadius, menuLook, normalizeOpacity, screenBlurRadius} from '../core/appearance.js';
 import {categoryForDigit, digitOfKey} from '../core/categories.js';
 import {isDoubleClick} from '../core/click.js';
-import {helpItems} from '../core/help-bar.js';
+import {helpItems, unchosenItems} from '../core/help-bar.js';
 import {backdropClass, motionEnabled, panelWidth, verticalLayout} from '../core/layout.js';
 import {WELCOME_OPENINGS, afterShown, welcomeLine} from '../core/welcome.js';
 import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import {explainFailure} from '../core/calc.js';
-import {parseTimer} from '../core/timer-parse.js';
 import {quoteTime, readFileSyntax, withoutTime} from '../core/file-syntax.js';
 import {indexNotice} from '../core/index-state.js';
 import {LastSearch} from '../core/last-search.js';
@@ -633,8 +632,6 @@ export class Launcher {
                 text = _('No results for “%s” in the period “%s”').format(period.words, period.label);
             else if (typeName)
                 text = _('No results for “%s” in the type “%s”').format(words.trim(), typeName);
-            else if (this.#filter === null && parseTimer(words)?.kind === 'list')
-                text = _('No timer is running. Type a duration: timer 10 min');
             else
                 text = this.#calcFailure(words) ?? _('No results for “%s”').format(words.trim());
         } else if (empty && this.#filter !== null && words === '') {
@@ -1138,11 +1135,12 @@ export class Launcher {
         if (!this.#helpBar)
             return;
         const item = this.#selectedItem();
-        const items = this.#confirmTimer ? [] : helpItems(item, {
+        // Nothing chosen on purpose (an action that ends the session): the bar says to use the arrows.
+        const items = this.#confirmTimer ? [] : item ? helpItems(item, {
             canPreview: this.#canPreview(item),
             spacePreviews: this.#navigated,
             gettext: this.#gettext,
-        });
+        }) : unchosenItems(this.#items, {gettext: this.#gettext});
         this.#helpBar.show(items);
         this.#updateGhost();
     }

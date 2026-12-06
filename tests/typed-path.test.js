@@ -12,10 +12,20 @@ test('a path starts with "~/" or has a second "/": "/pdf" stays a type of file',
     assertEquals(parseTypedPath('~/Documents/Fac', HOME), {dir: '/home/me/Documents/', prefix: 'Fac', typedDir: '~/Documents/'});
     assertEquals(parseTypedPath('/etc/ho', HOME), {dir: '/etc/', prefix: 'ho', typedDir: '/etc/'});
     assertEquals(parseTypedPath('  /usr//share/', HOME), {dir: '/usr/share/', prefix: '', typedDir: '/usr//share/'});
-    for (const ordinary of ['/pdf', '/pdf facture', '/', 'notes', '~notes', 'a/b', '', '~ /x'])
+    for (const ordinary of ['/pdf', '/pdf facture', '/', 'notes', '~notes', 'a/b', '', '~ /x', '/doc', '/pd', '/images', '/ usr', '/usr bin'])
         assertEquals(parseTypedPath(ordinary, HOME), null, ordinary);
     assertEquals(isTypedPath('/etc/hosts'), true);
     assertEquals(isTypedPath('/pdf'), false);
+});
+
+test('"/" and one word that is no type of file is the folders of the root: "/usr" offers /usr', () => {
+    assertEquals(parseTypedPath('/usr', HOME), {dir: '/', prefix: 'usr', typedDir: '/'});
+    assertEquals(parseTypedPath('/etc', HOME), {dir: '/', prefix: 'etc', typedDir: '/'});
+    assertEquals(parseTypedPath('/e', HOME), {dir: '/', prefix: 'e', typedDir: '/'});
+    assertEquals(isTypedPath('/usr'), true);
+    assertEquals(isTypedPath('/d'), false, 'the beginning of "documents": a type');
+    // Tab turns it into the folder with its bar, to go on typing.
+    assertEquals(completionOf('/', {name: 'usr', folder: true}), '/usr/');
 });
 
 test('only a sensible text is a path', () => {

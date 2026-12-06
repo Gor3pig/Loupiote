@@ -61,8 +61,19 @@ test('timer: the keyword alone lists the running timers', () => {
 });
 
 test('timer: a length outside 1 second to 24 hours, or none, is not a timer', () => {
-    for (const text of ['timer 0 s', 'timer 0 min', 'timer 24 h 1 s', 'timer 25 h', 'timer 1500 min', 'timer 10', 'timer thé', 'timer 1h75', 'timer abc min', 'timer -5 min'])
+    for (const text of ['timer 0 s', 'timer 0 min', 'timer 24 h 1 s', 'timer 25 h', 'timer 1500 min', 'timer thé', 'timer 1h75', 'timer abc min', 'timer -5 min'])
         assertEquals(parseTimer(text), null, text);
+});
+
+test('timer: a number with no unit asks for one, and nothing is guessed', () => {
+    for (const text of ['timer 10', 'minuteur 25', 'timer 1,5', 'timer pasta 3', 'MINUTEUR   7  '])
+        assertEquals(parseTimer(text), {kind: 'needsUnit'}, text);
+    // A unit, a length out of range or no number at all stay what they were.
+    assertEquals(parseTimer('timer 10 min'), start(600));
+    assertEquals(parseTimer('timer 25 h'), null);
+    assertEquals(parseTimer('timer 1234567'), null);
+    assertEquals(parseTimer('timers 10'), null);
+    assertEquals(parseTimer('10 timer'), null);
 });
 
 test('timer: a file or a word that only looks like it is left to the search', () => {

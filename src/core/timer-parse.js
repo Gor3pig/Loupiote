@@ -75,10 +75,11 @@ function lengthAt(words, start) {
 
 /**
  * What the text asks for: {kind: 'start', seconds, label} for a timer to start (label is '' without a name),
- * {kind: 'list'} for the keyword alone (the running timers), or null for anything else.
+ * {kind: 'list'} for the keyword alone (the running timers), {kind: 'needsUnit'} when there is a number
+ * but no unit to go with it ("timer 10"), or null for anything else.
  *
  * @param {string} text
- * @returns {{kind: 'start', seconds: number, label: string} | {kind: 'list'} | null}
+ * @returns {{kind: 'start', seconds: number, label: string} | {kind: 'list'} | {kind: 'needsUnit'} | null}
  */
 export function parseTimer(text) {
     if (typeof text !== 'string' || text.length > 80)
@@ -113,5 +114,8 @@ export function parseTimer(text) {
         const label = sanitizeLabel(name.join(' ')).slice(0, MAX_LABEL).trim();
         return {kind: 'start', seconds, label};
     }
+    // "timer 10": a number alone could be minutes or seconds, so nothing is guessed: say what is missing.
+    if (folded.slice(1).some(word => NUMBER.test(word)))
+        return {kind: 'needsUnit'};
     return null;
 }

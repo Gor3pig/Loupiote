@@ -5,8 +5,15 @@
 /** The icons to choose from: a theme icon by its name, or a file that ships with the extension. */
 export const INDICATOR_ICONS = Object.freeze({
     search: Object.freeze({name: 'system-search-symbolic'}),
-    zoom: Object.freeze({name: 'zoom-in-symbolic'}),
     loupiote: Object.freeze({file: 'loupiote-symbolic.svg'}),
+    bulb: Object.freeze({file: 'top-bar-bulb-symbolic.svg'}),
+    sparks: Object.freeze({file: 'top-bar-sparks-symbolic.svg'}),
+    eye: Object.freeze({file: 'top-bar-eye-symbolic.svg'}),
+    target: Object.freeze({file: 'top-bar-target-symbolic.svg'}),
+    bolt: Object.freeze({file: 'top-bar-bolt-symbolic.svg'}),
+    compass: Object.freeze({file: 'top-bar-compass-symbolic.svg'}),
+    flipped: Object.freeze({file: 'top-bar-flipped-symbolic.svg'}),
+    zoom: Object.freeze({name: 'zoom-in-symbolic'}),
 });
 
 export const DEFAULT_INDICATOR_ICON = 'search';

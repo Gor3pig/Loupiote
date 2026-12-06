@@ -50,3 +50,17 @@ export function helpItems(item, {canPreview, spacePreviews = true, gettext}) {
         list.push({label: _('Actions'), key: _('Ctrl+K')});
     return list;
 }
+
+/**
+ * The bar when results are shown but none is chosen: every one of them asks to be chosen with the arrows
+ * first (the system's actions that end the session), so the bar says so. Nothing otherwise.
+ *
+ * @param {Array<{result?: {explicitSelectionOnly?: boolean}}>} items - what the window lists
+ * @param {{gettext: (text: string) => string}} options
+ * @returns {Array<{label: string, key: string}>}
+ */
+export function unchosenItems(items, {gettext}) {
+    if (!items.some(item => item.result?.explicitSelectionOnly === true))
+        return [];
+    return [{label: gettext('Choose'), key: '↓'}];
+}

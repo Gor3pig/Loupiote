@@ -84,8 +84,34 @@ export class TimerProvider extends Provider {
         const _ = this.#gettext;
         const {locale} = this.#clock();
         const now = this.#service.now();
+        // A number without its unit: nothing is guessed, the line says what to add. Enter changes nothing.
+        if (parsed.kind === 'needsUnit') {
+            return [{
+                id: 'timer:unit',
+                title: _('Add a unit to the number'),
+                subtitle: _('For example: timer 10 min'),
+                icon: ICON,
+                providerScore: 1,
+                highlight: false,
+                completesTo: query,
+            }];
+        }
         if (parsed.kind === 'list') {
-            return this.#service.running().map(timer => {
+            const running = this.#service.running();
+            // Nothing runs: the line comes first and says how to start one (Enter puts the example in the field).
+            if (running.length === 0) {
+                return [{
+                    id: 'timer:none',
+                    title: _('No timer is running'),
+                    subtitle: _('Type a duration, for example: timer 10 min'),
+                    icon: ICON,
+                    providerScore: 1,
+                    highlight: false,
+                    // Translators: the example put in the field; keep the word that starts a timer in your language.
+                    completesTo: _('timer 10 min'),
+                }];
+            }
+            return running.map(timer => {
                 const left = formatLength(Math.max(1, Math.ceil((timer.endsAt - now) / 1000)), locale);
                 return {
                     id: `timer:${timer.id}`,

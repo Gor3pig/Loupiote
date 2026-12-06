@@ -320,7 +320,7 @@ Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), an
 
 <img src="../../screenshots/timer.png" alt="A timer ready to start, with the time it will ring" width="400">
 
-- Type `timer` alone to see the timers that are running, with the time left (when there is none, a line reminds you how to start one).
+- Type `timer` alone to see the timers that are running, with the time left (when there is none, a first line reminds you how to start one: <kbd>Enter</kbd> puts the example in the field). A number with no unit (`timer 10`) is not guessed: a line asks you to add one (`timer 10 min`).
 - The menu of a running timer (<kbd>Ctrl</kbd>+<kbd>K</kbd>) holds only **Cancel the Timer**: a running timer has nothing to open.
 - Timers survive logging out and in. One that ended while the session was locked or closed is announced when you come back, once.
 
@@ -338,7 +338,7 @@ Type <kbd>:</kbd> and a word: `:heart`, `:arrow`, `:euro`. A grid appears: <kbd>
 
 ## Paths and web addresses
 
-- A path (`~/Doc`, `/etc/ho`) lists the folder; <kbd>Tab</kbd> completes the name, as in a terminal. <kbd>Enter</kbd> opens the folder in Files.
+- A path (`~/Doc`, `/etc/ho`, or just `/usr`) lists the folder; <kbd>Tab</kbd> completes the name, as in a terminal. <kbd>Enter</kbd> opens the folder in Files.
 - A web address (`github.com`) offers to open it in your browser. Loupiote itself never connects to anything.
 
 ## Remembering what you did
@@ -354,7 +354,7 @@ Open them from Extensions › Loupiote, with a right click on the magnifier in t
 
 ### General
 
-The shortcut that opens Loupiote; the magnifier in the top bar, and its icon (the magnifier, the magnifier with a plus, or the icon of Loupiote); whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
+The shortcut that opens Loupiote; the magnifier in the top bar, and its icon (ten to choose from: the magnifier, the icon of Loupiote, a light bulb, sparks, an eye, a target, a lightning bolt, a compass, a flipped magnifier, or the magnifier with a plus); whether a result opens with a click or a double click; how many results each source shows; the terminal used by "Open in Terminal" (automatic by default); the sound of timers; the tip that shows the whole path of a shortened folder.
 
 **Backup**: *Export Settings…* saves your settings to a small file, and *Import Settings…* restores them from one, for example on another computer. Your history and what Loupiote learned are never in the file. An import is all or nothing: a file that is not a Loupiote one, comes from another version or holds an invalid value changes nothing, and you are asked before anything is replaced.
 

@@ -255,9 +255,14 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
     // The icon of the button in the top bar, one of a short list.
     _indicatorIconRow(settings) {
         const ids = Object.keys(INDICATOR_ICONS);
+        const labels = {
+            search: _('Magnifier'), loupiote: _('Loupiote'), bulb: _('Light Bulb'), sparks: _('Sparks'), eye: _('Eye'),
+            target: _('Target'), bolt: _('Lightning Bolt'), compass: _('Compass'), flipped: _('Flipped Magnifier'),
+            zoom: _('Magnifier with a Plus'),
+        };
         const row = new Adw.ComboRow({
             title: _('Top Bar Icon'),
-            model: Gtk.StringList.new([_('Magnifier'), _('Magnifier with a Plus'), _('Loupiote')]),
+            model: Gtk.StringList.new(ids.map(id => labels[id])),
         });
         const sync = () => {
             row.selected = Math.max(0, ids.indexOf(indicatorIconId(settings.get_string('indicator-icon'))));

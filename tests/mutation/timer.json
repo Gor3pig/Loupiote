@@ -644,9 +644,9 @@
   },
   {
    "file": "src/providers/timer.js",
-   "label": "timer.js:87 === -> !==",
-   "old": "d === ",
-   "new": "d !== "
+   "label": "timer.js: the keyword alone is not the list",
+   "old": "parsed.kind === 'list'",
+   "new": "parsed.kind !== 'list'"
   },
   {
    "file": "src/providers/timer.js",

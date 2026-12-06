@@ -15,7 +15,9 @@ DIRS    := $(patsubst $(SRC)/%/,%,$(wildcard $(SRC)/*/))
 ICON    := loupiote-128x128.png
 # The icon of the button in the top bar (see `make icon`).
 SYMBOLIC := loupiote-symbolic.svg
-EXTRA   := stylesheet-dark.css stylesheet-light.css $(ICON) $(SYMBOLIC) $(filter-out schemas po locale,$(DIRS))
+# The other icons offered for the button in the top bar (src/top-bar-*-symbolic.svg, kept as they are).
+TOPBAR := $(notdir $(wildcard $(SRC)/top-bar-*-symbolic.svg))
+EXTRA   := stylesheet-dark.css stylesheet-light.css $(ICON) $(SYMBOLIC) $(TOPBAR) $(filter-out schemas po locale,$(DIRS))
 PACK_ARGS := --force --out-dir=$(DIST) --schema=$(SCHEMA) \
 	$(foreach d,$(EXTRA),--extra-source=$(d)) \
 	$(if $(wildcard $(SRC)/po),--podir=po)

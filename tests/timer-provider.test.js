@@ -56,7 +56,15 @@ test('timer source: a timer ending on another day says so', async () => {
 
 test('timer source: Enter starts the timer, and the keyword alone then lists it with its time left', async () => {
     const t = await setup();
-    assertEquals(await t.search('timer'), [], 'nothing running, nothing listed');
+    // Nothing running: one line says how to start one, and Enter puts its example in the field.
+    const none = await t.search('timer');
+    assertEquals(none.map(row => [row.id, row.title, row.completesTo]), [['timer:none', 'No timer is running', 'timer 10 min']]);
+    assert(none[0].data === undefined && none[0].activationConfirmation === undefined, 'nothing to start');
+    // A number alone: the line says what is missing, starts nothing and leaves the text as it is.
+    const unit = await t.search('timer 10');
+    assertEquals(unit.map(row => [row.id, row.title, row.completesTo]), [['timer:unit', 'Add a unit to the number', 'timer 10']]);
+    assertEquals(t.service.running().length, 0, 'nothing was started');
+    assert(t.provider.wants('timer 10'), 'wanted');
     const [row] = await t.search('timer 10 min pasta');
     await t.provider.activate(row);
     assertEquals(t.service.running().map(timer => [timer.label, timer.seconds]), [['pasta', 600]]);

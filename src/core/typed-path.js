@@ -2,8 +2,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // A path typed in the search field ("~/Doc", "/etc/ho"): whether the text is one, the folder to
 // look in and the beginning of the name, which entries of that folder it means, and how the field
-// is completed. "/pdf" stays a type of file: a path starts with "~/" or has a second "/". Pure
+// is completed. "/pdf" stays a type of file: a path starts with "~/" or has a second "/", or is
+// "/" and one word that no type of file begins with ("/usr": the folders of the root). Pure
 // functions; the folder is read by the source.
+
+import {parseTypeQuery} from './type-filter.js';
 
 // A longer text is not a path anyone types.
 const MAX_PATH = 4096;
@@ -27,6 +30,9 @@ export function parseTypedPath(query, home) {
         // (A home folder given with its own "/" is not doubled: "//" are made one below.)
         full = `${home}/${typed.slice(2)}`;
     else if (typed.startsWith('/') && typed.indexOf('/', 1) > 0)
+        full = typed;
+    // "/usr": one word after the slash, and not the beginning of a type of file ("/pd", "/doc").
+    else if (/^\/[^\s/]+$/.test(typed) && parseTypeQuery(typed) === null)
         full = typed;
     else
         return null;

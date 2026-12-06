@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:41+0100\n"
+"POT-Creation-Date: 2026-12-06 16:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -882,7 +882,8 @@ msgstr ""
 msgid "Leave out a word"
 msgstr ""
 
-#: src/core/syntax-help.js
+#. Translators: the example put in the field; keep the word that starts a timer in your language.
+#: src/core/syntax-help.js src/providers/timer.js
 msgid "timer 10 min"
 msgstr ""
 
@@ -1172,11 +1173,39 @@ msgid "Strong"
 msgstr ""
 
 #: src/prefs.js
-msgid "Top Bar Icon"
+msgid "Magnifier"
 msgstr ""
 
 #: src/prefs.js
-msgid "Magnifier"
+msgid "Loupiote"
+msgstr ""
+
+#: src/prefs.js
+msgid "Light Bulb"
+msgstr ""
+
+#: src/prefs.js
+msgid "Sparks"
+msgstr ""
+
+#: src/prefs.js
+msgid "Eye"
+msgstr ""
+
+#: src/prefs.js
+msgid "Target"
+msgstr ""
+
+#: src/prefs.js
+msgid "Lightning Bolt"
+msgstr ""
+
+#: src/prefs.js
+msgid "Compass"
+msgstr ""
+
+#: src/prefs.js
+msgid "Flipped Magnifier"
 msgstr ""
 
 #: src/prefs.js
@@ -1184,7 +1213,7 @@ msgid "Magnifier with a Plus"
 msgstr ""
 
 #: src/prefs.js
-msgid "Loupiote"
+msgid "Top Bar Icon"
 msgstr ""
 
 #: src/prefs.js
@@ -1833,6 +1862,22 @@ msgid "rings tomorrow at {time}"
 msgstr ""
 
 #: src/providers/timer.js
+msgid "Add a unit to the number"
+msgstr ""
+
+#: src/providers/timer.js
+msgid "For example: timer 10 min"
+msgstr ""
+
+#: src/providers/timer.js
+msgid "No timer is running"
+msgstr ""
+
+#: src/providers/timer.js
+msgid "Type a duration, for example: timer 10 min"
+msgstr ""
+
+#: src/providers/timer.js
 msgid "{left} left · {time}"
 msgstr ""
 
@@ -1925,10 +1970,6 @@ msgstr ""
 #: src/ui/launcher.js
 #, javascript-format
 msgid "No results for “%s” in the type “%s”"
-msgstr ""
-
-#: src/ui/launcher.js
-msgid "No timer is running. Type a duration: timer 10 min"
 msgstr ""
 
 #: src/ui/launcher.js
