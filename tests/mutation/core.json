@@ -1107,8 +1107,8 @@
   {
    "file": "src/providers/files-query.js",
    "label": "Open With becomes a submenu again",
-   "old": "    const openWith = {id: 'open-with', label: _('Open With\u2026'), group: 'open'};",
-   "new": "    const openWith = {id: 'open-with', label: _('Open With\u2026'), group: 'open', submenu: true};"
+   "old": "    const openWith = {id: 'open-with', label: _('Open With…'), group: 'open'};",
+   "new": "    const openWith = {id: 'open-with', label: _('Open With…'), group: 'open', submenu: true};"
   },
   {
    "file": "src/providers/files.js",
@@ -1233,14 +1233,14 @@
   {
    "file": "src/core/calc.js",
    "label": "a text that is too long is worked on",
-   "old": "query.length > MAX_INPUT || DATE_LIKE.test(query))",
-   "new": "DATE_LIKE.test(query))"
+   "old": "    if (query === '' || query.length > MAX_INPUT || DATE_LIKE.test(query))\n        return null;\n    const tokens = tokenize(query);\n    if (!tokens || tokens.length < 2)\n        return null;\n    const shown",
+   "new": "    if (query === '' || DATE_LIKE.test(query))\n        return null;\n    const tokens = tokenize(query);\n    if (!tokens || tokens.length < 2)\n        return null;\n    const shown"
   },
   {
    "file": "src/core/calc.js",
    "label": "a date is taken for a calculation",
-   "old": "query === '' || query.length > MAX_INPUT || DATE_LIKE.test(query))",
-   "new": "query === '' || query.length > MAX_INPUT)"
+   "old": "    if (query === '' || query.length > MAX_INPUT || DATE_LIKE.test(query))\n        return null;\n    const tokens = tokenize(query);\n    if (!tokens || tokens.length < 2)\n        return null;\n    const shown",
+   "new": "    if (query === '' || query.length > MAX_INPUT)\n        return null;\n    const tokens = tokenize(query);\n    if (!tokens || tokens.length < 2)\n        return null;\n    const shown"
   },
   {
    "file": "src/core/calc.js",
@@ -1353,20 +1353,20 @@
   {
    "file": "src/core/calc.js",
    "label": "only the first word for to is tried",
-   "old": "        const left = readExpression(tokens.slice(0, i), {allowUnit: true});",
-   "new": "        if (i > 1)\n            break;\n        const left = readExpression(tokens.slice(0, i), {allowUnit: true});"
+   "old": "        const left = readExpression(tokens.slice(0, i), {allowUnit: true});\n        const right = tokens.slice(i + 1);\n        if (!left || left.unit === null || right.length !== 1 || right[0].type !== 'word')\n            continue;\n        const from = findUnit(left.unit);\n        const to = findUnit(right[0].value);\n        const value",
+   "new": "        if (i > 1)\n            break;\n        const left = readExpression(tokens.slice(0, i), {allowUnit: true});\n        const right = tokens.slice(i + 1);\n        if (!left || left.unit === null || right.length !== 1 || right[0].type !== 'word')\n            continue;\n        const from = findUnit(left.unit);\n        const to = findUnit(right[0].value);\n        const value"
   },
   {
    "file": "src/core/calc.js",
    "label": "a conversion to several words is made",
-   "old": "if (!left || left.unit === null || right.length !== 1 || right[0].type !== 'word')",
-   "new": "if (!left || left.unit === null || right.length < 1)"
+   "old": "        const left = readExpression(tokens.slice(0, i), {allowUnit: true});\n        const right = tokens.slice(i + 1);\n        if (!left || left.unit === null || right.length !== 1 || right[0].type !== 'word')\n            continue;\n        const from = findUnit(left.unit);\n        const to = findUnit(right[0].value);\n        const value",
+   "new": "        const left = readExpression(tokens.slice(0, i), {allowUnit: true});\n        const right = tokens.slice(i + 1);\n        if (!left || left.unit === null || right.length < 1)\n            continue;\n        const from = findUnit(left.unit);\n        const to = findUnit(right[0].value);\n        const value"
   },
   {
    "file": "src/core/calc.js",
    "label": "the arrow is not read",
-   "old": "        } else if (c === '\u2192') {\n            tokens.push({type: 'word', value: 'to'});\n            i++;",
-   "new": "        } else if (c === '\u2192') {\n            return null;"
+   "old": "        } else if (c === '→') {\n            tokens.push({type: 'word', value: 'to'});\n            i++;",
+   "new": "        } else if (c === '→') {\n            return null;"
   },
   {
    "file": "src/core/calc.js",
@@ -1395,8 +1395,8 @@
   {
    "file": "src/core/units.js",
    "label": "Fahrenheit has no offset",
-   "old": "{kind: 'temperature', symbol: '\u00b0F', names: ['\u00b0f', 'f', 'fahrenheit', '\u00b0fahrenheit'], factor: 5 / 9, offset: 459.67}",
-   "new": "{kind: 'temperature', symbol: '\u00b0F', names: ['\u00b0f', 'f', 'fahrenheit', '\u00b0fahrenheit'], factor: 5 / 9, offset: 0}"
+   "old": "{kind: 'temperature', symbol: '°F', names: ['°f', 'f', 'fahrenheit', '°fahrenheit'], factor: 5 / 9, offset: 459.67}",
+   "new": "{kind: 'temperature', symbol: '°F', names: ['°f', 'f', 'fahrenheit', '°fahrenheit'], factor: 5 / 9, offset: 0}"
   },
   {
    "file": "src/core/units.js",
@@ -2691,7 +2691,7 @@
   {
    "file": "src/core/datetime.js",
    "label": "the other day is not said for the time there",
-   "old": "${differentDay ? ` \u00b7 ${formatDay(now, zone, locale)}` : ''}",
+   "old": "${differentDay ? ` · ${formatDay(now, zone, locale)}` : ''}",
    "new": ""
   },
   {
@@ -2708,7 +2708,7 @@
   },
   {
    "file": "src/core/datetime.js",
-   "label": "\"15h \u00e0 Tokyo\" is not understood",
+   "label": "\"15h à Tokyo\" is not understood",
    "old": "        if (PLACE_WORDS.has(rest[0]) && rest.length > 1)\n            rest = rest.slice(1);\n",
    "new": ""
   },
@@ -2967,7 +2967,7 @@
   {
    "file": "src/core/emoji.js",
    "label": "a word inside a name is not found",
-   "old": "    return text.split(/[\\s:,\u2019'-]+/).some(word => word.startsWith(term)) ? 0.75 : 0;",
+   "old": "    return text.split(/[\\s:,’'-]+/).some(word => word.startsWith(term)) ? 0.75 : 0;",
    "new": "    return 0;"
   },
   {
@@ -3069,7 +3069,7 @@
   {
    "file": "src/core/help-bar.js",
    "label": "an emoji is said to open",
-   "old": "    if (typeof item.result.glyph === 'string')\n        return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '\u2190 \u2192 \u2191 \u2193'}];\n",
+   "old": "    if (typeof item.result.glyph === 'string')\n        return [{label: _('Copy'), key: _('Enter')}, {label: _('Choose'), key: '← → ↑ ↓'}];\n",
    "new": ""
   },
   {
@@ -3117,14 +3117,14 @@
   {
    "file": "src/core/ipcalc.js",
    "label": "one host is said in the plural",
-   "old": "hosts === 1 ? _('Usable address \u00b7 1 host') : _('Usable range \u00b7 {count} hosts')",
-   "new": "_('Usable range \u00b7 {count} hosts')"
+   "old": "hosts === 1 ? _('Usable address · 1 host') : _('Usable range · {count} hosts')",
+   "new": "_('Usable range · {count} hosts')"
   },
   {
    "file": "src/core/ipcalc.js",
    "label": "a single address is shown as a range",
-   "old": "value: first === last ? formatIpv4(first) : `${formatIpv4(first)} \u2013 ${formatIpv4(last)}`",
-   "new": "value: `${formatIpv4(first)} \u2013 ${formatIpv4(last)}`"
+   "old": "value: first === last ? formatIpv4(first) : `${formatIpv4(first)} – ${formatIpv4(last)}`",
+   "new": "value: `${formatIpv4(first)} – ${formatIpv4(last)}`"
   },
   {
    "file": "src/core/ipcalc.js",
