@@ -112,6 +112,16 @@ The blur fades in and out with the window instead of showing at full strength on
 and the shadow of a see-through window is drawn by a small shader outside its outline (a Gaussian
 in closed form: no picture to blur, no measurable cost).
 
+While the window is open with the blur on, the shell draws the screen at every frame (60 times a
+second on a 60 Hz screen), even when nothing moves: the blurred window is drawn whole before every
+update, so that the blur never copies an old picture from a part of the screen the shell did not
+draw again (that gave a square frame around the menu and traces on the rows). Measured in a
+headless shell over 5 s with the window still: 299 frames with the blur, 0 without it, 0 with the
+window closed. The cost is only paid with the blur on (it is off by default) and while the window
+is open; closed, the blur is taken away and nothing is drawn for it. The shell gives no way to tell
+a frame drawn for something else from one drawn for the blur alone, which would be needed to stop
+there without bringing the frame back.
+
 ## Text in files
 
 Since 1.3.0 a search of three letters or more also asks the index for the documents whose
