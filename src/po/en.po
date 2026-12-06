@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:37+0100\n"
+"POT-Creation-Date: 2026-12-06 10:41+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: en <>\n"
@@ -1722,12 +1722,12 @@ msgid "This alias could not be added: the list may be full"
 msgstr "This alias could not be added: the list may be full"
 
 #: src/prefs.js
-msgid "Remove"
-msgstr "Remove"
-
-#: src/prefs.js
 msgid "Remove Alias"
 msgstr "Remove Alias"
+
+#: src/prefs.js
+msgid "Remove"
+msgstr "Remove"
 
 #: src/prefs.js
 msgid "Choose a Folder to Exclude"
@@ -1963,6 +1963,15 @@ msgstr "No results for “%s” in the period “%s”"
 
 #: src/ui/launcher.js
 #, javascript-format
+msgid "No results for “%s” in the type “%s”"
+msgstr "No results for “%s” in the type “%s”"
+
+#: src/ui/launcher.js
+msgid "No timer is running. Type a duration: timer 10 min"
+msgstr "No timer is running. Type a duration: timer 10 min"
+
+#: src/ui/launcher.js
+#, javascript-format
 msgid "No results for “%s”"
 msgstr "No results for “%s”"
 
@@ -1988,6 +1997,10 @@ msgid "Type a name: heart, smile, or “:heart”"
 msgstr "Type a name: heart, smile, or “:heart”"
 
 #: src/ui/launcher.js
+msgid "Type to search your folders"
+msgstr "Type to search your folders"
+
+#: src/ui/launcher.js
 msgid "Type to search in this category"
 msgstr "Type to search in this category"
 
@@ -1995,6 +2008,10 @@ msgstr "Type to search in this category"
 #, javascript-format
 msgid "Division by zero in “%s”"
 msgstr "Division by zero in “%s”"
+
+#: src/ui/launcher.js
+msgid "Currencies are not converted"
+msgstr "Currencies are not converted"
 
 #: src/ui/launcher.js
 #, javascript-format

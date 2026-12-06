@@ -93,3 +93,32 @@ test('several words never score above the word-prefix tier', () => {
 test('the query is split into words on any amount of white space', () => {
     assertEquals(createMatcher('  a   b ').tokens, ['a', 'b']);
 });
+
+test('letters found here and there count only inside one word, from its first letter', () => {
+    // A typo still finds the name.
+    assert(match('firefx', 'Firefox') !== null, 'a letter missing');
+    assert(match('termnal', 'GNOME Terminal') !== null, 'in the second word');
+    assert(match('ff', 'Mozilla Firefox') !== null, 'the first letters of one word');
+    // But not letters spread over a name: it only makes noise.
+    assertEquals(match('son', 'Visionneur d’images'), null, 'the letters are not the start of a word');
+    assertEquals(match('term', 'Éditeur d’image GIMP'), null, 'spread over two words');
+    assertEquals(match('vid', 'Visionneur de documents'), null, 'the last letter is in another word');
+    assertEquals(match('mus', 'Moniteur système'), null, 'letters of two words');
+});
+
+test('the letters of a word are looked for from each word that starts with the first one', () => {
+    // The first "f" is in "Profile", but a later word starts with it: the later one is used.
+    const found = match('ff', 'Profile Firefox');
+    assert(found !== null, 'found by the second word');
+    assertEquals(found.ranges, [[8, 9], [12, 13]]);
+});
+
+test('a word too sparse for its letters is not matched either', () => {
+    assertEquals(match('ab', 'a' + 'x'.repeat(10) + 'b'), null, 'density');
+});
+
+test('the score of letters found in one word is known: it stays under the other kinds', () => {
+    // "ff" in "Firefox": 2 letters over 5 positions.
+    assert(Math.abs(score('ff', 'Firefox') - (0.25 + 0.2 * (2 / 5) + 0.05)) < 1e-9, `score ${score('ff', 'Firefox')}`);
+    assert(score('ff', 'Firefox') < score('rmin', 'Terminal'), 'under a substring');
+});

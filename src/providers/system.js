@@ -6,7 +6,7 @@ import GLib from 'gi://GLib';
 
 import {Provider} from '../core/provider.js';
 import {QUICK_PREFIX, quickSettingResults, quickSettingsFor} from '../core/quick-settings.js';
-import {ACTION_PREFIX, actionResults, KNOWN_ACTIONS, PANEL_PREFIX, panelResults} from '../core/system-items.js';
+import {ACTION_PREFIX, actionResults, actionsAsked, KNOWN_ACTIONS, PANEL_PREFIX, panelResults} from '../core/system-items.js';
 import {QuickSettingsBackend} from './quick-settings-backend.js';
 
 // The panels of the Settings application are desktop files that are not listed as applications.
@@ -116,12 +116,16 @@ export class SystemProvider extends Provider {
         const results = panelResults(this.#panels, _);
         if (this.#actions) {
             const [terms] = GLib.str_tokenize_and_fold(query, null);
-            const ids = terms?.length ? this.#actions.getMatchingActions(terms) : [];
+            const shellIds = terms?.length ? this.#actions.getMatchingActions(terms) : [];
+            // What the shell's keywords miss: the title, or the usual words of the action, in both languages.
+            const asked = actionsAsked(query, this.#actions);
+            const ids = [...new Set([...shellIds, ...asked.map(({id}) => id)])];
+            const exact = new Set(asked.filter(item => item.exact).map(item => item.id));
             results.push(...actionResults(ids.map(id => ({
                 id,
                 name: this.#actions.getName(id),
                 iconName: this.#actions.getIconName(id),
-            })), _));
+            })), _, exact));
         }
         // The quick settings the text may be about, and only those, as they are now.
         const quick = quickSettingsFor(query, _);

@@ -137,10 +137,16 @@ export class CalcProvider extends Provider {
         } else if (sentence)
             rows.push(this.#row(sentence, rows.length), ...(sentence.rows ?? []).map((row, i) => this.#row({...sentence, ...row, full: row.result, answer: null}, rows.length + 1 + i)));
         else if (outcome?.kind === 'calc') {
-            // "25/12" is a division, and a date when there is one: the day it is, second.
+            // "25/12" is a division, and a date when there is one. The date comes first when the first number
+            // can only be a day (above 12: "25/12"); else the division does ("1/4", "10/3" are fractions as much as dates).
             const day = this.#sentence(query, evaluateBareDate);
-            if (day)
-                rows.push(this.#row(day, 1));
+            if (day) {
+                const first = Number(/^\s*(\d{1,2})\s*\//.exec(query)?.[1] ?? 0);
+                if (first > 12)
+                    rows.splice(0, rows.length, this.#row(day, 0), this.#row(outcome, 1));
+                else
+                    rows.push(this.#row(day, 1));
+            }
         }
         return rows.slice(0, this.maxResults);
     }

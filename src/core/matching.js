@@ -60,24 +60,35 @@ function substring(token, text) {
     return {score, ranges: [[index, index + token.length]]};
 }
 
-// "ff" matches "Firefox": letters in order, not necessarily next to each other.
+// "ff" matches "Firefox": letters in order, not necessarily next to each other. They count only inside
+// one word, from its first letter: "son" is no part of "Visionneur d’images" and "term" none of
+// "Éditeur d’image GIMP" (letters found here and there in a name only make noise), while "firefx"
+// still finds "Firefox".
 function subsequence(token, text, starts) {
-    const positions = [];
-    let from = 0;
-    for (const unit of token) {
-        const at = text.indexOf(unit, from);
-        if (at < 0)
-            return null;
-        positions.push(at);
-        from = at + 1;
+    for (let at = 0; at < starts.length; at++) {
+        const start = starts[at];
+        if (text[start] !== token[0])
+            continue;
+        const end = at + 1 < starts.length ? starts[at + 1] : text.length;
+        const positions = [];
+        let from = start;
+        for (const unit of token) {
+            const found = text.indexOf(unit, from);
+            if (found < 0 || found >= end)
+                break;
+            positions.push(found);
+            from = found + 1;
+        }
+        if (positions.length !== [...token].length)
+            continue;
+        const span = positions[positions.length - 1] - positions[0] + 1;
+        const density = token.length / span;
+        if (density < MIN_FUZZY_DENSITY)
+            continue;
+        const score = 0.25 + 0.2 * density + 0.05;
+        return {score: Math.min(score, TIER.FUZZY), ranges: positions.map(p => [p, p + 1])};
     }
-    const span = positions[positions.length - 1] - positions[0] + 1;
-    const density = token.length / span;
-    if (density < MIN_FUZZY_DENSITY)
-        return null;
-    const startsAWord = starts.includes(positions[0]) ? 0.05 : 0;
-    const score = 0.25 + 0.2 * density + startsAWord;
-    return {score: Math.min(score, TIER.FUZZY), ranges: positions.map(p => [p, p + 1])};
+    return null;
 }
 
 function matchSingle(token, text, starts) {

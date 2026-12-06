@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:37+0100\n"
+"POT-Creation-Date: 2026-12-06 10:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1683,11 +1683,11 @@ msgid "This alias could not be added: the list may be full"
 msgstr ""
 
 #: src/prefs.js
-msgid "Remove"
+msgid "Remove Alias"
 msgstr ""
 
 #: src/prefs.js
-msgid "Remove Alias"
+msgid "Remove"
 msgstr ""
 
 #: src/prefs.js
@@ -1924,6 +1924,15 @@ msgstr ""
 
 #: src/ui/launcher.js
 #, javascript-format
+msgid "No results for “%s” in the type “%s”"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "No timer is running. Type a duration: timer 10 min"
+msgstr ""
+
+#: src/ui/launcher.js
+#, javascript-format
 msgid "No results for “%s”"
 msgstr ""
 
@@ -1949,12 +1958,20 @@ msgid "Type a name: heart, smile, or “:heart”"
 msgstr ""
 
 #: src/ui/launcher.js
+msgid "Type to search your folders"
+msgstr ""
+
+#: src/ui/launcher.js
 msgid "Type to search in this category"
 msgstr ""
 
 #: src/ui/launcher.js
 #, javascript-format
 msgid "Division by zero in “%s”"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "Currencies are not converted"
 msgstr ""
 
 #: src/ui/launcher.js

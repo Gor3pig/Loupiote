@@ -383,15 +383,18 @@ export function evaluateQuery(text, {decimal = '.', symbol = shownAs => shownAs}
     return {kind: 'calc', text: shown, result, full: `${shown} = ${result}`};
 }
 
+// Money words: no rate is fetched, so a conversion between them is never answered.
+const CURRENCY_WORDS = new Set(['eur', 'euro', 'euros', 'usd', 'dollar', 'dollars', 'gbp', 'chf', 'jpy', 'cad', 'aud', 'cny']);
+
 /**
  * Why a text that looks like a calculation or a conversion has no answer, when it can be said:
- * `{kind: 'zero'}` (a division by zero) or `{kind: 'incompatible', from, to}` (the symbols of two known
+ * `{kind: 'zero'}` (a division by zero), `{kind: 'currency'}` (a conversion of money) or `{kind: 'incompatible', from, to}` (the symbols of two known
  * units of different kinds). null for anything else, which is not told: a text that is not a calculation
  * is just a search, and a unit that is not known may be understood by another source.
  *
  * @param {string} text
  * @param {{symbol?: (symbol: string) => string}} [options] - how a unit's symbol is shown (translated)
- * @returns {{kind: 'zero'} | {kind: 'incompatible', from: string, to: string} | null}
+ * @returns {{kind: 'zero'} | {kind: 'currency'} | {kind: 'incompatible', from: string, to: string} | null}
  */
 export function explainFailure(text, {symbol = shownAs => shownAs} = {}) {
     if (typeof text !== 'string')
@@ -416,6 +419,9 @@ export function explainFailure(text, {symbol = shownAs => shownAs} = {}) {
         // nothing is said about it.
         if (from && to && from.kind !== to.kind)
             return {kind: 'incompatible', from: symbol(from.symbol), to: symbol(to.symbol)};
+        // Money is never converted (no rates are fetched): say so instead of staying silent.
+        if (!from && !to && CURRENCY_WORDS.has(left.unit.toLowerCase()) && CURRENCY_WORDS.has(right[0].value.toLowerCase()))
+            return {kind: 'currency'};
         return null;
     }
     try {

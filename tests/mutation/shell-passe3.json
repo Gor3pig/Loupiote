@@ -1,0 +1,49 @@
+{
+ "slow": true,
+ "timeout": 900,
+ "description": "Mutants for the sentences of empty results (money, a timer word alone, empty Folders, a type of file) and the one-letter words, which the calculator and type parts of tests/shell/files.sh must notice.",
+ "command": [
+  "env",
+  "FILES_PARTS=calc types content",
+  "sh",
+  "tests/shell/files.sh"
+ ],
+ "mutants": [
+  {
+   "file": "src/ui/launcher.js",
+   "label": "money is not told in the window",
+   "old": "if (why?.kind === 'currency')",
+   "new": "if (why?.kind === 'zzz')"
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "a timer word alone says nothing",
+   "old": "else if (this.#filter === null && parseTimer(words)?.kind === 'list')",
+   "new": "else if (false)"
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "the timer example is shown in a chosen source",
+   "old": "else if (this.#filter === null && parseTimer(words)?.kind === 'list')",
+   "new": "else if (parseTimer(words)?.kind === 'list')"
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "empty Folders has no sentence",
+   "old": "                folders: _('Type to search your folders'),\n",
+   "new": ""
+  },
+  {
+   "file": "src/ui/launcher.js",
+   "label": "a type of file is not said",
+   "old": "else if (typeName)",
+   "new": "else if (false)"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the content is asked with the lone letters",
+   "old": "const rows = await runQuery(connection, wanted, cancellable, {content: true, range});",
+   "new": "const rows = await runQuery(connection, terms, cancellable, {content: true, range});"
+  }
+ ]
+}

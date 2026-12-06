@@ -51,7 +51,9 @@ test('the panels of Settings become results matched on their name and, less, the
     assertEquals(result.id, `${PANEL_PREFIX}gnome-wifi-panel.desktop`);
     assertEquals(result.title, 'Wi-Fi');
     assertEquals(result.subtitle, '[Settings]');
-    assertEquals(result.matchFields, ['Wi-Fi', {text: 'Réseau', weight: 0.7, kind: 'keyword'}, {text: 'Sans fil', weight: 0.7, kind: 'keyword'}]);
+    assertEquals(result.matchFields.slice(0, 3), ['Wi-Fi', {text: 'Réseau', weight: 0.7, kind: 'keyword'}, {text: 'Sans fil', weight: 0.7, kind: 'keyword'}]);
+    // After those of the desktop file, the words people type in both languages, counted like them.
+    assert(result.matchFields.some(field => field.text === 'wireless' && field.weight === 0.7 && field.kind === 'keyword'), 'a word of the other language');
     assertEquals(result.data, {kind: 'panel', panel: 'gnome-wifi-panel.desktop'});
     assertEquals(result.closeBeforeActivate, true);
     assert(!('explicitSelectionOnly' in result) && !('providerScore' in result), 'a panel is an ordinary result');
@@ -66,7 +68,7 @@ test('only real panel files with a name become results', () => {
         {id: 'gnome-sound-panel.desktop', name: 'Son', keywords: [3, '', null, 'Volume']},
     ], echo);
     assertEquals(results.map(result => result.title), ['Son']);
-    assertEquals(results[0].matchFields, ['Son', {text: 'Volume', weight: 0.7, kind: 'keyword'}]);
+    assertEquals(results[0].matchFields.slice(0, 2), ['Son', {text: 'Volume', weight: 0.7, kind: 'keyword'}]);
     assertEquals(panelResults(undefined, echo), []);
 });
 
@@ -103,4 +105,9 @@ test('only a real true makes a result hand-chosen', () => {
 test('no results, no choice', () => {
     assertEquals(nextSelection(null, [], false), null);
     assertEquals(nextSelection('a', [], true), null);
+});
+
+test('a panel that has no usual words keeps only its own keywords', () => {
+    const [result] = panelResults([{id: 'gnome-unknown-panel.desktop', name: 'Autre', keywords: ['Truc']}], text => text);
+    assertEquals(result.matchFields, ['Autre', {text: 'Truc', weight: 0.7, kind: 'keyword'}]);
 });

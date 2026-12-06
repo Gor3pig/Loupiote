@@ -183,7 +183,7 @@ Tapez un calcul, une conversion, une date ou une question : la réponse vient en
 | `dans 45 jours` | la date |
 | `lundi prochain`, `vendredi dernier` | la date de ce jour de la semaine (jamais aujourd’hui : la semaine d’après ou d’avant) |
 | `jours jusqu’au 25/12` | le nombre de jours, et en semaines |
-| `25/12` | la division **et**, dessous, la date (25 décembre) |
+| `25/12` | la date (25 décembre) **et**, dessous, la division. Quand le premier nombre peut être un mois (`1/4`, `10/3`), la division passe en premier |
 
 ### Des questions en mots simples
 
@@ -320,15 +320,15 @@ Tapez `minuteur 10 min`, `minuteur 1h30 thé` ou `minuteur 25m` (en anglais, `ti
 
 <img src="../../screenshots/timer.fr.png" alt="Un minuteur prêt à démarrer, avec l’heure à laquelle il sonnera" width="400">
 
-- Tapez `minuteur` seul pour voir les minuteurs en cours, avec le temps restant.
+- Tapez `minuteur` seul pour voir les minuteurs en cours, avec le temps restant (s’il n’y en a aucun, une ligne rappelle comment en lancer un).
 - Le menu d’un minuteur en cours (<kbd>Ctrl</kbd>+<kbd>K</kbd>) ne propose que **Annuler le minuteur** : un minuteur en cours n’a rien à ouvrir.
 - Les minuteurs survivent à une fermeture et une réouverture de session. Un minuteur arrivé à échéance pendant que la session était verrouillée ou fermée est annoncé à votre retour, une seule fois.
 
 ## Réglages rapides, Paramètres et actions du système
 
 - **Réglages rapides** : `sombre`, `ne pas déranger`, `éclairage nocturne`, `wifi`, `bluetooth`, `avion`. La ligne montre l’état actuel, et <kbd>Entrée</kbd> le bascule. L’état n’est lu que lorsque votre recherche le concerne.
-- **Panneaux de Paramètres** : `affichage`, `son`, `clavier`… ouvrent le panneau.
-- **Actions du système** : verrouiller, capture d’écran, redémarrer, fermer la session, suspendre, changer d’utilisateur, éteindre. Rien de ce qui termine votre session n’est jamais choisi à votre place : Loupiote propose l’action, et le shell demande lui-même confirmation pour les plus lourdes.
+- **Panneaux de Paramètres** : `affichage`, `son`, `clavier`… ouvrent le panneau, en français comme en anglais (`display`, `sound`, `wallpaper`).
+- **Actions du système** : verrouiller, capture d’écran, redémarrer, fermer la session, suspendre, changer d’utilisateur, éteindre. Rien de ce qui termine votre session n’est jamais choisi à votre place : Loupiote propose l’action, et le shell demande lui-même confirmation pour les plus lourdes. Elles se trouvent par leur nom et par les mots courants des deux langues (`logout`, `sleep`, `lock`, `shutdown`, `quitter`), même si votre session est en français.
 
 ## Émojis et symboles
 

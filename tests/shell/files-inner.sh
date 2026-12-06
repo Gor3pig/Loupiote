@@ -272,7 +272,7 @@ wait_last 'results: 3 first=.*query=quok' || fail "files not found with the File
 chord Control_L+1
 wait_last 'results: 0 first=- query=quok' || fail "applications only should find no quokka (last: $(last_results))"
 sleep 0.3
-[ "$(empty_hint_text)" = "Aucun résultat pour « quok »" ] || fail "nothing found, the window does not say so ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = "Aucun résultat pour « quok »" ] || fail "nothing found, the window does not say so ('$(empty_hint_text)')"
 echo "ok: the empty-field hint shows only for an empty field; nothing found is said; a category finds only its own results"
 
 # Every opening starts on All again.
@@ -573,6 +573,14 @@ sleep 0.5
 typed "/images quok"
 wait_last 'results: 1 first=quokka-photo.png query=/images quok' || fail "type filter: typing /images quok did not find only the image (last: $(last_results))"
 [ "$(type_label)" = Images ] || fail "type filter: typing '/images ' did not make the label ('$(type_label)')"
+clear_entry 4
+typed "zzqq"
+wait_last 'results: 0 first=- query=/images zzqq' || fail "type filter: a word that is nowhere found something (last: $(last_results))"
+sleep 0.5
+[ "$(empty_hint_text)" = 'Aucun résultat pour « zzqq » dans le type « Images »' ] || fail "type filter: nothing found, the window does not say the type ('$(empty_hint_text)')"
+clear_entry 4
+typed "quok"
+wait_last 'results: 1 first=quokka-photo.png query=/images quok' || fail "type filter: the search did not come back (last: $(last_results))"
 echo "ok: typing '/images ' makes the label; Backspace at the start takes it away"
 clear_entry 6
 press BackSpace
@@ -717,21 +725,45 @@ sleep 0.3
 typed "5/0"
 wait_last 'results: 0 first=- query=5/0' || fail "calculator: 5/0 found something (last: $(last_results))"
 sleep 0.4
-[ "$(empty_hint_text)" = 'Division par zéro dans « 5/0 »' ] || fail "calculator: 5/0 is not explained ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = 'Division par zéro dans « 5/0 »' ] || fail "calculator: 5/0 is not explained ('$(empty_hint_text)')"
 clear_entry 3
 typed "10 kg en km"
 wait_last 'results: 0 first=- query=10 kg en km' || fail "calculator: 10 kg en km found something (last: $(last_results))"
 sleep 0.4
-[ "$(empty_hint_text)" = 'Conversion impossible : kg en km' ] || fail "calculator: kg to km is not explained ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = 'Conversion impossible : kg en km' ] || fail "calculator: kg to km is not explained ('$(empty_hint_text)')"
 clear_entry 11
 typed "10 xyz en abc"
 wait_last 'results: 0 first=- query=10 xyz en abc' || fail "calculator: an unknown unit found something (last: $(last_results))"
 sleep 0.4
-[ "$(empty_hint_text)" = 'Aucun résultat pour « 10 xyz en abc »' ] || fail "calculator: a unit that is not known is said wrongly ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = 'Aucun résultat pour « 10 xyz en abc »' ] || fail "calculator: a unit that is not known is said wrongly ('$(empty_hint_text)')"
 clear_entry 13
+typed "100 usd en eur"
+wait_last 'results: 0 first=- query=100 usd en eur' || fail "calculator: a conversion of money found something (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Les devises ne sont pas converties' ] || fail "calculator: money is not said to be left alone ('$(empty_hint_text)')"
+clear_entry 14
+typed "timer"
+wait_last 'results: 0 first=- query=timer' || fail "timer: the word alone found something (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Aucun minuteur en cours. Tapez une durée : minuteur 10 min' ] || fail "timer: the word alone gives no example ('$(empty_hint_text)')"
+clear_entry 5
+chord Control_L+4
+sleep 0.4
+typed "timer"
+wait_last 'results: 0 first=- query=timer' || fail "timer: the word alone found something in the Calculator (last: $(last_results))"
+sleep 0.4
+[ "$(empty_hint_text)" = 'Aucun résultat pour « timer »' ] || fail "timer: a chosen source that is not the timer shows its example ('$(empty_hint_text)')"
+clear_entry 5
+chord Control_L+0
+sleep 0.3
+chord Control_L+3
+sleep 0.5
+[ "$(empty_hint_text)" = 'Tapez pour chercher dans vos dossiers' ] || fail "folders: the empty category gives no sentence of its own ('$(empty_hint_text)')"
+chord Control_L+0
+sleep 0.3
 chord Control_L+4
 sleep 0.5
-[ "$(empty_hint_text)" = 'Tapez un calcul ou une conversion : 12*8, 10 km en miles' ] || fail "calculator: the empty category gives no example ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = 'Tapez un calcul ou une conversion : 12*8, 10 km en miles' ] || fail "calculator: the empty category gives no example ('$(empty_hint_text)')"
 chord Control_L+0
 echo "ok: an impossible calculation says why (and a unit not known says nothing wrong); an empty category gives an example"
 sleep 0.3
@@ -1614,7 +1646,7 @@ sleep 0.5
 typed 'ere'
 sleep 0.8
 [ "$(rows_shown)" = '' ] || fail "syntax: no file changed last week, but rows are shown ($(rows_shown))"
-[ "$(empty_hint_text)" = 'Aucun résultat pour « zebrure » sur la période « La semaine dernière »' ] || fail "syntax: nothing found, the window does not say the time that narrowed it ('$(empty_hint_text)')"
+[ "$(empty_hint_text)" = 'Aucun résultat pour « zebrure » sur la période « La semaine dernière »' ] || fail "syntax: nothing found, the window does not say the time that narrowed it ('$(empty_hint_text)')"
 clear_entry 28
 typed '"zebrure co'
 wait_rows 'Zebrure compte.odt' || fail "syntax: a phrase still being typed was not read as a prefix ($(rows_shown))"
@@ -1650,7 +1682,12 @@ sleep 0.5
 [ "$(section_rows | grep -o 'Quokka annuel.odt' | wc -l)" = 1 ] || fail "content: a file found by its name and its content is shown twice ('$(section_rows)')"
 section_rows | grep -qF 'Dans le contenu' && fail "content: the file found by its name was repeated in the content ('$(section_rows)')"
 clear_entry 6
-echo "ok: a word of a document finds it in a section of its own; a file found by its name is not repeated"
+# A word of one letter in the text is not asked of the content: "x zibel" finds what "zibel" finds.
+typed "x zibel"
+i=0; while ! section_rows | grep -qF 'Dans le contenu:Notes diverses.txt'; do [ "$i" -lt 40 ] || break; sleep 0.1; i=$((i + 1)); done
+section_rows | grep -qF '|Dans le contenu:Notes diverses.txt' || fail "content: a lone letter kept the document from being found ('$(section_rows)')"
+clear_entry 7
+echo "ok: a word of a document finds it in a section of its own; a file found by its name is not repeated; a lone letter is left out"
 fi
 
 # A source switched off or on in the preferences takes effect at once, the window open: its results
@@ -2024,7 +2061,7 @@ if part indexstate; then
     sleep 3.2
     typed zebrure
     wait_rows 'Zebrure brouillon.odt;Zebrure compte.odt;Zebrure recent.odt;Zebrure vieux.odt' || fail "indexstate: results are held back while the indexer works ($(rows_shown))"
-    wait_note 'Indexation en cours (63 %) : des fichiers récents peuvent manquer.' || fail "indexstate: the line for a busy indexer is wrong ('$(index_note)')"
+    wait_note 'Indexation en cours (63 %) : des fichiers récents peuvent manquer.' || fail "indexstate: the line for a busy indexer is wrong ('$(index_note)')"
     echo "ok: a busy indexer is said, the results still shown"
     clear_entry 8
     wait_note hidden || fail "indexstate: the line stays with an empty field ('$(index_note)')"

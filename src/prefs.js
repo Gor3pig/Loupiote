@@ -919,7 +919,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
                     icon_name: 'edit-delete-symbolic',
                     valign: Gtk.Align.CENTER,
                     css_classes: ['flat'],
-                    tooltip_text: _('Remove'),
+                    tooltip_text: _('Remove Alias'),
                 });
                 remove.update_property([Gtk.AccessibleProperty.LABEL], [_('Remove Alias')]);
                 remove.connect('clicked', () => save(withoutAlias(current(), alias.name)));

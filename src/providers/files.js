@@ -8,7 +8,7 @@ import Tracker from 'gi://Tracker';
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
 import {dateRange, matchTextOf, readFileSyntax} from '../core/file-syntax.js';
-import {fileActionList, hasExcluded, isLocalFileUri, parseFileSearch, pathOfUrl, rowsToResults} from './files-query.js';
+import {fileActionList, hasExcluded, isLocalFileUri, parseFileSearch, pathOfUrl, rowsToResults, withoutLoneLetters} from './files-query.js';
 import {InstalledTerminals, currentTerminal} from './terminals.js';
 import {nobodyAnswers} from './index-status.js';
 
@@ -621,7 +621,11 @@ export class FilesProvider extends Provider {
             await this.#names.settled(key);
             if (this.#destroyed || cancellable.is_cancelled())
                 return [];
-            const rows = await runQuery(connection, terms, cancellable, {content: true, range});
+            // A word of one letter is in almost every text: it is left out of what the content is asked.
+            const wanted = withoutLoneLetters(terms);
+            if (wanted === null)
+                return [];
+            const rows = await runQuery(connection, wanted, cancellable, {content: true, range});
             return rowsToResults(rows, {
                 home: GLib.get_home_dir(),
                 excludedFolders: this.#settings.get_strv('excluded-folders'),

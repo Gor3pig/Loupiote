@@ -27,6 +27,18 @@ export function buildFtsTerms(raw) {
     return words.map(word => `${word}*`).join(' ');
 }
 
+/**
+ * The terms of a search of the content without the words of one letter ("a propos": the "a" is in
+ * almost every text, and only drowns the others). null when nothing is left.
+ *
+ * @param {string} terms - as given by parseFileSearch
+ * @returns {string | null}
+ */
+export function withoutLoneLetters(terms) {
+    const left = terms.replace(/(^|\s)[\p{L}\p{N}]\*(?=\s|$)/gu, '$1').replace(/\s+/g, ' ').trim();
+    return left === '' ? null : left;
+}
+
 const wordsOf = text => text.match(/[\p{L}\p{N}]+/gu) ?? [];
 
 /**

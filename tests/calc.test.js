@@ -283,8 +283,17 @@ test('nothing is said when there is nothing to explain, or when another source m
     assertEquals(explainFailure(''), null);
     assertEquals(explainFailure(42), null);
     assertEquals(explainFailure('1/0'.repeat(MAX_INPUT)), null);
-    // A unit the calculator does not know may be money, a recipe or a year: not called unknown.
-    assertEquals(explainFailure('100 dollars en euros'), null);
+    // A unit the calculator does not know may be a recipe or a year: not called unknown.
     assertEquals(explainFailure('10 xyz en abc'), null);
     assertEquals(explainFailure('1 an en jours'), null);
+});
+
+test('a conversion between currencies says that no money is converted', () => {
+    assertEquals(explainFailure('100 usd en eur'), {kind: 'currency'});
+    assertEquals(explainFailure('100 dollars en euros'), {kind: 'currency'});
+    assertEquals(explainFailure('50 eur in gbp'), {kind: 'currency'});
+    // Only money to money: a currency to a unit, or an unknown word, is nothing said.
+    assertEquals(explainFailure('100 eur en xyz'), null);
+    assertEquals(explainFailure('100 xyz en eur'), null);
+    assertEquals(explainFailure('10 km en eur'), null);
 });

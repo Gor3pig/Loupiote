@@ -114,8 +114,8 @@ row_subtitles() { # the subtitles shown, one per line, joined with "|"
 }
 first_subtitle() { row_subtitles | cut -d'|' -f1; }
 typed zzmark
-i=0; until case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) true ;; *) false ;; esac || [ "$i" -ge 40 ]; do sleep 0.1; i=$((i + 1)); done
-case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) ;; *) fail "keyword: the result found by its keyword does not say so (got '$(first_subtitle)')" ;; esac
+i=0; until case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) true ;; *) false ;; esac || [ "$i" -ge 40 ]; do sleep 0.1; i=$((i + 1)); done
+case "$(first_subtitle)" in *"Mot-clé : zzmarker"*) ;; *) fail "keyword: the result found by its keyword does not say so (got '$(first_subtitle)')" ;; esac
 clear_entry 6
 typed lou
 i=0; until [ -n "$(first_subtitle)" ] || [ "$i" -ge 40 ]; do sleep 0.1; i=$((i + 1)); done

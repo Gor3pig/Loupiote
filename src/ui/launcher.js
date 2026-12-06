@@ -17,6 +17,7 @@ import {jumpSection, nextSelection} from '../core/merge.js';
 import {HistoryCursor} from '../core/query-history.js';
 import {parseTypeQuery, typeLabels, typePrefix} from '../core/type-filter.js';
 import {explainFailure} from '../core/calc.js';
+import {parseTimer} from '../core/timer-parse.js';
 import {quoteTime, readFileSyntax, withoutTime} from '../core/file-syntax.js';
 import {indexNotice} from '../core/index-state.js';
 import {LastSearch} from '../core/last-search.js';
@@ -627,9 +628,15 @@ export class Launcher {
         if (empty && words.trim() !== '') {
             // A time in the search narrows the files down: say so, or a missing file looks as if it did not exist.
             const period = this.#getFilesOn() ? this.#periodOf(words) : null;
-            text = period
-                ? _('No results for “%s” in the period “%s”').format(period.words, period.label)
-                : this.#calcFailure(words) ?? _('No results for “%s”').format(words.trim());
+            const typeName = this.#typeChip === null ? null : typeLabels(this.#gettext)[this.#typeChip] ?? null;
+            if (period)
+                text = _('No results for “%s” in the period “%s”').format(period.words, period.label);
+            else if (typeName)
+                text = _('No results for “%s” in the type “%s”').format(words.trim(), typeName);
+            else if (this.#filter === null && parseTimer(words)?.kind === 'list')
+                text = _('No timer is running. Type a duration: timer 10 min');
+            else
+                text = this.#calcFailure(words) ?? _('No results for “%s”').format(words.trim());
         } else if (empty && this.#filter !== null && words === '') {
             const waiting = {
                 apps: _('Type to search your applications'), files: _('Type to search your files'),
@@ -637,6 +644,7 @@ export class Launcher {
                 calc: _('Type a calculation or a conversion: 12*8, 10 km in miles'),
                 system: _('Type a setting: wifi, brightness, sound'),
                 emoji: _('Type a name: heart, smile, or “:heart”'),
+                folders: _('Type to search your folders'),
             };
             text = waiting[this.#filter] ?? _('Type to search in this category');
         }
@@ -653,6 +661,8 @@ export class Launcher {
         const why = explainFailure(words);
         if (why?.kind === 'zero')
             return _('Division by zero in “%s”').format(words.trim());
+        if (why?.kind === 'currency')
+            return _('Currencies are not converted');
         if (why?.kind === 'incompatible')
             return _('Cannot convert %s to %s').format(why.from, why.to);
         return null;

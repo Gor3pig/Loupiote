@@ -388,12 +388,13 @@ test('the calculator source answers a sentence, after what it already read', asy
     assertEquals(plain((await search('dans 45 jours'))[0].subtitle), 'dans 45 jours', 'the date question already there is untouched');
 });
 
-test('"25/12" is a division, then the date it can also be', async () => {
+test('"25/12" is a date, then the division it can also be; a first number that may be a month keeps the division first', async () => {
     const search = await provider();
     const rows = await search('25/12');
-    assertEquals(rows.map(found => found.title), ['2,08333333333', 'samedi 25 décembre 2027'], 'the division as it always was');
-    assertEquals(plain(rows[1].subtitle), 'dans 291 jours · semaine 51');
-    assertEquals(rows[1].data.copy, 'samedi 25 décembre 2027');
+    assertEquals(rows.map(found => found.title), ['samedi 25 décembre 2027', '2,08333333333'], 'the first number can only be a day');
+    assertEquals(plain(rows[0].subtitle), 'dans 291 jours · semaine 51');
+    assertEquals(rows[0].data.copy, 'samedi 25 décembre 2027');
+    assertEquals((await search('10/3')).map(found => found.title)[0], '3,33333333333', 'a fraction as much as a date: the division first');
     assertEquals((await search('45/12')).map(found => found.title), ['3,75'], 'no date: the division alone');
     assertEquals((await search('31/02')).length, 1, '31 February is not a date');
     assertEquals((await search('14 juillet')).length, 0, 'a date written out is left to the search');

@@ -13,11 +13,13 @@ import {assert, assertEquals, test} from './harness.js';
 
 // A stand-in for the shell's action list: names and keywords like the real one.
 function fakeActions() {
-    const names = {'lock-screen': 'Verrouiller l’écran', 'power-off': 'Éteindre…', restart: 'Redémarrer…', suspend: 'Mettre en veille'};
-    const keywords = {'lock-screen': ['verrouiller', 'ecran', 'lock'], 'power-off': ['eteindre', 'power', 'off'], restart: ['redemarrer', 'reboot'], suspend: ['veille', 'suspend']};
+    const names = {'lock-screen': 'Verrouiller l’écran', 'power-off': 'Éteindre…', restart: 'Redémarrer…', suspend: 'Mettre en veille', logout: 'Fermer la session'};
+    // The shell's keywords: those of its language, which do not include the title of "logout".
+    const keywords = {'lock-screen': ['verrouiller'], 'power-off': ['eteindre', 'power', 'off'], restart: ['redemarrer', 'reboot'], suspend: ['veille', 'suspend'], logout: ['deconnecter', 'deconnexion']};
     const activated = [];
     return {
         activated,
+        canPowerOff: true, canRestart: true, canSuspend: true, canLockScreen: true, canLogout: true, canSwitchUser: false,
         getMatchingActions: terms => Object.keys(names).filter(id => terms.every(term => keywords[id].some(keyword => keyword.startsWith(term)))),
         getName: id => names[id],
         getIconName: id => `${id}-symbolic`,
@@ -236,4 +238,57 @@ test('the shell\'s actions and the panels are handed over before the quick setti
     const early = [];
     await t.provider.search('wifi', {cancellable: new Gio.Cancellable(), limit: 4, emit: batch => early.push(ids(batch))});
     assertEquals(early, [['panel:gnome-wifi-panel.desktop', 'panel:gnome-sound-panel.desktop']]);
+});
+
+test('an action is also found by its own title and by the usual words, which the shell\'s keywords miss', async () => {
+    const t = await setup();
+    const actionsOf = async query => (await t.search(query)).filter(result => result.data.kind === 'action').map(result => result.data.action);
+    assertEquals(await actionsOf('fermer la session'), ['logout'], 'its own title');
+    assertEquals(await actionsOf('logout'), ['logout'], 'English, in a session in French');
+    assertEquals(await actionsOf('lock'), ['lock-screen']);
+    assertEquals(await actionsOf('shutdown'), ['power-off']);
+    assertEquals(await actionsOf('sleep'), ['suspend']);
+    assertEquals(await actionsOf('quitter'), ['logout']);
+    assertEquals(await actionsOf('lo'), [], 'two letters ask the shell only');
+    assertEquals(await actionsOf('switch user'), [], 'not offered when it is not available');
+    assertEquals(await actionsOf('zzzz'), []);
+    assertEquals(await actionsOf('ecran'), ['lock-screen'], 'a word of the title, which no usual word has');
+    assertEquals(await actionsOf('shtdwn'), [], 'letters here and there are not a word');
+    assertEquals(await actionsOf('lgout'), [], 'nor a typo');
+});
+
+test('an action the computer cannot do is never offered by its words', async () => {
+    const actions = fakeActions();
+    actions.canLogout = false;
+    const t = await setup({actions});
+    assertEquals((await t.search('logout')).filter(result => result.data.kind === 'action'), []);
+});
+
+test('a usual word typed in full puts its action before the others, and the title does not', async () => {
+    const t = await setup();
+    const veille = (await t.search('veille')).find(result => result.data.action === 'suspend');
+    assertEquals(veille.providerScore, 0.95, 'the word in full');
+    const partial = (await t.search('vei')).find(result => result.data.action === 'suspend');
+    assertEquals(partial.providerScore, 0.8, 'the shell found it, no more than that');
+});
+
+test('a panel is found by the words of both languages, whatever the language of the session', async () => {
+    const t = await setup({panels: [panel('gnome-display-panel.desktop', 'Écrans'), panel('gnome-sound-panel.desktop', 'Son'), panel('gnome-background-panel.desktop', 'Arrière-plan')]});
+    const results = await t.search('x');
+    const found = (id, query) => scoreResult(results.find(result => result.id === id), createMatcher(query), null, 0) !== null;
+    assert(found('panel:gnome-display-panel.desktop', 'affichage'), 'affichage');
+    assert(found('panel:gnome-display-panel.desktop', 'display'), 'display');
+    assert(found('panel:gnome-sound-panel.desktop', 'sound'), 'sound');
+    assert(found('panel:gnome-background-panel.desktop', 'fond d ecran'), 'fond d écran');
+    assert(found('panel:gnome-background-panel.desktop', 'wallpaper'), 'wallpaper');
+    assert(!found('panel:gnome-sound-panel.desktop', 'display'), 'not for another panel');
+});
+
+test('the title the shell gives is searched too, whatever the words people usually type', async () => {
+    const actions = fakeActions();
+    const name = actions.getName;
+    actions.getName = id => id === 'restart' ? 'Relancer l’ordinateur' : name(id);
+    const t = await setup({actions});
+    assertEquals((await t.search('relancer')).filter(result => result.data.kind === 'action').map(result => result.data.action), ['restart']);
+    assertEquals((await t.search('ordinateur')).filter(result => result.data.kind === 'action').map(result => result.data.action), ['restart'], 'a word inside the title');
 });

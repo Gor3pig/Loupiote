@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import {
-    SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, hasExcluded, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseFileSearch, parseSnippet, pathOfUrl, rowsToResults,
+    SNIPPET_END, SNIPPET_START, baseName, buildFtsTerms, displayFolder, fileActionList, hasExcluded, isExcluded, isExcludedType, isLocalFileUri, parentUrl, parseFileSearch, parseSnippet, pathOfUrl, rowsToResults, withoutLoneLetters,
 } from '../src/providers/files-query.js';
 import {sanitizeLabel} from '../src/core/text.js';
 import {assert, assertEquals, test} from './harness.js';
@@ -325,4 +325,14 @@ test('an image or a PDF that is a local file may show its thumbnail; nothing els
     assert(!('thumbnailUrl' in folder), 'a folder is not an image, whatever its name');
     const [remote] = rowsToResults([{url: 'smb://server/share/a.png', name: 'a.png', rank: 5}], {home: HOME});
     assert(!('thumbnailUrl' in remote), 'nothing is asked of a file that is not local');
+});
+
+test('a word of one letter is left out of what the content is asked, and nothing is asked of nothing', () => {
+    assertEquals(withoutLoneLetters('a* propos*'), 'propos*');
+    assertEquals(withoutLoneLetters('rapport* a*'), 'rapport*');
+    assertEquals(withoutLoneLetters('le* b* c*'), 'le*');
+    assertEquals(withoutLoneLetters('a*'), null);
+    assertEquals(withoutLoneLetters('7* 2*'), null, 'a digit alone as well');
+    assertEquals(withoutLoneLetters('"un a*"'), '"un a*"', 'a phrase is left as typed');
+    assertEquals(withoutLoneLetters('ab* cd*'), 'ab* cd*');
 });

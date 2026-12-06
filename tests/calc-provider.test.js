@@ -183,3 +183,18 @@ test('a power gives one row: the number grouped to read, copied as it is', async
     assertEquals((await t.search('2^3')).map(row => row.title), ['8']);
     assertEquals((await t.search('2^0.5')).length, 1, 'a power with decimals is not told twice either');
 });
+
+test('25/12 gives the date first, the division second; a first number that may be a month keeps the division first', async () => {
+    const t = await setup(',');
+    const rows = await t.search('25/12');
+    assertEquals(rows.length, 2);
+    assert(/25/.test(rows[0].title) && /décembre|December/i.test(rows[0].title), `the date first (${rows[0].title})`);
+    assertEquals(rows[1].title, '2,08333333333');
+    const fraction = await t.search('10/3');
+    assertEquals(fraction[0].title, '3,33333333333', 'a fraction as much as a date: the division first');
+    assertEquals(fraction.length, 2);
+    assertEquals((await t.search('1/4'))[0].title, '0,25');
+    assertEquals((await t.search('13/5'))[0].title.includes('13'), true, '13 can only be a day');
+    // A division that is no date stays alone.
+    assertEquals((await t.search('25/60')).length, 1);
+});

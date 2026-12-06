@@ -183,14 +183,14 @@
   {
    "file": "src/core/matching.js",
    "label": "fuzzy density not enforced",
-   "old": "if (density < MIN_FUZZY_DENSITY)\n        return null;\n",
+   "old": "        if (density < MIN_FUZZY_DENSITY)\n            continue;\n",
    "new": ""
   },
   {
    "file": "src/core/matching.js",
    "label": "fuzzy word-start bonus removed",
-   "old": "const startsAWord = starts.includes(positions[0]) ? 0.05 : 0;",
-   "new": "const startsAWord = 0;"
+   "old": "const score = 0.25 + 0.2 * density + 0.05;",
+   "new": "const score = 0.25 + 0.2 * density;"
   },
   {
    "file": "src/core/matching.js",
@@ -213,8 +213,8 @@
   {
    "file": "src/core/matching.js",
    "label": "subsequence order ignored",
-   "old": "const at = text.indexOf(unit, from);",
-   "new": "const at = text.indexOf(unit, 0);"
+   "old": "const found = text.indexOf(unit, from);",
+   "new": "const found = text.indexOf(unit, start);"
   },
   {
    "file": "src/core/frecency.js",
@@ -1533,8 +1533,8 @@
   {
    "file": "src/core/system-items.js",
    "label": "a shell action is dropped for its title",
-   "old": "            providerScore: 0.8,\n",
-   "new": "\n"
+   "old": "providerScore: exact.has(action.id) ? 0.95 : 0.8,",
+   "new": "providerScore: 0,"
   },
   {
    "file": "src/core/system-items.js",
@@ -1545,8 +1545,8 @@
   {
    "file": "src/core/system-items.js",
    "label": "a panel does not close the window first",
-   "old": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],\n            closeBeforeActivate: true,",
-   "new": "            matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],\n            closeBeforeActivate: false,"
+   "old": "            closeBeforeActivate: true,\n            topHitMin",
+   "new": "            closeBeforeActivate: false,\n            topHitMin"
   },
   {
    "file": "src/core/system-items.js",
@@ -1575,8 +1575,8 @@
   {
    "file": "src/core/system-items.js",
    "label": "keywords are not used",
-   "old": "matchFields: [panel.name, ...keywords.map(text => ({text, weight: 0.7, kind: 'keyword'}))],",
-   "new": "matchFields: [panel.name],"
+   "old": "...[...keywords, ...(PANEL_WORDS[panel.id] ?? [])].map(",
+   "new": "...[].map("
   },
   {
    "file": "src/core/system-items.js",
@@ -1641,8 +1641,8 @@
   {
    "file": "src/providers/system.js",
    "label": "an empty query matches every action",
-   "old": "const ids = terms?.length ? this.#actions.getMatchingActions(terms) : [];",
-   "new": "const ids = this.#actions.getMatchingActions(terms ?? []);"
+   "old": "const shellIds = terms?.length ? this.#actions.getMatchingActions(terms) : [];",
+   "new": "const shellIds = this.#actions.getMatchingActions(terms ?? []);"
   },
   {
    "file": "src/providers/system.js",

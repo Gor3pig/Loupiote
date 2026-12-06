@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:37+0100\n"
+"POT-Creation-Date: 2026-12-06 10:41+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -56,7 +56,7 @@ msgstr ""
 
 #: src/core/body-work.js
 msgid "{amount} per hour"
-msgstr "{amount} de l'heure"
+msgstr "{amount} de l’heure"
 
 #: src/core/body-work.js
 msgid "{amount} per month"
@@ -276,7 +276,7 @@ msgstr ""
 
 #: src/core/computing.js
 msgid "Next run: {when} at {time}"
-msgstr "Prochaine exécution : {when} à {time}"
+msgstr "Prochaine exécution : {when} à {time}"
 
 #: src/core/computing.js
 msgid "character"
@@ -287,15 +287,15 @@ msgid ""
 "To wake up at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
 "asleep"
 msgstr ""
-"Pour se réveiller à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour "
-"s'endormir"
+"Pour se réveiller à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour "
+"s’endormir"
 
 #: src/core/daily.js
 msgid ""
 "Going to bed at {time}: 6, 5 or 4 cycles of 90 minutes, 15 minutes to fall "
 "asleep"
 msgstr ""
-"Coucher à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour s'endormir"
+"Coucher à {time} : 6, 5 ou 4 cycles de 90 minutes, 15 minutes pour s’endormir"
 
 #: src/core/daily.js
 msgid "Square root of {x}"
@@ -331,7 +331,7 @@ msgstr "Divisible seulement par 1 et par lui-même"
 
 #: src/core/daily.js
 msgid "{n} is not prime"
-msgstr "{n} n'est pas premier"
+msgstr "{n} n’est pas premier"
 
 #: src/core/datetime.js
 msgid "same time as here"
@@ -395,11 +395,11 @@ msgstr "changement d’heure cette nuit-là"
 
 #: src/core/durations.js
 msgid "as a duration: {duration}"
-msgstr "en durée : {duration}"
+msgstr "en durée : {duration}"
 
 #: src/core/durations.js
 msgid "as a time: {time}"
-msgstr "en heure : {time}"
+msgstr "en heure : {time}"
 
 #: src/core/durations.js
 msgid "in {duration} (it is {time})"
@@ -502,13 +502,13 @@ msgstr "Ctrl+Y"
 #: src/core/index-state.js
 msgid "Search of files is unavailable: turn it on in Settings › Search."
 msgstr ""
-"La recherche de fichiers est indisponible : activez-la dans Paramètres › "
+"La recherche de fichiers est indisponible : activez-la dans Paramètres › "
 "Recherche."
 
 #: src/core/index-state.js
 #, javascript-format
 msgid "Indexing in progress (%s): recent files may be missing."
-msgstr "Indexation en cours (%s) : des fichiers récents peuvent manquer."
+msgstr "Indexation en cours (%s) : des fichiers récents peuvent manquer."
 
 #: src/core/ipcalc.js
 msgid "Usable address · 1 host"
@@ -588,7 +588,7 @@ msgstr "{amount}{unit} pour {from} personnes, pour {to}"
 
 #: src/core/kitchen-home.js
 msgid "{water} g of water, {flour} g of flour"
-msgstr "{water} g d'eau, {flour} g de farine"
+msgstr "{water} g d’eau, {flour} g de farine"
 
 #: src/core/kitchen-home.js
 msgid "Water for {flour} g of flour at {rate} %"
@@ -596,7 +596,7 @@ msgstr "Eau pour {flour} g de farine à {rate} %"
 
 #: src/core/kitchen-home.js
 msgid "Flour for {water} g of water at {rate} %"
-msgstr "Farine pour {water} g d'eau à {rate} %"
+msgstr "Farine pour {water} g d’eau à {rate} %"
 
 #: src/core/kitchen-home.js
 msgid "{a} m by {b} m"
@@ -616,7 +616,7 @@ msgstr "{surface} m², carreaux de {a} × {b} cm, {waste} % de chutes"
 
 #: src/core/kitchen-home.js
 msgid "{a} m × {b} m, {thickness} cm thick, 2,400 kg per m³"
-msgstr "{a} m × {b} m, {thickness} cm d'épaisseur, 2 400 kg par m³"
+msgstr "{a} m × {b} m, {thickness} cm d’épaisseur, 2 400 kg par m³"
 
 #: src/core/money.js
 msgid "{ht} excl. VAT + {rate} % VAT = {ttc} incl. VAT"
@@ -684,7 +684,7 @@ msgstr "{price} les {quantity}"
 
 #: src/core/money.js
 msgid "{a} for {b}, {c} for ?"
-msgstr "{a} pour {b}, {c} pour ?"
+msgstr "{a} pour {b}, {c} pour ?"
 
 #: src/core/money.js
 msgid "? for {c}, {a} for {b}"
@@ -856,7 +856,7 @@ msgstr "Activé"
 
 #: src/core/scoring.js
 msgid "Keyword: {word}"
-msgstr "Mot-clé : {word}"
+msgstr "Mot-clé : {word}"
 
 #: src/core/session.js
 msgid "File Types"
@@ -942,7 +942,7 @@ msgstr "{capacity} To utiles"
 msgid ""
 "RAID {level}, {count} disks of {size} TB · failures tolerated: {failures}"
 msgstr ""
-"RAID {level}, {count} disques de {size} To · pannes tolérées : {failures}"
+"RAID {level}, {count} disques de {size} To · pannes tolérées : {failures}"
 
 #: src/core/tech.js
 msgid "{charge} at {volts} V"
@@ -1078,7 +1078,7 @@ msgstr "Archives"
 
 #: src/core/welcome.js
 msgid "Type to search · ? for help · Esc to close"
-msgstr "Tapez pour chercher · ? pour l'aide · Échap pour fermer"
+msgstr "Tapez pour chercher · ? pour l’aide · Échap pour fermer"
 
 #: src/extension.js
 msgid "{what} (ended at {time})"
@@ -1115,7 +1115,7 @@ msgstr "Trouve aussi un document par un mot de son contenu"
 #: src/prefs.js
 msgid "Found by name; Enter opens them in your file manager"
 msgstr ""
-"Trouvés par leur nom ; Entrée les ouvre dans votre gestionnaire de fichiers"
+"Trouvés par leur nom ; Entrée les ouvre dans votre gestionnaire de fichiers"
 
 #: src/prefs.js src/providers/calc.js
 msgid "Calculator"
@@ -1139,11 +1139,11 @@ msgstr "Émojis et caractères"
 
 #: src/prefs.js
 msgid "After “:”, for example “:heart”"
-msgstr "Après « : », par exemple « :coeur »"
+msgstr "Après « : », par exemple « :coeur »"
 
 #: src/prefs.js
 msgid "Loupiote icon: a magnifying glass with a spark"
-msgstr "Icône de Loupiote : une loupe avec une étincelle"
+msgstr "Icône de Loupiote : une loupe avec une étincelle"
 
 #: src/prefs.js
 msgid "A search launcher for GNOME"
@@ -1155,7 +1155,7 @@ msgstr "Voile"
 
 #: src/prefs.js
 msgid "Dims the rest of the screen while Loupiote is open"
-msgstr "Assombrit le reste de l'écran pendant que Loupiote est ouverte"
+msgstr "Assombrit le reste de l’écran pendant que Loupiote est ouverte"
 
 #: src/prefs.js
 msgid "None"
@@ -1207,11 +1207,11 @@ msgstr "Avec la souris. Entrée ouvre toujours le résultat choisi"
 
 #: src/prefs.js
 msgid "With a Single Click"
-msgstr "D'un simple clic"
+msgstr "D’un simple clic"
 
 #: src/prefs.js
 msgid "With a Double Click"
-msgstr "D'un double-clic"
+msgstr "D’un double-clic"
 
 #: src/prefs.js
 #, javascript-format
@@ -1228,7 +1228,7 @@ msgstr "Terminal"
 
 #: src/prefs.js
 msgid "For “Open in…” on a folder or a file"
-msgstr "Pour « Ouvrir dans… » sur un dossier ou un fichier"
+msgstr "Pour « Ouvrir dans… » sur un dossier ou un fichier"
 
 #: src/prefs.js
 msgid "Timer Sound"
@@ -1239,8 +1239,8 @@ msgid ""
 "Rings with the notification when a timer ends. No effect when event sounds "
 "are off in GNOME"
 msgstr ""
-"Sonne avec la notification à la fin d'un minuteur. Sans effet si les sons "
-"d'événements sont coupés dans GNOME"
+"Sonne avec la notification à la fin d’un minuteur. Sans effet si les sons "
+"d’événements sont coupés dans GNOME"
 
 #: src/prefs.js
 msgid "Path Tip"
@@ -1379,16 +1379,16 @@ msgstr "Ce fichier ne contient aucun réglage"
 #: src/prefs.js
 #, javascript-format
 msgid "This file holds a setting that does not exist: %s"
-msgstr "Ce fichier contient un réglage qui n’existe pas : %s"
+msgstr "Ce fichier contient un réglage qui n’existe pas : %s"
 
 #: src/prefs.js
 #, javascript-format
 msgid "This file holds a value that is not valid: %s"
-msgstr "Ce fichier contient une valeur invalide : %s"
+msgstr "Ce fichier contient une valeur invalide : %s"
 
 #: src/prefs.js
 msgid "Import These Settings?"
-msgstr "Importer ces réglages ?"
+msgstr "Importer ces réglages ?"
 
 #: src/prefs.js
 #, javascript-format
@@ -1428,7 +1428,7 @@ msgid ""
 "The colors of the window and of its menu of actions. “GNOME” follows the "
 "light or dark style of GNOME and its accent color."
 msgstr ""
-"Les couleurs de la fenêtre et de son menu des actions. « GNOME » suit le "
+"Les couleurs de la fenêtre et de son menu des actions. « GNOME » suit le "
 "style clair ou sombre de GNOME et sa couleur d’accent."
 
 #: src/prefs.js
@@ -1456,7 +1456,7 @@ msgid ""
 "As the window, when it is blurred: its transparency and its blur. Otherwise "
 "the menu is opaque"
 msgstr ""
-"Comme la fenêtre quand elle est floutée : sa transparence et son flou. "
+"Comme la fenêtre quand elle est floutée : sa transparence et son flou. "
 "Sinon, le menu est opaque"
 
 #: src/prefs.js
@@ -1488,8 +1488,8 @@ msgid ""
 "The background only: the text and the icons stay sharp. Below 80 %, turn on "
 "“Blur the Background” to keep the text easy to read"
 msgstr ""
-"L’arrière-plan seulement : le texte et les icônes restent nets. Sous 80 %, "
-"activez « Flouter l’arrière-plan » pour garder le texte lisible"
+"L’arrière-plan seulement : le texte et les icônes restent nets. Sous 80 %, "
+"activez « Flouter l’arrière-plan » pour garder le texte lisible"
 
 #. Translators: an opacity in percent, such as "75 %"
 #: src/prefs.js
@@ -1562,7 +1562,7 @@ msgstr "Désactivé"
 #: src/prefs.js
 #, javascript-format
 msgid "Already used by the GNOME shortcut “%s”"
-msgstr "Déjà utilisé par le raccourci GNOME « %s »"
+msgstr "Déjà utilisé par le raccourci GNOME « %s »"
 
 #: src/prefs.js
 msgid "Change…"
@@ -1603,7 +1603,7 @@ msgid ""
 "excludes every folder with that name; hidden files are always left out."
 msgstr ""
 "Les fichiers de ces dossiers ne sont jamais affichés. Un nom comme "
-"« node_modules » exclut tous les dossiers portant ce nom ; les fichiers "
+"« node_modules » exclut tous les dossiers portant ce nom ; les fichiers "
 "cachés sont toujours ignorés."
 
 #: src/prefs.js
@@ -1619,7 +1619,7 @@ msgid ""
 "Files with these extensions are never shown, for example “tmp” or “.log”."
 msgstr ""
 "Les fichiers ayant ces extensions ne sont jamais affichés, par exemple "
-"« tmp » ou « .log »."
+"« tmp » ou « .log »."
 
 #: src/prefs.js
 msgid "Add Type"
@@ -1667,7 +1667,7 @@ msgstr "Ajouter un alias"
 
 #: src/prefs.js
 msgid "For example “ff” for Firefox, or “docs” for a folder"
-msgstr "Par exemple « ff » pour Firefox, ou « docs » pour un dossier"
+msgstr "Par exemple « ff » pour Firefox, ou « docs » pour un dossier"
 
 #: src/prefs.js
 msgid "Word"
@@ -1707,7 +1707,7 @@ msgstr "Dossier…"
 
 #: src/prefs.js
 msgid "“{word}” already leads to {app}: your alias will come first"
-msgstr "« {word} » mène déjà à {app} : votre alias passera devant"
+msgstr "« {word} » mène déjà à {app} : votre alias passera devant"
 
 #: src/prefs.js
 msgid "Add"
@@ -1715,7 +1715,7 @@ msgstr "Ajouter"
 
 #: src/prefs.js
 msgid "Use one short word: letters, digits and . _ + # -"
-msgstr "Utilisez un seul mot court : lettres, chiffres et . _ + # -"
+msgstr "Utilisez un seul mot court : lettres, chiffres et . _ + # -"
 
 #: src/prefs.js
 msgid "Choose an application"
@@ -1727,15 +1727,15 @@ msgstr "Choisissez un fichier ou un dossier"
 
 #: src/prefs.js
 msgid "This alias could not be added: the list may be full"
-msgstr "Cet alias n’a pas pu être ajouté : la liste est peut-être pleine"
-
-#: src/prefs.js
-msgid "Remove"
-msgstr "Retirer"
+msgstr "Cet alias n’a pas pu être ajouté : la liste est peut-être pleine"
 
 #: src/prefs.js
 msgid "Remove Alias"
 msgstr "Supprimer l’alias"
+
+#: src/prefs.js
+msgid "Remove"
+msgstr "Retirer"
 
 #: src/prefs.js
 msgid "Choose a Folder to Exclude"
@@ -1893,7 +1893,7 @@ msgstr "Annulez-en un d’abord"
 
 #: src/providers/timer.js
 msgid "Start: {what}"
-msgstr "Démarrer : {what}"
+msgstr "Démarrer : {what}"
 
 #: src/providers/timer.js
 msgid "Timer started"
@@ -1967,12 +1967,21 @@ msgstr "Rechercher dans %s"
 #: src/ui/launcher.js
 #, javascript-format
 msgid "No results for “%s” in the period “%s”"
-msgstr "Aucun résultat pour « %s » sur la période « %s »"
+msgstr "Aucun résultat pour « %s » sur la période « %s »"
+
+#: src/ui/launcher.js
+#, javascript-format
+msgid "No results for “%s” in the type “%s”"
+msgstr "Aucun résultat pour « %s » dans le type « %s »"
+
+#: src/ui/launcher.js
+msgid "No timer is running. Type a duration: timer 10 min"
+msgstr "Aucun minuteur en cours. Tapez une durée : minuteur 10 min"
 
 #: src/ui/launcher.js
 #, javascript-format
 msgid "No results for “%s”"
-msgstr "Aucun résultat pour « %s »"
+msgstr "Aucun résultat pour « %s »"
 
 #: src/ui/launcher.js
 msgid "Type to search your applications"
@@ -1985,15 +1994,19 @@ msgstr "Tapez pour chercher dans vos fichiers"
 #. Translators: examples to type; the unit names follow the language (10 km in miles).
 #: src/ui/launcher.js
 msgid "Type a calculation or a conversion: 12*8, 10 km in miles"
-msgstr "Tapez un calcul ou une conversion : 12*8, 10 km en miles"
+msgstr "Tapez un calcul ou une conversion : 12*8, 10 km en miles"
 
 #: src/ui/launcher.js
 msgid "Type a setting: wifi, brightness, sound"
-msgstr "Tapez un réglage : wifi, luminosité, son"
+msgstr "Tapez un réglage : wifi, luminosité, son"
 
 #: src/ui/launcher.js
 msgid "Type a name: heart, smile, or “:heart”"
-msgstr "Tapez un nom : cœur, sourire, ou « :cœur »"
+msgstr "Tapez un nom : cœur, sourire, ou « :cœur »"
+
+#: src/ui/launcher.js
+msgid "Type to search your folders"
+msgstr "Tapez pour chercher dans vos dossiers"
 
 #: src/ui/launcher.js
 msgid "Type to search in this category"
@@ -2002,12 +2015,16 @@ msgstr "Tapez pour chercher dans cette catégorie"
 #: src/ui/launcher.js
 #, javascript-format
 msgid "Division by zero in “%s”"
-msgstr "Division par zéro dans « %s »"
+msgstr "Division par zéro dans « %s »"
+
+#: src/ui/launcher.js
+msgid "Currencies are not converted"
+msgstr "Les devises ne sont pas converties"
 
 #: src/ui/launcher.js
 #, javascript-format
 msgid "Cannot convert %s to %s"
-msgstr "Conversion impossible : %s en %s"
+msgstr "Conversion impossible : %s en %s"
 
 #: src/ui/launcher.js
 #, javascript-format

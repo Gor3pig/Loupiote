@@ -183,7 +183,7 @@ Type a calculation, a conversion, a date or a question: the answer comes first, 
 | `in 45 days` | the date |
 | `next monday`, `last friday` | the date of that day of the week (never today: a week ahead or back) |
 | `days until Dec 25` | the number of days, and in weeks |
-| `25/12` | the division **and**, below it, the date (December 25) |
+| `25/12` | the date (December 25) **and**, below it, the division. When the first number can be a month (`1/4`, `10/3`), the division comes first |
 
 ### Questions in plain words
 
@@ -320,15 +320,15 @@ Type `timer 10 min`, `timer 1h30 tea` or `timer 25m` (in French, `minuteur`), an
 
 <img src="../../screenshots/timer.png" alt="A timer ready to start, with the time it will ring" width="400">
 
-- Type `timer` alone to see the timers that are running, with the time left.
+- Type `timer` alone to see the timers that are running, with the time left (when there is none, a line reminds you how to start one).
 - The menu of a running timer (<kbd>Ctrl</kbd>+<kbd>K</kbd>) holds only **Cancel the Timer**: a running timer has nothing to open.
 - Timers survive logging out and in. One that ended while the session was locked or closed is announced when you come back, once.
 
 ## Quick settings, Settings and system actions
 
 - **Quick settings**: `dark`, `do not disturb`, `night light`, `wifi`, `bluetooth`, `airplane`. The row shows the current state, and <kbd>Enter</kbd> turns it. The state is read only when your search is about it.
-- **Settings panels**: `display`, `sound`, `keyboard`… open the panel.
-- **System actions**: lock, screenshot, restart, log out, suspend, switch user, power off. Nothing that ends your session is ever chosen for you: Loupiote offers the action, and the shell asks you to confirm the drastic ones itself.
+- **Settings panels**: `display`, `sound`, `keyboard`… open the panel, in English or in French (`affichage`, `son`, `fond d’écran`).
+- **System actions**: lock, screenshot, restart, log out, suspend, switch user, power off. Nothing that ends your session is ever chosen for you: Loupiote offers the action, and the shell asks you to confirm the drastic ones itself. They are found by their name and by the usual words of both languages (`logout`, `sleep`, `lock`, `shutdown`, `quitter`), even in a session in another language.
 
 ## Emoji and symbols
 

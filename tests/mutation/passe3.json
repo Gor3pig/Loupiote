@@ -1,0 +1,144 @@
+{
+ "description": "Mutants for the corrections of the third audit: actions found by title and usual words, panel words, money conversions, one-letter words in the content, date before division. Letters found here and there in a name.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js",
+  "--only",
+  "system-provider.test.js,system-items.test.js,calc.test.js,files-query.test.js,calc-provider.test.js,matching.test.js,phrases.test.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/system-items.js",
+   "label": "the words of an action are not used",
+   "old": "const texts = [actions.getName?.(id) ?? '', ...ACTION_WORDS[id]].filter(text => text !== '');",
+   "new": "const texts = [actions.getName?.(id) ?? ''].filter(text => text !== '');"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "the title of an action is not used",
+   "old": "const texts = [actions.getName?.(id) ?? '', ...ACTION_WORDS[id]].filter(text => text !== '');",
+   "new": "const texts = [...ACTION_WORDS[id]].filter(text => text !== '');"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "an unavailable action is offered",
+   "old": "        if (actions[property] !== true)\n            continue;",
+   "new": ""
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "two letters are enough",
+   "old": "if (matcher.query.length < 3 || !actions)",
+   "new": "if (matcher.query.length < 2 || !actions)"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "letters here and there are enough",
+   "old": "if (best >= TIER.WORD_PREFIX)",
+   "new": "if (best > 0)"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "a word in full is never exact",
+   "old": "exact: best === TIER.EXACT",
+   "new": "exact: false"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "the exact word is not put first",
+   "old": "providerScore: exact.has(action.id) ? 0.95 : 0.8,",
+   "new": "providerScore: 0.8,"
+  },
+  {
+   "file": "src/core/system-items.js",
+   "label": "the panels have no usual words",
+   "old": "...[...keywords, ...(PANEL_WORDS[panel.id] ?? [])].map(",
+   "new": "...[...keywords].map("
+  },
+  {
+   "file": "src/providers/system.js",
+   "label": "the shell's own matches are dropped",
+   "old": "const ids = [...new Set([...shellIds, ...asked.map(({id}) => id)])];",
+   "new": "const ids = [...new Set([...asked.map(({id}) => id)])];"
+  },
+  {
+   "file": "src/providers/system.js",
+   "label": "the usual words add nothing",
+   "old": "const ids = [...new Set([...shellIds, ...asked.map(({id}) => id)])];",
+   "new": "const ids = [...new Set([...shellIds])];"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "money is not told",
+   "old": "if (!from && !to && CURRENCY_WORDS.has(left.unit.toLowerCase()) && CURRENCY_WORDS.has(right[0].value.toLowerCase()))",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/core/calc.js",
+   "label": "a currency to any word is told",
+   "old": "CURRENCY_WORDS.has(left.unit.toLowerCase()) && CURRENCY_WORDS.has(right[0].value.toLowerCase()))",
+   "new": "CURRENCY_WORDS.has(left.unit.toLowerCase()))"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "one-letter words are kept",
+   "old": "const left = terms.replace(/(^|\\s)[\\p{L}\\p{N}]\\*(?=\\s|$)/gu, '$1').replace(/\\s+/g, ' ').trim();",
+   "new": "const left = terms.trim();"
+  },
+  {
+   "file": "src/providers/files-query.js",
+   "label": "nothing left is still asked",
+   "old": "return left === '' ? null : left;",
+   "new": "return left;"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "the date is never first",
+   "old": "if (first > 12)",
+   "new": "if (false)"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "the date is first for a month too",
+   "old": "if (first > 12)",
+   "new": "if (first > 0)"
+  },
+  {
+   "file": "src/providers/calc.js",
+   "label": "the date replaces the division",
+   "old": "rows.splice(0, rows.length, this.#row(day, 0), this.#row(outcome, 1));",
+   "new": "rows.splice(0, rows.length, this.#row(day, 0));"
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "letters need not start a word",
+   "old": "        if (text[start] !== token[0])\n            continue;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "letters may leave the word",
+   "old": "if (found < 0 || found >= end)",
+   "new": "if (found < 0)"
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "sparse letters are matched",
+   "old": "        if (density < MIN_FUZZY_DENSITY)\n            continue;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "only the first word is tried",
+   "old": "for (let at = 0; at < starts.length; at++) {",
+   "new": "for (let at = 0; at < Math.min(starts.length, 1); at++) {"
+  },
+  {
+   "file": "src/core/matching.js",
+   "label": "the last word runs to the end of the text only when it is the last",
+   "old": "const end = at + 1 < starts.length ? starts[at + 1] : text.length;",
+   "new": "const end = text.length;"
+  }
+ ]
+}
