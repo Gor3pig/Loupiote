@@ -30,6 +30,8 @@ class HistoryFile {
     #revive;
     #empty;
     #pending = null;
+    // The writes asked for, one after the other (see save).
+    #writes = Promise.resolve();
 
     constructor({log, scheduler, directory, fileName, revive, empty}) {
         this.#log = log;
@@ -88,17 +90,23 @@ class HistoryFile {
         });
     }
 
-    /** Writes now (asynchronously). Does nothing when nothing changed. */
+    /**
+     * Writes now (asynchronously). Does nothing when nothing changed. The returned promise settles
+     * once every write asked so far is over (it never rejects; a failure is logged).
+     */
     save(history) {
         this.#pending?.cancel();
         this.#pending = null;
         if (!history.dirty)
-            return;
+            return this.#writes;
         const bytes = new TextEncoder().encode(JSON.stringify(history.serialize()));
         history.markSaved();
-        this.#write(bytes).catch(error => {
+        // One write at a time, in the order asked: two writes of the same file running together may
+        // end in any order, and the older content would then win (an erased history coming back).
+        this.#writes = this.#writes.then(() => this.#write(bytes)).catch(error => {
             this.#log.error('could not save the history', error);
         });
+        return this.#writes;
     }
 
     #write(bytes) {

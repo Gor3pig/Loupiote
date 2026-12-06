@@ -148,3 +148,21 @@ test('nothing changed, nothing written', async () => {
     assert(!t.file.query_exists(null), 'an unchanged history must not create a file');
     Gio.File.new_for_path(t.file.get_parent().get_path()).delete(null);
 });
+
+test('writes of the same history end in the order they were asked: the newest content stays', async () => {
+    const t = setup();
+    // A large write then a small one: run side by side, the small one often ended first and was then
+    // overwritten (about one pair in five, more with a larger file).
+    for (let round = 0; round < 30; round++) {
+        const older = new Frecency();
+        for (let i = 0; i < 300; i++)
+            older.record(`files:file:///home/tester/document-${round}-${i}.odt`, NOW - i);
+        const newer = new Frecency();
+        newer.record(`apps:newest-${round}`, NOW);
+        t.store.save(older);
+        await t.store.save(newer);
+        const loaded = await t.store.load();
+        assertEquals(loaded.size, 1, `round ${round}: the older content won`);
+    }
+    t.cleanup();
+});
