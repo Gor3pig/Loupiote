@@ -199,7 +199,10 @@ fresh_start
 # never 4 or more. No installed application is called "quokka", so the count does not
 # depend on the machine.
 typed quok
-wait_log "results: 3 first=" 1 8 || fail "expected 3 results for 'quok'; saw: $(grep -F 'query=quok' "$LOG" | tail -n 2 | tr '\n' '|')"
+# The line of "quok" itself: a letter typed on the way may give 3 results too ("q" finds three Settings panels on GNOME 50).
+i=0
+until grep -qE "results: 3 first=.* query=quok$" "$LOG" || [ "$i" -ge 160 ]; do sleep 0.05; i=$((i + 1)); done
+grep -qE "results: 3 first=.* query=quok$" "$LOG" || fail "expected 3 results for 'quok'; saw: $(grep -F 'query=quok' "$LOG" | tail -n 2 | tr '\n' '|')"
 grep -E "results: 3 first=[Qq]uokka.* query=quok" "$LOG" >/dev/null || fail "the best result is not one of the quokka files"
 if grep -E "results: [4-9] .*query=quok" "$LOG" >/dev/null; then
     fail "hidden or excluded files were shown"
