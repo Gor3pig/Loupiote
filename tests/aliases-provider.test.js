@@ -167,3 +167,41 @@ test('the source is no category, shows one result, and a path becomes an address
     assertEquals(uriOfPath('~user/x', '/home/u'), null);
     assertEquals(uriOfPath(5, '/home/u'), null);
 });
+
+test('the menu of an application alias offers what the application declares, and launches only that', async () => {
+    const launched = [];
+    const labels = {window: 'New Window', private: 'New Private Window'};
+    APPS['firefox.desktop'].get_app_info = () => ({list_actions: () => Object.keys(labels), get_action_name: name => labels[name]});
+    APPS['firefox.desktop'].launch_action = (name, time, workspace) => launched.push([name, time, workspace]);
+    globalThis.global = {get_current_time: () => 42};
+    try {
+        const {provider} = await setup([['ff', 'app', 'firefox.desktop'], ['docs', 'path', '~/Documents'], ['gone', 'app', 'gone.desktop']]);
+        const [alias] = await ask(provider, 'ff');
+        assertEquals((await provider.actions(alias)).map(action => [action.id, action.label]),
+            [['app-action:window', 'New Window'], ['app-action:private', 'New Private Window']]);
+        await provider.activateAction(alias, {id: 'app-action:private'});
+        assertEquals(launched, [['private', 42, -1]]);
+        let failed = 0;
+        for (const id of ['app-action:invented', 'copy', 'private', undefined]) {
+            try {
+                await provider.activateAction(alias, {id});
+            } catch {
+                failed++;
+            }
+        }
+        assertEquals([failed, launched.length], [4, 1], 'what the application does not declare is never launched');
+        const [folder] = await ask(provider, 'docs');
+        assertEquals(await provider.actions(folder), [], 'a folder has only Open');
+        const [missing] = await ask(provider, 'gone');
+        assertEquals(await provider.actions(missing), []);
+        let refused = false;
+        await provider.activateAction(missing, {id: 'app-action:window'}).catch(() => {
+            refused = true;
+        });
+        assert(refused, 'an application that is gone cannot be launched');
+    } finally {
+        delete APPS['firefox.desktop'].get_app_info;
+        delete APPS['firefox.desktop'].launch_action;
+        delete globalThis.global;
+    }
+});

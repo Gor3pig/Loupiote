@@ -145,8 +145,8 @@ export class PathsProvider extends FilesProvider {
             return {
                 id: url,
                 title: entry.name,
-                // The whole path, from the home folder ("~/Documents").
-                subtitle: displayFolder(`${url}/`, this.#home),
+                // The folder it is in, from the home folder ("~/Documents"): the name is the title.
+                subtitle: displayFolder(url, this.#home),
                 icon: entry.folder ? FOLDER_ICON : entry.icon ?? undefined,
                 // The folder decides what is shown, not how well the name is spelt.
                 providerScore: 1,

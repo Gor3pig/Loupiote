@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:29+0100\n"
+"POT-Creation-Date: 2026-12-06 10:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1083,8 +1083,16 @@ msgstr ""
 msgid "Applications"
 msgstr ""
 
+#: src/prefs.js
+msgid "Installed applications, by name, initials or keyword"
+msgstr ""
+
 #: src/prefs.js src/providers/files.js
 msgid "Files"
+msgstr ""
+
+#: src/prefs.js
+msgid "Found by name in the index of GNOME"
 msgstr ""
 
 #: src/prefs.js
@@ -1093,6 +1101,10 @@ msgstr ""
 
 #: src/prefs.js
 msgid "Also finds a document by a word in its content"
+msgstr ""
+
+#: src/prefs.js
+msgid "Found by name; Enter opens them in your file manager"
 msgstr ""
 
 #: src/prefs.js src/providers/calc.js
@@ -1445,7 +1457,9 @@ msgid "Opacity"
 msgstr ""
 
 #: src/prefs.js
-msgid "The background only: the text and the icons stay sharp"
+msgid ""
+"The background only: the text and the icons stay sharp. Below 80 %, turn on "
+"“Blur the Background” to keep the text easy to read"
 msgstr ""
 
 #. Translators: an opacity in percent, such as "75 %"
@@ -1882,6 +1896,18 @@ msgstr ""
 msgid "Search files"
 msgstr ""
 
+#: src/ui/launcher.js
+msgid "Calculate or convert"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "Search settings"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "Search emojis"
+msgstr ""
+
 #: src/ui/launcher.js src/ui/search-field.js
 msgid "Search applications and files"
 msgstr ""
@@ -1907,6 +1933,19 @@ msgstr ""
 
 #: src/ui/launcher.js
 msgid "Type to search your files"
+msgstr ""
+
+#. Translators: examples to type; the unit names follow the language (10 km in miles).
+#: src/ui/launcher.js
+msgid "Type a calculation or a conversion: 12*8, 10 km in miles"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "Type a setting: wifi, brightness, sound"
+msgstr ""
+
+#: src/ui/launcher.js
+msgid "Type a name: heart, smile, or “:heart”"
 msgstr ""
 
 #: src/ui/launcher.js

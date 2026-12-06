@@ -42,13 +42,14 @@ test('a path typed lists the entries of its folder that begin so, with what Tab 
     const results = await t.search('~/Doc');
     assertEquals(results.map(r => r.title), ['Docker', 'Documents']);
     assertEquals(results.map(r => r.tabCompletesTo), ['~/Docker/', '~/Documents/']);
-    assertEquals(results[1].subtitle, '~/Documents');
+    assertEquals(results.map(r => r.subtitle), ['~', '~'], 'the folder they are in, not their own name again');
     assertEquals(results[1].data, {url: 'file:///home/me/Documents', parentUrl: 'file:///home/me', folder: true});
     assertEquals(results[1].icon, 'folder');
     assertEquals(results[1].previewable, false, 'a folder is opened, not previewed');
     assertEquals(t.read, ['/home/me/']);
     const files = await t.search('~/no');
     assertEquals(files.map(r => [r.title, r.icon, r.previewable, r.tabCompletesTo]), [['notes.txt', 'text-x-generic', true, '~/notes.txt']]);
+    assertEquals(files.map(r => r.subtitle), ['~']);
     t.provider.destroy();
 });
 

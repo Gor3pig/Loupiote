@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: loupiote\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 21:29+0100\n"
+"POT-Creation-Date: 2026-12-06 10:29+0100\n"
 "PO-Revision-Date: 2026-11-25 20:00+0100\n"
 "Last-Translator: Loupiote contributors\n"
 "Language-Team: fr <>\n"
@@ -1092,9 +1092,17 @@ msgstr "Minuteur terminé"
 msgid "Applications"
 msgstr "Applications"
 
+#: src/prefs.js
+msgid "Installed applications, by name, initials or keyword"
+msgstr "Applications installées, par nom, initiales ou mot-clé"
+
 #: src/prefs.js src/providers/files.js
 msgid "Files"
 msgstr "Fichiers"
+
+#: src/prefs.js
+msgid "Found by name in the index of GNOME"
+msgstr "Trouvés par leur nom dans l’index de GNOME"
 
 #: src/prefs.js
 msgid "Text in Files"
@@ -1103,6 +1111,10 @@ msgstr "Texte dans les fichiers"
 #: src/prefs.js
 msgid "Also finds a document by a word in its content"
 msgstr "Trouve aussi un document par un mot de son contenu"
+
+#: src/prefs.js
+msgid "Found by name; Enter opens them in your file manager"
+msgstr "Trouvés par leur nom ; Entrée les ouvre dans votre gestionnaire de fichiers"
 
 #: src/prefs.js src/providers/calc.js
 msgid "Calculator"
@@ -1471,8 +1483,10 @@ msgid "Opacity"
 msgstr "Opacité"
 
 #: src/prefs.js
-msgid "The background only: the text and the icons stay sharp"
-msgstr "Le fond seulement : le texte et les icônes restent nets"
+msgid ""
+"The background only: the text and the icons stay sharp. Below 80 %, turn on "
+"“Blur the Background” to keep the text easy to read"
+msgstr "L’arrière-plan seulement : le texte et les icônes restent nets. Sous 80 %, activez « Flouter l’arrière-plan » pour garder le texte lisible"
 
 #. Translators: an opacity in percent, such as "75 %"
 #: src/prefs.js
@@ -1926,6 +1940,18 @@ msgstr "Rechercher des applications"
 msgid "Search files"
 msgstr "Rechercher des fichiers"
 
+#: src/ui/launcher.js
+msgid "Calculate or convert"
+msgstr "Calculer ou convertir"
+
+#: src/ui/launcher.js
+msgid "Search settings"
+msgstr "Chercher un réglage"
+
+#: src/ui/launcher.js
+msgid "Search emojis"
+msgstr "Chercher un émoji"
+
 #: src/ui/launcher.js src/ui/search-field.js
 msgid "Search applications and files"
 msgstr "Rechercher des applications et des fichiers"
@@ -1952,6 +1978,19 @@ msgstr "Tapez pour chercher dans vos applications"
 #: src/ui/launcher.js
 msgid "Type to search your files"
 msgstr "Tapez pour chercher dans vos fichiers"
+
+#. Translators: examples to type; the unit names follow the language (10 km in miles).
+#: src/ui/launcher.js
+msgid "Type a calculation or a conversion: 12*8, 10 km in miles"
+msgstr "Tapez un calcul ou une conversion : 12*8, 10 km en miles"
+
+#: src/ui/launcher.js
+msgid "Type a setting: wifi, brightness, sound"
+msgstr "Tapez un réglage : wifi, luminosité, son"
+
+#: src/ui/launcher.js
+msgid "Type a name: heart, smile, or “:heart”"
+msgstr "Tapez un nom : cœur, sourire, ou « :cœur »"
 
 #: src/ui/launcher.js
 msgid "Type to search in this category"
@@ -1981,6 +2020,9 @@ msgstr "Rechercher"
 #: src/ui/search-field.js
 msgid "Time read in the search"
 msgstr "Date lue dans la recherche"
+
+#~ msgid "The background only: the text and the icons stay sharp"
+#~ msgstr "Le fond seulement : le texte et les icônes restent nets"
 
 #~ msgid "Shortcut"
 #~ msgstr "Raccourci"

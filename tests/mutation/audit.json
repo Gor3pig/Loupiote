@@ -5,7 +5,7 @@
   "-m",
   "tests/run.js",
   "--only",
-  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js"
+  "calc.test.js,file-syntax.test.js,scoring.test.js,session.test.js,apps-index.test.js,system-items.test.js,calc-provider.test.js,paths-provider.test.js,aliases-provider.test.js"
  ],
  "mutants": [
   {
@@ -229,6 +229,30 @@
    "label": "group not ignored in comparison",
    "old": "sentence.result.replace(UNGROUP, '') === outcome.result.replace(UNGROUP, '')",
    "new": "sentence.result === outcome.result"
+  },
+  {
+   "file": "src/providers/paths.js",
+   "label": "path subtitle repeats the name",
+   "old": "subtitle: displayFolder(url, this.#home),",
+   "new": "subtitle: displayFolder(`${url}/`, this.#home),"
+  },
+  {
+   "file": "src/providers/apps-index.js",
+   "label": "action not checked as declared",
+   "old": "name !== null && declaredActions(app).some(declared => declared.name === name) ? name : null",
+   "new": "name"
+  },
+  {
+   "file": "src/providers/apps-index.js",
+   "label": "prefix not required",
+   "old": "typeof action?.id === 'string' && action.id.startsWith(APP_ACTION_PREFIX) ? action.id.slice(APP_ACTION_PREFIX.length) : null",
+   "new": "typeof action?.id === 'string' ? action.id.replace(APP_ACTION_PREFIX, '') : null"
+  },
+  {
+   "file": "src/providers/aliases.js",
+   "label": "undeclared action launched",
+   "old": "        if (name === null)\n            throw new Error(`unknown action ${action?.id}`);\n        app.launch_action",
+   "new": "        app.launch_action"
   }
  ]
 }

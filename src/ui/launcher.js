@@ -606,7 +606,10 @@ export class Launcher {
     #updateFilterTexts() {
         const _ = this.#gettext;
         const name = this.#categories.find(category => category.id === this.#filter)?.name ?? '';
-        const searching = {apps: _('Search applications'), files: _('Search files')};
+        const searching = {
+            apps: _('Search applications'), files: _('Search files'),
+            calc: _('Calculate or convert'), system: _('Search settings'), emoji: _('Search emojis'),
+        };
         this.#entry.hint_text = this.#filter === null
             ? _('Search applications and files')
             : searching[this.#filter] ?? _('Search %s').format(name);
@@ -627,7 +630,13 @@ export class Launcher {
                 ? _('No results for “%s” in the period “%s”').format(period.words, period.label)
                 : _('No results for “%s”').format(words.trim());
         } else if (empty && this.#filter !== null && words === '') {
-            const waiting = {apps: _('Type to search your applications'), files: _('Type to search your files')};
+            const waiting = {
+                apps: _('Type to search your applications'), files: _('Type to search your files'),
+                // Translators: examples to type; the unit names follow the language (10 km in miles).
+                calc: _('Type a calculation or a conversion: 12*8, 10 km in miles'),
+                system: _('Type a setting: wifi, brightness, sound'),
+                emoji: _('Type a name: heart, smile, or “:heart”'),
+            };
             text = waiting[this.#filter] ?? _('Type to search in this category');
         }
         if (text)

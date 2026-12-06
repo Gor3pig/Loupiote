@@ -7,6 +7,7 @@ import GLib from 'gi://GLib';
 import {aliasKey, findAlias, readAliases} from '../core/aliases.js';
 import {Disposables} from '../core/disposables.js';
 import {Provider} from '../core/provider.js';
+import {appActionList, declaredActionOf, declaredActions} from './apps-index.js';
 import {FOLDER_ICON, isLocalFileUri} from './files-query.js';
 
 // What a file or folder is, asked without blocking: {folder, icon, name}, or null when it is not there.
@@ -177,5 +178,21 @@ export class AliasesProvider extends Provider {
         if (!await this.#describe(data.uri, this.#lifetime))
             throw new Error('the target of this alias is no longer there');
         await this.#open(data.uri, this.#lifetime);
+    }
+
+    /** The menu of an alias of an application is the application's own: what it declares (a new window...). */
+    async actions(result) {
+        const data = result.data;
+        return data?.kind === 'app' && !data.missing ? appActionList(declaredActions(this.#lookupApp(data.target))) : [];
+    }
+
+    async activateAction(result, action) {
+        const data = result.data;
+        const app = data?.kind === 'app' && !data.missing ? this.#lookupApp(data.target) : null;
+        // An application that is gone declares nothing: nothing is launched.
+        const name = declaredActionOf(app, action);
+        if (name === null)
+            throw new Error(`unknown action ${action?.id}`);
+        app.launch_action(name, global.get_current_time(), -1);
     }
 }

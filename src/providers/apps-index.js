@@ -84,3 +84,17 @@ export function appActionList(declared) {
         .filter(action => action && typeof action.name === 'string' && action.name !== '' && typeof action.label === 'string' && action.label !== '')
         .map(action => ({id: `${APP_ACTION_PREFIX}${action.name}`, label: action.label, group: 'app'}));
 }
+
+/** The actions an application declares itself, as [{name, label}] (what `appActionList` takes). */
+export function declaredActions(app) {
+    const info = app?.get_app_info?.();
+    if (typeof info?.list_actions !== 'function')
+        return [];
+    return info.list_actions().map(name => ({name, label: info.get_action_name(name)}));
+}
+
+/** The name of the declared action a menu action stands for, or null. Only a declared one is ever launched. */
+export function declaredActionOf(app, action) {
+    const name = typeof action?.id === 'string' && action.id.startsWith(APP_ACTION_PREFIX) ? action.id.slice(APP_ACTION_PREFIX.length) : null;
+    return name !== null && declaredActions(app).some(declared => declared.name === name) ? name : null;
+}

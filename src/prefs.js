@@ -31,10 +31,10 @@ const SHORTCUT_SCHEMAS = [
 ];
 
 const PROVIDERS = [
-    {id: 'apps', title: () => _('Applications')},
-    {id: 'files', title: () => _('Files')},
+    {id: 'apps', title: () => _('Applications'), subtitle: () => _('Installed applications, by name, initials or keyword')},
+    {id: 'files', title: () => _('Files'), subtitle: () => _('Found by name in the index of GNOME')},
     {id: 'content', title: () => _('Text in Files'), subtitle: () => _('Also finds a document by a word in its content')},
-    {id: 'folders', title: () => _('Folders')},
+    {id: 'folders', title: () => _('Folders'), subtitle: () => _('Found by name; Enter opens them in your file manager')},
     {id: 'calc', title: () => _('Calculator'), subtitle: () => _('Calculations, conversions, dates and time zones')},
     {id: 'system', title: () => _('System'), subtitle: () => _('Actions, Settings panels and quick settings')},
     {id: 'emoji', title: () => _('Emoji and Symbols'), subtitle: () => _('After “:”, for example “:heart”')},
@@ -644,7 +644,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
     _opacityRow(settings) {
         const row = new Adw.ActionRow({
             title: _('Opacity'),
-            subtitle: _('The background only: the text and the icons stay sharp'),
+            subtitle: _('The background only: the text and the icons stay sharp. Below 80 %, turn on “Blur the Background” to keep the text easy to read'),
         });
         const adjustment = new Gtk.Adjustment({lower: OPACITY_MIN, upper: OPACITY_MAX, step_increment: 5, page_increment: 10});
         const scale = new Gtk.Scale({adjustment, draw_value: false, hexpand: true, width_request: 160, valign: Gtk.Align.CENTER});
