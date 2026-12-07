@@ -273,6 +273,8 @@ export class ResultsView {
             image.name = `loupiote-thumbnail ${thumbnail.get_file().get_basename()}`;
             slot.set_size(square.side, square.side);
             slot.set_child(image);
+            // Taken out of the square, the icon is no longer used.
+            icon.destroy();
         };
         const wide = this.#wide.get(url);
         if (wide !== undefined && this.#square) {

@@ -225,7 +225,16 @@ export class SearchController {
         const runs = providers.map(provider => {
             const own = provider.searchSyntax && wordsMatcher ? wordsMatcher : matcher;
             // Only exclusions: nothing to search for, which is not an empty search (that lists the usual files).
-            return own !== matcher && own.isEmpty ? Promise.resolve() : this.#run(provider, query, own, alive, cancellable);
+            if (own !== matcher && own.isEmpty)
+                return Promise.resolve();
+            // A source that fails in any way is logged and left out: the others and the end of the search still come.
+            return this.#run(provider, query, own, alive, cancellable).catch(error => {
+                if (alive() && !isCancelledError(error)) {
+                    this.#log.error(`provider "${provider.id}" failed`, error);
+                    // What it had shown (an answer kept for the same text) goes with it.
+                    this.#scored.delete(provider.id);
+                }
+            });
         });
         return Promise.all(runs).then(() => {
             if (!alive())

@@ -102,7 +102,9 @@ export class EmojiProvider extends Provider {
             this.#log?.debug(`emoji table read: ${this.#table.length} characters`);
             return this.#table;
         }, error => {
-            this.#log?.warn(`the table of emoji could not be read: ${error.message}`);
+            // Turned off while it was being read: nothing went wrong.
+            if (!error?.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                this.#log?.warn(`the table of emoji could not be read: ${error.message}`);
             this.#table = [];
             return this.#table;
         });

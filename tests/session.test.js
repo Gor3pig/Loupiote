@@ -43,6 +43,22 @@ test('a search shows the matching results of every provider', async () => {
     assert(s.updates[s.updates.length - 1].done, 'final update marked done');
 });
 
+test('a source that throws before it is even asked is logged and left out; the search still ends', async () => {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', priority: 1, results: [result('1', 'Firefox')]});
+    const broken = fakeProvider(scheduler, {id: 'files', priority: 2, results: [result('2', 'Fiche.odt')]});
+    broken.wants = () => {
+        throw new Error('broken wants');
+    };
+    const s = setup([apps, broken]);
+    const done = s.controller.search('fi');
+    await scheduler.tick();
+    await done;
+    assertEquals(lastTitles(s.updates), ['Firefox']);
+    assert(s.updates[s.updates.length - 1].done, 'the search ended');
+    assert(s.log.lines.some(l => l.includes('provider "files" failed') && l.includes('broken wants')), 'logged');
+});
+
 test('results that do not match the query are left out', async () => {
     const scheduler = new FakeScheduler();
     const apps = fakeProvider(scheduler, {id: 'apps', results: [result('1', 'Firefox'), result('2', 'Calculator')]});

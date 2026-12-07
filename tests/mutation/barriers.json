@@ -1,0 +1,28 @@
+{
+ "description": "Mutants for the error barriers (2026-12): a source that fails in any way leaves the search to end, and a read cut short by turning the extension off is not an error. Not listed because they cannot be brought on in a test: an exception while the launcher closes or hides for a preview (the keyboard is given back all the same), and the icon destroyed once its thumbnail is shown (checked by the thumbnail tests of files.sh and the absence of errors in their log). Also defensive only: a source failing in the middle of showing its kept answer takes that answer away (no real source can be made to fail there).",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/session.js",
+   "label": "a failing source is not caught",
+   "old": "            return this.#run(provider, query, own, alive, cancellable).catch(error => {\n                if (alive() && !isCancelledError(error)) {\n                    this.#log.error(`provider \"${provider.id}\" failed`, error);\n                    // What it had shown (an answer kept for the same text) goes with it.\n                    this.#scored.delete(provider.id);\n                }\n            });",
+   "new": "            return this.#run(provider, query, own, alive, cancellable);"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a failing source is not logged",
+   "old": "                    this.#log.error(`provider \"${provider.id}\" failed`, error);\n                    // What it had shown",
+   "new": "                    // What it had shown"
+  },
+  {
+   "file": "src/providers/emoji.js",
+   "label": "a cancelled read of the emoji is logged",
+   "old": "            if (!error?.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))\n                this.#log?.warn",
+   "new": "            this.#log?.warn"
+  }
+ ]
+}

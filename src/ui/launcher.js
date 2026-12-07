@@ -341,11 +341,12 @@ export class Launcher {
     close() {
         if (!this.#isOpen)
             return;
-        this.#rememberLastSearch();
+        // Whatever fails on the way, the keyboard and the pointer are always given back.
+        this.#log.guard('remembering the last search', () => this.#rememberLastSearch());
         this.#isOpen = false;
         this.#noteToken++;
         this.#indexNote?.hide();
-        this.#resetMenu();
+        this.#log.guard('closing the menu', () => this.#resetMenu());
         this.#hold.release();
         this.#view.clear();
         this.#view.forgetThumbnails();
@@ -821,8 +822,9 @@ export class Launcher {
     }
 
     #suspend() {
-        this.#resetMenu();
-        this.#hideMenu();
+        // Whatever fails on the way, the keyboard and the pointer are always given back.
+        this.#log.guard('closing the menu', () => this.#resetMenu());
+        this.#log.guard('hiding the menu', () => this.#hideMenu());
         this.#isOpen = false;
         this.#suspended = true;
         this.#view.hideTip();
@@ -1343,13 +1345,13 @@ export class Launcher {
             if (this.#menu.isOpen)
                 return Clutter.EVENT_STOP;
             if (control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {
-                this.#activateSecondary();
+                this.#log.guardAsync('the secondary action (Ctrl+Enter)', () => this.#activateSecondary());
                 return Clutter.EVENT_STOP;
             }
             // Alt+Enter: the properties of the chosen file, as in Files.
             const alt = (event.get_state() & Clutter.ModifierType.MOD1_MASK) !== 0;
             if (alt && !control && (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter)) {
-                this.#activateSecondary('properties');
+                this.#log.guardAsync('the properties (Alt+Enter)', () => this.#activateSecondary('properties'));
                 return Clutter.EVENT_STOP;
             }
             if (control && this.#categoryShortcut(event))

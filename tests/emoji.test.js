@@ -121,6 +121,18 @@ test('a table that cannot be read leaves the emoji out, said once', async () => 
     provider.destroy();
 });
 
+test('turned off while the table is being read: nothing is said in the log', async () => {
+    const log = recordingLog();
+    const provider = new EmojiProvider({copyText: () => {}, readTable: cancellable => new Promise((_resolve, reject) => {
+        cancellable.connect(() => reject(new Gio.IOErrorEnum({code: Gio.IOErrorEnum.CANCELLED, message: 'Operation was cancelled'})));
+    })});
+    await provider.init({gettext: text => text, log});
+    const searching = provider.search(':a', {limit: 5});
+    provider.destroy();
+    await searching;
+    assertEquals(log.lines.filter(line => line.includes('could not be read')).length, 0);
+});
+
 test('the table that comes with Loupiote is read, and is sound', async () => {
     const rows = await readEmojiTable();
     const table = emojiTable(rows);
