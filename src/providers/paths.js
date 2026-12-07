@@ -7,7 +7,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-import {completionOf, matchEntries, parseTypedPath} from '../core/typed-path.js';
+import {completionOf, isTypedPath, matchEntries, parseTypedPath} from '../core/typed-path.js';
 import {FOLDER_ICON, displayFolder, parentUrl} from './files-query.js';
 import {FilesProvider} from './files.js';
 
@@ -83,6 +83,10 @@ export class PathsProvider extends FilesProvider {
 
     get id() {
         return 'paths';
+    }
+
+    claimsQuery(text) {
+        return isTypedPath(text);
     }
 
     get name() {

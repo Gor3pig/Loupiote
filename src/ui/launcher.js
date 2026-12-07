@@ -80,6 +80,7 @@ export class Launcher {
     #getPathTip;
     #getFilesOn;
     #getThumbnails;
+    #readThumbnail;
     #getResume;
     #getIndexStatus;
     // The opacity and blur of this opening, for the menu of actions too.
@@ -174,6 +175,7 @@ export class Launcher {
      * @param {() => Promise<{state: string, percent: number | null}>} [options.getIndexStatus] - the state of the file index, asked after the results are in
      * @param {() => boolean} [options.getResume] - whether the search left comes back when the window opens again
      * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
+     * @param {(url: string, cancellable: Gio.Cancellable) => Promise<Gio.Icon | null>} [options.readThumbnail] - how a thumbnail is found
      * @param {() => boolean} [options.getFilesOn] - whether the files are a source (a time read in the text only means something then)
      * @param {() => number} [options.getWelcomeSeen] - how many openings showed the welcome line
      * @param {(count: number) => void} [options.setWelcomeSeen] - keeps that count
@@ -183,7 +185,7 @@ export class Launcher {
         getActions = async () => [], onRunAction = async () => ({ok: false, confirmation: null}),
         previewer = null, getPreviewUri = async () => null, getMenuThemed = () => false,
         getOpacity = () => OPACITY_MAX, getBlur = () => false,
-        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, getResume = () => false, getIndexStatus = () => Promise.resolve(null), getWelcomeSeen = () => WELCOME_OPENINGS, setWelcomeSeen = () => {}}) {
+        getBlurStrength = () => DEFAULT_BLUR_STRENGTH, getMenuTransparent = () => false, getPathTip = () => true, getFilesOn = () => true, getThumbnails = () => false, readThumbnail = undefined, getResume = () => false, getIndexStatus = () => Promise.resolve(null), getWelcomeSeen = () => WELCOME_OPENINGS, setWelcomeSeen = () => {}}) {
         this.#log = log;
         this.#hold = new KeyboardHold(log);
         this.#gettext = gettext;
@@ -201,6 +203,7 @@ export class Launcher {
         this.#getPathTip = getPathTip;
         this.#getFilesOn = getFilesOn;
         this.#getThumbnails = getThumbnails;
+        this.#readThumbnail = readThumbnail;
         this.#getResume = getResume;
         this.#getIndexStatus = getIndexStatus;
         this.#getWelcomeSeen = getWelcomeSeen;
@@ -1213,6 +1216,7 @@ export class Launcher {
         const view = new ResultsView({
             gettext: this.#gettext,
             getThumbnails: () => this.#log.guard('reading the thumbnails setting', () => this.#getThumbnails(), false) === true,
+            readThumbnail: this.#readThumbnail,
             onClick: (item, time) => this.#clicked(item, time),
             onContextMenu: item => this.#log.guardAsync('opening the actions menu', () => this.#openMenuOf(item)),
             onTip: tip => this.#log.guard('showing the path of a row', () => (tip && this.#getPathTip() ? this.#tip.show(tip.text, tip.point) : this.#tip.hide())),

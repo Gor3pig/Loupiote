@@ -1,0 +1,52 @@
+{
+ "description": "Mutants for the texts a source claims for itself (2026-12): the core asks the sources instead of naming them.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/providers/paths.js",
+   "label": "the paths claim nothing",
+   "old": "    claimsQuery(text) {\n        return isTypedPath(text);",
+   "new": "    claimsQuery(text) {\n        return false && isTypedPath(text);"
+  },
+  {
+   "file": "src/providers/emoji.js",
+   "label": "the emoji claim nothing",
+   "old": "    claimsQuery(text) {\n        return isEmojiQuery(text);",
+   "new": "    claimsQuery(text) {\n        return false && isEmojiQuery(text);"
+  },
+  {
+   "file": "src/core/provider.js",
+   "label": "every source claims every text",
+   "old": "    claimsQuery(_text) {\n        return false;",
+   "new": "    claimsQuery(_text) {\n        return true;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a claimed text still goes to every source",
+   "old": "        if (this.#claimedBy !== null)\n            return providers.filter(provider => provider.id === this.#claimedBy);\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a type of file can be claimed",
+   "old": "this.#claimedBy = this.#typeFilter === null ? this.#claimant(rawQuery) : null;",
+   "new": "this.#claimedBy = this.#claimant(rawQuery);"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a claim that is not exactly yes counts",
+   "old": "provider.claimsQuery?.(text) === true",
+   "new": "provider.claimsQuery?.(text)"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a source that fails to say stops the search",
+   "old": "            const claims = this.#log.guard(`asking \"${provider.id}\" about the text`, () => provider.claimsQuery?.(text) === true, false);",
+   "new": "            const claims = provider.claimsQuery?.(text) === true;"
+  }
+ ]
+}

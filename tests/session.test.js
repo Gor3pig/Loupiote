@@ -7,6 +7,9 @@ import {QueryHistory} from '../src/core/query-history.js';
 import {SearchController} from '../src/core/session.js';
 import {FakeScheduler} from './fakes/scheduler.js';
 import {cancelledError, fakeProvider, recordingLog, result} from './fakes/provider.js';
+import {isEmojiQuery} from '../src/core/emoji.js';
+import {isTypedPath} from '../src/core/typed-path.js';
+import {Provider} from '../src/core/provider.js';
 import {assert, assertEquals, test} from './harness.js';
 
 function setup(providers, extra = {}) {
@@ -976,7 +979,7 @@ test('the search remembered is the whole of it, type included', async () => {
 test('a path typed goes to the paths alone; without them, to every source as usual', async () => {
     const scheduler = new FakeScheduler();
     const apps = fakeProvider(scheduler, {id: 'apps', results: [result('1', 'Documents')]});
-    const paths = fakeProvider(scheduler, {id: 'paths', results: [{...result('2', 'Documents'), providerScore: 1}]});
+    const paths = {...fakeProvider(scheduler, {id: 'paths', results: [{...result('2', 'Documents'), providerScore: 1}]}), claimsQuery: isTypedPath};
     const s = setup([apps, paths]);
     await s.controller.search('~/Doc');
     assertEquals([apps.searches, paths.searches], [[], ['~/Doc']]);
@@ -989,6 +992,8 @@ test('a path typed goes to the paths alone; without them, to every source as usu
     assertEquals([apps.searches, paths.searches], [['docu'], ['~/Doc', '/usr', 'docu']]);
     await s.controller.search('/pdf facture');
     assertEquals(paths.searches.length, 3, 'a type of file is not a path');
+    await s.controller.search('/pdf ~/x');
+    assertEquals(paths.searches.length, 3, 'a type of file comes first, even before a path');
     const alone = fakeProvider(scheduler, {id: 'apps', results: []});
     const t = setup([alone]);
     await t.controller.search('~/Doc');
@@ -999,7 +1004,7 @@ test('":" goes to the emoji alone; with their chip chosen, the source is told so
     const scheduler = new FakeScheduler();
     const apps = fakeProvider(scheduler, {id: 'apps', results: []});
     const options = [];
-    const emoji = {...fakeProvider(scheduler, {id: 'emoji', results: []}), async search(query, given) {
+    const emoji = {...fakeProvider(scheduler, {id: 'emoji', results: []}), claimsQuery: isEmojiQuery, async search(query, given) {
         options.push([query, given.chosen === true]);
         return [];
     }};
@@ -1009,6 +1014,36 @@ test('":" goes to the emoji alone; with their chip chosen, the source is told so
     s.controller.setFilter('emoji');
     await s.controller.search('coeur');
     assertEquals(options[options.length - 1], ['coeur', true]);
+});
+
+test('any source may claim a text for itself; one that fails to say claims nothing', async () => {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', results: []});
+    // A source added later, of its own kind: "#" and a number, its tickets.
+    const tickets = {...fakeProvider(scheduler, {id: 'tickets', results: []}), claimsQuery: text => /^#\d+$/.test(text)};
+    const broken = {...fakeProvider(scheduler, {id: 'broken', results: []}), claimsQuery() {
+        throw new Error('broken');
+    }};
+    const s = setup([broken, apps, tickets]);
+    await s.controller.search('#42');
+    assertEquals([broken.searches, apps.searches, tickets.searches], [[], [], ['#42']]);
+    await s.controller.search('mail');
+    assertEquals([broken.searches, apps.searches, tickets.searches], [['mail'], ['mail'], ['#42', 'mail']]);
+    assertEquals(s.log.lines.filter(line => line.includes('asking "broken"')).length, 2, 'the failing source is logged, the search goes on');
+    // Only a plain yes is a claim: a claim written as async (a promise) or any other value is not.
+    const hasty = {...fakeProvider(scheduler, {id: 'hasty', results: []}), claimsQuery: async () => true};
+    const t = setup([hasty, apps]);
+    await t.controller.search('note');
+    assertEquals(apps.searches.at(-1), 'note', 'not taken away by a promise');
+});
+
+test('a source that says nothing about texts claims none', () => {
+    class Plain extends Provider {
+        get id() {
+            return 'plain';
+        }
+    }
+    assertEquals(['~/Doc', ':coeur', '#42', ''].map(text => new Plain().claimsQuery(text)), [false, false, false, false]);
 });
 
 test('a source that does not want a text is not run for it at all', async () => {

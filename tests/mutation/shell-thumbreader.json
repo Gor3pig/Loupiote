@@ -1,0 +1,17 @@
+{
+ "description": "Mutants for the thumbnail reader given to the window (2026-12): the window knows no source, it is handed the reader.",
+ "command": [
+  "sh",
+  "tests/shell/files.sh"
+ ],
+ "slow": true,
+ "mutants": [
+  {
+   "file": "src/extension.js",
+   "label": "the window is not given the thumbnail reader",
+   "old": "                readThumbnail,\n",
+   "new": ""
+  }
+ ],
+ "timeout": 400
+}

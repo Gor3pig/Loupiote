@@ -146,3 +146,8 @@ test('the table that comes with Loupiote is read, and is sound', async () => {
     const licence = new TextDecoder().decode(Gio.File.new_for_uri(import.meta.url).get_parent().get_parent().get_child('src').get_child('data').get_child('emoji-LICENSE.txt').load_contents(null)[1]);
     assert(licence.includes('Unicode') && licence.includes('PERMISSION'), 'the licence comes with the table');
 });
+
+test('emoji: the source claims ":" and a word, and nothing else', () => {
+    const provider = new EmojiProvider({copyText: () => {}, readTable: async () => []});
+    assertEquals([':coeur', 'coeur', 'a:b'].map(text => provider.claimsQuery(text)), [true, false, false]);
+});

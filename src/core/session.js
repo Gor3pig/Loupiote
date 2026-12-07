@@ -5,8 +5,6 @@ import Gio from 'gi://Gio';
 
 import {cleanActions} from './action-menu.js';
 import {categoriesOf, effectiveFilter} from './categories.js';
-import {isEmojiQuery} from './emoji.js';
-import {isTypedPath} from './typed-path.js';
 import {hasSyntax, matchTextOf, readFileSyntax} from './file-syntax.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
@@ -104,10 +102,9 @@ export class SearchController {
     #filter = null;
     // The type of file the current search is restricted to ("/pdf ..."), or null.
     #typeFilter = null;
-    // The query is a path typed ("~/Doc"): only the source of the paths answers it.
-    #typedPath = false;
-    // The query asks for emoji (":coeur"): only their source answers it.
-    #emojiQuery = false;
+    // The source the query belongs to alone (a path typed for the paths, ":coeur" for the emoji),
+    // which is then the only one searched; null for most queries.
+    #claimedBy = null;
     // The sources already said to be too slow (see #tooSlow).
     #slow = new Set();
     // The last answers of the slow sources, shown again at once for the same text (see #run).
@@ -172,11 +169,8 @@ export class SearchController {
     // they are a source of their own), else the chosen one, or all of them.
     #searched() {
         const providers = this.#getProviders();
-        if (this.#typedPath)
-            return providers.filter(provider => provider.id === 'paths');
-        // ":coeur": the emoji alone.
-        if (this.#emojiQuery)
-            return providers.filter(provider => provider.id === 'emoji');
+        if (this.#claimedBy !== null)
+            return providers.filter(provider => provider.id === this.#claimedBy);
         if (this.#typeFilter !== null) {
             const folders = this.#typeFilter === 'folders' && providers.some(provider => provider.id === 'folders');
             return providers.filter(provider => provider.id === (folders ? 'folders' : 'files'));
@@ -209,8 +203,7 @@ export class SearchController {
         }
         // "/pdf facture": "facture" among the PDF files only.
         this.#typeFilter = typed?.type ?? null;
-        this.#typedPath = this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders().some(provider => provider.id === 'paths');
-        this.#emojiQuery = this.#typeFilter === null && isEmojiQuery(rawQuery) && this.#getProviders().some(provider => provider.id === 'emoji');
+        this.#claimedBy = this.#typeFilter === null ? this.#claimant(rawQuery) : null;
         const query = typed ? typed.text : this.#query;
         const matcher = createMatcher(query);
         // The sources of files read a phrase, an exclusion or a time in the text and score their
@@ -516,6 +509,16 @@ export class SearchController {
             }
         }
         this.#schedulePublish();
+    }
+
+    // The source that claims the text for itself, if any. One that fails to say claims nothing.
+    #claimant(text) {
+        for (const provider of this.#getProviders()) {
+            const claims = this.#log.guard(`asking "${provider.id}" about the text`, () => provider.claimsQuery?.(text) === true, false);
+            if (claims)
+                return provider.id;
+        }
+        return null;
     }
 
     #schedulePublish() {

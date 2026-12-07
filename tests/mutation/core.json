@@ -2528,15 +2528,9 @@
   },
   {
    "file": "src/core/session.js",
-   "label": "a path typed goes to every source",
-   "old": "        if (this.#typedPath)\n            return providers.filter(provider => provider.id === 'paths');",
-   "new": ""
-  },
-  {
-   "file": "src/core/session.js",
-   "label": "without a source of paths, a path finds nothing",
-   "old": " && isTypedPath(rawQuery) && this.#getProviders().some(provider => provider.id === 'paths');",
-   "new": " && isTypedPath(rawQuery);"
+   "label": "a claimed text goes to the paths, whichever source claimed it",
+   "old": "            return providers.filter(provider => provider.id === this.#claimedBy);",
+   "new": "            return providers.filter(provider => provider.id === 'paths');"
   },
   {
    "file": "src/providers/paths.js",
@@ -3052,12 +3046,6 @@
    "file": "src/providers/emoji.js",
    "label": "Enter copies nothing",
    "old": "        this.#copyText(result.data.copy);",
-   "new": ""
-  },
-  {
-   "file": "src/core/session.js",
-   "label": "\":\" goes to every source",
-   "old": "        if (this.#emojiQuery)\n            return providers.filter(provider => provider.id === 'emoji');\n",
    "new": ""
   },
   {

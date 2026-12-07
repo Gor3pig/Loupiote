@@ -18,6 +18,20 @@
  * @property {string} [frecencyKey] - stable key to remember how often it is used
  * @property {string} [dedupeKey] - same value across providers means the same thing
  * @property {unknown} [data] - opaque, handed back to activate()
+ * @property {string} [badge] - a short word shown at the end of the row ("Running")
+ * @property {string} [glyph] - a character shown big instead of an icon (the emoji, shown in a grid)
+ * @property {boolean} [highlight] - false: no letter of the title is marked as matching
+ * @property {Array<[number, number]>} [subtitleRanges] - the parts of the subtitle to mark (a passage found)
+ * @property {string} [subtitleTail] - the end of the subtitle that is never shortened ("yesterday · 184 kB")
+ * @property {string[]} [subtitleColumn] - the same, in parts aligned in a column
+ * @property {string} [subtitlePath] - a folder alone on the line, shortened when long and told whole in a tip
+ * @property {string} [thumbnailUrl] - a file whose thumbnail may replace the icon (when the option is on)
+ * @property {boolean} [previewable] - a local file GNOME's previewer can show (Space)
+ * @property {boolean} [noOpenAction] - nothing to open: the menu holds only the source's own actions
+ * @property {string} [completesTo] - Enter puts this text in the field instead of running the result
+ * @property {string} [tabCompletesTo] - Tab puts this text in the field (its end is shown greyed)
+ * @property {boolean} [closeBeforeActivate] - the window closes before the result runs
+ * @property {boolean} [explicitSelectionOnly] - never chosen by itself as the first result
  *
  * @typedef {object} SearchOptions
  * @property {import('gi://Gio').Cancellable} cancellable - cancelled when the query changes
@@ -25,6 +39,17 @@
  * @property {(results: Result[]) => void} emit - hand over results early, in batches
  */
 
+/**
+ * Besides the members below, a source may have, and the core asks for them only when they are there
+ * (each may answer at once or with a promise):
+ * - actions(result): Array<{id, label, hint?, group?, copy?, confirmation?}> - the menu of a result
+ *   (right click, Menu key). "open" is the main action, kept first (left out with noOpenAction); an
+ *   action with a copy text is copied by the core itself; the others reach activateAction(). A group
+ *   is a short lowercase name ("open", "place", "copy", "app") that keeps related actions together.
+ * - previewUri(result): string | null - the local file ("file:///...") GNOME's previewer shows for the
+ *   result, checked by the source; anything else is ignored.
+ * A source extends this class: the core reads its members without checking them one by one.
+ */
 export class Provider {
     /** Stable identifier: used in settings and in frecency keys. */
     get id() {
@@ -80,6 +105,14 @@ export class Provider {
      */
     wants(_query) {
         return true;
+    }
+
+    /**
+     * Whether a text is this source's alone: when a source claims it, it is the only one searched
+     * (a path typed, "~/Doc", for the paths; ":coeur" for the emoji). Most sources claim nothing.
+     */
+    claimsQuery(_text) {
+        return false;
     }
     /**
      * Whether the last answers of this source are kept a few minutes (see RecentAnswers), to be

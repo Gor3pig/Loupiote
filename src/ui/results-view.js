@@ -12,7 +12,6 @@ import {splitSubtitle} from '../core/file-info.js';
 import {needsHeightEase} from '../core/layout.js';
 import {splitByRanges} from '../core/text.js';
 import * as compat from '../shell/compat.js';
-import {readThumbnail} from '../providers/thumbnails.js';
 import {describeList, describeResult, setSelected} from './a11y.js';
 
 const HEIGHT_MS = 120;
@@ -53,16 +52,20 @@ export class ResultsView {
     #square = null;
     #reading = new Map();
     #lifetime = new Gio.Cancellable();
+    #readThumbnail;
 
     /**
      * @param {object} options
      * @param {(tip: {text: string, point: {x: number, y: number}} | null) => void} [options.onTip] -
      *   shows the whole path of a row next to the pointer, or hides it (null)
      * @param {() => boolean} [options.getThumbnails] - whether images and PDF files show their thumbnail
+     * @param {(url: string, cancellable: Gio.Cancellable) => Promise<Gio.Icon | null>} [options.readThumbnail] -
+     *   the thumbnail GNOME made of a file, if any (given by the sources' side: the window knows no source)
      */
-    constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}, getThumbnails = () => false}) {
+    constructor({gettext, onClick, onContextMenu = () => {}, onTip = () => {}, getThumbnails = () => false, readThumbnail = () => Promise.resolve(null)}) {
         this.#gettext = gettext;
         this.#getThumbnails = getThumbnails;
+        this.#readThumbnail = readThumbnail;
         this.#onTip = onTip;
         this.#onClick = onClick;
         this.#onContextMenu = onContextMenu;
@@ -246,7 +249,7 @@ export class ResultsView {
         }
         const waits = [waiting];
         this.#reading.set(url, waits);
-        readThumbnail(url, this.#lifetime).then(thumbnail => {
+        this.#readThumbnail(url, this.#lifetime).then(thumbnail => {
             if (this.#reading.get(url) !== waits)
                 return;
             this.#reading.delete(url);

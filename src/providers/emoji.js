@@ -5,7 +5,7 @@
 
 import Gio from 'gi://Gio';
 
-import {emojiResults, emojiTable, emojiTerm, findEmoji} from '../core/emoji.js';
+import {emojiResults, emojiTable, emojiTerm, findEmoji, isEmojiQuery} from '../core/emoji.js';
 import {Provider} from '../core/provider.js';
 
 // The table is not much larger than this; a file far larger is not it.
@@ -59,6 +59,10 @@ export class EmojiProvider extends Provider {
 
     get id() {
         return 'emoji';
+    }
+
+    claimsQuery(text) {
+        return isEmojiQuery(text);
     }
 
     get name() {

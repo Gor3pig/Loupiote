@@ -104,3 +104,8 @@ test('a real folder is read, at most so many entries', async () => {
         Gio.File.new_for_path(`${dir}/${name}`).delete(null);
     Gio.File.new_for_path(dir).delete(null);
 });
+
+test('paths: the source claims a path typed, and nothing else', () => {
+    const {provider} = setup();
+    assertEquals(['~/Doc', '/usr', 'docu', '/pd'].map(text => provider.claimsQuery(text)), [true, true, false, false]);
+});

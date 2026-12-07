@@ -85,10 +85,10 @@
    "new": ""
   },
   {
-   "file": "src/core/session.js",
+   "file": "src/providers/paths.js",
    "label": "a folder of the root is not a path",
-   "old": "this.#typeFilter === null && isTypedPath(rawQuery) && this.#getProviders()",
-   "new": "false && this.#getProviders()"
+   "old": "        return isTypedPath(text);",
+   "new": "        return !/^\\/[^/~]*$/.test(text) && isTypedPath(text);"
   }
  ]
 }

@@ -21,6 +21,7 @@ import {CalcProvider} from './providers/calc.js';
 import {FilesProvider, SharedNameSearch} from './providers/files.js';
 import {EmojiProvider} from './providers/emoji.js';
 import {PathsProvider} from './providers/paths.js';
+import {readThumbnail} from './providers/thumbnails.js';
 import {TimerProvider} from './providers/timer.js';
 import {WebProvider} from './providers/web.js';
 import {SystemProvider} from './providers/system.js';
@@ -98,6 +99,7 @@ export default class LoupioteExtension extends Extension {
                 getFilesOn: () => settings.get_strv('providers-enabled').some(id => ['files', 'folders', 'content'].includes(id)),
                 getIndexStatus: () => indexStatus.read(),
                 getThumbnails: () => settings.get_boolean('show-thumbnails'),
+                readThumbnail,
                 getResume: () => settings.get_boolean('resume-last-search'),
                 getWelcomeSeen: () => settings.get_int('welcome-shown'),
                 setWelcomeSeen: count => settings.set_int('welcome-shown', count),
