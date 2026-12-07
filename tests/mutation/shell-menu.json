@@ -1084,7 +1084,7 @@
   {
    "file": "src/shell/context-menu.js",
    "label": "a blurred menu is still drawn through GNOME's buffer",
-   "old": "            menu.actor.set_offscreen_redirect(Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY);",
+   "old": "            menu.actor.set_offscreen_redirect(0);",
    "new": "            ;",
    "command": [
     "env",

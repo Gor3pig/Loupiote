@@ -71,8 +71,8 @@
   {
    "file": "src/providers/files.js",
    "label": "the missing index is reported by both Files and Folders",
-   "old": "                if (this.#kind === 'files')\n                    this.#log.warn(",
-   "new": "                if (true)\n                    this.#log.warn(",
+   "old": "        if (this.#kind === 'files' && !this.#toldUnavailable) {",
+   "new": "        if (!this.#toldUnavailable) {",
    "command": [
     "sh",
     "tests/shell/degrade.sh"
