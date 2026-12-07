@@ -159,14 +159,14 @@
   {
    "file": "src/providers/files.js",
    "label": "index loss not told after connecting",
-   "old": "if (nobodyAnswers(error))\n                this.#reportIndexDown(error);",
+   "old": "            if (nobodyAnswers(error)) {\n                this.#unavailable(error);\n                return [];\n            }\n",
    "new": ""
   },
   {
    "file": "src/providers/files.js",
    "label": "every failure told as the index away",
-   "old": "if (nobodyAnswers(error))\n                this.#reportIndexDown(error);",
-   "new": "this.#reportIndexDown(error);"
+   "old": "            if (nobodyAnswers(error)) {",
+   "new": "            if (error) {"
   },
   {
    "file": "src/providers/files.js",
@@ -177,8 +177,8 @@
   {
    "file": "src/providers/files.js",
    "label": "connect failure not told",
-   "old": "                this.#reportIndexDown(error);\n                // Files and Folders",
-   "new": "                // Files and Folders"
+   "old": "    #unavailable(error) {\n        this.#reportIndexDown(error);\n",
+   "new": "    #unavailable(error) {\n"
   },
   {
    "file": "src/providers/index-status.js",
