@@ -37,7 +37,8 @@ const FILES = [
     // The syntax of a search: a word nothing else has, files of known ages (a fourth element: hours ago).
     ['/home/tester/Documents', 'Zebrure compte.odt', null, 100 * 24],
     ['/home/tester/Documents', 'Zebrure brouillon.odt', null, 100 * 24],
-    ['/home/tester/Documents', 'Zebrure recent.odt', null, 3 * 24],
+    // A minute ago: in the last 7 days, and never in the week before this one (3 days ago was, on a Monday).
+    ['/home/tester/Documents', 'Zebrure recent.odt', null, 1 / 60],
     ['/home/tester/Documents', 'Zebrure vieux.odt', null, 800 * 24],
 ];
 
