@@ -134,15 +134,15 @@ test('the date and the size are also given apart, for the column on the right of
 test('file info: the formatters kept for speed follow each language and zone, one after the other', () => {
     // A date and a size in one language and zone, then in others, then the first again: each its own.
     const old = Date.UTC(2026, 9, 14, 23, 30);
-    const row = {modified: new Date(old).toISOString(), size: 1536};
-    const paris = plain(fileInfo(row, FR));
-    const english = plain(fileInfo(row, EN));
-    const tokyo = plain(fileInfo(row, {...EN, zone: 'Asia/Tokyo'}));
+    const sample = {modified: new Date(old).toISOString(), size: 1536};
+    const paris = plain(fileInfo(sample, FR));
+    const english = plain(fileInfo(sample, EN));
+    const tokyo = plain(fileInfo(sample, {...EN, zone: 'Asia/Tokyo'}));
     assertEquals(paris, '15 oct. 2026 · 1,54 ko');
     assertEquals(english, 'Oct 15, 2026 · 1.54 kB');
     assertEquals(tokyo, 'Oct 15, 2026 · 1.54 kB');
-    assertEquals(plain(fileInfo(row, {...EN, zone: 'America/Los_Angeles'})), 'Oct 14, 2026 · 1.54 kB');
-    assertEquals(plain(fileInfo(row, FR)), paris);
+    assertEquals(plain(fileInfo(sample, {...EN, zone: 'America/Los_Angeles'})), 'Oct 14, 2026 · 1.54 kB');
+    assertEquals(plain(fileInfo(sample, FR)), paris);
     // "Yesterday" in one zone is "today" in another, at the same moment.
     const lateEvening = Date.UTC(2026, 11, 1, 23, 30);
     assertEquals(formatWhen(lateEvening, FR), 'aujourd’hui');
