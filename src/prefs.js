@@ -646,10 +646,25 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
             if (entry && entry.id !== settings.get_string('theme'))
                 settings.set_string('theme', entry.id);
         });
-        settings.connect('changed::theme', sync);
-        style.connect('notify::dark', sync);
-        style.connect('notify::accent-color', sync);
-        desktop.connect('changed::accent-color', sync);
+        // Followed while the grid is on screen only: the style manager is one for the whole process,
+        // which outlives a closed window, and would keep calling it (and keep it alive) otherwise.
+        let watches = [];
+        grid.connect('realize', () => {
+            if (watches.length > 0)
+                return;
+            watches = [
+                [settings, settings.connect('changed::theme', sync)],
+                [style, style.connect('notify::dark', sync)],
+                [style, style.connect('notify::accent-color', sync)],
+                [desktop, desktop.connect('changed::accent-color', sync)],
+            ];
+            sync();
+        });
+        grid.connect('unrealize', () => {
+            for (const [object, id] of watches)
+                object.disconnect(id);
+            watches = [];
+        });
         sync();
         return grid;
     }
