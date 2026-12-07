@@ -1,0 +1,46 @@
+{
+ "description": "Mutants for the formatters kept for speed (2026-12): each language, zone and number of decimals has its own. (The kind in the key is a precaution only: a zone and a language never have the same name, so a mutant that drops it changes nothing and is not listed.)",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/file-info.js",
+   "label": "the day of a moment ignores the zone of the kept formatter",
+   "old": "formatter('day', zone,",
+   "new": "formatter('day', '',"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the relative day ignores the language of the kept formatter",
+   "old": "formatter('relative', locale,",
+   "new": "formatter('relative', '',"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the date ignores the zone of the kept formatter",
+   "old": "formatter('date', `${locale}\\u0000${zone}`,",
+   "new": "formatter('date', locale,"
+  },
+  {
+   "file": "src/core/file-info.js",
+   "label": "the date ignores the language of the kept formatter",
+   "old": "formatter('date', `${locale}\\u0000${zone}`,",
+   "new": "formatter('date', zone,"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "the number format ignores the decimals",
+   "old": "    const id = `${locale}\\u0000${digits}`;",
+   "new": "    const id = locale;"
+  },
+  {
+   "file": "src/core/quantity.js",
+   "label": "the number format ignores the language",
+   "old": "    const id = `${locale}\\u0000${digits}`;",
+   "new": "    const id = `${digits}`;"
+  }
+ ]
+}

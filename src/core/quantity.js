@@ -302,9 +302,20 @@ export function rateTarget(tokens) {
     return null;
 }
 
+// Made once for each language and number of decimals: the size of every file found goes through it.
+const numberFormats = new Map();
+
 /** A number as the language writes it, with at most <digits> decimals and no trailing zeros ("3,5"). */
 export function plainNumber(value, locale, digits = 2) {
-    return new Intl.NumberFormat(locale, {maximumFractionDigits: digits}).format(Math.round(value * 10 ** digits) / 10 ** digits);
+    const id = `${locale}\u0000${digits}`;
+    let format = numberFormats.get(id);
+    if (!format) {
+        if (numberFormats.size >= 32)
+            numberFormats.clear();
+        format = new Intl.NumberFormat(locale, {maximumFractionDigits: digits});
+        numberFormats.set(id, format);
+    }
+    return format.format(Math.round(value * 10 ** digits) / 10 ** digits);
 }
 
 /** An amount of money with two decimals ("1 159,92"), and its currency sign when one was typed. */

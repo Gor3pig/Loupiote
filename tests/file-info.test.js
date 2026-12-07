@@ -3,6 +3,7 @@
 
 import {fileInfo, fileInfoParts, formatWhen, splitSubtitle} from '../src/core/file-info.js';
 import {rowsToResults} from '../src/providers/files-query.js';
+import {plainNumber} from '../src/core/quantity.js';
 import {assert, assertEquals, test} from './harness.js';
 import {translator} from './po.js';
 
@@ -128,4 +129,27 @@ test('the date and the size are also given apart, for the column on the right of
     const [bare] = rowsToResults([{...file, modified: undefined, size: undefined}], {home: '/home/me', info: FR});
     assertEquals(bare.subtitleColumn, undefined);
     assertEquals(fileInfoParts({}, FR), []);
+});
+
+test('file info: the formatters kept for speed follow each language and zone, one after the other', () => {
+    // A date and a size in one language and zone, then in others, then the first again: each its own.
+    const old = Date.UTC(2026, 9, 14, 23, 30);
+    const row = {modified: new Date(old).toISOString(), size: 1536};
+    const paris = plain(fileInfo(row, FR));
+    const english = plain(fileInfo(row, EN));
+    const tokyo = plain(fileInfo(row, {...EN, zone: 'Asia/Tokyo'}));
+    assertEquals(paris, '15 oct. 2026 · 1,54 ko');
+    assertEquals(english, 'Oct 15, 2026 · 1.54 kB');
+    assertEquals(tokyo, 'Oct 15, 2026 · 1.54 kB');
+    assertEquals(plain(fileInfo(row, {...EN, zone: 'America/Los_Angeles'})), 'Oct 14, 2026 · 1.54 kB');
+    assertEquals(plain(fileInfo(row, FR)), paris);
+    // "Yesterday" in one zone is "today" in another, at the same moment.
+    const lateEvening = Date.UTC(2026, 11, 1, 23, 30);
+    assertEquals(formatWhen(lateEvening, FR), 'aujourd’hui');
+    assertEquals(formatWhen(lateEvening, {...FR, zone: 'America/Los_Angeles', now: Date.UTC(2026, 11, 2, 9, 0)}), 'hier');
+    assertEquals(formatWhen(lateEvening, {...EN, zone: 'America/Los_Angeles', now: Date.UTC(2026, 11, 2, 9, 0)}), 'yesterday');
+    // The decimals too, in a language not used above: none first, then two.
+    assertEquals(plainNumber(3.456, 'de-DE', 0), '3');
+    assertEquals(plainNumber(3.456, 'de-DE'), '3,46');
+    assertEquals(plainNumber(3.456, 'en-US'), '3.46');
 });

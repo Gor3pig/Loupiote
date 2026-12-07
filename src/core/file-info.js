@@ -9,10 +9,27 @@ import {formatBytes} from './answers.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// The formatters, made once for each language and time zone: making one costs far more than using it,
+// and a search shows a line for each of up to two hundred files.
+const formatters = new Map();
+
+function formatter(kind, key, make) {
+    const id = `${kind}\u0000${key}`;
+    let made = formatters.get(id);
+    if (!made) {
+        // A handful at most (the user's language and zone); bounded all the same.
+        if (formatters.size >= 32)
+            formatters.clear();
+        made = make();
+        formatters.set(id, made);
+    }
+    return made;
+}
+
 // The day a moment falls on in a time zone, as a day count (so that two moments can be told apart by whole days).
 function dayNumber(ms, zone) {
-    const [year, month, day] = new Intl.DateTimeFormat('en-CA', {timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'})
-        .format(ms).split('-').map(Number);
+    const days = formatter('day', zone, () => new Intl.DateTimeFormat('en-CA', {timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'}));
+    const [year, month, day] = days.format(ms).split('-').map(Number);
     return Math.round(Date.UTC(year, month - 1, day) / DAY_MS);
 }
 
@@ -29,10 +46,10 @@ export function formatWhen(modified, {now, zone, locale}) {
         return null;
     const days = dayNumber(now, zone) - dayNumber(ms, zone);
     if (days >= 0 && days < 28) {
-        const relative = new Intl.RelativeTimeFormat(locale, {numeric: 'auto'});
+        const relative = formatter('relative', locale, () => new Intl.RelativeTimeFormat(locale, {numeric: 'auto'}));
         return days < 7 ? relative.format(-days, 'day') : relative.format(-Math.floor(days / 7), 'week');
     }
-    return new Intl.DateTimeFormat(locale, {timeZone: zone, day: 'numeric', month: 'short', year: 'numeric'}).format(ms);
+    return formatter('date', `${locale}\u0000${zone}`, () => new Intl.DateTimeFormat(locale, {timeZone: zone, day: 'numeric', month: 'short', year: 'numeric'})).format(ms);
 }
 
 /**
