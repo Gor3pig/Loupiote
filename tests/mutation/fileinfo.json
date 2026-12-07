@@ -105,8 +105,8 @@
   {
    "file": "src/core/file-info.js",
    "label": "file-info.js:49 >= -> >",
-   "old": "e >= ",
-   "new": "e > "
+   "old": "row.size >= 0",
+   "new": "row.size > 0"
   },
   {
    "file": "src/core/file-info.js",

@@ -2175,8 +2175,8 @@
   {
    "file": "src/core/quantity.js",
    "label": "quantity.js:185 >= -> >",
-   "old": " >= ",
-   "new": " > "
+   "old": "unit.size >= 60",
+   "new": "unit.size > 60"
   },
   {
    "file": "src/core/quantity.js",
@@ -2559,8 +2559,8 @@
   {
    "file": "src/core/quantity.js",
    "label": "quantity.js:307 * -> /",
-   "old": "s}).format(Math.round(value * ",
-   "new": "s}).format(Math.round(value / "
+   "old": "format.format(Math.round(value * ",
+   "new": "format.format(Math.round(value / "
   },
   {
    "file": "src/core/quantity.js",
