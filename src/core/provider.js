@@ -81,6 +81,14 @@ export class Provider {
     wants(_query) {
         return true;
     }
+    /**
+     * Whether the last answers of this source are kept a few minutes (see RecentAnswers), to be
+     * shown at once when the same text is typed again: for a slow source (the file index).
+     */
+    get remembersAnswers() {
+        return false;
+    }
+
     /** Wait this long (ms) after the last keystroke before searching; 0 for cheap sources. */
     get debounceMs() {
         return 0;

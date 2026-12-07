@@ -11,6 +11,7 @@ import {hasSyntax, matchTextOf, readFileSyntax} from './file-syntax.js';
 import {createMatcher} from './matching.js';
 import {FILE_TYPES, parseTypeQuery, typeLabels, typePrefix} from './type-filter.js';
 import {mergeResults} from './merge.js';
+import {RecentAnswers} from './recent-answers.js';
 import {scoreForEmptyQuery, scoreResult, withKeyword} from './scoring.js';
 import {sanitizeLabel} from './text.js';
 
@@ -108,6 +109,8 @@ export class SearchController {
     #emojiQuery = false;
     // The sources already said to be too slow (see #tooSlow).
     #slow = new Set();
+    // The last answers of the slow sources, shown again at once for the same text (see #run).
+    #recent;
 
     /**
      * @param {object} options
@@ -143,6 +146,12 @@ export class SearchController {
         this.#gettext = gettext;
         this.#copyText = copyText;
         this.#mergeOptions = mergeOptions;
+        this.#recent = new RecentAnswers({now: () => this.#scheduler.now()});
+    }
+
+    /** Forgets the answers kept for the searches typed again: the session locks, a setting changed. */
+    forgetRecentAnswers() {
+        this.#recent.clear();
     }
 
     /** One category per source, for the window to offer; none when there is nothing to choose between. */
@@ -368,6 +377,20 @@ export class SearchController {
     async #run(provider, query, matcher, alive, parent) {
         if (!matcher.isEmpty && typeof provider.wants === 'function' && !provider.wants(query))
             return;
+        // A slow source that answered the very same search a moment ago: its answer is shown at
+        // once, and the source is asked again all the same; its new answer takes the place of the
+        // one kept, which goes if the source fails.
+        const recentKey = !matcher.isEmpty && provider.remembersAnswers === true ? this.#recentKey(provider, query) : null;
+        let kept = recentKey === null ? null : this.#recent.get(recentKey);
+        if (kept)
+            this.#accept(provider, kept, matcher);
+        const accept = batch => {
+            if (kept) {
+                this.#scored.delete(provider.id);
+                kept = null;
+            }
+            this.#accept(provider, batch, matcher);
+        };
         // Own cancellable: a timeout stops this provider only.
         const own = new Gio.Cancellable();
         // Gio.Cancellable.connect() takes the callback only (no signal name); it runs at once if already cancelled.
@@ -387,7 +410,7 @@ export class SearchController {
                 ...(effectiveFilter(this.#filter, this.#getProviders()) === provider.id ? {chosen: true} : {}),
                 emit: batch => {
                     if (alive())
-                        this.#accept(provider, batch, matcher);
+                        accept(batch);
                 },
             };
             const work = matcher.isEmpty
@@ -402,17 +425,31 @@ export class SearchController {
                 return;
             }
             if (alive()) {
-                this.#accept(provider, outcome, matcher);
+                accept(outcome);
+                if (recentKey !== null && Array.isArray(outcome))
+                    this.#recent.set(recentKey, outcome);
                 // How long each source took to answer, for the debug timings.
                 this.#log.debug(`perf ${provider.id} answered: ${this.#scheduler.now() - this.#startedAt} ms`);
             }
         } catch (error) {
-            if (alive() && !isCancelledError(error))
+            if (alive() && !isCancelledError(error)) {
                 this.#log.error(`provider "${provider.id}" failed`, error);
+                if (kept) {
+                    this.#scored.delete(provider.id);
+                    this.#schedulePublish();
+                }
+            }
         } finally {
             timer?.cancel();
             parent.disconnect(link);
         }
+    }
+
+    // What an answer is kept for: the source, the text, and what restricts the search (a type of
+    // file, the chosen category).
+    #recentKey(provider, query) {
+        const chosen = effectiveFilter(this.#filter, this.#getProviders()) === provider.id;
+        return [provider.id, this.#typeFilter ?? '', chosen ? 'chosen' : '', query].join('\n');
     }
 
     // A source too slow to answer is said once as a warning; afterwards only in the debug log: an index

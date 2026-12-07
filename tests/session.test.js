@@ -1161,3 +1161,107 @@ test('a result found only by a keyword says so in its subtitle; one found by its
     assertEquals(subtitles[subtitles.length - 1], ['Clocks']);
     assertEquals(clocks.subtitle, 'Clocks', 'the provider keeps its own result');
 });
+
+// ---- The answers of a slow source kept for a word typed again (RecentAnswers) ----
+
+function recentSetup({filesResults, filesError = null} = {}) {
+    const scheduler = new FakeScheduler();
+    const apps = fakeProvider(scheduler, {id: 'apps', priority: 1, results: [result('a', 'Logos app')]});
+    const files = fakeProvider(scheduler, {id: 'files', priority: 2, latency: 100, debounceMs: 50, remembersAnswers: true, results: filesResults, error: filesError});
+    const updates = [];
+    const controller = new SearchController({
+        getProviders: () => [apps, files], frecency: new Frecency(), scheduler, log: recordingLog(),
+        onUpdate: (merged, state) => updates.push({titles: merged.items.map(i => i.result.title), done: state.done}),
+    });
+    const settle = async query => {
+        const done = controller.search(query);
+        await scheduler.tick();
+        await scheduler.advance(200);
+        await done;
+    };
+    return {scheduler, apps, files, updates, controller, settle};
+}
+
+test('a word typed again shows the last answer of the slow source with the first results, and asks the source again', async () => {
+    const t = recentSetup({filesResults: [result('f1', 'logo.svg')]});
+    await t.settle('logo');
+    await t.settle('zz');
+    const before = t.updates.length;
+    const again = t.controller.search('logo');
+    await t.scheduler.tick();
+    const first = t.updates[before];
+    assert(first, 'something is shown at the first frame');
+    assertEquals(first.titles.sort(), ['Logos app', 'logo.svg'], 'the file is there at once, with the application');
+    await t.scheduler.advance(200);
+    await again;
+    assertEquals(t.files.searches.filter(q => q === 'logo').length, 2, 'the source is asked again');
+    assertEquals(lastTitles(t.updates).sort(), ['Logos app', 'logo.svg']);
+});
+
+test('the new answer of the source takes the place of the one kept', async () => {
+    let answer = [result('f1', 'logo-old.svg')];
+    const t = recentSetup({filesResults: () => answer});
+    await t.settle('logo');
+    answer = [result('f2', 'logo-new.svg')];
+    await t.settle('logo');
+    assertEquals(lastTitles(t.updates).sort(), ['Logos app', 'logo-new.svg'], 'the old file is gone');
+});
+
+test('an answer kept is not shown for another text, nor for a source that does not keep its answers', async () => {
+    const t = recentSetup({filesResults: query => [result(`f-${query}`, `${query}.svg`)]});
+    await t.settle('logo');
+    const before = t.updates.length;
+    const other = t.controller.search('logos');
+    await t.scheduler.tick();
+    assert(!t.updates.slice(before).some(u => u.titles.includes('logo.svg')), 'the answer of "logo" is not shown for "logos"');
+    await t.scheduler.advance(200);
+    await other;
+    t.files.remembersAnswers = false;
+    await t.settle('zz');
+    const again = t.updates.length;
+    const done = t.controller.search('logo');
+    await t.scheduler.tick();
+    assert(!t.updates.slice(again).some(u => u.titles.includes('logo.svg')), 'nothing kept is shown for a source that keeps nothing');
+    await t.scheduler.advance(200);
+    await done;
+});
+
+test('forgetting the kept answers, and their age, leave the source to answer alone', async () => {
+    const t = recentSetup({filesResults: [result('f1', 'logo.svg')]});
+    await t.settle('logo');
+    t.controller.forgetRecentAnswers();
+    let before = t.updates.length;
+    let done = t.controller.search('logo');
+    await t.scheduler.tick();
+    assert(!t.updates.slice(before).some(u => u.titles.includes('logo.svg')), 'forgotten: not shown before the source answers');
+    await t.scheduler.advance(200);
+    await done;
+    // Older than five minutes: not shown either.
+    await t.scheduler.advance(5 * 60 * 1000 + 1);
+    before = t.updates.length;
+    done = t.controller.search('logo');
+    await t.scheduler.tick();
+    assert(!t.updates.slice(before).some(u => u.titles.includes('logo.svg')), 'too old: not shown before the source answers');
+    await t.scheduler.advance(200);
+    await done;
+});
+
+test('an answer kept goes when the source fails on the same text', async () => {
+    let failing = false;
+    const t = recentSetup({filesResults: [result('f1', 'logo.svg')], filesError: () => (failing ? new Error('index broken') : null)});
+    await t.settle('logo');
+    failing = true;
+    await t.settle('logo');
+    assertEquals(lastTitles(t.updates), ['Logos app'], 'the file kept is no longer shown');
+});
+
+test('an answer kept for all the files is not shown for one type of file', async () => {
+    const t = recentSetup({filesResults: [result('f1', 'logo.svg')]});
+    await t.settle('logo');
+    const before = t.updates.length;
+    const done = t.controller.search('/pdf logo');
+    await t.scheduler.tick();
+    assert(!t.updates.slice(before).some(u => u.titles.includes('logo.svg')), 'the answer of "logo" is not that of "/pdf logo"');
+    await t.scheduler.advance(200);
+    await done;
+});

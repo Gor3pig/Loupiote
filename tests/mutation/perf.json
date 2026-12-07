@@ -1,0 +1,82 @@
+{
+ "description": "Mutants for the work on how fast the results show (2026-12): the answers of the file index kept for a word typed again. Not listed: the files source saying it keeps its answers (remembersAnswers in files.js), checked by the shell test of the performance instead.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/core/session.js",
+   "label": "the answer kept is not shown at once",
+   "old": "        if (kept)\n            this.#accept(provider, kept, matcher);\n",
+   "new": "        if (false)\n            this.#accept(provider, kept, matcher);\n"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the answer kept stays next to the new one",
+   "old": "            if (kept) {\n                this.#scored.delete(provider.id);\n                kept = null;\n            }\n            this.#accept(provider, batch, matcher);",
+   "new": "            if (kept) {\n                kept = null;\n            }\n            this.#accept(provider, batch, matcher);"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the answers are never kept",
+   "old": "                    this.#recent.set(recentKey, outcome);",
+   "new": "                    ;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "an answer is kept for any text",
+   "old": "        return [provider.id, this.#typeFilter ?? '', chosen ? 'chosen' : '', query].join('\\n');",
+   "new": "        return [provider.id, this.#typeFilter ?? '', chosen ? 'chosen' : ''].join('\\n');"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "an answer is kept whatever the type of file",
+   "old": "        return [provider.id, this.#typeFilter ?? '', chosen ? 'chosen' : '', query].join('\\n');",
+   "new": "        return [provider.id, chosen ? 'chosen' : '', query].join('\\n');"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "forgetting the kept answers forgets nothing",
+   "old": "    forgetRecentAnswers() {\n        this.#recent.clear();",
+   "new": "    forgetRecentAnswers() {\n        ;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "an answer kept stays when the source fails",
+   "old": "                if (kept) {\n                    this.#scored.delete(provider.id);\n                    this.#schedulePublish();\n                }",
+   "new": "                if (false) {\n                    this.#scored.delete(provider.id);\n                    this.#schedulePublish();\n                }"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "every source keeps its answers",
+   "old": "provider.remembersAnswers === true ? this.#recentKey(provider, query) : null;",
+   "new": "true ? this.#recentKey(provider, query) : null;"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "the source is not asked again when an answer is kept",
+   "old": "        // Own cancellable: a timeout stops this provider only.\n        const own = new Gio.Cancellable();",
+   "new": "        if (kept)\n            return;\n        // Own cancellable: a timeout stops this provider only.\n        const own = new Gio.Cancellable();"
+  },
+  {
+   "file": "src/core/recent-answers.js",
+   "label": "kept answers never grow old",
+   "old": "        if (this.#now() - kept.at > FRESH_MS) {",
+   "new": "        if (false) {"
+  },
+  {
+   "file": "src/core/recent-answers.js",
+   "label": "kept answers have no limit",
+   "old": "        if (this.#answers.size > KEPT)",
+   "new": "        if (false)"
+  },
+  {
+   "file": "src/core/recent-answers.js",
+   "label": "an answer written again keeps its old place",
+   "old": "        this.#answers.delete(key);\n        this.#answers.set(key, {results, at: this.#now()});",
+   "new": "        this.#answers.set(key, {results, at: this.#now()});"
+  }
+ ]
+}

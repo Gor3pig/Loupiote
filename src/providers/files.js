@@ -503,6 +503,11 @@ export class FilesProvider extends Provider {
         return this.#kind === 'content' ? 0.5 : 0.9;
     }
 
+    // The index is the slow part of a search: a word typed again shows its last answer at once.
+    get remembersAnswers() {
+        return true;
+    }
+
     // The content is searched once the typing pauses a little longer: it is the slower search.
     get debounceMs() {
         return this.#kind === 'content' ? 100 : 50;

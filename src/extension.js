@@ -271,6 +271,11 @@ export default class LoupioteExtension extends Extension {
             mergeOptions: {maxTotal: MAX_TOTAL_RESULTS},
         });
         disposables.add(() => controller.dispose());
+        // The answers kept for a word typed again (see RecentAnswers) are of the settings they were
+        // found with, and are only ever kept in memory: a setting changed, or the session locks,
+        // and they are forgotten.
+        disposables.connect(settings, 'changed', () => controller.forgetRecentAnswers());
+        compat.connectScreenLock(disposables, () => controller.forgetRecentAnswers());
 
         timerService.start();
 

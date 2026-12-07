@@ -53,6 +53,7 @@ export function fakeProvider(scheduler, {
     timeoutMs = 500,
     maxResults = 8,
     recents = [],
+    remembersAnswers = false,
 }) {
     const provider = {
         id,
@@ -62,6 +63,7 @@ export function fakeProvider(scheduler, {
         debounceMs,
         timeoutMs,
         maxResults,
+        remembersAnswers,
         searches: [],
         cancellables: [],
         activated: [],
@@ -78,8 +80,9 @@ export function fakeProvider(scheduler, {
                 await scheduler.sleep(latency, cancellable);
             if (cancellable.is_cancelled())
                 throw cancelledError();
-            if (error)
-                throw error;
+            const failure = typeof error === 'function' ? error() : error;
+            if (failure)
+                throw failure;
             return typeof results === 'function' ? results(query) : results;
         },
         async emptyQueryResults() {
