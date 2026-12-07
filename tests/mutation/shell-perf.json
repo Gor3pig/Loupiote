@@ -1,0 +1,82 @@
+{
+ "description": "Mutants for the work on how fast the results show (2026-12), in the live launcher: rows kept from one update to the next, the answers kept for a word typed again, and thumbnails drawn whole in the square of the icon. Each runs only the part of tests/shell/files.sh that covers it. Not listed because equivalent: a click on a row kept going to the result of the update before (the row is kept only when it shows the same; what differs, the score, is not used by a click). Not listed because equivalent: the actors put back in place one by one when already there (Clutter would move them to the same place). Not listed because equivalent today: the title left out of what a row shows (no source gives the same key with another title: a file's key is its address, a calculation's its result, a timer's lines have fixed titles). Not listed because the race cannot be brought on at will: a row that goes during the few milliseconds its thumbnail is read (seen once as an error in the log while the rows were still rebuilt on every update).",
+ "command": [
+  "sh",
+  "tests/shell/files.sh"
+ ],
+ "slow": true,
+ "mutants": [
+  {
+   "file": "src/ui/results-view.js",
+   "label": "rows are always built anew",
+   "old": "        const kept = look !== null && previous.looks.get(item.key) === look ? previous.rows.get(item.key) : null;",
+   "new": "        const kept = null;",
+   "command": [
+    "env",
+    "FILES_PARTS=retype",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "a row kept keeps its old highlighted letters",
+   "old": "            if (title.ranges === JSON.stringify(item.ranges ?? []))\n                this.#titles.set(item.key, title);\n            else\n                this.#fillTitle(title.box, item);",
+   "new": "            this.#titles.set(item.key, title);",
+   "command": [
+    "env",
+    "FILES_PARTS=retype",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/extension.js",
+   "label": "a setting changed keeps the answers",
+   "old": "        disposables.connect(settings, 'changed', () => controller.forgetRecentAnswers());",
+   "new": "        ;",
+   "command": [
+    "env",
+    "FILES_PARTS=retype",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "the files source keeps no answer",
+   "old": "    get remembersAnswers() {\n        return true;",
+   "new": "    get remembersAnswers() {\n        return false;",
+   "command": [
+    "env",
+    "FILES_PARTS=retype",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the thumbnail is stretched to the square",
+   "old": "load_file_async(file, wide ? logical : -1, wide ? -1 : logical,",
+   "new": "load_file_async(file, logical, logical,",
+   "command": [
+    "env",
+    "FILES_PARTS=thumbs",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the square takes the size of the thumbnail",
+   "old": "            slot.set_size(square.side, square.side);\n",
+   "new": "",
+   "command": [
+    "env",
+    "FILES_PARTS=thumbs",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  }
+ ]
+}

@@ -1992,6 +1992,82 @@ if part resume; then
     gsettings reset "$SCHEMA" resume-last-search
 fi
 
+# ---- A word typed again: its files come with the first results, and the rows shown stay ----
+if part retype; then
+    fresh_start
+    rows_kept() { # rows_kept mark: marks the rows shown (says how many); rows_kept: "<rows still marked> <rows>"
+        shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '').split(' ').includes('loupiote-row')) out.push(a); else a.get_children().forEach(walk); })(global.stage); if ('${1:-}' === 'mark') { out.forEach(r => { r.lpKept = true; }); return String(out.length); } return out.filter(r => r.lpKept === true).length + ' ' + out.length; })()"
+    }
+    results_lines() { grep -cF '[Loupiote] results:' "$LOG" || true; }
+    typed quok
+    wait_last 'results: 3 first=.* query=quok$' || fail "retype: the quokka files were not found (last: $(last_results))"
+    sleep 0.6
+    [ "$(rows_kept mark)" = 3 ] || fail "retype: three rows expected ($(rows_kept))"
+    # The same search again (a space after the word is the same text): the rows shown are kept, not built anew.
+    n=$(results_lines)
+    typed ' '
+    wait_log '[Loupiote] results:' $((n + 1)) 4 || fail "retype: no new results for the same text"
+    sleep 0.6
+    [ "$(rows_kept)" = "3 3" ] || fail "retype: the rows were built anew for the same results ($(rows_kept))"
+    echo "ok: the rows of the results still shown are kept"
+    # One more letter: the same rows stay, their highlighted letters follow the text.
+    matched() { # the highlighted letters of each row shown, in order
+        shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '').split(' ').includes('loupiote-row') && !(a.style_class || '').includes('tile')) { const m = []; (function w(b) { if ((b.style_class || '') === 'loupiote-row-match') m.push(b.text); b.get_children().forEach(w); })(a); out.push(m.join('')); } else a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
+    }
+    # (Both texts asked once already: a text never typed has no answer kept, its section waits for the index.)
+    clear_entry 1
+    typed k
+    wait_last 'results: 3 first=.* query=quokk$' || fail "retype: the quokka files were not found with one more letter (last: $(last_results))"
+    sleep 0.6
+    clear_entry 1
+    wait_last 'results: 3 first=.* query=quok$' || fail "retype: the quokka files were not found again (last: $(last_results))"
+    sleep 0.6
+    [ "$(matched | tr 'Q' 'q')" = "quok;quok;quok" ] || fail "retype: the highlighted letters did not follow one letter less ('$(matched)')"
+    rows_kept mark >/dev/null
+    typed k
+    wait_last 'results: 3 first=.* query=quokk$' || fail "retype: the quokka files were not found with one more letter (last: $(last_results))"
+    sleep 0.6
+    [ "$(rows_kept)" = "3 3" ] || fail "retype: the rows were built anew for one more letter ($(rows_kept))"
+    [ "$(matched | tr 'Q' 'q')" = "quokk;quokk;quokk" ] || fail "retype: the highlighted letters did not follow the text ('$(matched)')"
+    echo "ok: one more letter keeps the rows and highlights it"
+    clear_entry 5
+    # A result that keeps its place but changes what it says (the calculator) is drawn again.
+    first_title() { # the title shown by the first row
+        shell_eval "(function() { let row = null; (function walk(a) { if (row) return; if ((a.style_class || '').split(' ').includes('loupiote-row')) { row = a; return; } a.get_children().forEach(walk); })(global.stage); if (!row) return ''; const t = []; (function w(b) { if ((b.style_class || '') === 'loupiote-row-title') b.get_children().forEach(l => t.push(l.text)); else b.get_children().forEach(w); })(row); return t.join(''); })()"
+    }
+    typed '2+2'
+    wait_last 'results: 1 first=4 query=2\+2$' || fail "retype: no answer for 2+2 (last: $(last_results))"
+    sleep 0.4
+    clear_entry 1
+    typed 3
+    wait_last 'results: 1 first=5 query=2\+3$' || fail "retype: no answer for 2+3 (last: $(last_results))"
+    sleep 0.4
+    [ "$(first_title)" = 5 ] || fail "retype: the answer shown did not change with the calculation ('$(first_title)')"
+    echo "ok: an answer that changes is drawn again"
+    clear_entry 3
+    sleep 0.6
+    # Typed again: the first results shown for the word already hold its files (the index's last answer).
+    n=$(results_lines)
+    typed quok
+    wait_last 'results: 3 first=.* query=quok$' || fail "retype: the quokka files were not found again (last: $(last_results))"
+    first=$(grep -F '[Loupiote] results:' "$LOG" | tail -n +$((n + 1)) | grep -E 'query=quok$' | head -n 1)
+    case "$first" in *"results: 3 "*) ;; *) fail "retype: the files of a word typed again came after the first results ($first)" ;; esac
+    echo "ok: a word typed again shows its files with the first results"
+    clear_entry 4
+    sleep 0.6
+    # A setting changed: the answers kept are forgotten, the files come from the index again.
+    gsettings set org.gnome.shell.extensions.loupiote show-file-size false || fail "retype: could not change a setting"
+    sleep 0.5
+    n=$(results_lines)
+    typed quok
+    wait_last 'results: 3 first=.* query=quok$' || fail "retype: the quokka files were not found after a setting changed (last: $(last_results))"
+    first=$(grep -F '[Loupiote] results:' "$LOG" | tail -n +$((n + 1)) | grep -E 'query=quok$' | head -n 1)
+    case "$first" in *"results: 3 "*) fail "retype: the answer kept before a setting changed was shown ($first)" ;; esac
+    echo "ok: a setting changed forgets the answers kept"
+    gsettings reset org.gnome.shell.extensions.loupiote show-file-size
+    clear_entry 4
+fi
+
 # ---- Thumbnails of images and PDF files, once GNOME made them ----
 if part thumbs; then
     fresh_start
@@ -2107,7 +2183,7 @@ if part indexstate; then
     INDEX_PID=
     sleep 3.2
     typed zebrure
-    wait_note 'La recherche de fichiers est indisponible : activez-la dans Paramètres › Recherche.' || fail "indexstate: the line for a missing index is wrong ('$(index_note)')"
+    wait_note 'La recherche de fichiers est indisponible : activez-la dans Paramètres › Recherche.' || fail "indexstate: the line for a missing index is wrong ('$(index_note)') DIAG: $(grep -nE 'Loupiote\] (perf|results|.*index|.*unavailable|.*failed|.*no answer)' "$LOG" | tail -14 | sed 's/^.*\[Loupiote\]/|/' | tr '\n' ' ')"
     echo "ok: a missing index is said"
     clear_entry 8
 fi

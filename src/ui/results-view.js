@@ -25,7 +25,9 @@ const THUMBNAILS_KEPT = 100;
 /**
  * The list of results: a "top hit" heading, then one section per provider.
  * It only assigns style classes; colours and sizes live in the stylesheets.
- * Rows are rebuilt on every update, which is cheap for the handful shown.
+ * An update keeps the row of a result that is still shown the same way (only its highlighted
+ * letters are drawn again), and builds only the rows that changed: a search updates the list
+ * several times (the applications, then the files...), and most rows stay.
  */
 export class ResultsView {
     #actor;
@@ -38,6 +40,10 @@ export class ResultsView {
     // The result of each row, by key (what a click on a row is about).
     #itemsByKey = new Map();
     #rows = new Map();
+    // For each row: what it shows (see #looks), and the box of its title with the letters it highlights.
+    #looks = new Map();
+    #titles = new Map();
+    #headings = new Map();
     #getThumbnails;
     // Thumbnails read already, by address: an icon, or null when there is none.
     #thumbnails = new Map();
@@ -98,22 +104,30 @@ export class ResultsView {
     update(merged, selectedKey, animate = false) {
         // The height on screen right now (mid-animation included), before the rows change.
         const from = this.#actor.mapped ? this.#actor.height : 0;
-        this.clear();
+        this.hideTip();
+        const previous = {rows: this.#rows, looks: this.#looks, titles: this.#titles, headings: this.#headings};
+        this.#rows = new Map();
+        this.#looks = new Map();
+        this.#titles = new Map();
+        this.#headings = new Map();
+        this.#itemsByKey.clear();
+        const wanted = [];
         if (merged.topHit) {
             const _ = this.#gettext;
-            this.#addHeading(_('Top Hit'));
-            this.#addRow(merged.topHit);
+            wanted.push(this.#heading(_('Top Hit'), previous));
+            wanted.push(this.#row(merged.topHit, previous));
         }
         for (const section of merged.sections) {
-            this.#addHeading(section.title);
+            wanted.push(this.#heading(section.title, previous));
             // Characters (the emoji) are shown big, in a grid; everything else as rows.
             if (section.items.length > 0 && section.items.every(item => typeof item.result.glyph === 'string')) {
-                this.#addGrid(section.items);
+                wanted.push(...this.#grid(section.items));
                 continue;
             }
             for (const item of section.items)
-                this.#addRow(item);
+                wanted.push(this.#row(item, previous));
         }
+        this.#place(wanted);
         this.select(selectedKey);
         if (animate)
             this.#easeHeight(from);
@@ -188,8 +202,27 @@ export class ResultsView {
     clear() {
         this.hideTip();
         this.#rows.clear();
+        this.#looks.clear();
+        this.#titles.clear();
+        this.#headings.clear();
         this.#itemsByKey.clear();
         this.#box.destroy_all_children();
+    }
+
+    // The list holds these actors, in this order: the others go, the ones already there move only
+    // when they are not in their place.
+    #place(wanted) {
+        const keep = new Set(wanted);
+        for (const child of this.#box.get_children()) {
+            if (!keep.has(child))
+                child.destroy();
+        }
+        wanted.forEach((actor, index) => {
+            if (actor.get_parent() !== this.#box)
+                this.#box.insert_child_at_index(actor, index);
+            else if (this.#box.get_child_at_index(index) !== actor)
+                this.#box.set_child_at_index(actor, index);
+        });
     }
 
     // The thumbnail of an image or a PDF in place of its icon, once read; the icon stays when there is none.
@@ -341,13 +374,18 @@ export class ResultsView {
         });
     }
 
-    #addHeading(text) {
-        this.#box.add_child(new St.Label({style_class: 'loupiote-section-title', text}));
+    // The title of a section: the one shown already when there is one.
+    #heading(text, previous) {
+        const label = previous.headings.get(text) ?? new St.Label({style_class: 'loupiote-section-title', text});
+        previous.headings.delete(text);
+        this.#headings.set(text, label);
+        return label;
     }
 
     // Rows of GRID_COLUMNS tiles of the same width: the character big, its name under it. A tile
     // is chosen, clicked and read out as a row is.
-    #addGrid(items) {
+    #grid(items) {
+        const lines = [];
         for (let first = 0; first < items.length; first += GRID_COLUMNS) {
             const line = new St.BoxLayout({style_class: 'loupiote-grid-line', x_expand: true});
             line.layout_manager.homogeneous = true;
@@ -357,8 +395,9 @@ export class ResultsView {
             // The last line keeps the width of the others.
             for (let empty = slice.length; empty < GRID_COLUMNS; empty++)
                 line.add_child(new St.Widget({x_expand: true}));
-            this.#box.add_child(line);
+            lines.push(line);
         }
+        return lines;
     }
 
     #tile(item) {
@@ -385,26 +424,77 @@ export class ResultsView {
             child,
             button_mask: compat.leftAndRightButtons(),
         });
+        // A row kept from one update to the next is about the result of now.
         button.connect('clicked', (_button, which) => {
+            const current = this.#itemsByKey.get(item.key) ?? item;
             if (which === Clutter.BUTTON_SECONDARY)
-                this.#onContextMenu(item);
+                this.#onContextMenu(current);
             else
-                this.#onClick(item, compat.currentEventTime());
+                this.#onClick(current, compat.currentEventTime());
         });
         return button;
     }
 
-    #addRow(item) {
-        const {result} = item;
+    // The row of a result: the one shown already when it shows the same (its highlighted letters
+    // drawn again if they changed), else a new one.
+    #row(item, previous) {
+        const look = this.#lookOf(item);
+        const kept = look !== null && previous.looks.get(item.key) === look ? previous.rows.get(item.key) : null;
+        let row;
+        if (kept) {
+            row = kept;
+            const title = previous.titles.get(item.key);
+            if (title.ranges === JSON.stringify(item.ranges ?? []))
+                this.#titles.set(item.key, title);
+            else
+                this.#fillTitle(title.box, item);
+            // Not destroyed with the rows that went.
+            previous.rows.delete(item.key);
+        } else {
+            row = this.#buildRow(item);
+        }
+        this.#rows.set(item.key, row);
+        this.#looks.set(item.key, look);
+        this.#itemsByKey.set(item.key, item);
+        return row;
+    }
 
-        const title = new St.BoxLayout({style_class: 'loupiote-row-title'});
-        for (const part of splitByRanges(result.title, item.ranges)) {
+    // All a row shows but its highlighted letters, as one text: two results with the same one are
+    // drawn the same way. Null when it cannot be told (an icon that has no text of its own).
+    #lookOf(item) {
+        const {result} = item;
+        let icon;
+        if (result.icon instanceof Gio.Icon)
+            icon = result.icon.to_string();
+        else
+            icon = typeof result.icon === 'string' ? result.icon : FALLBACK_ICON;
+        if (icon === null)
+            return null;
+        return JSON.stringify([
+            result.title, result.subtitle ?? null, result.subtitleRanges ?? null, result.subtitleTail ?? null,
+            result.subtitleColumn ?? null, result.subtitlePath ?? null, icon, result.badge ?? null,
+            typeof result.thumbnailUrl === 'string' && this.#getThumbnails() ? result.thumbnailUrl : null,
+        ]);
+    }
+
+    // The title, its letters that match the search highlighted.
+    #fillTitle(title, item) {
+        title.destroy_all_children();
+        for (const part of splitByRanges(item.result.title, item.ranges)) {
             title.add_child(new St.Label({
                 text: part.text,
                 style_class: part.match ? 'loupiote-row-match' : 'loupiote-row-text',
                 y_align: Clutter.ActorAlign.CENTER,
             }));
         }
+        this.#titles.set(item.key, {box: title, ranges: JSON.stringify(item.ranges ?? [])});
+    }
+
+    #buildRow(item) {
+        const {result} = item;
+
+        const title = new St.BoxLayout({style_class: 'loupiote-row-title'});
+        this.#fillTitle(title, item);
 
         let tipFor = null;
         let sideColumn = null;
@@ -493,8 +583,6 @@ export class ResultsView {
 
         if (tipFor)
             this.#watchTip(row, tipFor.head, tipFor.path);
-        this.#rows.set(item.key, row);
-        this.#itemsByKey.set(item.key, item);
-        this.#box.add_child(row);
+        return row;
     }
 }

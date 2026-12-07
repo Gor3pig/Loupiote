@@ -13,6 +13,12 @@ Loupiote must feel instantaneous and must never block GNOME Shell.
   only when the shell reports that applications were installed or removed.
 - Result updates are coalesced to one per frame; the number of results is capped
   and the list scrolls beyond half of the monitor's height.
+- An update of the list keeps the rows that still show the same result, and
+  only draws again their highlighted letters.
+- The last answers of the file index (60 searches, five minutes, in memory only)
+  are shown at once when the same text is typed again; the index is asked again
+  all the same and its new answer takes their place. They are forgotten when a
+  setting changes and when the session locks.
 
 ## Budgets and what was measured
 
@@ -26,6 +32,8 @@ magnitude, not what a physical machine will do. They are not a promise.
 | Keystroke to complete results with files, 50 ms debounce included | target 150 ms, ceiling 400 ms | 68 ms worst, against a small stand-in index |
 | One file query against a real index of about 2 400 entries | | 63 to 153 ms |
 | Keystroke to the files and folders of a typed word, real index of about 1 700 entries (since 1.3.5) | target 150 ms, ceiling 400 ms | median 78 ms, worst 94 ms (1.3.4: median 152 to 170 ms) |
+| The same word typed again within five minutes: its files shown with the first results | the same frame as the applications | median 13 ms, 95th percentile 19 ms, in the same frame 178 times out of 180 (1.8.1: median 113 ms, never in the same frame) |
+| Rows built per keystroke (a row that shows the same is kept) | | 5.3 (1.8.1: 14.2) |
 | Keystroke to the passages found in the content, same index (since 1.3.5) | ceiling 400 ms | median 138 ms (1.3.4: about 200 ms) |
 | Reading a sentence for the calculations in plain words (1.4.1), per keystroke | 1 ms | under 0.5 ms |
 | Scoring 300 results with the learned choices on, per keystroke (1.5.0) | the same as off, within 0.5 ms | 0.5 to 0.6 ms, on or off |
