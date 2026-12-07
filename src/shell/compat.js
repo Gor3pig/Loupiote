@@ -6,9 +6,9 @@
 // extension goes through these functions.
 //
 // Verified against GNOME Shell 51.1 (source read from the shell resources).
-// GNOME Shell 50 is declared in metadata.json but has NOT been checked here
-// yet: the functions below are assumed identical until a test on 50 says
-// otherwise.
+// GNOME Shell 50 (the one before, also declared in metadata.json) is checked by
+// running the tests in a GNOME Shell 50 container (tests/container/run.sh): no
+// function below needed a different path for it so far.
 
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
