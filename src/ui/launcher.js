@@ -829,6 +829,8 @@ export class Launcher {
         this.#suspended = true;
         this.#view.hideTip();
         this.#hold.release();
+        // The blur costs while it is drawn: it goes while the preview is on screen.
+        this.#log.guard('removing the blur', () => setBackgroundBlur(this.#panel, 0));
         this.#overlay.remove_all_transitions();
         // Hidden while the preview is on screen: whenever the previewer's window comes (it may take
         // seconds to start), nothing of Loupiote can be over it.
@@ -855,6 +857,8 @@ export class Launcher {
             return;
         }
         this.#isOpen = true;
+        // The blur, taken away during the preview, comes back with the window.
+        this.#log.guard('drawing the background', () => setBackgroundBlur(this.#panel, this.#look.blur));
         this.#entry.grab_key_focus();
         this.#hold.watchFocus(() => this.#checkFocus());
         // The same search, the same file chosen.
