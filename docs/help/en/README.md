@@ -123,7 +123,7 @@ An alias is a short word of your own for an application, a file or a folder: typ
 
 ### Thumbnails
 
-Images and PDF files show their thumbnail in place of the icon, once GNOME has made it (Loupiote never makes any itself). A file without one keeps its icon. It can be turned off in **Preferences › Search**.
+Images and PDF files show their thumbnail in place of the icon, once GNOME has made it (Loupiote never makes any itself). A file without one keeps its icon. They are off by default: turn them on in **Preferences › Search**.
 
 ### When the file search is busy or off
 

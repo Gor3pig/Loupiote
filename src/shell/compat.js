@@ -11,6 +11,7 @@
 // otherwise.
 
 import Clutter from 'gi://Clutter';
+import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
@@ -316,4 +317,46 @@ export function removeNotifications() {
     const source = notificationSource;
     notificationSource = null;
     source?.destroy();
+}
+
+/**
+ * Whether an image file is wider than high, from its header only, without blocking; null when it
+ * cannot be read.
+ *
+ * @param {Gio.File} file
+ * @param {Gio.Cancellable} cancellable
+ * @returns {Promise<boolean | null>}
+ */
+export function imageIsWide(file, cancellable) {
+    return new Promise(resolve => {
+        try {
+            GdkPixbuf.Pixbuf.get_file_info_async(file.get_path(), cancellable, (_source, result) => {
+                try {
+                    const [format, width, height] = GdkPixbuf.Pixbuf.get_file_info_finish(result);
+                    resolve(!format || width <= 0 || height <= 0 || cancellable.is_cancelled() ? null : width >= height);
+                } catch {
+                    resolve(null);
+                }
+            });
+        } catch {
+            resolve(null);
+        }
+    });
+}
+
+/**
+ * An image file drawn whole in a square, its proportions kept (a wide picture leaves room above and
+ * under it): an actor that shows it once read, without blocking.
+ *
+ * @param {Gio.File} file
+ * @param {boolean} wide - whether the picture is wider than high (see imageIsWide)
+ * @param {number} side - the side of the square, in pixels of the screen (the icon-size of an icon)
+ * @param {number} resourceScale - the resource scale of the icon it replaces
+ * @returns {Clutter.Actor}
+ */
+export function imageInSquare(file, wide, side, resourceScale) {
+    const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+    const logical = Math.max(1, Math.round(side / scale));
+    // Given both sides, the cache stretches the picture to them: only the longer one is.
+    return St.TextureCache.get_default().load_file_async(file, wide ? logical : -1, wide ? -1 : logical, scale, resourceScale);
 }

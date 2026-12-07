@@ -77,6 +77,12 @@
    "label": "an answer written again keeps its old place",
    "old": "        this.#answers.delete(key);\n        this.#answers.set(key, {results, at: this.#now()});",
    "new": "        this.#answers.set(key, {results, at: this.#now()});"
+  },
+  {
+   "file": "src/schemas/org.gnome.shell.extensions.loupiote.gschema.xml",
+   "label": "the thumbnails are on by default",
+   "old": "    <key name=\"show-thumbnails\" type=\"b\">\n      <default>false</default>",
+   "new": "    <key name=\"show-thumbnails\" type=\"b\">\n      <default>true</default>"
   }
  ]
 }

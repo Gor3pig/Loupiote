@@ -189,3 +189,10 @@ test('the aliases of a file must all be good ones', () => {
     assertEquals(refused('ff'), 'aliases');
     assertEquals(refused(Array.from({length: 51}, (_, i) => [`a${i}`, 'app', 'x'])), 'aliases', 'more than the list takes');
 });
+
+test('the thumbnails of images and PDF files are off by default', () => {
+    const [, bytes] = SCHEMA_FILE.load_contents(null);
+    const xml = new TextDecoder().decode(bytes);
+    const key = xml.match(/<key name="show-thumbnails" type="b">\s*<default>(\w+)<\/default>/);
+    assertEquals(key?.[1], 'false');
+});

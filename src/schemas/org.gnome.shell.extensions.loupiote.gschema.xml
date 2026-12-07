@@ -57,7 +57,7 @@
     </key>
 
     <key name="show-thumbnails" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Show the thumbnails of images and PDF files</summary>
       <description>In place of the icon of an image or a PDF file, when GNOME has already made its thumbnail. Loupiote makes none and never reads the file.</description>
     </key>

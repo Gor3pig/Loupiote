@@ -1995,8 +1995,16 @@ fi
 # ---- Thumbnails of images and PDF files, once GNOME made them ----
 if part thumbs; then
     fresh_start
-    icon_files() { # the file behind the icon of each row shown ("-" when the icon is a theme icon), in order
-        shell_eval "(function() { const out = []; (function walk(a) { if ((a.style_class || '') === 'loupiote-row-icon') out.push(a.gicon && a.gicon.file ? a.gicon.file.get_path() : '-'); a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
+    default=$(gsettings get org.gnome.shell.extensions.loupiote show-thumbnails 2>/dev/null | tail -n 1)
+    [ "$default" = false ] || fail "thumbs: the thumbnails should be off by default ($default)"
+    gsettings set org.gnome.shell.extensions.loupiote show-thumbnails true || fail "thumbs: could not turn the thumbnails on"
+    sleep 0.5
+    icon_files() { # what each row shows in its square, in order: "thumb:<file of the thumbnail>", the file of its icon, or "-" (a theme icon)
+        shell_eval "(function() { const out = []; (function walk(a) { if ((a.name || '').startsWith('loupiote-thumbnail ')) out.push('thumb:' + a.name.slice(19)); else if ((a.style_class || '') === 'loupiote-row-icon') out.push(a.gicon && a.gicon.file ? a.gicon.file.get_path() : '-'); a.get_children().forEach(walk); })(global.stage); return out.join(';'); })()"
+    }
+    # thumb_geometry: "<width>x<height> of the thumbnail drawn, <width>x<height> of its square, <x>,<y> of the thumbnail in it" (empty: none shown yet).
+    thumb_geometry() {
+        shell_eval "(function() { let t = null; const sides = []; (function walk(a) { if ((a.name || '').startsWith('loupiote-thumbnail ')) t = a; if ((a.style_class || '') === 'loupiote-row-icon' && a.mapped) sides.push(Math.round(a.get_parent().width)); a.get_children().forEach(walk); })(global.stage); if (!t || t.width === 0) return ''; const p = t.get_parent(); return Math.round(t.width) + 'x' + Math.round(t.height) + ' ' + Math.round(p.width) + 'x' + Math.round(p.height) + ' ' + Math.round(t.x) + ',' + Math.round(t.y); })()"
     }
     wait_icons() { # wait_icons <expected>: polls for a few seconds
         i=0
@@ -2004,30 +2012,38 @@ if part thumbs; then
         [ "$(icon_files)" = "$1" ]
     }
     typed zimage
-    wait_icons "$THUMBNAIL" || fail "thumbs: the thumbnail GNOME made is not the icon of the image ('$(icon_files)')"
+    wait_icons "thumb:$(basename "$THUMBNAIL")" || fail "thumbs: the thumbnail GNOME made is not the icon of the image ('$(icon_files)')"
     echo "ok: an image shows the thumbnail GNOME made"
+    # The thumbnail is wide (4:3): drawn whole, as wide as the square of an icon and three quarters as
+    # high, never stretched to a square; the square keeps its size.
+    i=0
+    while [ -z "$(thumb_geometry)" ] && [ "$i" -lt 40 ]; do sleep 0.1; i=$((i + 1)); done
+    geometry=$(thumb_geometry)
+    echo "$geometry" | awk '{ split($1, t, "x"); split($2, q, "x"); split($3, at, ","); ok = (t[1] == q[1] && q[1] == q[2] && t[2] < t[1] && (t[2] - t[1] * 0.75) ^ 2 <= 1 && q[1] >= 16 && at[1] == 0 && (at[2] - (q[2] - t[2]) / 2) ^ 2 <= 1); exit !ok }' \
+        || fail "thumbs: the thumbnail is not drawn whole and centred in its square, in its own proportions ('$geometry': thumbnail, square, place)"
+    echo "ok: the thumbnail keeps its proportions in the square of the icon ($geometry)"
     clear_entry 6
     typed quokka
     sleep 1
-    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: an image with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
+    case "$(icon_files)" in *thumb:*|'') fail "thumbs: an image with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
     echo "ok: an image without a thumbnail keeps its icon"
     clear_entry 6
     typed facture
     sleep 1
-    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: a PDF with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
+    case "$(icon_files)" in *thumb:*|'') fail "thumbs: a PDF with no thumbnail should keep its icon ('$(icon_files)')" ;; esac
     clear_entry 7
     gsettings set org.gnome.shell.extensions.loupiote show-thumbnails false || fail "thumbs: could not turn the thumbnails off"
     sleep 0.5
     typed zimage
     wait_last 'results: [1-9][0-9]* first=zimage-red.png query=zimage' || fail "thumbs: the image was not found with the thumbnails off (last: $(last_results))"
     sleep 0.5
-    case "$(icon_files)" in *thumbnails*|'') fail "thumbs: the thumbnail shows although it is turned off ('$(icon_files)')" ;; esac
+    case "$(icon_files)" in *thumb:*|'') fail "thumbs: the thumbnail shows although it is turned off ('$(icon_files)')" ;; esac
     echo "ok: turned off, the icon stays"
     clear_entry 6
-    gsettings reset org.gnome.shell.extensions.loupiote show-thumbnails
+    gsettings set org.gnome.shell.extensions.loupiote show-thumbnails true
     sleep 0.5
     typed zimage
-    wait_icons "$THUMBNAIL" || fail "thumbs: the thumbnail does not come back once turned on ('$(icon_files)')"
+    wait_icons "thumb:$(basename "$THUMBNAIL")" || fail "thumbs: the thumbnail does not come back once turned on ('$(icon_files)')"
     echo "ok: turned on again, it comes back"
     clear_entry 6
     # What the thumbnails cost to show the list: "show results" of searches whose rows are images, on and off.

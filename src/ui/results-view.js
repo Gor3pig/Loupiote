@@ -41,6 +41,10 @@ export class ResultsView {
     #getThumbnails;
     // Thumbnails read already, by address: an icon, or null when there is none.
     #thumbnails = new Map();
+    // Whether each thumbnail read is wider than high, and the square of an icon: a thumbnail known
+    // takes its place at once in a new row, without waiting for its file again.
+    #wide = new Map();
+    #square = null;
     #reading = new Map();
     #lifetime = new Gio.Cancellable();
 
@@ -190,14 +194,14 @@ export class ResultsView {
 
     // The thumbnail of an image or a PDF in place of its icon, once read; the icon stays when there is none.
     // Read after the row is shown, never before: the list does not wait for it.
-    #showThumbnail(icon, url) {
+    #showThumbnail(slot, icon, url) {
         const known = this.#thumbnails.get(url);
         if (known !== undefined) {
             if (known)
-                icon.gicon = known;
+                this.#fitThumbnail(slot, icon, known, url);
             return;
         }
-        const waiting = {icon, gone: false};
+        const waiting = {slot, icon, gone: false};
         icon.connect('destroy', () => {
             waiting.gone = true;
         });
@@ -214,15 +218,67 @@ export class ResultsView {
                 return;
             this.#reading.delete(url);
             if (this.#thumbnails.size >= THUMBNAILS_KEPT)
-                this.#thumbnails.delete(this.#thumbnails.keys().next().value);
+                this.#forgetThumbnail(this.#thumbnails.keys().next().value);
             this.#thumbnails.set(url, thumbnail);
             if (!thumbnail)
                 return;
             for (const wait of waits) {
                 if (!wait.gone)
-                    wait.icon.gicon = thumbnail;
+                    this.#fitThumbnail(wait.slot, wait.icon, thumbnail, url);
             }
         });
+    }
+
+    // The thumbnail takes the place of the icon, in the same square: drawn whole, never stretched (a
+    // wide picture leaves room above and under it). The size of the square comes from the style of
+    // the icon, known once it is on the screen.
+    #fitThumbnail(slot, icon, thumbnail, url) {
+        if (slot.get_child() !== icon)
+            return;
+        const place = (wide, square) => {
+            const image = compat.imageInSquare(thumbnail.get_file(), wide, square.side, square.resourceScale);
+            image.name = `loupiote-thumbnail ${thumbnail.get_file().get_basename()}`;
+            slot.set_size(square.side, square.side);
+            slot.set_child(image);
+        };
+        const wide = this.#wide.get(url);
+        if (wide !== undefined && this.#square) {
+            place(wide, this.#square);
+            return;
+        }
+        // The row may go while the file is read: nothing of it is touched once it is gone.
+        let gone = false;
+        slot.connect('destroy', () => {
+            gone = true;
+        });
+        const fit = () => {
+            const square = {side: icon.get_theme_node().get_length('icon-size'), resourceScale: icon.get_resource_scale()};
+            compat.imageIsWide(thumbnail.get_file(), this.#lifetime).then(isWide => {
+                // Not read, or the row went (or got its thumbnail) meanwhile: the icon stays.
+                if (isWide === null || gone || slot.get_child() !== icon)
+                    return;
+                if (this.#thumbnails.get(url) === thumbnail)
+                    this.#wide.set(url, isWide);
+                this.#square = square;
+                place(isWide, square);
+            });
+        };
+        // The size of its square is known once shown.
+        if (icon.mapped) {
+            fit();
+            return;
+        }
+        const id = icon.connect('notify::mapped', () => {
+            if (gone || !icon.mapped)
+                return;
+            icon.disconnect(id);
+            fit();
+        });
+    }
+
+    #forgetThumbnail(url) {
+        this.#thumbnails.delete(url);
+        this.#wide.delete(url);
     }
 
     /** The window closes: what is being read is no longer wanted, and what was read may be out of date by the next opening. */
@@ -231,6 +287,8 @@ export class ResultsView {
         this.#lifetime = new Gio.Cancellable();
         this.#reading.clear();
         this.#thumbnails.clear();
+        this.#wide.clear();
+        this.#square = null;
     }
 
     /** Cancels the wait for a tip and hides the one shown. */
@@ -412,9 +470,11 @@ export class ResultsView {
                 ? {gicon: result.icon}
                 : {icon_name: typeof result.icon === 'string' ? result.icon : FALLBACK_ICON}),
         });
-        content.add_child(icon);
+        // The square of the icon, which a thumbnail takes without changing its size.
+        const slot = new St.Bin({child: icon, y_align: Clutter.ActorAlign.CENTER});
+        content.add_child(slot);
         if (typeof result.thumbnailUrl === 'string' && this.#getThumbnails())
-            this.#showThumbnail(icon, result.thumbnailUrl);
+            this.#showThumbnail(slot, icon, result.thumbnailUrl);
         content.add_child(text);
         if (sideColumn)
             content.add_child(sideColumn);

@@ -123,7 +123,7 @@ Un alias est un mot court de votre choix pour une application, un fichier ou un 
 
 ### Miniatures
 
-Les images et les fichiers PDF montrent leur miniature à la place de l’icône, une fois celle-ci créée par GNOME (Loupiote n’en crée jamais). Un fichier qui n’en a pas garde son icône. On peut les désactiver dans **Préférences › Recherche**.
+Les images et les fichiers PDF montrent leur miniature à la place de l’icône, une fois celle-ci créée par GNOME (Loupiote n’en crée jamais). Un fichier qui n’en a pas garde son icône. Elles sont désactivées par défaut : on les active dans **Préférences › Recherche**.
 
 ### Quand la recherche de fichiers est occupée ou coupée
 
