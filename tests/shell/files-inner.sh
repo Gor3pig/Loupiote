@@ -1548,7 +1548,8 @@ tiles() { # the number of tiles shown, and the characters of the first row
 }
 last_selected() { grep -F '[Loupiote] selected:' "$LOG" | tail -n 1 | sed 's/.*selected: //'; }
 typed :coeur
-wait_last 'results: 12 first=' || fail "emoji: ':coeur' did not fill the grid (last: $(last_results))"
+# The line of ":coeur" itself: ":coe" and ":coeu" give twelve tiles too, in another order.
+wait_last 'results: 12 first=.* query=:coeur$' || fail "emoji: ':coeur' did not fill the grid (last: $(last_results))"
 TILES=$(tiles)
 case "$TILES" in "12 ❤️"*) ;; *) fail "emoji: twelve tiles, the red heart first, expected ('$TILES')" ;; esac
 # selected_after <key> <was>: presses the key and waits for the choice to move from <was>.
