@@ -869,6 +869,24 @@
    "label": "writes of a file not kept in order",
    "old": "this.#writes = this.#writes.then(() => this.#write(bytes)).catch(",
    "new": "this.#writes = this.#write(bytes).catch("
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "an index gone mid-session fails the search",
+   "old": "                this.#unavailable(error);\n                return [];",
+   "new": "                throw error;"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "an index gone mid-session not said down",
+   "old": "                this.#unavailable(error);\n                return [];",
+   "new": "                return [];"
+  },
+  {
+   "file": "src/providers/files.js",
+   "label": "any failure of a search taken for the index gone",
+   "old": "            if (nobodyAnswers(error)) {",
+   "new": "            if (true) {"
   }
  ]
 }

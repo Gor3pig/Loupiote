@@ -594,9 +594,12 @@ export class FilesProvider extends Provider {
         try {
             return await search;
         } catch (error) {
-            // The index went away since the connection was made (turned off, stopped): said, as when it was never there.
-            if (nobodyAnswers(error))
-                this.#reportIndexDown(error);
+            // The index went away since the connection was made (turned off, stopped): said, as when it was
+            // never there, and no rows; not an error of this source at every search.
+            if (nobodyAnswers(error)) {
+                this.#unavailable(error);
+                return [];
+            }
             throw error;
         } finally {
             this.#running.delete(search);
@@ -609,6 +612,18 @@ export class FilesProvider extends Provider {
             this.#onIndexUp();
         } catch (error) {
             this.#log?.warn(`the state of the index could not be reported: ${error.message}`);
+        }
+    }
+
+    // The index is not there: said to the window, and in the journal once (Files, Folders and Content
+    // read the same index: by Files, as a warning); afterwards only in the debug log.
+    #unavailable(error) {
+        this.#reportIndexDown(error);
+        if (this.#kind === 'files' && !this.#toldUnavailable) {
+            this.#toldUnavailable = true;
+            this.#log.warn(`file search is unavailable: ${error.message}`);
+        } else {
+            this.#log.debug(`${this.#kind} search is unavailable: ${error.message}`);
         }
     }
 
@@ -831,14 +846,7 @@ export class FilesProvider extends Provider {
                 if (this.#destroyed)
                     return null;
                 this.#failedAt = this.#now();
-                this.#reportIndexDown(error);
-                // Files and Folders read the same index: its absence is said once, by Files.
-                if (this.#kind === 'files' && !this.#toldUnavailable) {
-                    this.#toldUnavailable = true;
-                    this.#log.warn(`file search is unavailable: ${error.message}`);
-                } else {
-                    this.#log.debug(`${this.#kind} search is unavailable: ${error.message}`);
-                }
+                this.#unavailable(error);
                 return null;
             });
         }

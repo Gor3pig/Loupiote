@@ -372,7 +372,8 @@ test('the state of the index is told when it cannot be reached, once, and not wh
     await broken.ready;
     assertEquals(await broken.search('rapport'), [], 'the search still answers nothing');
     assert(broken.log.lines.some(l => l.includes('report failed')), 'the failure of the report is logged');
-    // The index goes away after the connection was made: the search fails with what the bus says.
+    // The index goes away after the connection was made (stopped, and the bus cannot start it again): the
+    // search answers nothing, the index is said down, and the journal says it once, not at every search.
     const gone = GLib.Error.new_literal(Gio.dbus_error_quark(), Gio.DBusError.SPAWN_CHILD_EXITED, 'exited with status 1');
     const lost = setupProvider({
         onIndexDown: error => told.push(error.message),
@@ -383,14 +384,13 @@ test('the state of the index is told when it cannot be reached, once, and not wh
         }),
     });
     await lost.ready;
-    let failed = null;
-    try {
-        await lost.search('rapport');
-    } catch (error) {
-        failed = error;
-    }
-    assert(failed === gone, 'the failure goes on to the session, which logs it');
+    assertEquals(await lost.search('rapport'), [], 'no rows, and no error for the session to log');
     assertEquals(told.length, 2, 'and the index is said down');
+    await lost.search('facture');
+    await lost.search('photo');
+    assertEquals(lost.log.lines.filter(l => l.startsWith('warn') && l.includes('unavailable')).length, 1,
+        `said once as a warning: ${lost.log.lines.join(' | ')}`);
+    assertEquals(told.length, 4, 'the window is told at each search, it keeps its line');
     // Another failure (a bad query) is not the index being away.
     const odd = setupProvider({
         onIndexDown: error => told.push(error.message),
@@ -406,11 +406,11 @@ test('the state of the index is told when it cannot be reached, once, and not wh
     } catch {
         // expected
     }
-    assertEquals(told.length, 2);
+    assertEquals(told.length, 4);
     const fine = setupProvider({onIndexDown: error => told.push(error.message)});
     await fine.ready;
     await fine.search('rapport');
-    assertEquals(told.length, 2, 'nothing is told while the index answers');
+    assertEquals(told.length, 4, 'nothing is told while the index answers');
 });
 
 test('an index missing at the first search is tried again after a while, not at every keystroke', async () => {
