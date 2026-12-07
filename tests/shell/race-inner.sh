@@ -209,4 +209,20 @@ i=0; while [ "$(count opened)" -le "$OPENED" ] && [ "$i" -lt 100 ]; do sleep 0.0
 escape
 sleep 0.5
 echo "race: works again after being re-enabled"
+
+# 6. The window destroyed by the shell while it holds the keyboard (what the shell does to its scene
+# as it stops, the window open): the shell gives the grab back itself, once.
+OPENED=$(count opened)
+combo
+i=0; while [ "$(count opened)" -le "$OPENED" ] && [ "$i" -lt 100 ]; do sleep 0.05; i=$((i + 1)); done
+[ "$(count opened)" -gt "$OPENED" ] || fail "destroyed by the shell: the launcher did not open"
+settle
+MODAL=$(shell_eval "String(globalThis.testMain.modalCount)")
+[ "$MODAL" = 1 ] || fail "destroyed by the shell: $MODAL modal grabs while the window is open"
+shell_eval "(function find(a) { if ((a.style_class || '').split(' ').includes('loupiote-overlay')) { a.destroy(); return 'destroyed'; } for (const c of a.get_children()) { const r = find(c); if (r) return r; } return ''; })(global.stage)" | grep -q destroyed \
+    || fail "destroyed by the shell: the window was not found"
+settle
+[ "$(shell_eval "String(globalThis.testMain.modalCount)")" = 0 ] || fail "destroyed by the shell: the grab was given back $(shell_eval "String(1 - globalThis.testMain.modalCount)") times"
+[ -z "$(log_errors 'JS ERROR|CRITICAL')" ] || fail "destroyed by the shell: errors in the log: $(log_errors 'JS ERROR|CRITICAL' | head -n 3)"
+echo "race: the window destroyed with the keyboard held -> the grab given back once, no error"
 echo "PASS"
