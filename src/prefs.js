@@ -5,6 +5,7 @@ import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 import Pango from 'gi://Pango';
 
@@ -184,6 +185,15 @@ function preferredTerminalsNow() {
         }
     }
     return ids;
+}
+
+// The "selected" state of an accessible: GTK reads it as an integer, since it may also be
+// "undefined"; a boolean is refused (a critical line in the journal) and read as not selected.
+function selectedState(on) {
+    const value = new GObject.Value();
+    value.init(GObject.TYPE_INT);
+    value.set_int(on ? 1 : 0);
+    return value;
 }
 
 export default class LoupioteExtensionPreferences extends ExtensionPreferences {
@@ -627,7 +637,7 @@ export default class LoupioteExtensionPreferences extends ExtensionPreferences {
 
         const sync = () => {
             for (const {id, child, preview} of entries) {
-                child.update_state([Gtk.AccessibleState.SELECTED], [id === chosen()]);
+                child.update_state([Gtk.AccessibleState.SELECTED], [selectedState(id === chosen())]);
                 preview.queue_draw();
             }
         };
