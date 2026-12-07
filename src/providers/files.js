@@ -3,7 +3,6 @@
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Tracker from 'gi://Tracker';
 
 import {Provider} from '../core/provider.js';
 import {fileIsOfType} from '../core/type-filter.js';
@@ -128,8 +127,13 @@ const RETRY_MS = 30_000;
 // A search in the content needs a few letters: fewer find too much to be of use.
 const MIN_CONTENT_LETTERS = 3;
 
-/** Connects to the user's LocalSearch index, without blocking the main loop. */
-function openLocalSearch(cancellable) {
+/**
+ * Connects to the user's LocalSearch index, without blocking the main loop. Its library is loaded
+ * here, at the first search of files, not with the extension: without it, only the files are
+ * unavailable (said as an index that cannot be reached), the rest of Loupiote works.
+ */
+async function openLocalSearch(cancellable) {
+    const {default: Tracker} = await import('gi://Tracker');
     return new Promise((resolve, reject) => {
         Tracker.SparqlConnection.bus_new_async(LOCALSEARCH_BUS_NAME, null, Gio.DBus.session, cancellable,
             (_source, result) => {

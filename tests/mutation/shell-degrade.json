@@ -1,0 +1,16 @@
+{
+ "description": "Mutants for a missing file index (2026-12): the library of the index is loaded at the first search of files, so that without it only the files are lost.",
+ "command": [
+  "sh",
+  "tests/shell/degrade.sh"
+ ],
+ "slow": true,
+ "mutants": [
+  {
+   "file": "src/providers/files.js",
+   "label": "the library of the index is loaded with the extension",
+   "old": "import GLib from 'gi://GLib';\n",
+   "new": "import GLib from 'gi://GLib';\nimport TrackerAtLoad from 'gi://Tracker';\nvoid TrackerAtLoad;\n"
+  }
+ ]
+}
