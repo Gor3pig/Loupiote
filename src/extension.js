@@ -295,7 +295,7 @@ export default class LoupioteExtension extends Extension {
             restarting = restarting.then(() => log.guardAsync('restarting the sources', async () => {
                 if (disposables.disposed)
                     return;
-                controller.dispose();
+                controller.cancel();
                 registry.stop();
                 backend.indexStatus?.markUp();
                 await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));

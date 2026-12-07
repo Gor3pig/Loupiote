@@ -269,15 +269,13 @@ export function spawn(argv) {
 }
 
 // Loupiote's source in the notification list of the shell, made when the first notification comes and
-// gone with its last one (the tray destroys a source left empty) or when the extension is turned off
-// (not when the screen locks: see removeNotifications). It is kept here while it lives, so the
-// notifications that come after a lock join the ones that were already waiting.
+// gone with its last one (the tray destroys a source left empty) or when the extension is turned off.
 let notificationSource = null;
 
 /**
  * A notification of the shell, for something that happened while the user was elsewhere (a timer
- * ended). It stays in the list until it is dismissed or the extension is turned off (a lock of the
- * screen does not count: see removeNotifications). `iconName` is an icon of the theme; `soundName`
+ * ended). It stays in the list until it is dismissed or the extension is turned off (which locking
+ * the screen does: nothing of the extension is left in the shell then). `iconName` is an icon of the theme; `soundName`
  * is a sound of the sound theme, played by the tray itself (so GNOME's settings for sounds apply).
  *
  * @param {string} title
@@ -305,15 +303,10 @@ export function notify(title, body, {iconName = null, soundName = null} = {}) {
 }
 
 /**
- * Takes Loupiote's notifications away when the extension is turned off: the source and what it holds
- * are destroyed. Not when the screen locks: GNOME turns the extensions off for the lock screen and
- * back on at the unlock, and a timer that rang just before must still be there, waiting, when the
- * user comes back. The source then stays in the tray (it holds nothing of the extension but its
- * title and icon) and is used again by the next notification.
+ * Takes Loupiote's notifications away when the extension is turned off, the screen lock included:
+ * the source and what it holds are destroyed, so nothing of the extension stays in the shell.
  */
 export function removeNotifications() {
-    if (Main.sessionMode.isLocked)
-        return;
     const source = notificationSource;
     notificationSource = null;
     source?.destroy();

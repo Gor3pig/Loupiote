@@ -139,6 +139,8 @@ export class Launcher {
     #tip = new PathTip();
     #hold;
     #isOpen = false;
+    // Set by destroy(): a late call to open() then does nothing.
+    #destroyed = false;
     #items = [];
     #merged = null;
     #selectedKey = null;
@@ -230,7 +232,7 @@ export class Launcher {
     }
 
     open() {
-        if (this.#isOpen || compat.isScreenLocked())
+        if (this.#destroyed || this.#isOpen || compat.isScreenLocked())
             return;
         // Opened again while a preview is shown: a fresh start, and no coming back from that preview.
         this.#endSuspension();
@@ -403,6 +405,7 @@ export class Launcher {
     }
 
     destroy() {
+        this.#destroyed = true;
         for (const id of this.#idleIds)
             GLib.source_remove(id);
         this.#idleIds.clear();

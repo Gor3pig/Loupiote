@@ -12,6 +12,8 @@ export class ProviderRegistry {
     #factories = new Map();
     #active = [];
     #log;
+    // Counts the stops: a start that sees it change was overtaken by a stop.
+    #run = 0;
 
     constructor({log}) {
         this.#log = log;
@@ -44,7 +46,11 @@ export class ProviderRegistry {
      * @param {string[]} enabledIds
      */
     async start(context, enabledIds) {
+        const run = this.#run;
         for (const id of enabledIds) {
+            // Stopped while a provider was starting (the extension turned off): nothing more is started.
+            if (run !== this.#run)
+                return;
             const create = this.#factories.get(id);
             if (!create) {
                 this.#log.warn(`unknown provider "${id}" skipped`);
@@ -55,6 +61,10 @@ export class ProviderRegistry {
                 provider = create();
                 validateProvider(provider);
                 await provider.init(context);
+                if (run !== this.#run) {
+                    this.#destroyOne(provider);
+                    return;
+                }
                 this.#active.push(provider);
             } catch (error) {
                 this.#log.error(`provider "${id}" could not start`, error);
@@ -65,6 +75,7 @@ export class ProviderRegistry {
 
     /** Destroys the started providers, last started first. Safe to call twice. */
     stop() {
+        this.#run++;
         while (this.#active.length > 0)
             this.#destroyOne(this.#active.pop());
     }

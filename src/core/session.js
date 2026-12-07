@@ -78,6 +78,7 @@ function isUsableResult(result) {
  *   nextFrame(fn): () => void            runs fn soon (about one frame); returns a cancel function
  */
 export class SearchController {
+    #disposed = false;
     #getProviders;
     #frecency;
     #scheduler;
@@ -244,6 +245,9 @@ export class SearchController {
             await provider.activate(item.result, options);
             return true;
         }, false);
+        // The action turned the extension off (locking the screen does): nothing more is kept or saved.
+        if (this.#disposed)
+            return done;
         if (done && item.result.frecencyKey) {
             this.#frecency.record(item.result.frecencyKey, this.#scheduler.now());
             this.#onFrecencyChange();
@@ -269,7 +273,7 @@ export class SearchController {
 
     // A search is kept only once it led somewhere, and only while the user allows it.
     #rememberQuery(query) {
-        if (!this.#queryHistory || query === '')
+        if (this.#disposed || !this.#queryHistory || query === '')
             return;
         const allowed = this.#log.guard('reading the remember-searches setting', () => this.#rememberQueries(), false);
         if (!allowed)
@@ -369,8 +373,14 @@ export class SearchController {
         return done;
     }
 
-    /** Cancels everything in flight. Results that arrive afterwards are ignored. */
+    /** Gives up the search in flight (the sources are about to change): results that arrive afterwards are ignored. */
+    cancel() {
+        this.#cancelCurrent();
+    }
+
+    /** The extension is turned off: everything in flight is cancelled, and nothing more is kept or saved. */
     dispose() {
+        this.#disposed = true;
         this.#cancelCurrent();
     }
 

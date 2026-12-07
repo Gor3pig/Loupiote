@@ -173,3 +173,53 @@ test('the paths typed start with the files, right after them, and never on their
     assertEquals(withFollowers(['web', 'apps']), ['apps', 'web', 'timer', 'aliases', 'help'], 'the web address, the timer, the aliases and the help always, once, last');
     assertEquals(withFollowers(null), []);
 });
+
+test('a stop while a provider starts: it is destroyed, the next ones are never made', async () => {
+    let release;
+    const slow = new Simple('apps', {init: () => new Promise(resolve => {
+        release = resolve;
+    })});
+    let laterMade = 0;
+    const registry = new ProviderRegistry({log: recordingLog()});
+    registry.register('apps', () => slow);
+    registry.register('calc', () => {
+        laterMade++;
+        return new Simple('calc');
+    });
+    const starting = registry.start({}, ['apps', 'calc']);
+    registry.stop();
+    release();
+    await starting;
+    assertEquals(slow.destroyed, 1);
+    assertEquals(laterMade, 0);
+    assertEquals(registry.providers.length, 0);
+});
+
+test('a start after a stop works again', async () => {
+    const registry = new ProviderRegistry({log: recordingLog()});
+    registry.register('apps', () => new Simple('apps'));
+    await registry.start({}, ['apps']);
+    registry.stop();
+    await registry.start({}, ['apps']);
+    assertEquals(registry.providers.length, 1);
+});
+
+test('a stop while a provider starts and then fails: the next ones are never made', async () => {
+    let fail;
+    const slow = new Simple('apps', {init: () => new Promise((_resolve, reject) => {
+        fail = reject;
+    })});
+    let laterMade = 0;
+    const registry = new ProviderRegistry({log: recordingLog()});
+    registry.register('apps', () => slow);
+    registry.register('calc', () => {
+        laterMade++;
+        return new Simple('calc');
+    });
+    const starting = registry.start({}, ['apps', 'calc']);
+    registry.stop();
+    fail(new Error('could not start'));
+    await starting;
+    assertEquals(laterMade, 0);
+    assertEquals(registry.providers.length, 0);
+});

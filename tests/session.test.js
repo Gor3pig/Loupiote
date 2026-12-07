@@ -517,6 +517,46 @@ function historySetup({remember = () => true, secondary = false} = {}) {
     return {apps, queryHistory, changes, log, controller, item};
 }
 
+test('an action that turns the extension off (a lock) keeps nothing: no frecency, no remembered search', async () => {
+    const t = historySetup();
+    let frecencyChanges = 0;
+    const frecency = new Frecency();
+    const scheduler = new FakeScheduler();
+    const controller = new SearchController({
+        getProviders: () => [t.apps], frecency, scheduler, log: t.log, onUpdate() {},
+        onFrecencyChange: () => frecencyChanges++,
+        queryHistory: t.queryHistory, rememberQueries: () => true, onQueryHistoryChange: () => t.changes.push(1),
+    });
+    t.apps.activate = async () => {
+        controller.dispose();
+    };
+    await controller.search('fire');
+    assert(await controller.activate(t.item), 'the action itself ran');
+    assertEquals(t.queryHistory.entries, []);
+    assertEquals(t.changes.length, 0);
+    assertEquals(frecencyChanges, 0);
+    assertEquals(frecency.score('apps:1', scheduler.now()), 0);
+});
+
+test('a search given up while the sources change (cancel): the next choices are still kept', async () => {
+    const t = historySetup();
+    t.controller.cancel();
+    await t.controller.search('fire');
+    assert(await t.controller.activate(t.item), 'activated');
+    assertEquals(t.queryHistory.entries, ['fire']);
+});
+
+test('an action of the menu that turns the extension off remembers no search', async () => {
+    const t = historySetup({secondary: true});
+    t.apps.activateAction = async () => {
+        t.controller.dispose();
+    };
+    await t.controller.search('notes');
+    assert(await t.controller.activateSecondary(t.item), 'the action ran');
+    assertEquals(t.queryHistory.entries, []);
+    assertEquals(t.changes.length, 0);
+});
+
 test('a search that led to opening a result is remembered', async () => {
     const t = historySetup();
     await t.controller.search('  fire ');

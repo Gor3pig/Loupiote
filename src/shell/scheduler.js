@@ -5,10 +5,12 @@ import GLib from 'gi://GLib';
 
 /**
  * The scheduler the search controller uses in the shell (the tests use a fake
- * one). Every pending timer is tracked, so destroy() leaves nothing behind.
+ * one). Every pending timer is tracked, so destroy() leaves nothing behind; once
+ * destroyed, it starts nothing more: what waits on it then never runs.
  */
 export class GLibScheduler {
     #sources = new Set();
+    #destroyed = false;
 
     now() {
         return Date.now();
@@ -45,6 +47,8 @@ export class GLibScheduler {
 
     /** Runs fn soon, once the current work is done. Returns a function that cancels it. */
     nextFrame(fn) {
+        if (this.#destroyed)
+            return () => {};
         const id = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
             this.#sources.delete(id);
             fn();
@@ -55,12 +59,15 @@ export class GLibScheduler {
     }
 
     destroy() {
+        this.#destroyed = true;
         for (const id of this.#sources)
             GLib.Source.remove(id);
         this.#sources.clear();
     }
 
     #after(ms, fn) {
+        if (this.#destroyed)
+            return 0;
         const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
             this.#sources.delete(id);
             fn();

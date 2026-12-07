@@ -1,0 +1,80 @@
+{
+ "description": "Mutants for the end of life of the extension (2026-12): nothing is started, kept or saved once it is turned off, the lock of the screen included.",
+ "command": [
+  "gjs",
+  "-m",
+  "tests/run.js"
+ ],
+ "mutants": [
+  {
+   "file": "src/shell/scheduler.js",
+   "label": "a destroyed scheduler still arms timeouts",
+   "old": "        if (this.#destroyed)\n            return 0;\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/scheduler.js",
+   "label": "a destroyed scheduler still runs frames",
+   "old": "        if (this.#destroyed)\n            return () => {};\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/scheduler.js",
+   "label": "destroy does not mark the scheduler",
+   "old": "        this.#destroyed = true;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "a start goes on after a stop",
+   "old": "            if (run !== this.#run)\n                return;\n            const create",
+   "new": "            const create"
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "a provider started after a stop is kept",
+   "old": "                if (run !== this.#run) {\n                    this.#destroyOne(provider);\n                    return;\n                }\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/registry.js",
+   "label": "a stop is not counted",
+   "old": "        this.#run++;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "an activation after dispose still records",
+   "old": "        if (this.#disposed)\n            return done;\n",
+   "new": ""
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "dispose does not mark the controller",
+   "old": "        this.#disposed = true;\n",
+   "new": ""
+  },
+  {
+   "file": "src/shell/compat.js",
+   "label": "the notifications stay at a lock",
+   "old": "export function removeNotifications() {\n    const source",
+   "new": "export function removeNotifications() {\n    if (Main.sessionMode.isLocked)\n        return;\n    const source",
+   "command": [
+    "sh",
+    "tests/shell/timer.sh"
+   ]
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "cancel ends the controller for good",
+   "old": "    cancel() {\n        this.#cancelCurrent();",
+   "new": "    cancel() {\n        this.#disposed = true;\n        this.#cancelCurrent();"
+  },
+  {
+   "file": "src/core/session.js",
+   "label": "a menu action after dispose still remembers the search",
+   "old": "        if (this.#disposed || !this.#queryHistory || query === '')",
+   "new": "        if (!this.#queryHistory || query === '')"
+  }
+ ]
+}
