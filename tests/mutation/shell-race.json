@@ -10,8 +10,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "closing does not release the keyboard grab",
-   "old": "        this.#resetMenu();\n        this.#hold.release();\n        this.#view.clear();",
-   "new": "        this.#resetMenu();\n        this.#view.clear();"
+   "old": "        this.#log.guard('closing the menu', () => this.#resetMenu());\n        this.#hold.release();\n        this.#view.clear();",
+   "new": "        this.#log.guard('closing the menu', () => this.#resetMenu());\n        this.#view.clear();"
   },
   {
    "file": "src/ui/launcher.js",

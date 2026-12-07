@@ -310,8 +310,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "the keyboard is not taken back after the preview",
-   "old": "        this.#isOpen = true;\n        this.#entry.grab_key_focus();\n        this.#hold.watchFocus(() => this.#checkFocus());\n        // The same search",
-   "new": "        this.#isOpen = true;\n        // The same search",
+   "old": "        this.#log.guard('drawing the background', () => setBackgroundBlur(this.#panel, this.#look.blur));\n        this.#entry.grab_key_focus();\n        this.#hold.watchFocus(() => this.#checkFocus());\n        // The same search",
+   "new": "        this.#log.guard('drawing the background', () => setBackgroundBlur(this.#panel, this.#look.blur));\n        // The same search",
    "command": [
     "env",
     "FILES_PARTS=preview",
@@ -532,8 +532,8 @@
   {
    "file": "src/ui/results-view.js",
    "label": "a right click opens the result",
-   "old": "            if (which === Clutter.BUTTON_SECONDARY)\n                this.#onContextMenu(item);\n            else\n                this.#onClick(item, compat.currentEventTime());",
-   "new": "            this.#onClick(item, compat.currentEventTime());",
+   "old": "            if (which === Clutter.BUTTON_SECONDARY)\n                this.#onContextMenu(current);\n            else\n                this.#onClick(current, compat.currentEventTime());",
+   "new": "            this.#onClick(current, compat.currentEventTime());",
    "command": [
     "env",
     "FILES_PARTS=menu",
@@ -1024,8 +1024,8 @@
   {
    "file": "src/ui/results-view.js",
    "label": "a left click reaches nothing",
-   "old": "                this.#onClick(item, compat.currentEventTime());",
-   "new": "                void item;",
+   "old": "                this.#onClick(current, compat.currentEventTime());",
+   "new": "                void current;",
    "command": [
     "env",
     "FILES_PARTS=clicks",
@@ -1108,7 +1108,7 @@
   {
    "file": "src/shell/appearance.js",
    "label": "the blur of the menu covers its whole rectangle, past its rounded corners",
-   "old": "        const blur = new RoundedBlur({",
+   "old": "        const blur = new Blur({",
    "new": "        const blur = new Shell.BlurEffect({",
    "command": [
     "env",
@@ -1180,8 +1180,8 @@
   {
    "file": "src/extension.js",
    "label": "a source switched on or off waits for the next start",
-   "old": "                controller.dispose();\n                registry.stop();\n                backend.indexStatus?.markUp();\n                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
-   "new": "                controller.dispose();\n                backend.indexStatus?.markUp();",
+   "old": "                controller.cancel();\n                registry.stop();\n                backend.indexStatus?.markUp();\n                await registry.start(context, withFollowers(settings.get_strv('providers-enabled')));",
+   "new": "                controller.cancel();\n                backend.indexStatus?.markUp();",
    "command": [
     "env",
     "FILES_PARTS=sources",
@@ -1420,8 +1420,8 @@
   {
    "file": "src/ui/launcher.js",
    "label": "Alt+Enter runs the first secondary action, not the properties",
-   "old": "                this.#activateSecondary('properties');",
-   "new": "                this.#activateSecondary();"
+   "old": "() => this.#activateSecondary('properties')",
+   "new": "() => this.#activateSecondary()"
   },
   {
    "file": "src/ui/launcher.js",

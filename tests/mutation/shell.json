@@ -129,7 +129,7 @@
   {
    "file": "src/shell/appearance.js",
    "label": "the blur covers the whole rectangle of the window, past its rounded corners",
-   "old": "        const blur = new RoundedBlur({",
+   "old": "        const blur = new Blur({",
    "new": "        const blur = new Shell.BlurEffect({"
   },
   {
@@ -147,8 +147,8 @@
   {
    "file": "src/shell/appearance.js",
    "label": "the window is not drawn over its blur",
-   "old": "        node.add_child(layer);\n        node.add_child(Clutter.ActorNode.new(actor, -1));",
-   "new": "        node.add_child(layer);"
+   "old": "            node.add_child(layer);\n            node.add_child(Clutter.ActorNode.new(actor, -1));",
+   "new": "            node.add_child(layer);"
   },
   {
    "file": "src/shell/appearance.js",

@@ -447,14 +447,14 @@
   {
    "file": "src/core/session.js",
    "label": "late answers accepted",
-   "old": "            if (alive()) {\n                this.#accept(provider, outcome, matcher);",
-   "new": "            {\n                this.#accept(provider, outcome, matcher);"
+   "old": "            if (alive()) {\n                accept(outcome);",
+   "new": "            {\n                accept(outcome);"
   },
   {
    "file": "src/core/session.js",
    "label": "cancellation logged as error",
-   "old": "if (alive() && !isCancelledError(error))",
-   "new": "if (alive())"
+   "old": "            if (alive() && !isCancelledError(error)) {\n                this.#log.error(",
+   "new": "            if (alive()) {\n                this.#log.error("
   },
   {
    "file": "src/core/session.js",
@@ -921,8 +921,8 @@
   {
    "file": "src/core/session.js",
    "label": "the secondary action does not remember the search",
-   "old": "        if (done)\n            this.#rememberQuery(query);\n        return done;\n    }\n\n    /** Cancels",
-   "new": "        return done;\n    }\n\n    /** Cancels"
+   "old": "        if (done)\n            this.#rememberQuery(query);\n        return done;\n    }\n\n    /** Gives up",
+   "new": "        return done;\n    }\n\n    /** Gives up"
   },
   {
    "file": "src/core/categories.js",
@@ -3519,8 +3519,8 @@
   {
    "file": "src/core/session.js",
    "label": "exclusions alone searched as empty",
-   "old": "return own !== matcher && own.isEmpty ? Promise.resolve() : this.#run(provider, query, own, alive, cancellable);",
-   "new": "return this.#run(provider, query, own, alive, cancellable);"
+   "old": "            if (own !== matcher && own.isEmpty)\n                return Promise.resolve();\n",
+   "new": ""
   },
   {
    "file": "src/core/session.js",
