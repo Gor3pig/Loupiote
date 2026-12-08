@@ -1801,7 +1801,22 @@ sleep 0.4
 [ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after the list changed ($(tip_text))"
 sleep 1.2
 [ "$(tip_text)" = hidden ] || fail "long path: the tip came back over an empty list ($(tip_text))"
-echo "ok: the tip goes when the pointer leaves or the list changes"
+# And when the window closes with no key and no movement (the keyboard taken away by the shell).
+clear_entry 8
+typed sphinx
+wait_last 'results: 1 first=sphinx-inventaire.odt query=sphinx' || fail "long path: the file was not found again (last: $(last_results))"
+sleep 0.5
+pointer 5 5
+sleep 0.2
+pointer $PX $PY
+wait_tip "$FOLDER" 3 || fail "long path: the tip did not come back on the row found again ($(tip_text))"
+CLOSED_TIP=$(launcher_closed_count)
+shell_eval "(function() { global.stage.set_key_focus(null); return 'unset'; })()" >/dev/null
+wait_log "[Loupiote] closed" $((CLOSED_TIP + 1)) || fail "long path: taking the keyboard away did not close the window"
+sleep 0.2
+[ "$(tip_text)" = hidden ] || fail "long path: the tip stayed after the window closed ($(tip_text))"
+reopen_launcher
+echo "ok: the tip goes when the pointer leaves, the list changes or the window closes"
 # A folder that is not cut has nothing more to say: no tip.
 clear_entry 8
 typed quok

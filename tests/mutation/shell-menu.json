@@ -1490,6 +1490,18 @@
   {
    "file": "src/ui/results-view.js",
    "label": "the tip stays when the list changes",
+   "old": "        this.hideTip();\n        const previous = ",
+   "new": "        const previous = ",
+   "command": [
+    "env",
+    "FILES_PARTS=longpath",
+    "sh",
+    "tests/shell/files.sh"
+   ]
+  },
+  {
+   "file": "src/ui/results-view.js",
+   "label": "the tip stays when the window closes",
    "old": "    clear() {\n        this.hideTip();\n",
    "new": "    clear() {\n",
    "command": [
