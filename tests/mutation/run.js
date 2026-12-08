@@ -95,6 +95,24 @@ function restoreOldBackups() {
 const running = new Set();
 
 // Runs a test; its output is dropped, or written to `logPath` when one is given.
+// Each test runs in its own memory cap (a systemd scope, which keeps the environment): a mutant that
+// makes memory grow without end is stopped there, counted as noticed, and named, instead of filling
+// the machine until the kernel kills some other program (the user's own shell, once). A unit test
+// needs about 200 MB, a test in a real shell about 1.7 GB.
+const MEMORY_CAP = {unit: '1G', shell: '2560M'};
+const capped = GLib.find_program_in_path('systemd-run') !== null &&
+    GLib.spawn_command_line_sync('systemd-run --user --scope --quiet -p MemoryMax=64M true')[3] === 0;
+if (!capped)
+    print('note: no memory cap for the tests (systemd-run --user --scope is not available)');
+const OVER_CAP = -9;
+
+function withCap(argv) {
+    if (!capped)
+        return argv;
+    const cap = argv[0] === 'gjs' ? MEMORY_CAP.unit : MEMORY_CAP.shell;
+    return ['systemd-run', '--user', '--scope', '--quiet', '-p', `MemoryMax=${cap}`, '-p', 'MemorySwapMax=0', '--', ...argv];
+}
+
 function runCommand(argv, cwd, timeoutSeconds, logPath = null) {
     return new Promise(resolve => {
         const launcher = new Gio.SubprocessLauncher({
@@ -112,9 +130,11 @@ function runCommand(argv, cwd, timeoutSeconds, logPath = null) {
             launcher.set_stdout_file_path(logPath);
         }
         launcher.set_cwd(cwd);
-        const process = launcher.spawnv(argv);
+        const process = launcher.spawnv(withCap(argv));
         running.add(process);
+        let timedOut = false;
         const timer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, timeoutSeconds, () => {
+            timedOut = true;
             process.force_exit();
             return GLib.SOURCE_REMOVE;
         });
@@ -123,8 +143,12 @@ function runCommand(argv, cwd, timeoutSeconds, logPath = null) {
             running.delete(process);
             process.wait_finish(result);
             // A test run that was killed by the timeout counts as a failure of the
-            // tests, hence as the mutant being noticed.
-            resolve(process.get_if_exited() ? process.get_exit_status() : 124);
+            // tests, hence as the mutant being noticed. One stopped by its memory cap too.
+            // Said apart (OVER_CAP) so that the mutant is named.
+            if (process.get_if_signaled() && process.get_term_sig() === 9 && !timedOut)
+                resolve(OVER_CAP);
+            else
+                resolve(process.get_if_exited() ? process.get_exit_status() : 124);
         });
     });
 }
@@ -388,6 +412,8 @@ async function worker(queue, dir) {
             print(`SURVIVED  ${mutant.file}: ${mutant.label}\n    ${lastLines}`);
         } else {
             killed++;
+            if (status === OVER_CAP)
+                print(`OVER THE MEMORY CAP (counted as noticed)  ${mutant.file}: ${mutant.label}`);
             if (useCache)
                 noticed.push(keyOf(entry));
         }
